@@ -1,0 +1,23 @@
+uuid: fc055ec8-c5b9-409d-a0ba-f4f97c8d9508
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_map_element_search
+    - paragraphs.paragraphs_type.map
+id: paragraph.map.field_map_element_search
+field_name: field_map_element_search
+entity_type: paragraph
+bundle: map
+label: 'Search Enabled'
+description: 'Enable the ability to let the user to search for specific addresses in the map. '
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'true'
+  off_label: 'false'
+field_type: boolean

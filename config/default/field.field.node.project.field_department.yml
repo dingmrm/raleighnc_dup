@@ -1,0 +1,25 @@
+uuid: b205de06-22d0-4b81-ac41-8d4d9dc2c7ce
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_department
+    - node.type.project
+id: node.project.field_department
+field_name: field_department
+entity_type: node
+bundle: project
+label: Department
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: departments
+      display_name: entity_reference_1
+      arguments: {  }
+field_type: entity_reference

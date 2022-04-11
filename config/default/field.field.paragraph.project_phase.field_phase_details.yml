@@ -1,0 +1,21 @@
+uuid: 28112ec7-9823-4863-9a63-33b6a880cd95
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_phase_details
+    - paragraphs.paragraphs_type.project_phase
+  module:
+    - text
+id: paragraph.project_phase.field_phase_details
+field_name: field_phase_details
+entity_type: paragraph
+bundle: project_phase
+label: 'Phase Details'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

@@ -1,0 +1,10 @@
+uuid: 63060028-7e4c-4371-b798-29d5f8e6b316
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.featured_large
+label: 'Featured Large'
+targetEntityType: media
+cache: true

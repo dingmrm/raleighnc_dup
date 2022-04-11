@@ -1,0 +1,62 @@
+{#
+/**
+ * @file
+ * Default theme implementation to present social share buttons.
+ *
+ *
+ * @ingroup themeable
+ */
+#}
+
+{% set url = url('<current>')|render|striptags %}
+
+{% set fb_params = {
+    'app_id': 000000,
+    'link': url,
+    'display': 'popup',
+  }
+%}
+
+{% set twitter_params = {
+  'text': drupal_token('current-page:title') ~ ' | ' ~ 'City of Raleigh'|t,
+  'url': url,
+}
+%}
+
+{% set email_params = {
+  'subject': drupal_token('current-page:title') ~ ' | ' ~ 'City of Raleigh'|t,
+  'body': url,
+}
+%}
+
+<div id="block-socialsharelinks" class="c-social-share">
+  <div class="c-social-share__group">
+    <h2 class="c-social-share__heading">{{'Share'|t}}</h2>
+    <a href="https://twitter.com/intent/tweet/?{{ twitter_params|url_encode }}" target="_blank" data-popup-height="300" data-popup-width="500" class="c-social-share__link js-social-share-popup social-share-twitter external-link" title="Share with Twitter">
+      <svg class="c-social-share__icon c-social-share__icon--twitter" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+        <title>{{'Twitter'|t}}</title>
+        <path d="M24 4.306c-.667 1-1.5 1.86-2.444 2.555V7.5c0 6.5-4.945 14-14 14-2.778 0-5.39-.611-7.556-2a8.24 8.24 0 0 0 1.167.083c2.305 0 4.444-1 6.11-2.333-2.138-.028-3.971-1.472-4.583-3.417a5.115 5.115 0 0 0 2.223-.083A4.921 4.921 0 0 1 .972 8.917V8.86a5.009 5.009 0 0 0 2.222.611A4.895 4.895 0 0 1 1 5.39c0-.917.25-1.667.667-2.389C4.11 5.972 7.722 7.833 11.806 8.056a5.112 5.112 0 0 1-.112-1.14A4.908 4.908 0 0 1 16.611 2c1.417 0 2.695.611 3.611 1.556a10.05 10.05 0 0 0 3.111-1.195 4.905 4.905 0 0 1-2.166 2.722c1-.11 1.944-.389 2.833-.777z"/>
+      </svg>
+    </a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ url }}" target="_blank" data-popup-height="450" class="c-social-share__link js-social-share-popup social-share-facebook external-link" title="Share on facebook" style="border-radius: 0px; display: inline-block;">
+      <svg class="c-social-share__icon c-social-share__icon--facebook" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+        <title>{{'Facebook'|t}}</title>
+        <path d="M9 24V13H6V9h3V5.5C9 2.667 10.778 0 15 0c1.694 0 3 .222 3 .222L17.833 4H15.25c-1.528 0-1.75.833-1.75 2v3H18l-.306 4H13.5v11H9z"/>
+      </svg>
+    </a>
+    <a href="mailto:?{{ email_params|url_encode }}" class="c-social-share__link social-share-mail" title="Share via e-Mail">
+      <svg class="c-social-share__icon c-social-share__icon--email" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" >
+        <title>{{'Email'|t}}</title>
+        <path d="M7 18h14a1 1 0 0 0 1-1V7.25l-8 6-8-6V8H4V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2h3zM20.333 6H7.667L14 10.75 20.333 6zM0 10h6v2H0v-2zm2 4h4v2H2v-2z" fill-rule="evenodd"/>
+      </svg>
+    </a>
+  </div>
+  <div class="c-social-share__group">
+    <a href="" onclick="window.print();return false;" target="_blank" class="c-social-share__link social-share-print" title="{{'Print'|t}}">
+      <span id "at-svg-print-3" class="c-social-share__label">{{'Print'|t}}</span>
+      <svg class="c-social-share__icon c-social-share__icon--print" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="currentColor">
+        <path d="M20 20v4H4v-4H0V8a2 2 0 0 1 2-2h2V0h16v6h2a2 2 0 0 1 2 2v12h-4zM4 18v-4h16v4h2V8H2v10h2zM6 2v4h12V2H6zm0 14v6h12v-6H6zm12-6h2v2h-2v-2zM8 18h8v2H8v-2z" id="icon-social--print-a"/>
+      </svg>
+    </a>
+  </div>
+</div>

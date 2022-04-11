@@ -1,0 +1,43 @@
+uuid: 447932be-10c7-4527-b009-f97ae28bc25c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.table_search.field_description
+    - field.field.paragraph.table_search.field_heading
+    - field.field.paragraph.table_search.field_placeholder_text
+    - paragraphs.paragraphs_type.table_search
+  module:
+    - text
+id: paragraph.table_search.default
+targetEntityType: paragraph
+bundle: table_search
+mode: default
+content:
+  field_description:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_placeholder_text:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

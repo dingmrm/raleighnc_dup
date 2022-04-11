@@ -1,0 +1,19 @@
+<?php
+
+/**
+ * @file
+ * Functions raleigh_revision_log_required.
+ */
+
+use Drupal\Core\Entity\EntityTypeInterface;
+
+
+/**
+ * @param $fields
+ * @param EntityTypeInterface $entity_type
+ */
+function raleigh_revision_log_required_entity_base_field_info_alter(&$fields, EntityTypeInterface $entity_type) {
+  if ((isset($fields['revision_log']) && $revision_log = 'revision_log') || (isset($fields['revision_log_message']) && $revision_log = 'revision_log_message')) {
+    $fields[$revision_log]->setRequired(TRUE);
+  }
+}

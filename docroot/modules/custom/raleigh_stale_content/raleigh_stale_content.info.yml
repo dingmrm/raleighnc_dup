@@ -1,0 +1,5 @@
+name: City of Raleigh - Stale Content
+type: module
+description: Notifies authors about content that has gone stale.
+core_version_requirement: ">=8"
+package: Custom

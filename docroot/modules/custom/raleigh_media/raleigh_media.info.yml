@@ -1,0 +1,10 @@
+name: City of Raleigh - Media
+type: module
+description: Provides additional functionality for Media entities.
+core: 8.x
+core_version_requirement: ">=8"
+package: Custom
+dependencies:
+  - dropzonejs:dropzonejs
+  - drupal:media
+  - purge:purge

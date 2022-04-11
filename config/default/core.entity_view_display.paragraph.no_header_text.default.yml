@@ -1,0 +1,22 @@
+uuid: ec99f5e9-1733-4c89-b569-670ab83842f3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.no_header_text.field_no_header_text_body
+    - paragraphs.paragraphs_type.no_header_text
+  module:
+    - text
+id: paragraph.no_header_text.default
+targetEntityType: paragraph
+bundle: no_header_text
+mode: default
+content:
+  field_no_header_text_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

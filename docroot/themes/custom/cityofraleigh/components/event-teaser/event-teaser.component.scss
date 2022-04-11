@@ -1,0 +1,229 @@
+@import "_partials";
+
+.c-event-teaser {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+
+  .c-date-header {
+    height: rem(90px);
+    margin-right: rem(30px);
+    width: rem(90px);
+
+    &__container {
+      align-items: flex-start;
+      flex-direction: column;
+      left: 0;
+      padding: rem(13px) rem(17px);
+      position: relative;
+      right: 0;
+      top: 0;
+      transform: none;
+    }
+
+    &__date {
+      @include fs(featured);
+      @include lh(-3);
+    }
+  }
+
+  @include bp(large) {
+    flex-wrap: nowrap;
+  }
+
+  &--small {
+    .c-event-teaser__time {
+      @include lh(0);
+    }
+  }
+}
+
+.c-event-teaser__row {
+  border-top: 1px solid #ccc;
+  padding-bottom: rem(60px);
+  padding-top: rem(20px);
+
+  h3 {
+    .label {
+      @include fs(meta);
+      color: $black-midnight-60;
+      letter-spacing: .1em;
+      margin-top: 0.5em;
+    }
+  }
+
+  @include bp(large) {
+    display: flex;
+
+    h3 {
+      flex-basis: 28%;
+      padding-right: rem(20px);
+    }
+  }
+}
+
+.c-event-teaser__rows {
+  @include bp(large) {
+    flex-basis: 72%;
+  }
+}
+
+.c-event-teaser__time {
+  @include fs(label);
+  @include lh(1);
+  color: $black-midnight-60;
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  letter-spacing: .1em;
+  text-transform: none;
+}
+
+.c-event-teaser__title {
+  @include fs(h4);
+  @include lh(0);
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.c-event-teaser__subtitle {
+  @include fs(label);
+  @include lh(0);
+  margin-top: rem(8px);
+}
+
+a.c-event-teaser__title {
+  @include link--title;
+}
+
+.c-event-teaser__title-link {
+  @include link--title;
+}
+
+.c-event-teaser__content {
+  flex-grow: 1;
+
+  @include bp(x-large) {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.c-event-teaser__cta {
+  align-self: center;
+  justify-self: flex-end;
+
+  .cta-link {
+    @include link--arrow;
+  }
+}
+
+//Events SCSS that's missing
+
+.events-wrapper {
+  margin-bottom: 3rem;
+}
+
+.events-wrapper .o-layout-grid--3 {
+  display: grid;
+  grid-gap: 10px;
+  grid-template-columns: 50% 50%;
+}
+
+.events-wrapper .o-layout-grid--3 > li:first-child {
+  background-color: #046A38;
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 3;
+  padding: 30px;
+  max-width: 50%;
+  margin-right: 30px;
+}
+
+.events-wrapper .o-layout-grid--3 > li:first-child .c-event-teaser--small {
+  display: block;
+  width: 100%;
+}
+
+.events-wrapper .o-layout-grid--3 > li:first-child .c-event-teaser--small .c-event-teaser__time,
+.events-wrapper .o-layout-grid--3 > li:first-child .c-event-teaser__title a,
+.events-wrapper .o-layout-grid--3 > li:first-child .c-event-teaser__subtitle{
+  color: white;
+}
+
+.events-wrapper .o-layout-grid--3 > li:first-child .c-event-teaser--small .c-event-teaser__content-details {
+  width: 100%;
+  padding: 0.72222rem 0.94444rem;
+}
+.events-wrapper .o-layout-grid--3 > li:first-child .c-event-teaser--small .c-event-teaser__time {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -65px;
+  padding-bottom: 55px;
+  margin-left: 5rem;
+}
+
+.events-wrapper .o-layout-grid--3 > li:first-child .c-event-teaser__title a {
+  font-size: 1.2rem;
+}
+
+.events-wrapper .o-layout-grid--3 > li:first-child .c-date-header__container {
+  padding-top: 0;
+}
+
+.events-wrapper .o-layout-grid--3 > li:nth-child(2) {
+  grid-column: 2 ;
+  grid-row: 1 / span 1;
+  margin-left: 3rem;
+}
+
+.events-wrapper .o-layout-grid--3 > li:nth-child(2) .c-event-teaser__subtitle {
+  display: none;
+}
+
+.events-wrapper .o-layout-grid--3 > li:nth-child(3) {
+  grid-column: 2 ;
+  grid-row: 2 ;
+  margin-left: 3rem;
+}
+
+.events-wrapper .o-layout-grid--3 > li:nth-child(3) .c-event-teaser__subtitle {
+  display: none;
+}
+
+.events-wrapper .o-layout-grid--3 > li:nth-child(4) {
+  grid-column: 2;
+  grid-row: 3;
+  margin-top: 0 !important;
+  margin-left: 3rem;
+}
+
+.events-wrapper .o-layout-grid--3 > li:nth-child(4) .c-event-teaser__subtitle {
+  display: none;
+}
+
+@media (max-width: 62.5em) {
+  .events-wrapper .o-layout-grid--3 {
+    display: block;
+  }
+
+  .events-wrapper .o-layout-grid--3 > li:first-child {
+    max-width: 100%;
+  }
+
+  .events-wrapper .o-layout-grid--3 > li:nth-child(2) {
+    margin-left: 0;
+  }
+
+  .events-wrapper .o-layout-grid--3 > li:nth-child(3) {
+    margin-left: 0;
+  }
+
+  .events-wrapper .o-layout-grid--3 > li:nth-child(4) {
+    margin-top: 10px !important;
+    margin-left: 0;
+  }
+}
+
+//end missing SCSS

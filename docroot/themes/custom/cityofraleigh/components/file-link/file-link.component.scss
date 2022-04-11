@@ -1,0 +1,34 @@
+@import "_partials";
+
+.page-content {
+  > .paragraph--type--file {
+    padding: rem(30px);
+  }
+}
+
+.c-file-link {
+  display: flex;
+
+  &:not(:last-child) {
+    margin-bottom: rem(18px);
+  }
+}
+
+.c-file-link__icon {
+  height: rem(18px);
+  margin-right: rem(18px);
+  margin-top: rem(3px);
+  width: rem(18px);
+}
+
+.c-file-link__title {
+  @include fs(small);
+  @include lh(1);
+}
+
+.c-file-link__extension {
+  color: $black-midnight-80;
+  font-family: $ff-sans;
+  @include fs(meta);
+  font-weight: $fw-medium;
+}

@@ -1,0 +1,64 @@
+{{ attach_library('cityofraleigh/page-header') }}
+
+{% 
+  set classes = [
+    dom_id ? 'js-view-dom-id-' ~ dom_id,
+  ]
+%}
+
+{% if rows %}
+<div{{ attributes.addClass(classes) }}>
+{% endif %}
+  {% block title %}
+  {% if view.display_handler.getBaseId() == 'page' and view.title %}
+    <header class="c-page-header">
+      <h1 class="c-page-header__title">{{ view.title }}</h1>
+    </header>
+  {% endif %}
+  {{ title_prefix }}
+  {{ title }}
+  {{ title_suffix }}
+  {% endblock %}
+
+  {% if header %}
+    <header>
+      {{ header }}
+    </header>
+  {% endif %}
+
+  <div class="o-layout-subsection view-form">
+    {% include '@cityofraleigh-components/find-my-service/find-my-service.twig' %}
+  </div>
+
+  {% if exposed %}
+    <hr class="view-separator" />
+    <div class="o-layout-subsection view-form">
+    {{ exposed }}
+    </div>
+  {% endif %}
+  {{ attachment_before }}
+
+  {% if rows -%}
+    {{ rows }}
+  {% elseif empty -%}
+    {{ empty }}
+  {% endif %}
+
+  {% if pager %}
+    <div class="o-layout-subsection view-pager">
+      {{ pager }}
+    </div>
+  {% endif %}
+  {{ attachment_after }}
+  {{ more }}
+
+  {% if footer %}
+    <footer>
+      {{ footer }}
+    </footer>
+  {% endif %}
+
+  {{ feed_icons }}
+{% if rows %}
+</div>
+{% endif %}

@@ -1,0 +1,11 @@
+uuid: 57249a91-3700-4b7d-9f5d-287a3dd4bc4f
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_rules_reaction_rule
+label: 'Bulk Update Reaction Rule Fields'
+type: rules_reaction_rule
+plugin: bulk_update_fields_action_base
+configuration: {  }

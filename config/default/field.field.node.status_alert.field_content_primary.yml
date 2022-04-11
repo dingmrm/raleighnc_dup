@@ -1,0 +1,146 @@
+uuid: 34f8dad0-1c42-404a-bf31-dee2963786d4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_content_primary
+    - node.type.status_alert
+    - paragraphs.paragraphs_type.key_links
+    - paragraphs.paragraphs_type.map
+    - paragraphs.paragraphs_type.stories_image
+    - paragraphs.paragraphs_type.stories_table
+    - paragraphs.paragraphs_type.stories_text
+    - paragraphs.paragraphs_type.stories_web_video
+    - paragraphs.paragraphs_type.table
+    - paragraphs.paragraphs_type.table_search
+    - paragraphs.paragraphs_type.text_and_image
+  module:
+    - entity_reference_revisions
+id: node.status_alert.field_content_primary
+field_name: field_content_primary
+entity_type: node
+bundle: status_alert
+label: Content
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      map: map
+      stories_image: stories_image
+      table_search: table_search
+      table: table
+      stories_table: stories_table
+      stories_text: stories_text
+      stories_web_video: stories_web_video
+      text_and_image: text_and_image
+      key_links: key_links
+    negate: 0
+    target_bundles_drag_drop:
+      accolade:
+        weight: -69
+        enabled: false
+      address:
+        weight: -68
+        enabled: false
+      boards_commissions_or_committees:
+        weight: -54
+        enabled: false
+      department_directory:
+        weight: -52
+        enabled: false
+      document_links:
+        weight: -49
+        enabled: false
+      erl_section:
+        weight: -67
+        enabled: false
+      events_embed:
+        weight: -64
+        enabled: false
+      file:
+        weight: -66
+        enabled: false
+      findmyservice:
+        weight: -61
+        enabled: false
+      hours:
+        weight: -65
+        enabled: false
+      key_link:
+        weight: 37
+        enabled: false
+      key_links:
+        weight: 48
+        enabled: true
+      map:
+        weight: -63
+        enabled: true
+      no_header_text:
+        weight: -39
+        enabled: false
+      non_document_links:
+        weight: -38
+        enabled: false
+      place:
+        weight: -62
+        enabled: false
+      project_phase:
+        weight: -60
+        enabled: false
+      sitewide_alert:
+        weight: -36
+        enabled: false
+      social_media:
+        weight: -59
+        enabled: false
+      social_media_embed:
+        weight: -58
+        enabled: false
+      social_media_link:
+        weight: -57
+        enabled: false
+      stories_block:
+        weight: -56
+        enabled: false
+      stories_cta:
+        weight: -55
+        enabled: false
+      stories_curated_content:
+        weight: -53
+        enabled: false
+      stories_image:
+        weight: -51
+        enabled: true
+      stories_link_list:
+        weight: -50
+        enabled: false
+      stories_quote:
+        weight: -48
+        enabled: false
+      stories_slideshow:
+        weight: -47
+        enabled: false
+      stories_table:
+        weight: -44
+        enabled: true
+      stories_text:
+        weight: -43
+        enabled: true
+      stories_views:
+        weight: -42
+        enabled: false
+      stories_web_video:
+        weight: -41
+        enabled: true
+      text_and_image:
+        weight: -40
+        enabled: true
+      video_gallery:
+        weight: -37
+        enabled: false
+field_type: entity_reference_revisions

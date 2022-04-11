@@ -1,0 +1,5 @@
+raleigh_media.bulk_upload:
+  route_name: raleigh_media.bulk_upload
+  title: 'Bulk upload'
+  appears_on:
+    - entity.media.collection

@@ -1,0 +1,21 @@
+uuid: d2dea917-fc31-4cf1-8cad-f2d80b622889
+langcode: en
+status: true
+dependencies:
+  config:
+    - config_pages.type.homepage
+    - field.storage.config_pages.field_header_special_image_dates
+  module:
+    - datetime_range
+id: config_pages.homepage.field_header_special_image_dates
+field_name: field_header_special_image_dates
+entity_type: config_pages
+bundle: homepage
+label: 'Header Special Image Dates'
+description: 'When dates are set, it will show the special header image rather than the normal day/night image.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: daterange

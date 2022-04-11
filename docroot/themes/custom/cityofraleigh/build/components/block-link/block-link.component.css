@@ -1,0 +1,5 @@
+.js--block-link {
+  cursor: pointer;
+  -webkit-transition: all 200ms;
+  -o-transition: all 200ms;
+  transition: all 200ms; }

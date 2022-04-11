@@ -1,0 +1,206 @@
+<?php
+
+/**
+ * @file
+ * Contains raleigh_events.module.
+ */
+
+use Drupal\Core\Datetime\DrupalDateTime;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+
+/**
+ * Implements hook_help().
+ */
+function raleigh_events_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    // Main module help for the raleigh_events module.
+    case 'help.page.raleigh_events':
+      $output = '';
+      $output .= '<h3>' . t('About') . '</h3>';
+      $output .= '<p>' . t('Events customizations and functionality') . '</p>';
+      return $output;
+
+    default:
+  }
+}
+
+/**
+ * Implements hook_addtocalendar_field_alter().
+ */
+function raleigh_events_addtocalendar_field_alter(&$value, $variables, $field_name) {
+  $value = trim($value);
+  switch ($field_name) {
+    case 'field_location':
+      $field_settings = [
+        'type' => 'entity_reference_revisions_entity_view',
+        'label' => 'hidden',
+        'settings' => [
+          'view_mode' => 'add_to_calendar',
+          'link' => '',
+        ],
+      ];
+      $location = $variables['entity']->get('field_location')->view($field_settings);
+      $render = \Drupal::service('renderer')->render($location);
+      $value = trim(strip_tags($render));
+      break;
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function raleigh_events_preprocess_node(array &$variables) {
+  $node = $variables['node'];
+  switch ($node->bundle()) {
+    case 'event':
+      $timezone = \Drupal::config('system.date')->get('timezone.default');
+      $date = new DrupalDateTime($node->field_date->value, 'UTC');
+      $date->setTimezone(new DateTimeZone($timezone));
+      $variables['event_state'] = 'single';
+      $variables['event_start_date'] = $date->format('M j');
+      $variables['event_start_time'] = $date->format('g:i A');
+      $variables['event_start_timestamp'] = $date->format('U');
+      $variables['event_all_day'] = $node->field_date->all_day;
+      if ($node->field_date->end_value && $end_date = new DrupalDateTime($node->field_date->end_value, 'UTC')) {
+        $end_date->setTimezone(new DateTimeZone($timezone));
+        if ($end_date->format('M j Y') != $date->format('M j Y')) {
+          if ($date->format('Y') == $end_date->format('Y')) {
+            if ($date->format('M') == $end_date->format('M')) {
+              $variables['event_state'] = 'multiple-same-month';
+            }
+            else {
+              $variables['event_state'] = 'multiple-different-month';
+            }
+          }
+          else {
+            $variables['event_state'] = 'multiple-year';
+          }
+        }
+      }
+      break;
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for paragraph.
+ */
+function raleigh_events_preprocess_paragraph(array &$variables) {
+  $paragraph = $variables['paragraph'];
+  switch ($paragraph->bundle()) {
+    case 'events_embed':
+      $tags = array_column($paragraph->field_event_tags->getValue(), 'target_id');
+      $types = array_column($paragraph->field_event_types->getValue(), 'target_id');
+      $places = array_column($paragraph->field_event_places->getValue(), 'target_id');
+      if (views_get_view_result('events_embed', 'list_embed', (!empty($tags) ? implode('+', $tags) : 'all'), (!empty($types) ? implode('+', $types) : 'all'), (!empty($places) ? implode('+', $places) : 'all'))) {
+        /** @var \Drupal\Core\Render\RendererInterface $renderer */
+        $renderer = \Drupal::service('renderer');
+        $list_view = views_embed_view('events_embed', 'list_embed', (!empty($tags) ? implode('+', $tags) : 'all'), (!empty($types) ? implode('+', $types) : 'all'), (!empty($places) ? implode('+', $places) : 'all'));
+        $calendar_view = views_embed_view('events_embed', 'calendar_embed', (!empty($tags) ? implode('+', $tags) : 'all'), (!empty($types) ? implode('+', $types) : 'all'), (!empty($places) ? implode('+', $places) : 'all'));
+        $variables['events_list'] = $renderer->render($list_view);
+        $variables['events_calendar'] = $renderer->render($calendar_view);
+      }
+      break;
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave().
+ */
+function raleigh_events_node_presave(EntityInterface $node) {
+  if ($node->getType() == 'event') {
+    if ($start = $node->field_date->value) {
+      $timezone = \Drupal::config('system.date')->get('timezone.default');
+      $start_date = new DrupalDateTime($start);
+      $start_date->setTimeZone(timezone_open($timezone));
+    }
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function raleigh_events_form_views_exposed_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (isset($form['#id']) && $form['#id'] == 'views-exposed-form-events-management-page-1') {
+    // Create a month/year dropdown.
+    $nYear = date('Y');
+    $byear = $nYear - 1;
+    $options = ['000000' => t('- All -')];
+    $months = [
+      '01' => 'Jan',
+      '02' => 'Feb',
+      '03' => 'Mar',
+      '04' => 'Apr',
+      '05' => 'May',
+      '06' => 'Jun',
+      '07' => 'Jul',
+      '08' => 'Aug',
+      '09' => 'Sep',
+      '10' => 'Oct',
+      '11' => 'Nov',
+      '12' => 'Dec',
+    ];
+
+    for ($nYear = date('Y'); $nYear >= $byear; $nYear--) {
+      foreach ($months as $nMonth => $month) {
+        $options[$nYear . $nMonth] = $month . ' ' . $nYear;
+      }
+    }
+    $form['yearmonth'] = [
+      '#title' => new TranslatableMarkup('By Month'),
+      '#type' => 'select',
+      '#options' => $options,
+      '#size' => NULL,
+      '#default_value' => 'all',
+    ];
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ *
+ * Currently focusses only on Bulk Updating Events.
+ */
+function raleigh_events_form_bulk_update_fields_form_alter(&$form, FormStateInterface $form_state) {
+  $exclude = [
+    'langcode',
+    'promote',
+    'sticky',
+    'revision_default',
+    'revision_translation_affected',
+    'moderation_state',
+    'publish_on',
+    'unpublish_on',
+    'field_add_to_calendar',
+    'field_location',
+    'metatag',
+    'field_metatags',
+  ];
+
+  if (!isset($form['table'])) {
+    return;
+  }
+
+  // Remove some options to make a cleaner interface.
+  foreach ($form['table']['#options'] as $option_key => $option) {
+    if (in_array($option_key, $exclude)) {
+      unset($form['table']['#options'][$option_key]);
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function raleigh_events_preprocess_status_messages(&$variables) {
+  if (isset($variables['message_list']['warning'])) {
+    $warning_messages = $variables['message_list']['warning'];
+    foreach ($warning_messages as $delta => $message) {
+      if (is_string($message) && strpos((string) $message, 'This module is experiemental. PLEASE do not use on production databases without prior testing and a complete database dump. Some field widgets do not work, Entity Browser for instance. Change your widgets to core widgets in entity form displays where possible.') !== FALSE) {
+        $variables['message_list']['warning'][$delta] = "Note: Bulk updating locations does not currently work.";
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * Theme override for a breadcrumb trail.
+ *
+ * Available variables:
+ * - breadcrumbs: Breadcrumb trail items.
+ */
+#}
+{{ attach_library('cityofraleigh/breadcrumbs') }}
+
+{% if breadcrumbs %}
+  <nav class="c-breadcrumb" role="navigation" aria-labelledby="system-breadcrumb">
+    <h2 id="system-breadcrumb" class="c-breadcrumb__heading visually-hidden">{{ 'Breadcrumb'|t }}</h2>
+    <ol class="c-breadcrumb__list">
+    {% for item in breadcrumbs %}
+      <li class="c-breadcrumb__item">
+        {% if item.url %}
+          <a href="{{ item.url }}" class="c-breadcrumb__text breadcrumb__link">{{ item.text }}</a>
+        {% else %}
+          <span class="c-breadcrumb__text">{{ item.text }}</span>
+        {% endif %}
+        {% if separator and not loop.last %}
+          <span class="c-breadcrumb__separator">{{ separator }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ol>
+  </nav>
+{% endif %}

@@ -1,0 +1,10 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/tabs') }}
+
+{% macro tabs__item(link, attributes) %}
+  <li{{ attributes.addClass('c-tabs__item') }}>{{ link }}</li>
+{% endmacro %}
+
+<ul {{ component.attributes('c-tabs', modifiers, attr) }}>
+  {{ content }}
+</ul>

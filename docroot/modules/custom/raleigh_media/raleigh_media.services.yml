@@ -1,0 +1,5 @@
+services:
+  raleigh_media.media_helper:
+    class: '\Drupal\raleigh_media\MediaHelper'
+    arguments:
+      - '@entity_type.manager'

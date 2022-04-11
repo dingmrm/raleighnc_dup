@@ -1,0 +1,18 @@
+name: Field Example
+type: module
+description: Modification of the field example module to inclucde a drupal document field.
+package: Example modules
+core_version_requirement: ">=8"
+# core: 8.x
+dependencies:
+  # - drupal:color
+  # - drupal:node
+#  - examples:examples
+libraries:
+  - field_example/scripts
+
+# Information added by Drupal.org packaging script on 2019-04-05
+version: '8.x-1.x-dev'
+core: '8.x'
+project: 'examples'
+datestamp: 1554507185

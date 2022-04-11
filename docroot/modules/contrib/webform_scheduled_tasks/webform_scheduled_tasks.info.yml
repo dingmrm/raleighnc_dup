@@ -1,0 +1,15 @@
+name: Webform Scheduled Tasks
+description: Schedule tasks to run on groups of webform submissions.
+type: module
+core_version_requirement: ^8 || ^9
+dependencies:
+  - webform:webform
+  - drupal:file
+test_dependencies:
+  - healthz:healthz
+  - webform:webform (>=6.x)
+
+# Information added by Drupal.org packaging script on 2020-06-19
+version: '8.x-2.0-alpha5'
+project: 'webform_scheduled_tasks'
+datestamp: 1592546859

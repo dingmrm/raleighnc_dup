@@ -1,0 +1,104 @@
+@import "_partials";
+
+.c-feedback-form {
+  border: 1px solid #ccc;
+  padding: rem(30px) rem(30px);
+  transition: none;
+
+  @include bp(large) {
+    padding: rem(45px) rem(60px);
+  }
+}
+
+.c-feedback-form {
+  .webform-buttons--wrapper {
+    margin: 0;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.c-feedback-form legend {
+  color: #01426A;
+  @include fs(h3);
+  margin: 0;
+  // margin-bottom: 0;
+  // padding-top: 0.5em;
+  text-transform: none;
+}
+
+.c-feedback-form .ui-button {
+  background-color: #E0EFF4;
+  color: #01426A;
+  padding: .7em 2em;
+  border-radius: unset;
+  border: none;
+  font-size: .75em;
+  font-weight: bold;
+
+  &:first-of-type {
+    margin-right: rem(30px);
+  }
+}
+
+.c-feedback-form .js-webform-webform-buttons {
+  @include bp(medium large) {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  @include bp(x-large) {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.c-feedback-form .js-form-item {
+  &:not(:first-child) {
+    margin-top: rem(30px);
+  }
+
+  &[data-drupal-selector="edit-helpful"] {
+    margin-top: 0;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+  }
+  // padding: rem(60px);
+  // margin-left: rem(30px);
+  // margin-right: rem(30px);
+}
+
+.c-feedback-form .webform-buttons--wrapper + .js-form-item {
+  margin-top: rem(60px);
+}
+
+.c-feedback-form .webform-actions {
+  // padding-left: 2em;
+  // padding-top: 1em;
+  // padding-bottom: 1.5em;
+  margin-top: rem(30px);
+}
+ 
+.c-feedback-form h2 {
+  margin-left: 3em;
+  position: relative;
+}
+
+.c-feedback-form {
+  .webform-confirmation__message {
+    margin: 0;
+  }
+}
+
+.c-feedback-form div[data-drupal-messages],
+.c-feedback-form .messages--status {
+  display: none;
+}

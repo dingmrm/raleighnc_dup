@@ -1,0 +1,55 @@
+@import "_partials";
+
+.c-dateline {
+  @include fs(label);
+  @include lh(1);
+  color: $black-midnight-60;
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  letter-spacing: (2 / 15) + em;
+  margin: 0;
+  position: relative;
+  text-transform: uppercase;
+}
+
+.c-dateline--small {
+  @include fs(title);
+}
+
+.c-dateline--ruled {
+  padding-bottom: (10 / 15) + em;
+
+  &::after {
+    background-color: $black-midnight-60;
+    bottom: 0;
+    content: "";
+    height: 2px;
+    left: 0;
+    position: absolute;
+    width: rem(60px);
+  }
+}
+
+.c-dateline--alert {
+  padding-bottom: rem(20px);
+
+  @include bp(large) {
+    padding-bottom: rem(35px);
+  }
+
+  &::before {
+    background-color: $red-foundational;
+    display: block;
+    content: "";
+    height: 2px;
+    margin: rem(40px) 0 rem(10px);
+    width: rem(50px);
+
+    @include bp(medium) {
+      left: rem(-80px);
+      margin: 0;
+      position: absolute;
+      top: rem(10px);
+    }
+  }
+}

@@ -1,0 +1,10 @@
+services:
+
+  autocomplete_alter.route_subscriber:
+    class: Drupal\autocomplete_alter\Routing\AutocompleteRouteSubscriber
+    tags:
+      - { name: event_subscriber }
+
+  autocomplete_alter.autocomplete_matcher:
+    class: Drupal\autocomplete_alter\EntityAutocompleteAlterMatcher
+    arguments: ['@plugin.manager.entity_reference_selection', '@entity.repository', '@entity_type.manager']

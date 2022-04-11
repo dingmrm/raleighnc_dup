@@ -1,0 +1,19 @@
+uuid: 48e66131-8452-4ee6-8044-492fa060348a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_text_teaser
+    - node.type.news
+id: node.news.field_text_teaser
+field_name: field_text_teaser
+entity_type: node
+bundle: news
+label: 'Teaser Text'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

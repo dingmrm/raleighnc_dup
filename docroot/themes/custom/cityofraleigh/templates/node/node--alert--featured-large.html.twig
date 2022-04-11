@@ -1,0 +1,15 @@
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+{% import '@cityofraleigh-components/alert-icon/alert-icon.twig' as alert %}
+{{ attach_library('cityofraleigh/featured') }}
+
+{% include '@cityofraleigh-components/featured/featured.twig' with {
+  title: label,
+  title_url: url,
+  description: content.field_text_teaser,
+  attr: attributes,
+  alert: icon.inline('alert-sm'),
+  dateline: node.getCreatedTime()|date('F j, Y'),
+  image: content.field_image_primary|field_value,
+  modifiers: ['large', 'alert'],
+  alert: content.field_alert_type.0['#taxonomy_term'].label()|lower
+} only %}

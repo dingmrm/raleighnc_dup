@@ -1,0 +1,6 @@
+{% for item in items %}
+  {% include '@cityofraleigh-components/service-icon/service-icon.twig' with {
+    icon: item.content,
+    title: label|field_value,
+  } %}
+{% endfor %}

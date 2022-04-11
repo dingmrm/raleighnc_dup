@@ -1,0 +1,6 @@
+name: City of Raleigh - Places
+type: module
+description: Provides additional functionality for Place content types
+core: 8.x
+core_version_requirement: ">=8"
+package: Custom

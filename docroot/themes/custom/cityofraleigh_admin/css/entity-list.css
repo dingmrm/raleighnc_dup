@@ -1,0 +1,15 @@
+[data-drupal-selector^="edit-field-gallery-video"] .entities-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+[data-drupal-selector^="edit-field-gallery-video"] .entities-list > .rendered-entity {
+  display: flex;
+  flex: 0 1 240px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+[data-drupal-selector^="edit-field-gallery-video"] .entities-list > .rendered-entity .media {
+  width: 100%;
+}

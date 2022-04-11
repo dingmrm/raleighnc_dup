@@ -1,0 +1,43 @@
+@import "_partials";
+
+.c-action-link {
+  align-items: stretch;
+  display: flex;
+  justify-content: stretch;
+}
+
+.c-action-link__link {
+  background: $blue-twilight;
+  border: 2px solid $blue-sky;
+  box-shadow: 0 2px 4px 2px rgba($black-midnight, 0);
+  color:$white;
+  display: block;
+  font-family: $ff-sans;
+  font-size: 15px;
+  letter-spacing: 0.11111em;
+  min-height: 80px;
+  padding: 15px;
+  position: relative;
+  width: 100%;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  &:after {
+    background: url(data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2210%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%3E%3Cdefs%3E%3Cpath%20d%3D%22M14.586%204l-2.293-2.293A1%201%200%201%201%2013.707.293l4%204a1%201%200%200%201%200%201.414l-4%204a1%201%200%201%201-1.414-1.414L14.586%206H1a1%201%200%201%201%200-2h13.586z%22%20id%3D%22a%22%2F%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cmask%20id%3D%22b%22%20fill%3D%22%23fff%22%3E%3Cuse%20xlink%3Ahref%3D%22%23a%22%2F%3E%3C%2Fmask%3E%3Cuse%20fill%3D%22%234C8C2B%22%20fill-rule%3D%22nonzero%22%20xlink%3Ahref%3D%22%23a%22%2F%3E%3Cg%20mask%3D%22url%28%23b%29%22%20fill%3D%22%234C8C2B%22%3E%3Cpath%20d%3D%22M0-4h18v18H0z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E) no-repeat right center;
+    background-position: center;
+    background-size: 100%;
+    bottom: 15px;
+    content: "";
+    display: block;
+    height: 0.55556rem;
+    position: absolute;
+    right: 20px;
+    width: 1rem;
+  }
+
+  &:hover {
+    border-color: $blue-twilight;
+    box-shadow: 0 2px 4px 2px rgba($black-midnight, .25);
+    z-index: 2;
+  }
+}

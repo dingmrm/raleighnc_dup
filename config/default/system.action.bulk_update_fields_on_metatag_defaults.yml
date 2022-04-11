@@ -1,0 +1,11 @@
+uuid: bbb63b54-c91f-4979-a3d9-6d168c74a948
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_metatag_defaults
+label: 'Bulk Update Metatag defaults Fields'
+type: metatag_defaults
+plugin: bulk_update_fields_action_base
+configuration: {  }

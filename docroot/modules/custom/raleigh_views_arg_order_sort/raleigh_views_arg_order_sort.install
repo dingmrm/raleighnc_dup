@@ -1,0 +1,19 @@
+<?php
+/**
+ * @file
+ * Installation hooks for Raleigh Views Order Sort module.
+ */
+
+
+/**
+ * Fix long lost modules are missing from the filesystem.
+ */
+function raleigh_views_arg_order_sort_update_8100(&$sandbox) {
+  $modules = [
+    'views_arg_order_sort',
+  ];
+  \Drupal::database()->delete('key_value')
+    ->condition('collection', 'system.schema')
+    ->condition('name', $modules, 'IN')
+    ->execute();
+}

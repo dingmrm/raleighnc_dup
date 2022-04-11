@@ -1,0 +1,6 @@
+name: City of Raleigh - Views
+type: module
+description: Provides custom views options and functionality
+core: 8.x
+core_version_requirement: ">=8"
+package: Custom

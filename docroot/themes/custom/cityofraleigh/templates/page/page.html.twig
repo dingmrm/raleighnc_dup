@@ -1,0 +1,42 @@
+<div class="site search-hidden">
+  <button id="nav-trigger" class="nav-trigger js-mobile-nav-trigger" aria-expanded="false" aria-label="Open menu">
+    <span>Menu</span>
+    <svg class="nav-trigger__icon nav-trigger__icon--expand" width="24" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M0 8V6h24v2H0zm0-6V0h24v2H0zm0 12v-2h24v2H0z" fill="#01426A" fill-rule="nonzero"></path></svg>
+    <svg class="nav-trigger__icon nav-trigger__icon--collapse" width="20" height="20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path fill="#01426A" fill-rule="nonzero" d="M8.586 10L.808 2.222 2.222.808 10 8.586 17.778.808l1.414 1.414L11.414 10l7.778 7.778-1.414 1.414L10 11.414l-7.778 7.778-1.414-1.414L8.586 10z"></path></svg>
+  </button>
+  <div class="site__drawer o-layout-h-inset" aria-hidden="true">
+    {{ page.drawer_mobile }}
+
+    {{ page.drawer }}
+  </div>
+  {% block header %}
+    {% 
+      include '@cityofraleigh-components/header/header.twig' with {
+        header: page.header
+      }
+    %}
+  {% endblock %}
+  <div class="site__content o-layout-v-inset--top o-layout-constrained">
+    {% block main %}
+    <main class="site__main o-layout-section o-layout-h-inset--asym">
+      <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
+      {{ page.breadcrumb }}
+      {{ page.highlighted }}
+      {% block content %}
+      {% 
+        include '@cityofraleigh-components/content/content.twig' with {
+          content: page.content
+        }
+      %}
+      {% endblock %}
+    </main>
+    {% endblock %}
+  </div>
+  {% block footer %}
+    {% 
+      include '@cityofraleigh-components/footer/footer.twig' with {
+        footer: page.footer
+      } only
+    %}
+  {% endblock %}
+</div>{# /.site #}

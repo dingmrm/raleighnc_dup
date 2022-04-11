@@ -1,0 +1,74 @@
+.c-project-tabs__progress {
+  display: -webkit-box;
+  display: flex; }
+
+.c-project-progress {
+  display: -webkit-box;
+  display: flex;
+  -webkit-box-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+          justify-content: center;
+  width: 100%; }
+
+.c-project-progress__item {
+  font-size: 0.66667rem;
+  font-family: "Typold W05", sans-serif;
+  font-weight: 500;
+  letter-spacing: .1em;
+  margin-right: 1px;
+  padding: 1rem 1.66667rem;
+  text-transform: uppercase; }
+  @media (min-width: 37.5em) {
+    .c-project-progress__item {
+      font-size: 0.66667rem; } }
+
+.c-project-progress__item__label {
+  opacity: 0; }
+
+.c-project-progress__item--active,
+.c-project-progress__item--complete,
+.c-project-progress__item--incomplete {
+  position: relative; }
+  .c-project-progress__item--active:before,
+  .c-project-progress__item--complete:before,
+  .c-project-progress__item--incomplete:before {
+    content: "";
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    height: 30px;
+    left: 50%;
+    margin-left: -30px;
+    margin-top: -15px;
+    position: absolute;
+    top: 50%;
+    width: 60px;
+    z-index: -1; }
+  .c-project-progress__item--active:after,
+  .c-project-progress__item--complete:after,
+  .c-project-progress__item--incomplete:after {
+    content: "";
+    background-color: #ccc;
+    height: 1px;
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: 50%;
+    z-index: -2; }
+
+.c-project-progress__item--active:before {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%3E%3Cpath%20fill%3D%22%234C8C2B%22%20d%3D%22M9%2C18%20C4.02943725%2C18%200%2C13.9705627%200%2C9%20C0%2C4.02943725%204.02943725%2C0%209%2C0%20C13.9705627%2C0%2018%2C4.02943725%2018%2C9%20C18%2C13.9705627%2013.9705627%2C18%209%2C18%20Z%22%2F%3E%3C%2Fsvg%3E"); }
+
+.c-project-progress__item--complete:before {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%3E%3Cpath%20fill%3D%22%234C8C2B%22%20d%3D%22M16.2928932%2C3.29289322%20C16.6834175%2C2.90236893%2017.3165825%2C2.90236893%2017.7071068%2C3.29289322%20C18.0976311%2C3.68341751%2018.0976311%2C4.31658249%2017.7071068%2C4.70710678%20L9.70710678%2C12.7071068%20C9.31658249%2C13.0976311%208.68341751%2C13.0976311%208.29289322%2C12.7071068%20L4.29289322%2C8.70710678%20C3.90236893%2C8.31658249%203.90236893%2C7.68341751%204.29289322%2C7.29289322%20C4.68341751%2C6.90236893%205.31658249%2C6.90236893%205.70710678%2C7.29289322%20L9%2C10.5857864%20L16.2928932%2C3.29289322%20Z%22%2F%3E%3C%2Fsvg%3E"); }
+
+.c-project-progress__item--incomplete:before {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%3E%3Cpath%20fill%3D%22%23979797%22%20d%3D%22M9%2C18%20C4.02943725%2C18%200%2C13.9705627%200%2C9%20C0%2C4.02943725%204.02943725%2C0%209%2C0%20C13.9705627%2C0%2018%2C4.02943725%2018%2C9%20C18%2C13.9705627%2013.9705627%2C18%209%2C18%20Z%20M9%2C16%20C12.8659932%2C16%2016%2C12.8659932%2016%2C9%20C16%2C5.13400675%2012.8659932%2C2%209%2C2%20C5.13400675%2C2%202%2C5.13400675%202%2C9%20C2%2C12.8659932%205.13400675%2C16%209%2C16%20Z%22%2F%3E%3C%2Fsvg%3E"); }
+
+.c-project-progress__item--last:after {
+  width: 50%; }
+
+.c-project-progress__item--first:after {
+  left: 50%;
+  width: 50%; }

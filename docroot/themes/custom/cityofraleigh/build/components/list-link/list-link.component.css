@@ -1,0 +1,48 @@
+.c-list-link {
+  display: -webkit-box;
+  display: flex; }
+  .c-list-link:not(:last-child) {
+    margin-bottom: 1rem; }
+
+.c-list-link__icon {
+  height: 1rem;
+  margin-right: 1rem;
+  margin-top: 0.16667rem;
+  width: 1rem;
+  flex-shrink: 0; }
+  .c-list-link__icon svg {
+    max-width: 100%; }
+
+.c-list-link__title {
+  font-size: 0.77778rem;
+  line-height: 1.71429; }
+  @media (min-width: 37.5em) {
+    .c-list-link__title {
+      font-size: 0.77778rem; } }
+
+.c-list-link__title a {
+  color: #fff; }
+
+.link-list-wrapper-2 {
+  display: block; }
+
+@media (min-width: 37.5em) {
+  .link-list-wrapper-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-column-gap: 30px; } }
+
+.link-list-wrapper-3 {
+  display: block; }
+
+@media (min-width: 48em) {
+  .link-list-wrapper-3 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-column-gap: 30px; } }
+
+@media (min-width: 87.5em) {
+  .link-list-wrapper-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-column-gap: 30px; } }

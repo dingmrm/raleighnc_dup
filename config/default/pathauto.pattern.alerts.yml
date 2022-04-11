@@ -1,0 +1,22 @@
+uuid: eba0e184-0b58-461e-90fb-b6191b35e144
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: alerts
+label: Alerts
+type: 'canonical_entities:node'
+pattern: 'news/[node:title]'
+selection_criteria:
+  274ccb99-2410-444f-ac7f-718d160a2a38:
+    id: node_type
+    negate: false
+    uuid: 274ccb99-2410-444f-ac7f-718d160a2a38
+    context_mapping:
+      node: node
+    bundles:
+      alert: alert
+selection_logic: and
+weight: -5
+relationships: {  }

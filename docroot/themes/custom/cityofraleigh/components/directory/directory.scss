@@ -1,0 +1,152 @@
+@import "_partials";
+
+.c-directory-page {
+  .menu--social-accounts .menu__link {
+    color: $blue-twilight;
+  }
+
+  .header-title {
+    display: inline-block;
+    padding-right: 1rem;
+  }
+
+  .header-info {
+    display: inline-block;
+    padding-right: 1rem;
+    padding-top: 1.75rem;
+    font-size: .75rem;
+  }
+
+  .link {
+    padding-bottom: 1rem;
+  }
+
+  .header-social {
+    display: inline-block;
+    padding-top: 0.05rem;
+
+    .c-social-share {
+      border-top: none;
+    }
+  }
+}
+
+.c-directory {
+  &__headshot {
+    width: 180px;
+    max-width: 100%;
+
+    img {
+      border-radius: 50%;
+    }
+  }
+
+  &__title {
+    margin-bottom: 0;
+  }
+
+  &__title-link {
+    @include fs(body);
+    color: $green-dark;
+  }
+
+  &__job-title {
+    @include fs(small);
+  }
+
+  &-aside {
+    .c-section-header__separator--full {
+      display: none;
+    }
+
+    &__cta {
+      + .c-directory-aside__cta {
+        margin-top: rem(10px);
+      }
+    }
+
+    &__cta-link {
+      @include link--arrow-light-green;
+      font-weight: $fw-regular;
+    }
+  }
+}
+
+// social media links
+
+.c-social-share {
+  border-top: 1px solid $clr-border;
+  display: flex;
+  justify-content: space-between;
+  padding-top: rem(18px);
+}
+
+.c-social-share__group {
+  align-items: center;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.c-social-share__heading {
+  color: $black-midnight-80;
+  @include fs(meta);
+  font-family: $ff-sans;
+  letter-spacing: (2 / 12) + em;
+  text-transform: uppercase;
+  margin-right: rem(15px);
+}
+
+.c-social-share__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: $fw-medium;
+  padding: rem(12px);
+  text-decoration: none;
+  flex-direction: row-reverse;
+  box-shadow: 0 0 0 $green-dark inset;
+
+  &:hover,
+  &:focus,
+  &:active {
+    box-shadow: 0 -2px 0 $green-dark inset;
+  }
+
+  &.social-share-print {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.c-social-share__label {
+  @include fs(meta);
+  font-family: $ff-sans;
+  letter-spacing: (2 / 12) + em;
+  text-transform: uppercase;
+  margin-left: rem(12px);
+  color: $black-midnight-80;
+  text-decoration: none;
+}
+
+.c-social-share__icon {
+  display: block;
+  height: rem(24px);
+  margin: auto;
+  width: rem(24px);
+}
+
+.c-social-share__icon--facebook {
+  fill: $clr-facebook;
+}
+
+.c-social-share__icon--twitter {
+  fill: $clr-twitter;
+}
+
+.c-social-share__icon--email {
+  fill: $black-midnight-40;
+}
+
+.c-social-share__icon--print {
+  fill: $black-midnight-40;
+}

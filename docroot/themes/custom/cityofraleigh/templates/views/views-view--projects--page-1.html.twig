@@ -1,0 +1,16 @@
+{% extends 'views-view.html.twig' %}
+
+{% block title %}
+  {{ attach_library('cityofraleigh/page-title') }}
+  <div class="c-page-title__wrapper">
+    {{ title_prefix }}
+    {% if view.title %}
+      <h1 class="c-page-title">{{ view.title }}</h1>
+    {% endif %}
+    {{ title }}
+    <div class="page-title__footer">
+      {{ drupal_menu('projects-tabs') }}
+    </div>
+    {{ title_suffix }}
+  </div>
+{% endblock %}

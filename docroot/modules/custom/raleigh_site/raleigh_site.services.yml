@@ -1,0 +1,5 @@
+services:
+  raleigh_site.twig_extension:
+    class: Drupal\raleigh_site\RaleighDateStyle
+    tags:
+      - { name: twig.extension }

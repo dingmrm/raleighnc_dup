@@ -1,0 +1,11 @@
+uuid: 773bf836-393f-45b9-a162-7e195f5c0898
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: BTW3dV44J49R7pJ0_Da6s3PwX2X4jkrxPCHwZryq9_g
+id: stories_views
+label: 'Views Content List'
+icon_uuid: null
+description: null
+behavior_plugins: {  }

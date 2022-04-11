@@ -1,0 +1,9 @@
+uuid: 505e5e6a-6158-49f3-b775-5b02bcb61c1d
+langcode: en
+status: true
+dependencies: {  }
+id: social_media_link
+label: 'Social Media Link'
+icon_uuid: null
+description: ''
+behavior_plugins: {  }

@@ -1,0 +1,28 @@
+{{ attach_library('cityofraleigh/header') }}
+
+<header class="site__header c-header o-layout-h-inset--asym" role="banner">
+  <div class="c-header__logo">
+    {%
+      include '@cityofraleigh-components/logo/logo.twig' with {
+      svg_source: logo_svg,
+      alt: site_name ~ ' logo'
+      } only
+    %}
+  </div>
+
+  <div class="c-header__site-navigation">
+    <div class="c-header__menu-main">
+      {{ header.cityofraleigh_main_menu }}
+    </div>
+    <div class="c-header__search">
+    {%
+      include '@cityofraleigh-components/search/search.twig'
+    %}
+    </div>
+    <div class="c-header__translation">
+      {% include '@cityofraleigh-components/translation/translation.twig' %}
+    </div>
+  </div>
+</header>
+
+{{ header.raleighsitewidealert }}

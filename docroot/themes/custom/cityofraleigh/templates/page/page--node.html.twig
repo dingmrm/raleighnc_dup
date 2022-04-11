@@ -1,0 +1,14 @@
+{% extends 'page.html.twig' %}
+  {% block header %}
+    {% 
+      include '@cityofraleigh-components/header/header.twig' with {
+        header: page.header
+      }
+    %}
+    <div class="print-only">
+      <p class="print-timestamp">
+        Thank you for printing this page from the City of Raleigh's Official Website (www.raleighnc.gov)<br />
+        {{ node.getChangedTime()|date('m/d/Y g:i a') }}
+      </p>
+    </div>
+  {% endblock %}

@@ -1,0 +1,6 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/action-link') }}
+
+{# <div {{ component.attributes('c-action-link', modifiers|default([]), attr) }}> #}
+  <a href="{{ title_url }}" class="c-action-link__link">{{ title }}</a>
+{# </div> #}

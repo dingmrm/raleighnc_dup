@@ -1,0 +1,21 @@
+uuid: 59465867-1e1d-458b-a7ad-50865d364562
+langcode: en
+status: true
+dependencies:
+  module:
+    - config_pages
+id: config_pages.field_city_council_subtitle
+field_name: field_city_council_subtitle
+entity_type: config_pages
+type: string
+settings:
+  max_length: 1024
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,49 @@
+.c-dateline {
+  font-size: 0.83333rem;
+  line-height: 1.71429;
+  color: #666;
+  font-family: "Typold W05", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.13333em;
+  margin: 0;
+  position: relative;
+  text-transform: uppercase; }
+  @media (min-width: 37.5em) {
+    .c-dateline {
+      font-size: 0.83333rem; } }
+
+.c-dateline--small {
+  font-size: 1.66667rem; }
+  @media (min-width: 37.5em) {
+    .c-dateline--small {
+      font-size: 2.33333rem; } }
+
+.c-dateline--ruled {
+  padding-bottom: 0.66667em; }
+  .c-dateline--ruled::after {
+    background-color: #666;
+    bottom: 0;
+    content: "";
+    height: 2px;
+    left: 0;
+    position: absolute;
+    width: 3.33333rem; }
+
+.c-dateline--alert {
+  padding-bottom: 1.11111rem; }
+  @media (min-width: 62em) {
+    .c-dateline--alert {
+      padding-bottom: 1.94444rem; } }
+  .c-dateline--alert::before {
+    background-color: #CA3604;
+    display: block;
+    content: "";
+    height: 2px;
+    margin: 2.22222rem 0 0.55556rem;
+    width: 2.77778rem; }
+    @media (min-width: 48em) {
+      .c-dateline--alert::before {
+        left: -4.44444rem;
+        margin: 0;
+        position: absolute;
+        top: 0.55556rem; } }

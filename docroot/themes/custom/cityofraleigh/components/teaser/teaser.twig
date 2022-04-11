@@ -1,0 +1,58 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+{{ attach_library('cityofraleigh/teaser') }}
+
+{% set modifiers = modifiers|default([])|merge([(image or fallback) ? 'has-image' : 'no-image']) %}
+
+{% if (block_url) %}
+{% set attr = attr.addClass('js--block-link').setAttribute('data-href', block_url) %}
+{{ attach_library('cityofraleigh/block-link') }}
+{% endif %}
+
+<article {{ component.attributes('c-teaser', modifiers, attr) }}>
+  {% if image %}
+  <div class="c-teaser__image">
+    {{ image }}
+  </div>
+  {% elseif fallback %}
+  <div class="c-teaser__image">
+    <img src="{{ fallback }}" />
+  </div>
+  {% endif %}
+  <div class="c-teaser__content clearfix">
+    {% if type %}
+    <div class="c-teaser__type">{{ type }}</div>
+    {% endif %}
+    <h3 class="c-teaser__title">
+      {% if title_url %}
+      <a href="{{ title_url }}" class="c-teaser__title-link">{{ title }}</a>
+      {% else %}
+      {{ title }}
+      {% endif %}
+    </h3>
+    {% if dateline %}
+    <div class="c-teaser__dateline">
+      {% 
+        include '@cityofraleigh-components/dateline/dateline.twig' with {
+          text: dateline,
+        } only
+      %}
+    </div>
+    {% endif %}
+    {% if subtitle %}
+    <div class="c-teaser__subtitle">{{ subtitle }}</div>
+    {% endif %}
+    {% if description %}
+    <div class="c-teaser__description">{{ description }}</div>
+    {% endif %}
+    {% if email %}
+    <div class="c-teaser__info c-teaser__info--email">{{ email }}</div>
+    {% endif %}
+    {% if phone %}
+    <div class="c-teaser__info c-teaser__info--phone">{{ phone }}</div>
+    {% endif %}
+    {% if address %}
+    <div class="c-teaser__info c-teaser__info--address">{{ address }}</div>
+    {% endif %}
+  </div>
+</article>

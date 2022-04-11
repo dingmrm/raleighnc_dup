@@ -1,0 +1,18 @@
+uuid: 8d73be45-60c5-4eed-94ec-73940e86dc53
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.blog_series
+id: taxonomy_term.blog_series.changed
+field_name: changed
+entity_type: taxonomy_term
+bundle: blog_series
+label: Changed
+description: 'The time that the term was last edited.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: changed

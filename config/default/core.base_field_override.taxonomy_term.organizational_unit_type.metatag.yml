@@ -1,0 +1,18 @@
+uuid: 1cafd50a-3a94-4db4-b40b-d30e7cabf87e
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.organizational_unit_type
+id: taxonomy_term.organizational_unit_type.metatag
+field_name: metatag
+entity_type: taxonomy_term
+bundle: organizational_unit_type
+label: Metatags
+description: 'The meta tags for the entity.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: map

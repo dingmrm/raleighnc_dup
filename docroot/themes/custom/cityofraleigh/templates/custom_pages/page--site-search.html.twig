@@ -1,0 +1,59 @@
+{% extends 'page.html.twig' %}
+{% block content %}
+{{ attach_library('cityofraleigh/search-page') }}
+{{ attach_library('cityofraleigh/pager') }}
+
+<link href="https://customer.cludo.com/css/templates/v2.1/essentials/cludo-search.min.css" type="text/css" rel="stylesheet">
+<div class='o-layout-h-inset o-layout-v-inset--tight t-sky' id="search-page-form">
+
+<form id="cludo-search-form" role="search">
+  <input aria-describedby="autocomplete_hint" aria-label="Search" class="search-input" type="search">
+  <button class="search-button" id="search-button" type="submit">Search</button>
+</form>
+</div>
+
+<div id="cludo-search-results">
+  <div class="o-layout-sidebar-after o-layout-section c-search-page">
+    <div class="o-layout-sidebar-after__primary" role="main">
+      <div class="search-result-count"></div>
+      <div class="search-did-you-mean"></div>
+      <div class="search-results"></div>
+    </div>
+    <div id="cludo-search__sidebar" class="o-layout-sidebar-after__secondary">
+      <div class="search-filters" role="navigation"></div>
+      <div class="search-related"></div>
+      <div class="search-popular">{{ drupal_block('cor_search_directory_cludo_popular_search_terms', {limit: 5}) }}</div>
+    </div>
+  </div>
+</div>
+
+
+<script type="text/javascript" src="https://customer.cludo.com/scripts/bundles/search-script.min.js"></script>
+
+<!--[if lte IE 9]>
+    <script src="https://api.cludo.com/scripts/xdomain.js" slave="https://api.cludo.com/proxy.html" type="text/javascript"></script>
+<![endif]-->
+<script type="text/javascript">
+
+(function(c, l, u, d, o){
+
+  var ele = document.createElement('script');
+
+  m = document.getElementsByTagName('script')[0];
+
+  ele.async = 1;
+
+  ele.src = 'https://customer.cludo.com/scripts/bundles/analytics/beta/cludo-statistics.app.js';
+
+  ele.onload = function() {
+
+    CludoSearch.initialize(c, l);
+
+  };
+
+  m.parentNode.insertBefore(ele, m);
+
+})(10000540, 10001333);
+
+</script>
+{% endblock %}

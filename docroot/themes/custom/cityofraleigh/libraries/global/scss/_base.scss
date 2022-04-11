@@ -1,0 +1,732 @@
+//
+// @file
+// Basic HTML tag styles
+//
+// This file outputs to global.css, the primary stylesheet for the theme
+//
+
+// Make everything border-box
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: cp($base-font-size, 16px);
+}
+
+body {
+  @include fs(body);
+  color: $clr-text;
+  font-family: $ff-body;
+}
+
+//
+// Headings
+//
+h1 {
+  @include fs(h1);
+  @include lh(0);
+  color: $clr-heading;
+  font-family: $ff-heading;
+  margin: 1em 0;
+}
+
+h2 {
+  @include fs(h2);
+  @include lh(0);
+  color: $green-medium;
+  font-family: $ff-heading;
+  font-weight: $fw-medium;
+  margin: 1em 0;
+}
+
+h3 {
+  @include fs(h3);
+  @include lh(0);
+  color: $green-medium;
+  font-family: $ff-heading;
+  font-weight: $fw-medium;
+  margin: 1em 0;
+}
+
+h4 {
+  @include fs(h4);
+  @include lh(0);
+  color: $blue-twilight;
+  font-family: $ff-heading;
+  font-weight: $fw-medium;
+  margin: 1em 0;
+}
+
+h5 {
+  @include fs(body);
+  @include lh(0);
+  color: inherit;
+  font-family: $ff-heading;
+  margin: 1em 0;
+}
+
+h6 {
+  @include fs(small);
+  @include lh(0);
+  color: inherit;
+  font-family: $ff-heading;
+  margin: 1em 0;
+}
+
+// Rule
+hr {
+  border: 0;
+  border-bottom: 1px solid $clr-border;
+  margin: rem(60px) 0;
+}
+
+//
+// Links
+//
+a {
+  color: $clr-link;
+  transition: all .2s ease-out;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+strong,
+b {
+  font-family: $fw-bold;
+}
+
+
+//
+// Copy
+//
+p {
+  @include fs(body);
+  @include lh(2);
+  margin: 0;
+
+  &:not([class]):not(:first-child) {
+    margin-top: rem(30px);
+  }
+}
+
+blockquote {
+  @include fs(blockquote);
+  @include lh(1);
+  background-color: $blue-sky;
+  color: $blue-twilight;
+  font-style: italic;
+  margin: 0;
+  padding: rem(30px) rem(30px);
+  position: relative;
+  quotes: "\201C""\201D";
+
+  p {
+    font-size: 1em;
+  }
+
+  &:not(:first-child) {
+    margin-top: rem(30px);
+  }
+
+  &:before {
+    content: open-quote;
+    color: $blue-computer;
+    font-family: $ff-serif;
+    font-size: 4em;
+    left: -30px;
+    // top: 0;
+    position: absolute;
+    text-align: center;
+    line-height: rem(60px);
+    height: rem(60px);
+    width: rem(60px);
+  }
+
+  cite {
+    @include fs(label);
+    color: $blue-computer;
+    display: block;
+    font-family: $ff-display;
+    font-style: normal;
+    font-weight: $fw-bold;
+    margin-top: rem(30px);
+    padding-left: rem(60px);
+    position: relative;
+    text-align: right;
+
+    &:before {
+      content: "";
+      background-color: $blue-computer;
+      display: inline-block;
+      margin-left: rem(-60px);
+      margin-right: rem(30px);
+      height: 2px;
+      width: rem(30px);
+      position: relative;
+      vertical-align: middle;
+    }
+
+    a {
+      color: $blue-computer;
+    }
+  }
+
+  @include bp(medium) {
+    .o-layout-h-offset-content & {
+      margin-left: -(percentage(1 / 13));
+      margin-right: -(percentage(1 / 13));
+      padding: percentage(.75 / 15) percentage(1 / 15);
+    }
+  }
+}
+
+//
+// Images
+//
+img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+figure {
+  margin: 0;
+
+  img {
+    display: block;
+  }
+}
+
+//
+// Caption
+//
+
+figcaption {
+  margin: 1em 0;
+}
+
+//
+// Lists
+//
+li {
+
+}
+
+ul,
+ol,
+dl {
+  margin: 1em 0;
+
+  &:not([class]) {
+    @include fs(body);
+    @include lh(1);
+  }
+}
+
+ul,
+ol {
+  padding-left: rem(30px);
+
+  &:not([class]) {
+    li {
+      counter-increment: content-list;
+      margin: 0;
+
+      &:not(:first-child) {
+        margin-top: 1em;
+      }
+
+      &::before {
+        content: counter(content-list) ". ";
+        color: $blue-twilight;
+        font-family: $ff-sans;
+        font-weight: $fw-medium;
+        display: inline-block;
+        width: 0;
+        position: relative;
+        left: rem(-30px);
+      }
+      ul > li {
+        list-style-type: circle;
+
+        &::before {
+          content: " ";
+        }
+      }
+
+      ol > li:before {
+        content: counter(content-list, upper-alpha) ". ";
+      }
+
+      ol ol > li:before {
+        content: counter(content-list, lower-alpha) ". ";
+      }
+
+      ol ol ol > li:before {
+        content: counter(content-list, upper-roman) ". ";
+      }
+
+      ol ol ol ol > li:before {
+        content: counter(content-list, lower-roman) ". ";
+      }
+    }
+  }
+}
+
+ol {
+  &:not([class]) {
+    list-style: none;
+    counter-reset: content-list;
+
+    li {
+      counter-increment: content-list;
+
+      &::before {
+        color: $blue-twilight;
+        content: counter(content-list) ". ";
+      }
+    }
+  }
+}
+
+ul {
+  &:not([class]) {
+    list-style: none;
+
+    li {
+
+      &::before {
+        color: $blue-twilight;
+        content: "•";
+      }
+    }
+  }
+}
+
+//
+// Definition Lists
+//
+dl {
+}
+
+dt {
+  font-weight: $fw-bold;
+}
+
+dd {
+}
+
+button {
+}
+
+input {
+}
+
+input,
+textarea {
+  @include fs(input);
+  border: 1px solid $clr-field-border;
+  border-top-color: $black-midnight-80;
+  max-width: 100%;
+  padding: rem(9px) rem(12px);
+  transition: all .2s ease-out;
+
+
+  &:hover {
+    border-color: $blue-computer;
+  }
+
+  &:focus {
+    border-color: $blue-twilight;
+    box-shadow: 0 1px 5px 2px rgba($blue-twilight, .25);
+    outline: none;
+  }
+
+  @include bp(small) {
+    padding: rem(12px) rem(18px);
+  }
+  @include bp(large) {
+    padding: rem(18px) rem(24px);
+  }
+}
+
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="email"],
+input[type="number"] {
+  // height: 1.25rem;
+}
+
+input[type="text"] {
+  &.hasDatepicker {
+    background-image: inline-svg('<svg viewBox="0 0 12 7" height="7" width="12" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="rotate(90 6 6)" fill="#000" fill-rule="evenodd"><path d="M4.586 6L.293 1.707A1 1 0 1 1 1.707.293l5 5a1 1 0 0 1 0 1.414l-5 5a1 1 0 1 1-1.414-1.414L4.586 6z"/></g></svg>');
+    background-origin: center right;
+    background-position: right #{rem(21px)} center;
+    background-repeat: no-repeat;
+    background-size: rem(18px);
+ }}
+
+input[type="file"] {
+  height: inherit;
+}
+
+input[type="checkbox"] {
+  height: auto;
+}
+
+input[type="submit"],
+button {
+  background-color: $green-dark;
+  border: 1px solid $green-dark;
+  color: $white;
+  @include fs(button);
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  letter-spacing: .1em;
+  line-height: rem(18px);
+  padding: rem(9px) rem(12px);
+  text-transform: uppercase;
+
+  @include bp(small) {
+    padding: rem(12px) rem(18px);
+  }
+  @include bp(large) {
+    padding: rem(18px) rem(36px);
+  }
+
+  &:hover {
+    border-color: $green-forest;
+  }
+
+  &:focus {
+    border-color: $green-forest;
+    box-shadow: 0 1px 5px 2px rgba($green-forest, .25);
+  }
+}
+
+
+
+label,
+legend,
+.label {
+  @include fs(label);
+  display: block;
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  margin: 1em 0;
+  text-transform: uppercase;
+}
+
+select {
+  @include fs(input);
+  appearance: none;
+  border-color: $clr-field-border;
+  border-top-color: $black-midnight-80;
+  border-radius: 0;
+  padding: rem(9px) rem(12px);
+  text-indent: .01px;
+  text-overflow: "";
+  position: static;
+  transition: all .2s ease-out;
+
+  @include bp(small) {
+    padding: rem(12px) rem(18px);
+  }
+  @include bp(large) {
+    padding: rem(18px) rem(24px);
+  }
+}
+
+// We group these background images together to save bytes
+select,
+input[type="text"].hasDatepicker {
+  background-color: $white;
+  background-image: inline-svg('<svg viewBox="0 0 12 7" height="7" width="12" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="rotate(90 6 6)" fill="#000" fill-rule="evenodd"><path d="M4.586 6L.293 1.707A1 1 0 1 1 1.707.293l5 5a1 1 0 0 1 0 1.414l-5 5a1 1 0 1 1-1.414-1.414L4.586 6z"/></g></svg>');
+  background-position: right #{rem(12px)} center;
+  background-origin: center right;
+  background-repeat: no-repeat;
+  background-size: rem(12px);
+  padding-right: rem(24px);
+
+  @include bp(small) {
+    background-position: right #{rem(12px)} center;
+    padding-right: rem(42px);
+  }
+  @include bp(large) {
+    background-position: right #{rem(21px)} center;
+    padding-right: rem(48px);
+  }
+
+  &:hover {
+    border-color: $blue-computer;
+  }
+
+  &:focus {
+    border-color: $blue-twilight;
+    box-shadow: 0 1px 5px 2px rgba($blue-twilight, .25);
+    outline: none;
+  }
+
+  &:focus,
+  &:active {
+    background-image: inline-svg('<svg viewBox="0 0 12 7" height="7" width="12" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="matrix(0 -1 -1 0 12 7)" fill="#000" fill-rule="evenodd"><path d="M4.586 6L.293 1.707A1 1 0 1 1 1.707.293l5 5a1 1 0 0 1 0 1.414l-5 5a1 1 0 1 1-1.414-1.414L4.586 6z" /></g></svg>');
+  }
+}
+
+input[type="text"].hasDatepicker {
+  min-width: 11em;
+}
+
+// Remove default IE arrow
+select::-ms-expand { display: none; }
+
+//
+// Tables
+//
+table,
+table.tablesaw,
+table.tablesaw-fix-persist {
+  border-collapse: collapse;
+  border-spacing: 0;
+  border: 1px solid $clr-table-border;
+  caption-side: bottom;
+  margin: 1em 0;
+  max-width: 100%;
+  table-layout: auto;
+  text-align: left;
+  width: 100%;
+
+  td {
+    vertical-align: top;
+  }
+
+  .tablesaw-cell-label {
+    word-wrap: break-word;
+  }
+}
+
+.tablesaw-modeswitch {
+  display: none;
+}
+
+thead {
+  border: 1px solid $clr-table-header;
+  border-bottom: none;
+  td, th {
+    @include fs(label);
+    background: $clr-table-header;
+    color: $white;
+    font-family: $ff-sans;
+    font-weight: $fw-medium;
+    letter-spacing: (1/15) + em;
+    text-transform: uppercase;
+    vertical-align: bottom;
+
+    &:not(:last-child) {
+      border-right: 1px solid $black;
+    }
+  }
+}
+
+tbody {
+  th {
+    // background-color: $green-dark;
+
+    &:not(:last-child) {
+      // border-right: 1px solid $black;
+    }
+  }
+
+  // tr:not(:first-child) > th {
+  //   border-top: 1px solid $black;
+  // }
+}
+
+tfoot {
+  border: 1px solid $clr-table-header;
+  border-top: none;
+  // tr {
+  //     border-top: 1px solid $black-midnight-20;
+  // }
+  th {
+    background-color: $green-forest;
+    color: $white;
+
+    &:not(:last-child) {
+      border-right: 1px solid $black;
+    }
+  }
+  td {
+    background-color: $green-forest;
+    color: $white;
+
+    &:not(:last-child) {
+      border-right: 1px solid $black;
+    }
+  }
+
+  // tr > th {
+  //   border-top: 1px solid $black;
+  // }
+}
+
+th,
+td {
+  border: 0;
+  padding: 1rem;
+  vertical-align: baseline;
+
+  &:not(:last-child) {
+    border-right: 1px solid $clr-table-border;
+  }
+}
+
+th {
+  @include fs(label);
+  font-family: $ff-sans;
+  text-transform: uppercase;
+  font-weight: $fw-medium;
+  letter-spacing: (1/15) + em;
+}
+
+td,
+td * {
+  @include fs(small);
+  @include lh(1);
+
+  ul:not([class]) {
+    @include fs(small);
+  }
+}
+
+.tablesaw-stack {
+  thead,
+  tbody {
+    th, td {
+      border: 0;
+    }
+  }
+
+  tbody {
+    border-top: 1px solid $clr-table-border;
+  }
+
+  tfoot {
+    th,
+    td {
+      border: none;
+    }
+  }
+}
+
+caption {
+  @include fs(small);
+  @include lh(0);
+  background-color: $black-midnight-05;
+  margin: 0 !important;
+  padding: rem(18px);
+
+  @include bp(medium) {
+    padding: rem(30px);
+  }
+}
+
+// Account for multiple tbody instances
+tbody + tbody {
+  border-top: 2px solid $clr-table-border;
+}
+
+tr {
+}
+
+tr:nth-of-type(odd) { background-color: $clr-table-odd; }
+tr:nth-of-type(even) { background-color: $clr-table-even; }
+
+:active {
+  outline: 0;
+}
+
+
+//
+// Content Spacing
+//
+blockquote:not([class]),
+h5:not([class]),
+h6:not([class]),
+p:not([class]),
+ol:not([class]),
+table:not([class]),
+ul:not([class]) {
+  @include content-spacing;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  &:not([class]) {
+    @include content-spacing(#{rem(60px)});
+
+    // &:not(:first-child) {
+    //   margin-bottom: rem(12px);
+    // }
+  }
+}
+
+.paragraph {
+  @include content-spacing(#{rem(60px)});
+}
+
+h2:not([class]) {
+  + p:not([class]),
+  + ul:not([class]) {
+    margin-top: rem(12px);
+  }
+}
+
+a.skip-link.visually-hidden:focus,
+a.skip-link.visually-hidden:active {
+  background-color: $white;
+  transition: none;
+}
+
+#main-content-skip-link {
+  position: fixed !important;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+}
+
+#scroll-to-top {
+  bottom: 0;
+  box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+  display: none;
+  height: rem(60px);
+  outline: none;
+  padding: 0;
+  position: fixed;
+  right: 0;
+  width: rem(60px);
+  z-index: 20;
+
+  svg {
+    height: rem(18px);
+    left: rem(14px);
+    position: absolute;
+    width: rem(30px);
+    top: rem(20px);
+  }
+
+  @include bp(large) {
+    bottom: rem(20px);
+    right: rem(20px);
+  }
+}
+
+.print-only {
+  display: none;
+}

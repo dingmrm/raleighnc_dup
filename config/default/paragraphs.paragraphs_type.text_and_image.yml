@@ -1,0 +1,9 @@
+uuid: 079925fb-fafe-4b75-b0c7-0085f7f68452
+langcode: en
+status: true
+dependencies: {  }
+id: text_and_image
+label: 'Text and Image'
+icon_uuid: null
+description: ''
+behavior_plugins: {  }

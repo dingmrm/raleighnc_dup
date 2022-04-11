@@ -1,0 +1,29 @@
+{% import _self as tabs %}
+
+{{ attach_library('cityofraleigh/tabs') }}
+
+{{ tabs.tab_links(items, attributes, 0, menu_name) }}
+{% macro tab_links(items, attributes, menu_depth, modifier) %}
+  {% import _self as tabs %}
+  {% if items %}
+    <ul class="c-tabs">
+    {% for item in items %}
+      {%
+        set classes = [
+          'c-tabs__item',
+          item.in_active_trail ? 'is-active',
+        ]
+      %}
+      <li{{ item.attributes.addClass(classes) }}>
+        {{link(item.title, item.url, {
+          'class': [
+            'c-tabs__link',
+            'c-tabs__link--icon',
+            'c-tabs__link--icon-' ~ item.title|clean_class
+          ]
+        })}}
+      </li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}

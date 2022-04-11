@@ -1,0 +1,10 @@
+webform:
+  version: VERSION
+  css:
+    theme:
+      css/webform.css: {}
+  js:
+    js/webform.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal

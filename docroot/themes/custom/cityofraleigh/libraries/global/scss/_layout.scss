@@ -1,0 +1,493 @@
+//
+// @file
+// Layout styles
+//
+// Classes to help apply layout
+//
+
+// Set the page width.
+.l--constrained {
+  @include box--constrained;
+}
+
+.l--narrow {
+  @include box--narrow;
+}
+
+.page-content {
+  .paragraph {
+    &:not(:first-child) {
+      margin-top: rem(60px);
+    }
+  }
+}
+
+.o-layout-constrained {
+  margin-left: auto;
+  margin-right: auto;
+  // max-width: 1560px;
+  max-width: $w-full;
+  width: 100%;
+}
+
+.o-layout-inset,
+.o-layout-inset--tight {
+  padding: rem(24px);
+}
+
+.o-layout-h-inset,
+.o-layout-h-inset--tight,
+.o-layout-h-inset--asym {
+  padding-left: rem(30px);
+  padding-right: rem(30px);
+}
+
+.o-layout-v-inset,
+.o-layout-v-inset--tight {
+  padding-bottom: rem(15px);
+  padding-top: rem(15px);
+}
+
+.o-layout-h-offset-content {
+  // margin-left: rem(15px);
+  // margin-right: rem(15px);
+}
+
+.o-layout-v-inset--top {
+  padding-top: rem(30px);
+}
+
+.o-layout-v-inset--bottom {
+  padding-bottom: rem(15px);
+}
+
+.o-layout-v-inset--loose--top {
+  padding-top: rem(90px);
+}
+
+.o-layout-v-inset--loose--bottom {
+  padding-bottom: rem(90px);
+}
+
+.o-layout-sidebar-after {
+  display: flex;
+  flex-wrap: wrap;
+
+  .o-layout-sidebar-after__primary {
+    flex: none;
+    width: 100%;
+  }
+
+  .o-layout-sidebar-after__secondary {
+    flex: none;
+    margin-top: rem(60px);
+    width: 100%;
+  }
+}
+
+.o-layout-section {
+  &:not(:first-child) {
+    //margin-top: 30px;
+    margin-top: 0;
+  }
+
+  &:not(:last-child) {
+    //margin-bottom: 30px;
+    margin-bottom: 0;
+  }
+}
+
+.o-layout-subsection {
+  &:not(:first-child) {
+    //margin-top: rem(60px);
+    margin-top: 0;
+  }
+
+  &:not(:last-child) {
+    //margin-bottom: rem(60px);
+    margin-bottom: 0;
+  }
+}
+
+.o-layout-grid {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > * {
+    display: flex;
+  }
+}
+
+.o-layout-grid--3 {
+  > * {
+    margin-top: rem(18px);
+    flex-basis: 100%;
+    flex-grow: 1;
+  }
+
+  @include bp(large) {
+    margin: 0 rem(-30px);
+
+    > * {
+      flex-basis: rem(200px);
+      flex-grow: 1;
+      margin: rem(40px) rem(30px) 0;
+      max-width: rem(460px);
+      min-width: calc((100% - #{rem(60px * 3)}) / 3);
+
+      &:nth-child(-n+3) {
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+.o-layout-grid--4 {
+
+  @include bp(small) {
+    margin: rem(-30px);
+    margin-top: 0;
+  }
+
+  > * {
+    width: 100%;
+
+    .path-news & {
+      padding-bottom: 0;
+    }
+
+    &:not(:first-child) {
+      margin-top: rem(30px);
+    }
+
+    @include bp(small) {
+      padding: rem(30px);
+      width: 50%;
+
+      &:not(:first-child) {
+        margin-top: 0;
+      }
+    }
+
+    @include bp(large) {
+      width: percentage(1 / 3);
+      &:nth-last-child(2):first-child,
+      &:nth-last-child(2):first-child ~ * {
+        width: percentage(1 / 2);
+      }
+    }
+
+    @include bp(x-large) {
+      width: percentage(1 / 4);
+    }
+  }
+}
+
+.o-layout-grid--6 {
+
+  > * {
+    flex-basis: auto;
+    flex-grow: 0;
+    padding: 1px;
+    width: 100%;
+    min-width: 180px;
+  }
+}
+
+@include bp(small) {
+  .o-layout-grid--6 {
+    > * {
+      width: percentage(1 / 2);
+    }
+  }
+}
+
+.o-layout-grid--tight {
+  justify-content: stretch;
+  align-items: stretch;
+
+  @include bp(small) {
+    margin: 0 rem(-5px);
+
+    > * {
+      justify-content: stretch;
+      align-items: stretch;
+      flex-basis: auto;
+      flex: none;
+      margin: rem(10px) rem(5px) 0;
+      width: calc((100% - #{rem(10px * 3)}) / 3);
+
+      &:nth-child(-n+3) {
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+@include bp(medium) {
+  .o-layout-inset {
+    padding: rem(48px);
+  }
+
+  .o-layout-inset--tight {
+    padding: rem(24px);
+  }
+
+  .o-layout-h-inset {
+    padding-left: rem(48px);
+    padding-right: rem(48px);
+  }
+  .o-layout-h-inset--asym {
+    padding-left: rem(96px);
+    padding-right: rem(48px);
+  }
+
+  .o-layout-h-inset--tight {
+    padding-left: rem(24px);
+    padding-right: rem(24px);
+  }
+
+  .o-layout-v-inset {
+    padding-bottom: rem(48px);
+    padding-top: rem(48px);
+  }
+
+  .o-layout-v-inset--top {
+    padding-top: rem(48px);
+  }
+
+  .o-layout-v-inset--bottom {
+    padding-bottom: rem(48px);
+  }
+
+  .o-layout-v-inset--loose--top {
+    padding-top: rem(144px);
+  }
+
+  .o-layout-v-inset--loose--bottom {
+    padding-bottom: rem(144px);
+  }
+
+  .o-layout-v-inset--tight {
+    padding-bottom: rem(24px);
+    padding-top: rem(24px);
+  }
+
+  .o-layout-h-offset-content {
+    margin-left: percentage(1 / 15);
+    margin-right: percentage(1 / 15);
+  }
+
+  .o-layout-section {
+    &:not(:first-child) {
+      //margin-top: rem(60px);
+      margin-top: 0;
+    }
+
+    &:not(:last-child) {
+      //margin-bottom: rem(60px);
+      margin-bottom: 0;
+    }
+  }
+
+  .o-layout-subsection {
+    &:not(:first-child) {
+      margin-top: rem(30px);
+    }
+
+    &:not(:last-child) {
+      margin-bottom: rem(30px);
+    }
+  }
+
+  .o-layout-grid--6 {
+    > * {
+      width: percentage(1 / 3);
+    }
+  }
+}
+
+@include bp(large) {
+  .o-layout-sidebar-after {
+    .o-layout-sidebar-after__primary {
+      margin-right: percentage(2 / 22);
+      width: percentage(15 / 22);
+    }
+
+    .o-layout-sidebar-after__secondary {
+      // Align to bottom of the service icon
+      padding-top: percentage(2 / 22);
+      width: percentage(5 / 22);
+      margin-top: 0;
+    }
+
+    &--tight {
+      .o-layout-sidebar-after__primary {
+        margin-right: 0;
+        padding-right: rem(60px);
+        flex-basis: percentage(3 / 4);
+      }
+
+      .o-layout-sidebar-after__secondary {
+        max-width: rem(460px);
+        padding-top: 0;
+        flex-basis: percentage(1 / 4);
+      }
+    }
+
+    &--1-2 {
+      .o-layout-sidebar-after__primary {
+        flex-basis: percentage(4 / 9);
+        margin-right: percentage(1 / 9);
+      }
+
+      .o-layout-sidebar-after__secondary {
+        flex-basis: percentage(4 / 9);
+        padding-top: 0;
+      }
+    }
+  }
+
+  .page-content .l--layout-twocolumn-halves {
+    justify-content: space-between;
+
+    .l__main > .l__primary,
+    .l__main > .l__secondary {
+      flex-basis: 48%;
+      max-width: 48%;
+    }
+  }
+
+  .l--layout-twocolumn-onethird-twothirds {
+    .l__main > .l__primary {
+      flex-basis: percentage(3 / 9);
+      margin-right: percentage(1 / 9);
+    }
+
+    .l__main > .l__secondary {
+      flex-basis: percentage(5 / 9);
+    }
+  }
+
+  .l--layout-twocolumn-twothirds-onethird {
+    .l__main > .l__primary {
+      flex-basis: percentage(5 / 9);
+      margin-right: percentage(1 / 9);
+    }
+
+    .l__main > .l__secondary {
+      flex-basis: percentage(3 / 9);
+    }
+  }
+
+  .page-content .layout {
+    .paragraph--type--stories-image .media,
+    .paragraph > .c-video,
+    .paragraph > .c-slideshow-video,
+    .paragraph > .c-slideshow {
+      margin: 0;
+      margin-block-end: 0;
+      margin-block-start: 0;
+      margin-inline-end: 0;
+      margin-inline-start: 0;
+    }
+  }
+
+  .o-layout-grid--6 {
+    > * {
+      width: percentage(1 / 4);
+    }
+  }
+}
+
+@include bp(x-large) {
+  .o-layout-inset {
+    padding: rem(60px);
+  }
+
+  .o-layout-inset--tight {
+    padding: rem(30px);
+  }
+
+  .o-layout-h-inset {
+    padding-left: rem(60px);
+    padding-right: rem(60px);
+  }
+
+  .o-layout-h-inset--asym {
+    padding-left: rem(120px);
+    padding-right: rem(120px);
+  }
+
+  .o-layout-h-inset--tight {
+    padding-left: rem(30px);
+    padding-right: rem(30px);
+  }
+
+  .o-layout-v-inset {
+    padding-bottom: rem(60px);
+    padding-top: rem(60px);
+  }
+
+  .o-layout-v-inset--top {
+    padding-top: rem(60px);
+  }
+
+  .o-layout-v-inset--bottom {
+    padding-bottom: rem(60px);
+  }
+
+  .o-layout-v-inset--loose--top {
+    padding-top: rem(180px);
+  }
+
+  .o-layout-v-inset--loose--bottom {
+    padding-bottom: rem(180px);
+  }
+
+  .o-layout-v-inset--tight {
+    padding-bottom: rem(30px);
+    padding-top: rem(30px);
+  }
+
+  .o-layout-h-inset-even {
+    padding-left: rem(60px);
+    padding-right: rem(60px);
+  }
+
+  .o-layout-h-offset-content {
+    margin-left: percentage(1 / 15);
+    margin-right: percentage(1 / 15);
+  }
+
+  .o-layout-section {
+    &:not(:first-child) {
+      //margin-top: rem(120px);
+      margin-top: 0;
+    }
+
+    &:not(:last-child) {
+      //margin-bottom: rem(120px);
+      margin-bottom: 0;
+    }
+  }
+
+  .o-layout-subsection {
+    &:not(:first-child) {
+      margin-top: rem(60px);
+    }
+
+    &:not(:last-child) {
+      margin-bottom: rem(60px);
+    }
+  }
+
+  .o-layout-grid--6 {
+    > * {
+      width: percentage(1 / 6);
+    }
+  }
+}

@@ -1,0 +1,21 @@
+uuid: 3fedd8a9-d85d-427d-901c-fda7797d7d38
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_text_intro
+    - node.type.status_alert
+  module:
+    - text
+id: node.status_alert.field_text_intro
+field_name: field_text_intro
+entity_type: node
+bundle: status_alert
+label: 'Intro Text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

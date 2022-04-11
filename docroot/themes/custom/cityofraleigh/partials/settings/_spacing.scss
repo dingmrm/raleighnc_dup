@@ -1,0 +1,13 @@
+// Setting element spacing
+$sp-tight:  12px;
+$sp-normal: 24px;
+$sp-loose:  36px;
+$sp-sparse: 48px;
+
+@mixin content-spacing($distance: #{rem(30px)}) {
+  margin: 0;
+
+  &:not(:first-child) {
+    margin-top: $distance;
+  }
+}

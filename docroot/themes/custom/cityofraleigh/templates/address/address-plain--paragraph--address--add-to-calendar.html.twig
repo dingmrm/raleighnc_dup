@@ -1,0 +1,1 @@
+{% if address_line1 %}{{ address_line1 }}, {% endif %}{% if address_line2 %}{{ address_line2 }}, {% endif %}{% if locality or postal_code or administrative_area.code %}{{ locality }}, {{ administrative_area.code }} {{ postal_code }}{% endif %}

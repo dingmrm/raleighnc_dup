@@ -1,0 +1,17 @@
+diff --git a/optional_end_date.install b/optional_end_date.install
+index 3972ea5..86da660 100644
+--- a/optional_end_date.install
++++ b/optional_end_date.install
+@@ -42,7 +42,11 @@ function optional_end_date_update_8001() {
+     // Saving the config is only needed if the setting is not already a boolean.
+     $setting = $field_config->getSetting('optional_end_date');
+     if (!is_bool($setting)) {
+-      $field_config->save();
++      try {
++        $field_config->save();
++      } catch (\Drupal\Core\Entity\EntityStorageException $e) {
++        watchdog_exception('optional_end_date', $e);
++      }
+     }
+   }
+ }

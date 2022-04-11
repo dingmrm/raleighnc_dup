@@ -1,0 +1,29 @@
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+
+{%
+  set body_classes = [
+    logged_in ? 'user-logged-in',
+    not root_path ? 'path-frontpage' : 'path-' ~ root_path|clean_class,
+    node_type ? 'page-node-type-' ~ node_type|clean_class,
+    db_offline ? 'db-offline',
+  ]
+%}
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token|raw }}">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+    <css-placeholder token="{{ placeholder_token|raw }}">
+    <js-placeholder token="{{ placeholder_token|raw }}">
+  </head>
+  <body{{ attributes.addClass(body_classes).addClass("no-transition") }}>
+    <a href="#main-content" id="main-content-skip-link" class="visually-hidden focusable skip-link">
+      {{ 'Skip to main content'|t }}
+    </a>
+    {{ page_top }}
+    {{ page }}
+    {{ page_bottom }}
+    <button id="scroll-to-top"><span class="visually-hidden">Scroll to top</span>{{ icon.inline('chevron--up') }}</button>
+    <js-bottom-placeholder token="{{ placeholder_token|raw }}">
+  </body>
+</html>

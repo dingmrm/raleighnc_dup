@@ -1,0 +1,11 @@
+uuid: dd20a810-a301-4c42-a338-4b77f152f119
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_google_tag_container
+label: 'Bulk Update Container configuration Fields'
+type: google_tag_container
+plugin: bulk_update_fields_action_base
+configuration: {  }

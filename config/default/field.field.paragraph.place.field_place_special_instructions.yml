@@ -1,0 +1,21 @@
+uuid: e31c422f-9b90-4be7-b8c0-0745e7e13c3f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_place_special_instructions
+    - paragraphs.paragraphs_type.place
+  module:
+    - text
+id: paragraph.place.field_place_special_instructions
+field_name: field_place_special_instructions
+entity_type: paragraph
+bundle: place
+label: 'Special Instructions'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

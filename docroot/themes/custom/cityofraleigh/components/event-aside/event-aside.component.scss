@@ -1,0 +1,26 @@
+@import "_partials";
+
+.c-event-aside__title {
+  @include fs(h3);
+  @include lh(0);
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  margin-bottom: 0;
+  margin-top: 0;
+
+  &:not(:last-child) {
+    margin-bottom: .5em;
+  }
+}
+
+a.c-event-aside__title {
+  @include link--title;
+}
+
+.c-event-aside__title-link {
+  @include link--title;
+}
+
+.c-event-aside__dateline {
+  margin-bottom: rem(6px);
+}

@@ -1,0 +1,57 @@
+uuid: deaedb93-2417-42cc-b79b-14e99d48fa3c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_add_to_calendar
+    - node.type.event
+  module:
+    - addtocalendar
+id: node.event.field_add_to_calendar
+field_name: field_add_to_calendar
+entity_type: node
+bundle: event
+label: 'Add to Calendar'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'Add to Calendar'
+  off_label: ''
+  addtocalendar_show: 1
+  addtocalendar_settings:
+    style: '0'
+    atc_title:
+      field: title
+      tokenized: Title
+    atc_description:
+      field: field_text_intro
+      tokenized: Description
+    atc_location:
+      field: field_location
+      tokenized: Location
+    atc_organizer:
+      field: token
+      tokenized: 'City of Raleigh'
+    atc_organizer_email:
+      field: field_contact
+      tokenized: ITWebTeamDL@raleighnc.gov
+    atc_date_start:
+      field: field_date
+      tokenized: ''
+    atc_date_end:
+      field: field_date
+      tokenized: ''
+    atc_privacy: public
+    data_secure: auto
+    data_calendars:
+      iCalendar: iCalendar
+      'Google Calendar': 'Google Calendar'
+      'Outlook Online': 'Outlook Online'
+      Outlook: 0
+      'Yahoo! Calendar': 0
+field_type: add_to_calendar_field

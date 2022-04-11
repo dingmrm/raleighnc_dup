@@ -1,0 +1,3 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/page-title') }}
+<h1 {{ component.attributes('c-page-title', modifiers, attr) }}>{{text}}</h1>

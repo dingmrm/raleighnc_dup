@@ -1,0 +1,10 @@
+{% include '@cityofraleigh-components/teaser/teaser.twig' with {
+  title: label,
+  title_url: url,
+  block_url: url,
+  email: content.field_distribution_lists|field_value,
+  phone: (content.field_phone_primary|field_value) ? content.field_phone_primary : NULL,
+  address: content.field_address_primary|field_value,
+  attr: attributes,
+  image: content.field_image_primary|field_value,
+} only %}

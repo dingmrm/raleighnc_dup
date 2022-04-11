@@ -1,0 +1,84 @@
+.c-feedback-form {
+  border: 1px solid #ccc;
+  padding: 1.66667rem 1.66667rem;
+  -webkit-transition: none;
+  -o-transition: none;
+  transition: none; }
+  @media (min-width: 62em) {
+    .c-feedback-form {
+      padding: 2.5rem 3.33333rem; } }
+
+.c-feedback-form .webform-buttons--wrapper {
+  margin: 0;
+  position: relative;
+  display: -webkit-box;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+          flex-direction: row;
+  flex-wrap: wrap; }
+
+.c-feedback-form legend {
+  color: #01426A;
+  font-size: 1.11111rem;
+  margin: 0;
+  text-transform: none; }
+  @media (min-width: 37.5em) {
+    .c-feedback-form legend {
+      font-size: 1.33333rem; } }
+
+.c-feedback-form .ui-button {
+  background-color: #E0EFF4;
+  color: #01426A;
+  padding: .7em 2em;
+  border-radius: unset;
+  border: none;
+  font-size: .75em;
+  font-weight: bold; }
+  .c-feedback-form .ui-button:first-of-type {
+    margin-right: 1.66667rem; }
+
+@media (min-width: 48em) and (max-width: 61.9375em) {
+  .c-feedback-form .js-webform-webform-buttons {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+            transform: translateY(-50%); } }
+
+@media (min-width: 87.5em) {
+  .c-feedback-form .js-webform-webform-buttons {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+            transform: translateY(-50%); } }
+
+.c-feedback-form .js-form-item:not(:first-child) {
+  margin-top: 1.66667rem; }
+
+.c-feedback-form .js-form-item[data-drupal-selector="edit-helpful"] {
+  margin-top: 0; }
+
+.c-feedback-form .js-form-item input,
+.c-feedback-form .js-form-item textarea {
+  width: 100%; }
+
+.c-feedback-form .webform-buttons--wrapper + .js-form-item {
+  margin-top: 3.33333rem; }
+
+.c-feedback-form .webform-actions {
+  margin-top: 1.66667rem; }
+
+.c-feedback-form h2 {
+  margin-left: 3em;
+  position: relative; }
+
+.c-feedback-form .webform-confirmation__message {
+  margin: 0; }
+
+.c-feedback-form div[data-drupal-messages],
+.c-feedback-form .messages--status {
+  display: none; }

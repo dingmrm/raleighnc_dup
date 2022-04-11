@@ -1,0 +1,22 @@
+.c-directory-list:not(:last-child) {
+  margin-bottom: 2.22222rem; }
+
+.c-directory-list__title {
+  margin-bottom: 1.11111rem; }
+  .c-directory-list__title a {
+    color: #72A300;
+    text-decoration: underline; }
+
+.c-directory-list__list {
+  display: block;
+  list-style: none;
+  margin: 0;
+  padding: 0; }
+
+.c-directory-list__item {
+  border-top: 1px #999 solid;
+  margin: 0;
+  padding: 1.11111rem 0; }
+
+.c-directory-list__item:last-child {
+  border-bottom: 1px #999 solid; }

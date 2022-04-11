@@ -1,0 +1,10 @@
+<?php
+
+/**
+ * Migrate from Video Embed Field to core's standard oEmbed system.
+ */
+function raleigh_media_update_9000() {
+  \Drupal::service('module_installer')->install(['vem_migrate_oembed']);
+  \Drupal::service('vem_migrate_oembed.migrate')->migrate();
+  \Drupal::service('module_installer')->uninstall(['vem_migrate_oembed']);
+}

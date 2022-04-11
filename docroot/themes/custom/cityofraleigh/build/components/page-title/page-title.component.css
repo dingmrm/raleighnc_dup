@@ -1,0 +1,34 @@
+.c-page-title {
+  font-size: 1.88889rem;
+  line-height: 1.1;
+  margin-bottom: 1.33333rem;
+  margin-top: 0; }
+  @media (min-width: 37.5em) {
+    .c-page-title {
+      font-size: 3rem; } }
+
+.c-page-title--small {
+  font-size: 1.66667rem; }
+  @media (min-width: 37.5em) {
+    .c-page-title--small {
+      font-size: 2.33333rem; } }
+
+.c-page-title__wrapper {
+  -webkit-box-align: end;
+          align-items: flex-end;
+  display: -webkit-box;
+  display: flex;
+  flex-wrap: wrap;
+  -webkit-box-pack: justify;
+          justify-content: space-between; }
+  .c-page-title__wrapper .c-page-title {
+    margin-bottom: 0; }
+  .c-page-title__wrapper .c-tabs {
+    margin-bottom: 0; }
+  @media (max-width: 37.4375em) {
+    .c-page-title__wrapper .c-page-title {
+      width: 100%; } }
+
+@media (max-width: 61.9375em) {
+  .page-title__footer {
+    margin-top: 1rem; } }

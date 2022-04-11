@@ -1,0 +1,11 @@
+uuid: 15f19489-d38a-406f-aaac-b0e6f9742862
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_entity_form_display
+label: 'Bulk Update Entity form display Fields'
+type: entity_form_display
+plugin: bulk_update_fields_action_base
+configuration: {  }

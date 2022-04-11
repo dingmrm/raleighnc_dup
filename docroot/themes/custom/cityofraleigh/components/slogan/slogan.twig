@@ -1,0 +1,4 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{% if text %}
+  <p {{ component.attributes('c-slogan', modifiers, attr) }}>{{text}}<p>
+{% endif %}

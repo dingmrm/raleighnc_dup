@@ -1,0 +1,8 @@
+name: City of Raleigh - Site
+type: module
+description: 'General site wide customizations and functionality'
+core: 8.x
+core_version_requirement: ">=8"
+package: 'Custom'
+dependencies:
+  scheduler:scheduler

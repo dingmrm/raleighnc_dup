@@ -1,0 +1,57 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+{{ attach_library('cityofraleigh/featured') }}
+
+{% set modifiers = modifiers|default([])|merge([image ? 'has-image' : 'no-image']) %}
+{% set attr = attr.addClass("t-forest", alert) %}
+
+<article {{ component.attributes('c-featured', modifiers, attr) }}>
+  {% if image %}
+  <div class="c-featured__image">
+    {% if title_url %}
+      <a href="{{ title_url }}" class="c-featured__image-link" aria-hidden="true">{{ image }}</a>
+    {% else %}
+      {{ image }}
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if type %}
+    <div class="c-featured__type">{{ type }}</div>
+  {% endif %}
+  <div class="c-featured__content clearfix">
+      {% if alert %}
+      <div class="c-featured__alert">
+        <div{{ attributes.addClass(classes) }}>
+          {% include '@cityofraleigh-components/alert-icon/alert-icon.twig' with {
+            icon: icon.inline('alert-sm'),
+            title: 'Alert',
+            modifiers: ['small'],
+          } %}
+        </div>
+      </div>
+      {% else %}
+      {% endif %}
+    {% if dateline %}
+      <div class="c-featured__dateline">
+        {%
+          include '@cityofraleigh-components/dateline/dateline.twig' with {
+            text: dateline,
+          } only
+        %}
+      </div>
+    {% endif %}
+    <h3 class="c-featured__title">
+      {% if title_url %}
+        <a href="{{ title_url }}" class="c-featured__title-link">{{ title }}</a>
+      {% else %}
+      {{ title }}
+      {% endif %}
+    </h3>
+    {% if subtitle %}
+    <div class="c-featured__subtitle">{{ subtitle }}</div>
+    {% endif %}
+    {% if description %}
+    <div class="c-featured__description">{{ description }}</div>
+    {% endif %}
+  </div>
+</article>

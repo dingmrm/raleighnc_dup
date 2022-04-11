@@ -1,0 +1,4 @@
+scripts:
+  version: 1.x
+  js:
+    js/sharepoint_url_picker.js: {defer: true}

@@ -1,0 +1,4 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+
+<p {{ component.attributes('c-running-head', modifiers, attr) }}>{{text}}</p>
+<div class="c-running-head__rule" {% if color %}style="background-color: {{color}}"{% endif %}></div>

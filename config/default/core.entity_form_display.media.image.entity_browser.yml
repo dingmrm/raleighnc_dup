@@ -1,0 +1,75 @@
+uuid: b8db091e-539e-4e8a-89c0-9fdfe8efdabf
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_form_mode.media.entity_browser
+    - field.field.media.image.field_image_alt_text
+    - field.field.media.image.field_media_caption
+    - field.field.media.image.field_media_credit
+    - field.field.media.image.field_media_image
+    - image.style.thumbnail
+    - media.type.image
+  module:
+    - raleigh_media
+    - text
+_core:
+  default_config_hash: 2hh1CRKUyIHhuCunqoxWNagjWA6jJ1yoaPf-uewxnoA
+id: media.image.entity_browser
+targetEntityType: media
+bundle: image
+mode: entity_browser
+content:
+  field_media_caption:
+    type: text_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_media_credit:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_media_image:
+    type: image_alt
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+      alt_field: true
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 100
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  field_image_alt_text: true
+  path: true
+  replace_file: true
+  status: true
+  uid: true

@@ -1,0 +1,7 @@
+raleigh_landing.home:
+  path: '/home'
+  defaults:
+    _controller: '\Drupal\raleigh_landing\Controller\HomepageController::build'
+    _title: 'RaleighNC.gov'
+  requirements:
+    _permission: 'access content'

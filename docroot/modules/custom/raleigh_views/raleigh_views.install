@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * @file
+ * Raleigh Views install functions.
+ */
+
+/**
+ * Generate default values for field_featured.
+ */
+function raleigh_views_update_8101() {
+  $empty_services = \Drupal::entityQuery('node')
+    ->condition('type', 'service')
+    ->notExists('field_featured')
+    ->execute();
+  $storage = \Drupal::getContainer()->get('entity_type.manager')->getStorage('node');
+  $nodes = $storage->loadMultiple($empty_services);
+
+  foreach ($nodes as $node) {
+    $node->field_featured->value = 0;
+    $node->save();
+  }
+
+}

@@ -1,0 +1,30 @@
+uuid: b66137f3-52d6-4aef-bbdf-21d8679b51d4
+langcode: en
+status: true
+dependencies:
+  module:
+    - ctools
+    - help
+  theme:
+    - cityofraleigh_admin
+_core:
+  default_config_hash: MhtNdV__HKRTab0ZPjkPNfYL4Ng4UPBucDLoC7Rg5Eo
+id: cityofraleigh_admin_help
+theme: cityofraleigh_admin
+region: help
+weight: -4
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  provider: help
+  label_display: '0'
+visibility:
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    bundles:
+      place: place
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'

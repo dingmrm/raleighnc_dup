@@ -1,0 +1,102 @@
+// Theme classes meant to change the color scheme for a specific part of the DOM.
+// This can be used to change the background and font color for a peice of UI, such
+// as a block or call-to-action
+.t-forest {
+  background-color: $green-forest;
+  color: $white;
+
+  a:not([class]) {
+    color: $white;
+  }
+
+  .icon {
+    path {
+      fill: $green-light;
+    }
+  }
+}
+
+.t-gray {
+  background-color: $black-midnight-05;
+}
+
+.t-green {
+  background-color: $green-dark;
+  color: $white;
+
+  a:not([class]) {
+    color: $white;
+  }
+}
+
+.t-red {
+  background-color: $green-dark;
+  color: $white;
+
+  a:not([class]) {
+    color: $white;
+  }
+}
+
+.t-sky {
+  background-color: $blue-sky;
+
+  a:not([class]) {
+    color: $blue-twilight;
+  }
+
+  .icon {
+    path {
+      fill: $blue-computer;
+    }
+  }
+}
+
+.t-twilight {
+  background-color: $blue-twilight;
+  color: $white;
+
+  a:not([class]) {
+    color: $blue-sky;
+  }
+}
+
+// Text Styles
+
+.t-green,
+.t-red,
+.t-twilight,
+.t-forest {
+
+  .c-dateline {
+    color: $white;
+  }
+
+  .c-section-header__heading {
+    color: $white;
+    &:after {
+      background-color: $white;
+    }
+  }
+
+  h3 {
+    color: $white;
+
+    a {
+      color: $white;
+      text-decoration: underline;
+
+      &:hover {
+        color: $blue-sky;
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+.t-twilight,
+.t-forest {
+  .c-featured__description {
+    color: $blue-sky;
+  }
+}

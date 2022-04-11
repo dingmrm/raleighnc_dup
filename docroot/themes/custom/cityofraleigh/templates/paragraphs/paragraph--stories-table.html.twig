@@ -1,0 +1,18 @@
+{% 
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished'
+  ]
+%}
+{% block paragraph %}
+  <div{{ attributes.addClass(classes).setAttribute('id', 'paragraph--' ~ paragraph.id()) }}>
+    {% block content %}
+      {% if content.field_stories_heading|field_value is not empty %}
+      <h2>{{ content.field_stories_heading|field_value }}</h2>
+      {% endif %}
+      {{ content.field_stories_table|field_value }}
+    {% endblock %}
+  </div>
+{% endblock paragraph %}

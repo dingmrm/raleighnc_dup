@@ -1,0 +1,31 @@
+uuid: acfc4f79-529f-468f-9ad8-d219610d04e9
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.departments
+  module:
+    - views
+name: department_entity_reference
+label: 'Department Entity Reference'
+display: iframe
+display_configuration:
+  width: 100%
+  height: '500'
+  link_text: 'Select organizational unit'
+  auto_open: false
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: single
+widget_selector_configuration: {  }
+widgets:
+  90955da3-9129-44d1-9f65-a6034006b1c5:
+    id: view
+    uuid: 90955da3-9129-44d1-9f65-a6034006b1c5
+    label: Departments
+    weight: 1
+    settings:
+      submit_text: 'Select organizational unit'
+      auto_select: false
+      view: departments
+      view_display: entity_browser_1

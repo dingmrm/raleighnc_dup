@@ -1,0 +1,119 @@
+h5 {
+  font-size: 0.72222rem;
+  color: #01426A;
+  font-family: "Merriweather", serif;
+  font-style: italic;
+  font-weight: 500; }
+  @media (min-width: 37.5em) {
+    h5 {
+      font-size: 0.72222rem; } }
+
+@media (min-width: 37.5em) {
+  h5 {
+    font-size: 0.72222rem; } }
+  @media (min-width: 37.5em) and (min-width: 37.5em) {
+    h5 {
+      font-size: 0.72222rem; } }
+
+@media (min-width: 48em) {
+  h5 {
+    font-size: 0.72222rem; } }
+  @media (min-width: 48em) and (min-width: 37.5em) {
+    h5 {
+      font-size: 0.72222rem; } }
+
+@media (min-width: 62em) {
+  h5 {
+    font-size: 0.72222rem; } }
+  @media (min-width: 62em) and (min-width: 37.5em) {
+    h5 {
+      font-size: 0.72222rem; } }
+
+@media (min-width: 87.5em) {
+  h5 {
+    font-size: 0.72222rem;
+    float: right;
+    width: 64%; } }
+  @media (min-width: 87.5em) and (min-width: 37.5em) {
+    h5 {
+      font-size: 0.72222rem; } }
+
+@media (min-width: 101.25em) {
+  h5 {
+    font-size: 0.72222rem;
+    float: right;
+    width: 64%; } }
+  @media (min-width: 101.25em) and (min-width: 37.5em) {
+    h5 {
+      font-size: 0.72222rem; } }
+
+.esri-search__label {
+  font-size: 1rem;
+  line-height: 1.333;
+  color: #01426A;
+  font-family: "Typold W05", sans-serif;
+  font-weight: 500;
+  margin: 1em 0;
+  border: none !important;
+  padding-right: 1.94444rem;
+  text-transform: none;
+  width: 100%; }
+  @media (min-width: 37.5em) {
+    .esri-search__label {
+      font-size: 1.16667rem; } }
+  @media (min-width: 87.5em) {
+    .esri-search__label {
+      width: 30%; } }
+
+.esri-search__label {
+  font-size: 1rem;
+  line-height: 1.333;
+  color: #01426A;
+  font-family: "Typold W05", sans-serif;
+  font-weight: 500;
+  margin: 1em 0;
+  padding-right: 1.94444rem;
+  text-transform: none;
+  width: 100%; }
+
+@media (min-width: 37.5em) {
+  .esri-search__label {
+    font-size: 1.16667rem; } }
+
+@media (min-width: 87.5em) {
+  .esri-search__label {
+    width: 40%; } }
+
+find-my-service > div .esri-search__form {
+  display: -webkit-box;
+  display: flex;
+  flex-wrap: wrap; }
+
+@media (min-width: 87.5em) {
+  find-my-service > div .esri-search__form {
+    flex-wrap: nowrap; } }
+
+find-my-service > div .esri-search__form .esri-search__input {
+  -webkit-box-flex: 1;
+  flex-grow: 1;
+  position: relative; }
+
+find-my-service #councilDiv {
+  border-top: 1px solid #ccc; }
+
+find-my-service .esri-search__form {
+  display: -webkit-box;
+  display: flex;
+  flex-wrap: wrap; }
+  @media (min-width: 87.5em) {
+    find-my-service .esri-search__form {
+      flex-wrap: nowrap; } }
+
+find-my-service .esri-search__input {
+  -webkit-box-flex: 1;
+          flex-grow: 1;
+  position: relative; }
+
+@media (min-width: 87.5em) {
+  find-my-service input {
+    width: 60% !important; } }

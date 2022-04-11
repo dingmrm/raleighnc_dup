@@ -1,0 +1,12 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+{{ attach_library('cityofraleigh/list-link') }}
+
+<div {{ component.attributes('c-list-link', modifiers, attr) }}>
+  <div class="c-list-link__icon">
+    {{ icon.inline('link') }}
+  </div>
+  <div class="c-list-link__content">
+    <p class="c-list-link__title">{{ link }}</p>
+  </div>
+</div>

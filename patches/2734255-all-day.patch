@@ -1,0 +1,250 @@
+diff --git a/core/modules/datetime_range/config/schema/datetime_range.schema.yml b/core/modules/datetime_range/config/schema/datetime_range.schema.yml
+index f0f93259d..999845d19 100644
+--- a/core/modules/datetime_range/config/schema/datetime_range.schema.yml
++++ b/core/modules/datetime_range/config/schema/datetime_range.schema.yml
+@@ -26,6 +26,9 @@ field.value.daterange:
+     default_end_date:
+       type: string
+       label: 'Default end date value'
++    default_all_day:
++      type: string
++      label: 'Default all-day value'
+ 
+ field.formatter.settings.daterange_default:
+   type: field.formatter.settings.datetime_default
+diff --git a/core/modules/datetime_range/datetime_range.install b/core/modules/datetime_range/datetime_range.install
+new file mode 100644
+index 000000000..4d23a7eaf
+--- /dev/null
++++ b/core/modules/datetime_range/datetime_range.install
+@@ -0,0 +1,16 @@
++<?php
++
++/**
++ * @file
++ * Post-update functions for Datetime Range module.
++ */
++
++use Drupal\Core\Entity\Sql\SqlContentEntityStorage;
++use Drupal\Core\Entity\Sql\SqlContentEntityStorageException;
++
++/**
++ * Add column for all-day toggle.
++ * This is shown to users on the update.php page.
++ */
++function datetime_range_update_8702() {
++}
+diff --git a/core/modules/datetime_range/datetime_range.libraries.yml b/core/modules/datetime_range/datetime_range.libraries.yml
+new file mode 100644
+index 000000000..78ecaa782
+--- /dev/null
++++ b/core/modules/datetime_range/datetime_range.libraries.yml
+@@ -0,0 +1,7 @@
++datetime_range:
++  js:
++    js/datetime_range.js: {}
++  dependencies:
++  - core/drupal
++  - core/jquery
++  - core/jquery.once
+diff --git a/core/modules/datetime_range/js/datetime_range.js b/core/modules/datetime_range/js/datetime_range.js
+new file mode 100644
+index 000000000..dea8d788c
+--- /dev/null
++++ b/core/modules/datetime_range/js/datetime_range.js
+@@ -0,0 +1,52 @@
++/**
++ * @file
++ * Contains datetime_range.js.
++ */
++
++(function ($, Drupal, window, document) {
++  'use strict';
++
++  // Datetime Range All Day.
++  Drupal.behaviors.datetime_range = {
++    attach: function (context, settings) {
++      var all_day_field = $('[name$="[all_day]"]');
++
++      all_day_field.change(function () {
++        changeCheckbox(this);
++      });
++
++      changeCheckbox(all_day_field.get(0));
++
++      function changeCheckbox(item){
++        var $this = $(item);
++        var name_attr = $this.attr('name');
++
++        var key = '[all_day]';
++
++        var start_time_key = '[value][time]';
++        var start_time_value = '00:00:00';
++
++        var end_time_key = '[end_value][time]';
++        var end_time_value = '23:59:59'; // 00:00:00 could also be used because it eliminates any conflicts with timezone settings
++
++        var start_time_name_attr = name_attr.replace(key, start_time_key);
++        var end_time_name_attr = name_attr.replace(key, end_time_key);
++
++        var start_time_field = $('[name="' + start_time_name_attr + '"]');
++        var end_time_field = $('[name="' + end_time_name_attr + '"]');
++
++        if ($this.is(':checked')) {
++          start_time_field.val(start_time_value);
++          start_time_field.hide();
++          end_time_field.val(end_time_value);
++          end_time_field.hide();
++        }
++        else {
++          start_time_field.show();
++          end_time_field.show();
++        }
++      }
++
++    }
++  };
++})(jQuery, Drupal, this, this.document);
+diff --git a/core/modules/datetime_range/src/DateTimeRangeTrait.php b/core/modules/datetime_range/src/DateTimeRangeTrait.php
+index 3f05b8218..2a896e68b 100644
+--- a/core/modules/datetime_range/src/DateTimeRangeTrait.php
++++ b/core/modules/datetime_range/src/DateTimeRangeTrait.php
+@@ -22,6 +22,8 @@ public function viewElements(FieldItemListInterface $items, $langcode) {
+         $start_date = $item->start_date;
+         /** @var \Drupal\Core\Datetime\DrupalDateTime $end_date */
+         $end_date = $item->end_date;
++        /** @var \Drupal\Core\Datetime\DrupalDateTime $all_day */
++        $all_day = $item->all_day;
+ 
+         if ($start_date->getTimestamp() !== $end_date->getTimestamp()) {
+           $elements[$delta] = [
+diff --git a/core/modules/datetime_range/src/Plugin/Field/FieldFormatter/DateRangeCustomFormatter.php b/core/modules/datetime_range/src/Plugin/Field/FieldFormatter/DateRangeCustomFormatter.php
+index 78aa8aafe..3cf5f4fbd 100644
+--- a/core/modules/datetime_range/src/Plugin/Field/FieldFormatter/DateRangeCustomFormatter.php
++++ b/core/modules/datetime_range/src/Plugin/Field/FieldFormatter/DateRangeCustomFormatter.php
+@@ -50,6 +50,8 @@ public function viewElements(FieldItemListInterface $items, $langcode) {
+         $start_date = $item->start_date;
+         /** @var \Drupal\Core\Datetime\DrupalDateTime $end_date */
+         $end_date = $item->end_date;
++        /** @var \Drupal\Core\Datetime\DrupalDateTime $all_day */
++        $all_day = $item->all_day;
+ 
+         if ($start_date->getTimestamp() !== $end_date->getTimestamp()) {
+           $elements[$delta] = [
+diff --git a/core/modules/datetime_range/src/Plugin/Field/FieldFormatter/DateRangePlainFormatter.php b/core/modules/datetime_range/src/Plugin/Field/FieldFormatter/DateRangePlainFormatter.php
+index 0f74fba64..64a33a49c 100644
+--- a/core/modules/datetime_range/src/Plugin/Field/FieldFormatter/DateRangePlainFormatter.php
++++ b/core/modules/datetime_range/src/Plugin/Field/FieldFormatter/DateRangePlainFormatter.php
+@@ -47,6 +47,8 @@ public function viewElements(FieldItemListInterface $items, $langcode) {
+         $start_date = $item->start_date;
+         /** @var \Drupal\Core\Datetime\DrupalDateTime $end_date */
+         $end_date = $item->end_date;
++        /** @var \Drupal\Core\Datetime\DrupalDateTime $all_day */
++        $all_day = $item->all_day;
+ 
+         if ($start_date->getTimestamp() !== $end_date->getTimestamp()) {
+           $elements[$delta] = [
+diff --git a/core/modules/datetime_range/src/Plugin/Field/FieldType/DateRangeFieldItemList.php b/core/modules/datetime_range/src/Plugin/Field/FieldType/DateRangeFieldItemList.php
+index f4ca8b8fe..8c4f1f860 100644
+--- a/core/modules/datetime_range/src/Plugin/Field/FieldType/DateRangeFieldItemList.php
++++ b/core/modules/datetime_range/src/Plugin/Field/FieldType/DateRangeFieldItemList.php
+@@ -51,6 +51,18 @@ public function defaultValuesForm(array &$form, FormStateInterface $form_state)
+         ],
+       ];
+ 
++      $element['default_date_all_day'] = [
++        '#type' => 'checkbox',
++        '#title' => $this->t('All-day option'),
++        '#description' => $this->t('Check this box if the user should be able to set all-day events'),
++        '#default_value' => isset($default_value[0]['default_date_all_day']) ? $default_value[0]['default_date_all_day'] : 1,
++        '#attributes' => [
++          'class' => [
++            'check_group',
++          ],
++        ],
++      ];
++
+       return $element;
+     }
+   }
+@@ -123,9 +135,15 @@ public static function processDefaultValue($default_value, FieldableEntityInterf
+         $default_values[0]['end_date'] = $end_date;
+       }
+ 
++      if (!empty($default_value[0]['default_date_all_day'])) {
++        $all_day = 1;
++        $default_values[0]['all_day'] = $all_day;
++      }
++
+       $default_value = $default_values;
+     }
+ 
++
+     return $default_value;
+   }
+ 
+diff --git a/core/modules/datetime_range/src/Plugin/Field/FieldType/DateRangeItem.php b/core/modules/datetime_range/src/Plugin/Field/FieldType/DateRangeItem.php
+index 7c34ed127..74f451c5d 100644
+--- a/core/modules/datetime_range/src/Plugin/Field/FieldType/DateRangeItem.php
++++ b/core/modules/datetime_range/src/Plugin/Field/FieldType/DateRangeItem.php
+@@ -55,6 +55,11 @@ public static function propertyDefinitions(FieldStorageDefinitionInterface $fiel
+       ->setClass(DateTimeComputed::class)
+       ->setSetting('date source', 'end_value');
+ 
++    $properties['all_day'] = DataDefinition::create('any')
++      ->setLabel(t('All Day'))
++      ->setRequired(TRUE)
++      ->setSetting('date source', 'all_day');
++
+     return $properties;
+   }
+ 
+@@ -72,6 +77,14 @@ public static function schema(FieldStorageDefinitionInterface $field_definition)
+ 
+     $schema['indexes']['end_value'] = ['end_value'];
+ 
++    $schema['columns']['all_day'] = [
++      'description' => 'All Day',
++      'type' => 'int',
++      'length' => 4,
++      'not null' => FALSE,
++      'default' => 0,
++    ];
++
+     return $schema;
+   }
+ 
+diff --git a/core/modules/datetime_range/src/Plugin/Field/FieldWidget/DateRangeWidgetBase.php b/core/modules/datetime_range/src/Plugin/Field/FieldWidget/DateRangeWidgetBase.php
+index d98804e01..8a872de6d 100644
+--- a/core/modules/datetime_range/src/Plugin/Field/FieldWidget/DateRangeWidgetBase.php
++++ b/core/modules/datetime_range/src/Plugin/Field/FieldWidget/DateRangeWidgetBase.php
+@@ -30,6 +30,29 @@ public function formElement(FieldItemListInterface $items, $delta, array $elemen
+       '#title' => $this->t('End date'),
+     ] + $element['value'];
+ 
++    $element['all_day'] = [
++      '#type' => 'checkbox',
++      '#title' => $this->t('All Day'),
++      '#description' => $this->t('Check this box if the event is all day'),
++      '#default_value' => $items[$delta]->all_day,
++      '#attributes' => [
++        'class' => [
++          'check_group',
++        ],
++      ],
++    ];
++
++    $element['#attached'] = [
++      'library' => [
++      'datetime_range/datetime_range',
++      ],
++    ];
++
++    // If all-day option is not checked on the config page, hide all-day option for fields.
++    if (!isset($items[$delta]->all_day)) {
++      $element['all_day']['#access'] = FALSE;
++    }
++
+     if ($items[$delta]->start_date) {
+       /** @var \Drupal\Core\Datetime\DrupalDateTime $start_date */
+       $start_date = $items[$delta]->start_date;

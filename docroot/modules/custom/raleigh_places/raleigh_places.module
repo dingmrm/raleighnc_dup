@@ -1,0 +1,88 @@
+<?php
+
+/**
+ * @file
+ * Functions for raleigh_places.
+ */
+
+use Drupal\Core\Ajax\AjaxResponse;
+use Drupal\Core\Ajax\InvokeCommand;
+use Drupal\node\NodeInterface;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_field_widget_WIDGET_TYPE_form_alter().
+ */
+function raleigh_places_field_widget_entity_reference_paragraphs_form_alter(&$element, FormStateInterface $form_state, $context) {
+  if ($element['#paragraph_type'] == 'place') {
+    $delta = $element['#delta'];
+    if (in_array('field_associated_events', $context['form']['#parents'])) {
+      $element['subform']['field_place_address']['#states']['visible'] = [
+        ':input[name="field_associated_events[form][inline_entity_form][field_location][' . $delta . '][subform][field_place_address_override][value]"]' => ['checked' => TRUE],
+      ];
+    }
+    elseif ($form_state->getValue('field_location')) {
+      $element['subform']['field_place_address']['#states']['visible'] = [
+        ':input[name="field_location[' . $delta . '][subform][field_place_address_override][value]"]' => ['checked' => TRUE],
+      ];
+    }
+    $element['subform']['field_place']['widget']['#ajax'] = [
+      'callback' => 'raleigh_places_replace_place_address',
+      'event' => 'change',
+      'progress' => [
+        'type' => 'throbber',
+        'message' => t('Getting address...'),
+      ],
+    ];
+  }
+}
+
+/**
+ * Ajax callback for Place paragraph types.
+ *
+ * Gets the address from a Place node and copies it into the address field.
+ */
+function raleigh_places_replace_place_address(&$form, FormStateInterface $form_state) {
+  $response = new AjaxResponse();
+
+  if ($place_paragraph = $form_state->getValue('field_location')) {
+    foreach ($place_paragraph as $key => $paragraph) {
+      if (isset($place_paragraph[$key]['subform']['field_place_address_override'])) {
+        $address_override = $place_paragraph[$key]['subform']['field_place_address_override']['value'];
+        $place_field = $place_paragraph[$key]['subform']['field_place'];
+        $address_input = 'input[name="field_location[' . $key . '][subform][field_place_address][0][address]';
+      }
+    }
+  }
+  elseif ($place_paragraph = $form_state->getValue('field_associated_events')) {
+    $address_override = $place_paragraph['form']['inline_entity_form']['field_location'][0]['subform']['field_place_address_override']['value'];
+    $place_field = $place_paragraph['form']['inline_entity_form']['field_location'][0]['subform']['field_place'];
+    $address_input = 'input[name="field_associated_events[form][inline_entity_form][field_location][0][subform][field_place_address][0][address]';
+  }
+  if ($place_paragraph) {
+    if (!$address_override && $place_field) {
+      $place = \Drupal::service('entity_type.manager')->getStorage('node')->load($place_field[0]['target_id']);
+      if ($place_address = raleigh_places_get_place_address($place)) {
+        foreach ($place_address[0] as $key => $address_item) {
+          $response->addCommand(new InvokeCommand($address_input . '[' . $key . ']"]', 'val', [$place_address[0][$key]]));
+        }
+      }
+    }
+  }
+
+  return $response;
+}
+
+/**
+ * Given a place node, get the address.
+ */
+function raleigh_places_get_place_address(NodeInterface $place) {
+  if ($place->bundle() !== 'place') {
+    return NULL;
+  }
+  if ($address_id = $place->get('field_address')->target_id) {
+    $address = \Drupal::service('entity_type.manager')->getStorage('paragraph')->load($address_id);
+    return $address->get('field_address')->getValue();
+  }
+  return NULL;
+}

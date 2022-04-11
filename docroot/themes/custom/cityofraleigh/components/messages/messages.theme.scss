@@ -1,0 +1,40 @@
+@import '_partials';
+
+.messages__content {
+  color: $black-midnight-80;
+
+  a {
+    color: $black-midnight-80;
+    font-weight: bold;
+  }
+}
+
+// TODO: Rework these to .message--error etc.
+$messages: (
+  status: $green-dark,
+  warning: $clr-warning,
+  error: $clr-error
+);
+
+@each $type, $color in $messages {
+  .messages--#{$type} {
+    background-color: mix($color, $white, 10%);
+
+    .messages__icon {
+      background-color: $color;
+    }
+  }
+}
+
+.messages--full-screen {
+  background-color: $clr-status;
+  color: $white;
+
+  .messages__icon {
+    background: transparent;
+  }
+
+  .messages__content {
+    color: $white;
+  }
+}

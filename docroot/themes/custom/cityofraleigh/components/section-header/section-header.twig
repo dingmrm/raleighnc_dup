@@ -1,0 +1,12 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/section-header') }}
+<header {{ component.attributes('c-section-header', modifiers, attr) }}>
+  {% if text %}<h2 class="c-section-header__heading">{{ text }}</h2>{% endif %}
+  {% if link %}
+    <span class="c-section-header__separator">&nbsp;</span>
+    <a href="{{ link.url }}" class="c-section-header__link">{{ link.text }}</a>
+  {% else %}
+    <span class="c-section-header__separator c-section-header__separator--full">&nbsp;</span>
+  {% endif %}
+  {% if subtitle %}<div class="c-section-header__subtitle">{{ subtitle }}</div>{% endif %}
+</header>

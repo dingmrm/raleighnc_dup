@@ -1,0 +1,100 @@
+uuid: eb8a4bf7-ad29-458b-82cb-276c143c3455
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.featured
+    - field.field.node.event.field_add_to_calendar
+    - field.field.node.event.field_audience
+    - field.field.node.event.field_contact
+    - field.field.node.event.field_content_primary
+    - field.field.node.event.field_core_service
+    - field.field.node.event.field_date
+    - field.field.node.event.field_department
+    - field.field.node.event.field_division_or_service_unit
+    - field.field.node.event.field_event_mailing_list_id
+    - field.field.node.event.field_event_mailing_list_name
+    - field.field.node.event.field_event_series
+    - field.field.node.event.field_event_topic_tags
+    - field.field.node.event.field_event_type
+    - field.field.node.event.field_exclude_sitewide
+    - field.field.node.event.field_featured
+    - field.field.node.event.field_image_primary
+    - field.field.node.event.field_link_registration
+    - field.field.node.event.field_location
+    - field.field.node.event.field_metatags
+    - field.field.node.event.field_organizational_unit
+    - field.field.node.event.field_text_intro
+    - field.field.node.event.field_virtual_event
+    - node.type.event
+  module:
+    - datetime_range
+    - entity_reference_revisions
+    - link
+    - user
+id: node.event.featured
+targetEntityType: node
+bundle: event
+mode: featured
+content:
+  field_date:
+    type: daterange_plain
+    label: hidden
+    settings:
+      timezone_override: ''
+      separator: '-'
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_event_type:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_link_registration:
+    type: link
+    label: hidden
+    settings:
+      trim_length: null
+      url_only: false
+      url_plain: false
+      rel: '0'
+      target: '0'
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_location:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: teaser
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  content_moderation_control: true
+  field_add_to_calendar: true
+  field_audience: true
+  field_contact: true
+  field_content_primary: true
+  field_core_service: true
+  field_department: true
+  field_division_or_service_unit: true
+  field_event_mailing_list_id: true
+  field_event_mailing_list_name: true
+  field_event_series: true
+  field_event_topic_tags: true
+  field_exclude_sitewide: true
+  field_featured: true
+  field_image_primary: true
+  field_metatags: true
+  field_organizational_unit: true
+  field_text_intro: true
+  field_virtual_event: true
+  langcode: true
+  links: true
+  share: true

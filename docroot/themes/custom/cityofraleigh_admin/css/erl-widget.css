@@ -1,0 +1,7 @@
+.field--widget-entity-reference-layout-widget fieldset.erl-field .ui-dialog {
+  top: 5% !important;
+}
+
+.field--widget-entity-reference-layout-widget fieldset.erl-field .ui-dialog .erl-form {
+  max-height: 85vh !important;
+}

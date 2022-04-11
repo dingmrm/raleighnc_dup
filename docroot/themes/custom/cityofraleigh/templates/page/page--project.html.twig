@@ -1,0 +1,8 @@
+{% extends 'page--node.html.twig' %}
+{% block content %}
+{%
+  include '@cityofraleigh-components/content/content.twig' with {
+    content: page.content|without('cityofraleigh_page_title')
+  }
+%}
+{% endblock %}

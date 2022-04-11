@@ -1,0 +1,110 @@
+{#
+/**
+ * @file
+ * Default theme implementation for main view template.
+ *
+ * Available variables:
+ * - attributes: Remaining HTML attributes for the element.
+ * - css_name: A css-safe version of the view name.
+ * - css_class: The user-specified classes names, if any.
+ * - header: The optional header.
+ * - footer: The optional footer.
+ * - rows: The results of the view query, if any.
+ * - empty: The content to display if there are no rows.
+ * - pager: The optional pager next/prev links to display.
+ * - exposed: Exposed widget form/info to display.
+ * - feed_icons: Optional feed icons to display.
+ * - more: An optional link to the next page of results.
+ * - title: Title of the view, only used when displaying in the admin preview.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the view title.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the view title.
+ * - attachment_before: An optional attachment view to be displayed before the
+ *   view content.
+ * - attachment_after: An optional attachment view to be displayed after the
+ *   view content.
+ * - dom_id: Unique id for every view being printed to give unique class for
+ *   Javascript.
+ *
+ * @see template_preprocess_views_view()
+ *
+ * @ingroup themeable
+ */
+#}
+
+{{ attach_library('cityofraleigh/page-header') }}
+{{ attach_library('cityofraleigh/parks-glossary') }}
+
+{%
+  set classes = [
+    dom_id ? 'js-view-dom-id-' ~ dom_id,
+    'c-parks-glossary',
+  ]
+%}
+
+{% if rows %}
+<div{{ attributes.addClass(classes) }}>
+{% endif %}
+  {% block title %}
+  {% if view.display_handler.getBaseId() == 'page' and view.title %}
+    <header class="c-page-header">
+      <h1 class="c-page-header__title">{{ view.title }}</h1>
+    </header>
+  {% endif %}
+  {{ title_prefix }}
+  {{ title }}
+  {{ title_suffix }}
+  {% endblock %}
+
+  {% if header %}
+    <header>
+      {{ header }}
+    </header>
+
+  {% endif %}
+
+
+  {% if exposed %}
+    <div class="o-layout-subsection view-form c-parks-glossary__filters">
+    {{ exposed }}
+    </div>
+  {% endif %}
+  {% if attachment_before -%}
+<div class="c-parks-glossary__attachment">
+      <div class="glossary-header-inner-wrapper">
+        <p>Browse all Raleigh parks using this A-Z directory by clicking below on the
+          first letter of the park name.</p>
+      </div>
+      </p>
+  <div class="c-parks-glossary__letters">
+  {{ attachment_before }}
+  <a class="c-parks-glossary__all " align="center" href="/parks-directory/all">Clear All</a>
+  </div>
+  </div>
+  {% endif %}
+
+  {% if rows -%}
+    {{ rows }}
+  {% elseif empty -%}
+    {{ empty }}
+  {% endif %}
+
+  {% if pager %}
+    <div class="o-layout-subsection view-pager">
+      {{ pager }}
+    </div>
+  {% endif %}
+  {{ attachment_after }}
+  {{ more }}
+
+  {% if footer %}
+    <footer>
+      {{ footer }}
+    </footer>
+  {% endif %}
+
+  {{ feed_icons }}
+{% if rows %}
+</div>
+{% endif %}

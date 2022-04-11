@@ -1,0 +1,49 @@
+<?php
+
+/**
+ * @file
+ * Functions for raleigh_feedback.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_webform_submission_form_alter().
+ */
+function raleigh_feedback_webform_submission_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if ($form['#webform_id'] == 'feedback') {
+    $form['#attached']['library'][] = 'raleigh_feedback/webform';
+  }
+}
+
+/**
+ * Implements hook_mail_alter().
+ */
+function raleigh_feedback_mail_alter(&$message) {
+   // Target only the Feedback Webform.
+   if (!empty($message["params"]["webform_submission"])
+     && $message["params"]["webform_submission"]->get('webform_id')->target_id == "feedback") {
+     // Get the current node's owner.
+     if (!empty(\Drupal::request()->get('node'))
+       && !empty(\Drupal::request()->get('node')->getOwner()->get('mail')->value)) {
+       $message['to'] = \Drupal::request()->get('node')->getOwner()->get('mail')->value;
+     }
+     else {
+       //todo: Remove after hotfixing the immediate issue of this job breaking cron.
+       $message['to'] = 'rickey.smith@raleighnc.gov';
+     }
+   }
+ }
+
+/**
+ * Implements hook_cron().
+ */
+function raleigh_feedback_cron() {
+  $drafts = \Drupal::service('entity_type.manager')->getStorage('webform_submission')->loadByProperties(['webform_id' => 'feedback', 'in_draft' => 1]);
+
+  foreach ($drafts as $draft) {
+    $draft->set('in_draft', FALSE);
+    $draft->set('completed', $draft->get('created'));
+    $draft->save();
+  }
+}

@@ -1,0 +1,11 @@
+uuid: dc77389a-e76e-4359-83c5-37c1c46d2260
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_redirect
+label: 'Bulk Update Redirect Fields'
+type: redirect
+plugin: bulk_update_fields_action_base
+configuration: {  }

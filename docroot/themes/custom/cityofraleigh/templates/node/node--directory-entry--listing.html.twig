@@ -1,0 +1,37 @@
+{{ attach_library('cityofraleigh/directory-entry') }}
+<article{{ attributes.addClass(['c-directory-entry']) }}>
+  <div class="c-directory-entry__inner">
+    {{ title_prefix }}
+    <div class="c-directory-entry__name">
+      <a class="c-directory-entry__name-link" href="{{ url }}" rel="bookmark">{{ label }}</a>
+      {{ content.field_directory_job_title }}
+    </div>
+    {{ title_suffix }}
+    <div class="c-directory-entry__primary">
+      <strong>{{ content.field_position }}</strong>
+      {% if content.field_current_term|render %}
+        {{ content.field_current_term }}
+      {% endif %}
+      {% if content.field_terms_serving|render %}
+        {{ 'Serving Terms'|t }}: {{ content.field_terms_serving[0]['#markup'] }}
+      {% endif %}
+    </div>
+    <div class="c-directory-entry__secondary">
+      {% if content.field_directory_phone_numbers|field_value %}
+        {% for phone in content.field_directory_phone_numbers|field_value %}
+          <div class="c-info c-info--phone">
+            {{ phone }}
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% if content.field_directory_email|field_value %}
+        <div class="c-info c-info--email">
+          {{ content.field_directory_email|field_value }} <br>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+
+
+</article>

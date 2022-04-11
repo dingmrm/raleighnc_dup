@@ -1,0 +1,59 @@
+.c-date-header {
+  font-family: "Typold W05", sans-serif;
+  font-size: 0.83333rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  position: relative;
+  text-transform: uppercase; }
+  @media (min-width: 37.5em) {
+    .c-date-header {
+      font-size: 0.83333rem; } }
+
+.c-date-header__container {
+  padding: 1.66667rem; }
+
+.c-date-header__date {
+  font-size: 2rem;
+  line-height: 1.1;
+  margin-right: 1.66667rem; }
+  @media (min-width: 37.5em) {
+    .c-date-header__date {
+      font-size: 3.33333rem; } }
+
+.c-date-header__day-month-year {
+  -webkit-box-flex: 10;
+          flex-grow: 10; }
+
+.c-date-header__time {
+  border-top: 1px solid #A9C23F;
+  justify-self: flex-end;
+  margin-top: 0.66667rem;
+  padding-top: 0.66667rem;
+  text-transform: none; }
+
+@media (min-width: 62em) {
+  .c-date-header {
+    height: 0;
+    padding: 0 0 13.33333% 0; }
+  .c-date-header__container {
+    -webkit-box-align: center;
+            align-items: center;
+    display: -webkit-box;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+            flex-direction: row;
+    flex-wrap: wrap;
+    left: 6.66667%;
+    padding: 0;
+    position: absolute;
+    right: 6.66667%;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+            transform: translateY(-50%); }
+  .c-date-header__time {
+    border-top: none;
+    justify-self: flex-end;
+    margin-top: 0;
+    padding-top: 0; } }

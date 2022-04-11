@@ -1,0 +1,47 @@
+@import "_partials";
+
+.code-legend {
+  font-family: $ff-sans;
+  padding: 15px 20px;
+}
+
+.code-legend__list {
+  display: block;
+  list-style: none;
+  margin-bottom: 1rem;
+
+  @include bp(large) {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-left: 0;
+  }
+}
+
+.code-legend__item {
+  font-size: 0.85rem;
+  margin-top: 0 !important;
+  padding: 10px;
+
+  &::before {
+    content: "" !important;
+  }
+}
+
+.code-legend__code {
+  padding: 5px 10px;
+}
+
+.code-legend__code--red {
+  background-color: #ca3604;
+  color: white;
+}
+
+.code-legend__code--yellow {
+  background-color: #ff0;
+}
+
+.code-legend__code--green {
+  background-color: #72a300;
+  color: white;
+}

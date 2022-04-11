@@ -1,0 +1,43 @@
+{{ attach_library('cityofraleigh/page-header') }}
+{{ attach_library('cityofraleigh/page-info') }}
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+
+<article{{ attributes }}>
+  <div class="o-layout-sidebar-after o-layout-section">
+    <div class="o-layout-sidebar-after__primary">
+      <header class="c-page-header">
+        <div class="o-layout-h-offset-content">
+          {{ title_prefix }}
+          <h1 class="c-page-header__title">{{ label }}</h1>
+          {% if content.field_directory_org_unit|field_value %}
+          <p class="c-page-header__subtitle">{{ content.field_directory_org_unit|field_value }}</p>
+          {% endif %}
+          {{ title_suffix }}
+          {{ content.field_directory_job_title }}
+          <strong>{{ content.field_position }}</strong>
+          {% if content.field_current_term|render %}
+            {{ content.field_current_term }}
+          {% endif %}
+          {% if content.field_terms_serving|render %}
+            {{ 'Serving Terms'|t }}: {{ content.field_terms_serving[0]['#markup'] }}
+          {% endif %}
+          {{ content.body|field_value }}
+        </div>
+      </header>
+    </div>
+    <div class="o-layout-sidebar-after__secondary">
+      {{ content.field_directory_headshot }}
+      {% if content.field_directory_email|field_value is not empty or content.field_directory_phone_numbers|field_value is not empty %}
+      <div class="o-layout-inset--tight t-sky c-page-info">
+        {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+          text: 'Contact'|t,
+          modifiers: ['secondary']
+        } %}
+        {{ icon.inline('information') }}
+        {{ content.field_directory_email|field_value }} <br>
+        {{ content.field_directory_phone_numbers|field_value }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,16 @@
+views.area.code_legend_view_area:
+  type: views_area
+  label: 'Code Legend View Area'
+  mapping:
+    title:
+      type: label
+      label: 'The title which will be overridden for the code legend'
+    code_red:
+      type: text
+      label: 'The code red description'
+    code_yellow:
+      type: text
+      label: 'The code yellow description'
+    code_green:
+      type: text
+      label: 'The code green description'

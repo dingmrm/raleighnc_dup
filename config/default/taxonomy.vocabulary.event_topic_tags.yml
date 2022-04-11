@@ -1,0 +1,8 @@
+uuid: 3cc1a622-4db9-40f7-b0a0-081f6fe61ccd
+langcode: en
+status: true
+dependencies: {  }
+name: 'Event Topic Tags'
+vid: event_topic_tags
+description: ''
+weight: 0

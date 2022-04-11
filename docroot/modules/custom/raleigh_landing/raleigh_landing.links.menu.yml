@@ -1,0 +1,7 @@
+raleigh_landing.homepage_settings_form:
+  title: 'Homepage'
+  route_name: entity.config_pages.edit_form
+  route_parameters: { config_pages: 'homepage' }
+  description: 'Homepage content settings'
+  parent: system.admin_content
+  weight: 99

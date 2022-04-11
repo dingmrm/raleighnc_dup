@@ -1,0 +1,4 @@
+{% include '@cityofraleigh-components/status-alerts/status-alert-by-relation.twig' with {
+    type: node.field_status_alert.entity.field_alert_type.entity.name.value|lower,
+  }
+%}

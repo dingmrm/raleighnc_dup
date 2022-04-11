@@ -1,0 +1,30 @@
+.page-content > .paragraph--type--file {
+  padding: 1.66667rem; }
+
+.c-file-link {
+  display: -webkit-box;
+  display: flex; }
+  .c-file-link:not(:last-child) {
+    margin-bottom: 1rem; }
+
+.c-file-link__icon {
+  height: 1rem;
+  margin-right: 1rem;
+  margin-top: 0.16667rem;
+  width: 1rem; }
+
+.c-file-link__title {
+  font-size: 0.77778rem;
+  line-height: 1.71429; }
+  @media (min-width: 37.5em) {
+    .c-file-link__title {
+      font-size: 0.77778rem; } }
+
+.c-file-link__extension {
+  color: #333;
+  font-family: "Typold W05", sans-serif;
+  font-size: 0.66667rem;
+  font-weight: 500; }
+  @media (min-width: 37.5em) {
+    .c-file-link__extension {
+      font-size: 0.66667rem; } }

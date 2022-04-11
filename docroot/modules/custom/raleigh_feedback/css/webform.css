@@ -1,0 +1,10 @@
+/**
+ * @file
+ * Addons styles
+ */
+
+.webform-submission-feedback-form .messages__wrapper,
+.webform-submission-feedback-form .webform-button--draft,
+.alert-dismissible {
+  display: none;
+}

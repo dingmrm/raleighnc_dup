@@ -1,0 +1,282 @@
+@import "_partials";
+
+//
+// Categories
+//
+.search-filters {
+  .facet-list-item {
+    &:not(:first-child) {
+      margin-top: 3px;
+    }
+  }
+
+  a[data-facet] {
+    display: block;
+    font-size: .75em;
+    background-color: $green-forest;
+    background-position: center right 18px;
+    background-repeat: no-repeat;
+    background-size: 1.5em;
+    color: white;
+    padding: 12px 40px 12px 24px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  a[data-facet="null"] {
+    background-image: inline-svg('<svg viewBox="0 0 25 32" xmlns="http://www.w3.org/2000/svg" fill="#72A300"><path d="M1.643 1.66l.017 28.695 20.926-.015V1.66H1.643zm0 30.34A1.645 1.645 0 0 1 0 30.355V1.645C0 .737.737 0 1.643 0h20.943c1.013.074 1.574.33 1.645 1.645v28.71c0 .908-.737 1.645-1.645 1.645H1.643zM4.651 8.66V7h8.772v1.66H4.65h.001zm-.002 3V10h15.238v1.66H4.649zm0 3V13h15.238v1.66H4.649zm.002 5V18h8.772v1.66H4.65h.001zm-.002 3V21h15.238v1.66H4.649zm0 3V24h15.238v1.66H4.649z"/></svg>');
+  }
+
+  a[data-facet="Documents"] {
+    background-image: inline-svg("<svg viewBox='0 0 25 32' xmlns='http://www.w3.org/2000/svg' fill='#72A300'><path d='M15.091 1.66H1.643l.017 28.695 20.926-.015-.014-20.748h-7.481V1.66zm1.66.772v5.5h5.499l-5.499-5.5zM22.586 32H1.643A1.645 1.645 0 0 1 0 30.355V1.645C0 .737.737 0 1.643 0h15.023l7.565 7.566v22.789c0 .908-.737 1.645-1.645 1.645zM4.651 9.591v-1.66h8.772v1.66H4.65h.001zm-.002 4.11v-1.66h15.238v1.66H4.649zm0 4.11v-1.66h15.238v1.66H4.649zm0 4.11v-1.66h15.238v1.66H4.649zm0 4.111v-1.66h15.238v1.66H4.649z'/></svg>");
+  }
+}
+
+//
+// Related Search
+//
+.related-searches-container {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+
+  > .facet-list-item > a {
+    @include lh(-1);
+    @include fs(button);
+    background-color: #4c8c2b;
+    border: solid 1px $green-dark;
+    color: #fff;
+    display: inline-block;
+    font-family: $ff-sans;
+    font-weight: $fw-light;
+    letter-spacing: (2 / 15) + em;
+    margin: 1px;
+    padding: rem(6px) rem(12px);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all .2s ease-out;
+
+    &:hover {
+      border: solid 1px $green-forest;
+      text-decoration: underline;
+    }
+
+    &:focus, &:active {
+      border: solid 1px $green-forest;
+      box-shadow: 0 0 4px $green-dark;
+    }
+  }
+}
+
+.related-searches-header {
+  margin-bottom: 1em;
+
+  > h2 {
+    font-size: 1rem;
+    color: #01426a;
+    font-weight: 500;
+    letter-spacing: .11111em;
+    padding-bottom: 1rem;
+    position: relative;
+    text-transform: uppercase;
+
+    &:after {
+      background-color: #01426a;
+      bottom: 0;
+      content: "";
+      height: 2px;
+      left: 0;
+      position: absolute;
+      width: 3.33333rem;
+    }
+}
+}
+
+#search-page-form {
+  float: none !important;
+}
+
+#cludo-search-results {
+  //
+  // Mobile
+  //
+  @include bp(large) {
+    #cludo-search__sidebar {
+      padding-top: 0;
+    }
+  }
+
+  #cludo-search__sidebar > * + * {
+    border-top: 1px solid $black-midnight-20;
+    margin-top: 40px;
+    padding-top: 40px;
+  }
+
+  //
+  // Count
+  //
+  .search-result-count {
+    color: $blue-twilight;
+    font-family: $ff-sans;
+    padding-bottom: 3.333rem;
+    font-size: 1.33333rem;
+  }
+
+  //
+  // Results
+  //
+  .search-results > ul {
+    counter-set: result-count;
+
+    .search-results-item {
+      counter-increment: result-count;
+      display: flex;
+      border-top: 1px solid $black-midnight-20;
+      padding-bottom: 1.333rem;
+      padding-top: 1.333rem;
+      margin: 0;
+      list-style:decimal;
+
+      &::before {
+       content: counter(result-count)"." !important;
+       color: $blue-twilight;
+       font-family: $ff-sans;
+       margin-right: 1rem;
+       width: 1rem;
+       left: 0;
+       flex: none;
+
+       @include bp(medium) {
+         width: 3rem;
+       }
+      }
+
+      > a {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      * {
+        text-decoration: none;
+      }
+
+      h2 {
+        font-family: $ff-sans;
+        font-weight: $fw-medium;
+        color: $green-dark;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-decoration: underline;
+        font-size: 1rem;
+
+        &:hover {
+          color: $blue-twilight;
+        }
+      }
+
+      p {
+        color:$black-midnight-80;
+        font-size: 0.75rem;
+        order: 3;
+        margin-top: 12px;
+        max-width: 100%;
+        text-overflow: ellipsis;
+      }
+
+      .path {
+        font-size: .75rem;
+        color: $blue-twilight;
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        order: 2;
+        margin-top: 6px;
+
+        &:hover {
+          color: $green-dark;
+        }
+      }
+    }
+  }
+
+  //
+  // Pager
+  //
+  .cludo-page-navigation {
+    border-top: 1px solid $clr-border;
+    padding-top: rem(30px);
+
+
+    .search_page_list  {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+    }
+
+    .search_page_list > li {
+      display: block;
+      font-family: $ff-sans;
+      margin: 0;
+      padding: 0;
+      width: auto;
+    }
+
+    .search_page_list > li.active {
+      border-bottom: 2px solid $green-dark;
+      color: $clr-text;
+      text-decoration: none;
+      display: block;
+      padding: (6 / 18) + em (15 / 18) + em;
+    }
+
+    .search_page_list > li > a {
+      display: block;
+      padding: (6 / 18) + em (15 / 18) + em;
+      color: $blue-twilight;
+      text-decoration: none;
+
+      &:hover {
+        background-color: $blue-sky;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .powered-by-cludo {
+    display: none;
+  }
+}
+
+.search-popular .c-term-list {
+  margin-top: 0;
+}
+
+.c-archive-cta {
+  a {
+    font-size: .75rem;
+  }
+
+  p {
+    margin-top: 0 !important;
+  }
+
+  .cor-search-tools-header {
+    color: $black-midnight-80;
+    font-size: .825rem;
+    font-weight: 400;
+    letter-spacing: 0.11111em;
+    position: relative;
+    text-transform: uppercase;
+  }
+
+  @include bp(none large) {
+    display: none;
+  }
+}

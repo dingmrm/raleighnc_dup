@@ -1,0 +1,25 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/project-tabs') }}
+{% if tabs %}
+<div data-atabs {{ component.attributes('c-project-tabs', modifiers, attr) }}>
+  <section data-atabs-panel-wrap class="c-project-tabs__panel-wrap">
+    {% for tab in tabs %}
+      {% if tab.content %}
+      <section {{ tab.default ? 'data-atabs-panel="default"' : 'data-atabs-panel' }} class="c-project-tabs__panel">
+        {# hide this as the paragraph will provide the needed heading #}
+        <h3 data-atabs-heading aria-hidden="true">
+          <div class="c-project-tabs__item-label">{{ tab.label }}</div>
+          <div class="c-project-tabs__item-progress c-project-tabs__item-progress--{{ tab.status|clean_class }}">
+            <span class="visually-hidden">Status: {{ tab.status }}</span>
+          </div>
+        </h3>
+        {% if tab.content %}
+          {{ tab.content }}
+        {% endif %}
+      </section>
+      {% endif %}
+    {% endfor %}
+  </section>
+</div>
+<hr class="c-projects-tabs__line" />
+{% endif %}

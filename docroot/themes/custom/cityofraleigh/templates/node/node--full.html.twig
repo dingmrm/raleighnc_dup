@@ -1,0 +1,21 @@
+<article{{ attributes.addClass(['article']) }}>
+
+  <header class="article__header l--offset">
+    {{ title_prefix }}
+    {% include '@cityofraleigh-components/page-title/page-title.twig' with {
+      text: label
+    } only %}
+    {{ title_suffix }}
+  </header>
+
+  <div class="l--1-col l--offset">
+    <div class="l__primary">
+      {% if content %}
+        {{ content }}
+      {% endif %}
+      
+      {{ drupal_region('midcontent') }}
+      {{ drupal_region('postcontent') }}
+    </div>
+  </div>
+</article>

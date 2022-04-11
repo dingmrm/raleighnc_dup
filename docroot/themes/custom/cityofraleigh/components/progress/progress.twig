@@ -1,0 +1,11 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/progress') }}
+
+<div data-drupal-progress {{ component.attributes('c-progress', modifiers, attr) }}>
+  {% if label %}
+    <div class="c-progress__label">{{ label }}</div>
+  {% endif %}
+  <div class="c-progress__track"><div class="c-progress__bar" style="width: {{ percent }}%"></div></div>
+  <div class="c-progress__percentage">{{ percent }}%</div>
+  <div class="c-progress__description">{{ message }}</div>
+</div>

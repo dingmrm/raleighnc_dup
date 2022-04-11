@@ -1,0 +1,19 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/service-icon') }}
+
+<div {{ component.attributes('c-service-icon', modifiers, attr) }}>
+  {% if href %}
+    <a href="{{ href }}" class="c-service-icon__link c-service-icon__inner">
+  {% else %}
+    <div class="c-service-icon__inner">
+  {% endif %}
+  {% if title %}<p class="visually-hidden">{{ title }}</p>{% endif %}
+  <div class="c-service-icon__icon" aria-hidden="true">
+    {{ icon }}
+  </div>
+  {% if href %}
+    </a>
+  {% else %}
+    </div>
+  {% endif %}
+</div>

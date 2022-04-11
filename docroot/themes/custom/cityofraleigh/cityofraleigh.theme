@@ -1,0 +1,332 @@
+<?php
+
+/**
+ * @file
+ * Functions to support theming in the cityofraleigh theme.
+ */
+
+use Drupal\block\Entity\Block;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\paragraphs\Entity\Paragraph;
+use Drupal\raleigh_site\Plugin\Field\FieldFormatter\ActiveReferenceFieldFormatter;
+
+/**
+ * Add a prefix to a path for use with array_walk().
+ */
+function _cityofraleigh_get_absolute_path(&$value, $key, $prefix) {
+  $value = $prefix . $value;
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function cityofraleigh_theme_suggestions_block_alter(array &$suggestions, array $variables) {
+  // Adds theme suggestions based on region.
+  if (!empty($variables['elements']['#id'])) {
+    $block = Block::load($variables['elements']['#id']);
+    if (!empty($block)) {
+      $suggestions[] = 'block__' . $block->getRegion();
+      $suggestions[] = 'block__' . $block->getRegion() . '__' . $variables['elements']['#id'];
+    }
+  }
+  /* Use this 'else if' only if you are using page_manager module and want to know which region is the block */
+  elseif (isset($variables['elements']['#configuration']['region'])) {
+    $suggestions[] = 'block__page_' . $variables['elements']['#configuration']['region'];
+    $suggestions[] = 'block__page_' . $variables['elements']['#configuration']['region'] . '__' . end(explode(':', $variables['elements']['#plugin_id']));
+  }
+  return $suggestions;
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for taxonomy_term.
+ */
+function cityofraleigh_theme_suggestions_taxonomy_term_alter(array &$suggestions, array $variables) {
+  /** @var \Drupal\taxonomy\TermInterface $term */
+  $term = $variables['elements']['#taxonomy_term'];
+  $sanitized_view_mode = strtr($variables['elements']['#view_mode'], '.', '_');
+  // Add view mode theme suggestions.
+  $suggestions[] = 'taxonomy_term__' . $sanitized_view_mode;
+  $suggestions[] = 'taxonomy_term__' . $term->bundle() . '__' . $sanitized_view_mode;
+  $suggestions[] = 'taxonomy_term__' . $term->id() . '__' . $sanitized_view_mode;
+}
+
+/**
+ * Implements hook_preprocess_field().
+ */
+function cityofraleigh_preprocess_field__field_project_phases(array &$variables) {
+  $variables['tabs'] = [];
+  $node = $variables['element']['#object'];
+
+  // Load the status field.
+  $status_field = $node->get('field_project_status');
+  $status = NULL;
+
+  // Load all statuses.
+  $statuses = ActiveReferenceFieldFormatter::getTaxonomyTermsSortedByWeight('project_phase_status');
+  if (isset($status_field)) {
+    // Inject the project status here so we can display it between
+    // the tabs and panels.
+    $status = (string) $status_field->target_id;
+  }
+
+  $status_state = 'Complete';
+
+  // Create a tab for each status.
+  foreach ($statuses as $delta => $item) {
+    if ($status_state === 'In Progress') {
+      $status_state = 'Incomplete';
+    }
+    elseif ((string) $delta === $status) {
+      $status_state = 'In Progress';
+    }
+
+    $variables['tabs'][$delta] = [
+      'label' => $item->name->value,
+      'default' => (string) $delta === $status,
+      'status' => $status_state,
+    ];
+  }
+
+  // Populate the statuses with the content.
+  foreach ($variables['items'] as $item) {
+    $phase = $item['content']['#paragraph']->get('field_phase')->target_id;
+    $variables['tabs'][$phase]['content'][] = $item['content'];
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function cityofraleigh_preprocess_node(array &$variables) {
+  $node = $variables['node'];
+  switch ($node->bundle()) {
+    case 'service':
+      $content = $node->field_content_primary->referencedEntities();
+      $link_list = [];
+      foreach ($content as $paragraph) {
+        if (in_array($paragraph->getType(), ['stories_text', 'text_and_image']) && $heading = $paragraph->field_heading->value) {
+          $link_list[] = [
+            'title' => $heading,
+            'id' => 'paragraph--' . $paragraph->id(),
+          ];
+        }
+      }
+      if (isset($variables['content']['field_icon']) && !isset($variables['content']['field_icon']['#object'])) {
+        if ($referenced_services = $node->field_core_service->referencedEntities()) {
+          $field_settings = [
+            'type' => 'entity_reference_entity_view',
+            'label' => 'hidden',
+            'settings' => [
+              'view_mode' => 'default',
+              'link' => 'false',
+            ],
+          ];
+          $core_service = array_shift($referenced_services);
+          $variables['content']['field_icon'] = $core_service->get('field_icon')->view($field_settings);
+        }
+      }
+      $variables['link_list'] = $link_list;
+      break;
+
+    case 'support_pages':
+      $content = $node->field_content_primary->referencedEntities();
+      $link_list = [];
+      foreach ($content as $paragraph) {
+        if (in_array($paragraph->getType(), ['stories_text', 'text_and_image']) && $heading = $paragraph->field_heading->value) {
+          $link_list[] = [
+            'title' => $heading,
+            'id' => 'paragraph--' . $paragraph->id(),
+          ];
+        }
+      }
+      $variables['link_list'] = $link_list;
+      break;
+
+    case 'news':
+      if ($variables['view_mode'] == 'teaser') {
+        $image_primary = $node->field_image_primary->target_id;
+        $field_settings = [
+          'type' => 'entity_reference_entity_view',
+          'label' => 'hidden',
+          'settings' => [
+            'view_mode' => 'teaser',
+            'link' => 'false',
+          ],
+        ];
+        if (!$image_primary) {
+          foreach ($node->field_core_service->referencedEntities() as $core_service) {
+            if ($core_service->field_image_primary->target_id) {
+              $variables['content']['field_image_primary'] = $core_service->get('field_image_primary')->view($field_settings);
+              return;
+            }
+          }
+          foreach ($node->field_organizational_unit->referencedEntities() as $org_unit) {
+            if ($org_unit->field_image_primary->target_id) {
+              $variables['content']['field_image_primary'] = $org_unit->get('field_image_primary')->view($field_settings);
+              return;
+            }
+          }
+        }
+      }
+      break;
+
+    case 'directory_entry':
+      if (!empty($variables['content']['field_terms_serving'][0]['#markup'])) {
+        $variables['content']['field_terms_serving'][0]['#markup'] = _cityofraleigh_add_ordinal_number_suffix($node->field_terms_serving->value);
+      }
+      break;
+
+    case 'place':
+      $content = $node->field_content_primary->referencedEntities();
+      $link_list = [];
+      foreach ($content as $paragraph) {
+        if (in_array($paragraph->getType(), ['stories_text', 'text_and_image']) && $heading = $paragraph->field_heading->value) {
+          $link_list[] = [
+            'title' => $heading,
+            'id' => 'paragraph--' . $paragraph->id(),
+          ];
+        }
+      }
+      $variables['link_list'] = $link_list;
+      break;
+  }
+}
+
+/**
+ * Implements hook_preprocess_raleigh_code_legend().
+ */
+function cityofraleigh_preprocess_raleigh_code_legend(array &$variables) {
+  $variables['#attached']['library'][] = 'cityofraleigh/code-legend';
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function cityofraleigh_form_views_exposed_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Group min/max date ranges into a single fieldset.
+  if (isset($form['date_wrapper']['date']) && isset($form['date_wrapper']['date']['min']) && isset($form['date_wrapper']['date']['max'])) {
+    $form['date'] = $form['date_wrapper']['date'];
+    unset($form['date_wrapper']);
+    $form['date']['#type'] = 'fieldset';
+    $form['date']['#attributes']['class'][] = 'form-item--date-range';
+    $form['date']['#title'] = t('Date Range:');
+    $form['date']['min']['#title'] = t('Start Date');
+    $form['date']['min']['#title_display'] = 'invisible';
+    $form['date']['min']['#weight'] = 1;
+    $form['date']['separator'] = [
+      '#type' => 'html_tag',
+      '#tag' => 'span',
+      '#value' => t('to'),
+      '#attributes' => [
+        'class' => ['form-item--date-range__separator'],
+      ],
+      '#weight' => 2,
+    ];
+    $form['date']['max']['#title'] = t('End Date');
+    $form['date']['max']['#title_display'] = 'invisible';
+    $form['date']['max']['#weight'] = 3;
+  }
+}
+
+/**
+ * Implements hook_preprocess_field().
+ */
+function cityofraleigh_preprocess_field(array &$variables, $hook) {
+  if ($node = \Drupal::request()->attributes->get('node')) {
+    if (strpos($_SERVER['REQUEST_URI'], "revisions") == FALSE) {
+      if ($node->hasField('field_address') && $paragraphs = $node->get('field_address')->getValue()) {
+        foreach ($paragraphs as $element) {
+          $p = Paragraph::load($element['target_id']);
+          $addrArray = $p->field_address->getValue();
+          $addrString = $addrArray[0]['address_line1'] . " " . $addrArray[0]['address_line2'] . ", " . $addrArray[0]['locality'] . ", " . $addrArray[0]['administrative_area'] . " " . $addrArray[0]['postal_code'];
+        }
+        $variables['cor_addr'] = $addrString;
+      }
+    }
+  }
+  if ($variables['field_type'] == 'telephone') {
+    foreach ($variables['items'] as $key => $item) {
+      $preg_replace = '~.*(\d{3})[^\d]*(\d{3})[^\d]*(\d{4}).*~';
+      if ($item['content']['#type'] == 'link') {
+        $number = $item['content']['#title'];
+        $formatted = preg_replace($preg_replace, '$1-$2-$3', $number);
+        $variables['items'][$key]['content']['#title'] = $formatted;
+      }
+      else {
+        $number = $item['content']['#context']['value'];
+        $formatted = preg_replace($preg_replace, '$1-$2-$3', $number);
+        $variables['items'][$key]['content']['#context']['value'] = $formatted;
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_file_link().
+ */
+function cityofraleigh_preprocess_file_link(array &$variables) {
+  $file = $variables['file'];
+  $filename = $file->getFilename();
+  $variables['extension'] = pathinfo($filename, PATHINFO_EXTENSION);
+}
+
+/**
+ * Implements hook_preprocess_paragraph().
+ */
+function cityofraleigh_preprocess_paragraph__table_search(array &$variables) {
+  $variables['content']['#attached']['library'][] = 'cityofraleigh/tablesearch';
+}
+
+/**
+ * Implements hook_preprocess_paragraph().
+ */
+function cityofraleigh_preprocess_paragraph__text_and_image(array &$variables) {
+  /** @var \Drupal\paragraphs\ParagraphInterface $paragraph */
+  $paragraph = $variables['paragraph'];
+  if ($paragraph->get('field_stories_image')->isEmpty()) {
+    return;
+  }
+
+  $current_view_mode = $variables['content']['field_stories_image']['0']['#view_mode'];
+  $new_view_mode = $current_view_mode;
+
+  switch ($paragraph->field_aspect_ratio->value) {
+    case '16_9':
+      $new_view_mode = '16_9';
+      break;
+    case '1_1':
+      $new_view_mode = '1_1';
+      break;
+    default:
+      if ($paragraph->field_stories_alignment->value === "center") {
+        $new_view_mode = 'full';
+      }
+      break;
+  }
+
+  // Change the view mode based on alignment.
+  if ($new_view_mode !== $current_view_mode) {
+    // Set the new view mode.
+    $variables['content']['field_stories_image']['0']['#view_mode'] = $new_view_mode;
+
+    // Update the cache key.
+    $cache_keys = &$variables['content']['field_stories_image']['0']['#cache']['keys'];
+    $view_mode_cache_key = array_search($current_view_mode, $cache_keys);
+    if ($view_mode_cache_key !== FALSE) {
+      $cache_keys[$view_mode_cache_key] = $new_view_mode;
+    }
+  }
+}
+
+
+function _cityofraleigh_add_ordinal_number_suffix($num) {
+  if (!in_array(($num % 100),array(11,12,13))){
+    switch ($num % 10) {
+      // Handle 1st, 2nd, 3rd
+      case 1:  return $num.'st';
+      case 2:  return $num.'nd';
+      case 3:  return $num.'rd';
+    }
+  }
+  return $num.'th';
+}

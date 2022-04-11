@@ -1,0 +1,14 @@
+uuid: 727d75b1-4580-46b1-a54f-b289a7c43e85
+langcode: en
+status: true
+dependencies: {  }
+id: archive_document
+label: 'Archive Document'
+description: "Archive documents that are uploaded directly into Drupal\r\n\r\nYou should use this to upload documents that have to be stored, and output on the site to scan later. "
+source: file
+queue_thumbnail_downloads: false
+new_revision: false
+source_configuration:
+  source_field: field_media_file_1
+field_map:
+  name: name

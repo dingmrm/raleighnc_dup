@@ -1,0 +1,9 @@
+name: City of Raleigh - Dashboard
+type: module
+description: Provides additional functionality for the administrative dashboards.
+core: 8.x
+core_version_requirement: ">=8"
+package: Custom
+
+dependencies:
+  - raleigh_landing:raleigh_landing

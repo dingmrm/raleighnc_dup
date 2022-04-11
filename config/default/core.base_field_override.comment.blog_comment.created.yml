@@ -1,0 +1,18 @@
+uuid: 66eb38cc-cdde-4ce2-989c-6d9477335563
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.blog_comment
+id: comment.blog_comment.created
+field_name: created
+entity_type: comment
+bundle: blog_comment
+label: Created
+description: 'The time that the comment was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

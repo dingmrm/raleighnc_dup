@@ -1,0 +1,33 @@
+diff --git a/node_revisions_autoclean.info.yml b/node_revisions_autoclean.info.yml
+index 855e967..8ced75e 100644
+--- a/node_revisions_autoclean.info.yml
++++ b/node_revisions_autoclean.info.yml
+@@ -3,6 +3,7 @@ type: module
+ description: 'This module allows to manage node''s revisions store : according to settings, revisions are automaticaly deleted.'
+ configure: node_revisions_autoclean.node_revisions_by_bundle_form
+ # core: 8.x
++core_version_requirement: ^8.8 || ^9
+ php: 5.6
+ package: Revisioning
+ dependencies:
+@@ -10,6 +11,6 @@ dependencies:
+
+ # Information added by Drupal.org packaging script on 2018-11-24
+ version: '8.x-1.0-beta5'
+-core: '8.x'
++# core: '8.x'
+ project: 'node_revisions_autoclean'
+ datestamp: 1543085284
+diff --git a/src/Form/NodeRevisionsByBundleForm.php b/src/Form/NodeRevisionsByBundleForm.php
+index de60e6c..7f15bb0 100644
+--- a/src/Form/NodeRevisionsByBundleForm.php
++++ b/src/Form/NodeRevisionsByBundleForm.php
+@@ -172,7 +172,7 @@ class NodeRevisionsByBundleForm extends FormBase {
+     }
+
+     $config->save(TRUE);
+-    drupal_set_message($this->t('Node revisions settings have been updated.'));
++    $this->messenger->addMessage($this->t('Node revisions settings have been updated.'));
+   }
+
+ }

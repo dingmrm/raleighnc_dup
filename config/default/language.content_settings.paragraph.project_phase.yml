@@ -1,0 +1,18 @@
+uuid: 5e8a20e7-35c4-40f5-bd48-966c4f23b4d1
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.project_phase
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: false
+    bundle_settings:
+      untranslatable_fields_hide: '0'
+id: paragraph.project_phase
+target_entity_type_id: paragraph
+target_bundle: project_phase
+default_langcode: site_default
+language_alterable: false

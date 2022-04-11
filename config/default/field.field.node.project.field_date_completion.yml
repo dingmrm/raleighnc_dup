@@ -1,0 +1,21 @@
+uuid: 40dc9ee7-94ef-4c5e-b888-5cd5bce3aa9e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_date_completion
+    - node.type.project
+  module:
+    - datetime
+id: node.project.field_date_completion
+field_name: field_date_completion
+entity_type: node
+bundle: project
+label: 'Completion Date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

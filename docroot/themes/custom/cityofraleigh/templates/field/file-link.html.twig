@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Theme override for a link to a file.
+ *
+ * Available variables:
+ * - attributes: The HTML attributes for the containing element.
+ * - link: A link to the file.
+ *
+ * @see template_preprocess_file_link()
+ */
+#}
+{# <span{{ attributes }}>{{ link }}<br/>({{ extension|upper }})</span> #}
+
+{% include '@cityofraleigh-components/file-link/file-link.twig' with {
+  link: link,
+  extension: extension|upper,
+} %}

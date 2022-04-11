@@ -1,0 +1,67 @@
+uuid: a26c0cba-3439-42a6-b124-8918060333d3
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.organizational_unit
+    - taxonomy.vocabulary.organizational_unit_type
+  content:
+    - 'taxonomy_term:organizational_unit_type:3b39e8e5-6aa3-4b3f-be66-4dd6b91cc6d5'
+    - 'taxonomy_term:organizational_unit_type:fd72e64e-1162-4a8b-b9bd-666eac18d112'
+  module:
+    - node
+    - taxonomy
+    - user
+id: node.directory_entry.department_
+label: 'Department '
+display_label: false
+name: department_
+description: ''
+base_entity_type_id: node
+base_bundle_type_id: directory_entry
+field_type_id: views
+field_type_config:
+  view_name: divisions
+  display: divisions_list
+  arguments: ''
+field_type_condition:
+  config_pages_values_access:
+    id: config_pages_values_access
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    bundles: {  }
+  node_type:
+    id: node_type
+    negate: false
+    bundles: {  }
+  rules_node_is_sticky:
+    id: rules_node_is_sticky
+    negate: false
+  rules_data_is_empty:
+    id: rules_data_is_empty
+    negate: false
+  rules_entity_is_new:
+    id: rules_entity_is_new
+    negate: false
+  rules_node_is_promoted:
+    id: rules_node_is_promoted
+    negate: false
+  rules_node_is_published:
+    id: rules_node_is_published
+    negate: false
+  request_path:
+    id: request_path
+    negate: false
+    pages: ''
+  current_theme:
+    id: current_theme
+    negate: false
+    theme: ''
+  webform:
+    id: webform
+    negate: false
+    webforms: {  }
+field_conditions_all_pass: false
+display:
+  type: view

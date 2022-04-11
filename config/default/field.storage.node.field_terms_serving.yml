@@ -1,0 +1,20 @@
+uuid: 28972a2d-3e44-4e31-a5df-3e6cf000083b
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_terms_serving
+field_name: field_terms_serving
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

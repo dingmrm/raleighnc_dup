@@ -1,0 +1,15 @@
+{{ attach_library('cityofraleigh/youtube-title-injector') }}
+<div{{ attributes.addClass(['c-video']) }}>
+<figure class="media">
+<div title="{{ content.field_video_web_title|field_value }}" class="media__video">
+
+    {{ content.field_media_video_embed_field }}
+  </div>
+  <figcaption class="media__caption">
+    <h3 class="media__title">{{ name }}</h3>
+    <div class="media__caption-text">{{ content.field_media_caption|field_value }}</div>
+    <div class="media__transcript">{{ content.field_video_transcript|field_value }}</div>
+  </figcaption>
+</figure>
+</div>
+

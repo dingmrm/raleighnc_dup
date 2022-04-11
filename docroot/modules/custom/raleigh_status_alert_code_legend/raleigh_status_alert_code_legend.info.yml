@@ -1,0 +1,8 @@
+name: City of Raleigh - Status Alert Code Legend
+type: module
+description: Provides simple view area for status alert view header code legend
+core: 8.x
+core_version_requirement: ">=8"
+package: Custom
+dependencies:
+  - config_pages

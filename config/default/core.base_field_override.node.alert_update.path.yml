@@ -1,0 +1,20 @@
+uuid: 2b0d883a-ea9d-4b30-971f-b4ed44c8cefd
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.alert_update
+  module:
+    - path
+id: node.alert_update.path
+field_name: path
+entity_type: node
+bundle: alert_update
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

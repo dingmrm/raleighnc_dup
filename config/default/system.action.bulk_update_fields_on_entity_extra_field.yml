@@ -1,0 +1,11 @@
+uuid: 4fca1e56-7e10-4896-b22b-0c7e5840b16c
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_entity_extra_field
+label: 'Bulk Update Extra Field Fields'
+type: entity_extra_field
+plugin: bulk_update_fields_action_base
+configuration: {  }

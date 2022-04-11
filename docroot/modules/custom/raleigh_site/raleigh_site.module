@@ -1,0 +1,286 @@
+<?php
+
+/**
+ * @file
+ * Contains raleigh_site.module.
+ */
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Config\FileStorage;
+use Drupal\Core\Datetime\DrupalDateTime;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\BubbleableMetadata;
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\node\NodeInterface;
+use Drupal\user\Entity\User;
+use Drupal\Core\Database\Database;
+
+/**
+ * Implements hook_help().
+ */
+function raleigh_site_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    // Main module help for the raleigh_site module.
+    case 'help.page.raleigh_site':
+      $output = '';
+      $output .= '<h3>' . t('About') . '</h3>';
+      $output .= '<p>' . t('General site wide customizations and functionality') . '</p>';
+      return $output;
+
+    default:
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function raleigh_site_theme() {
+  return [
+    'active_reference_formatter' => [
+      'variables' => [
+        'items' => NULL,
+      ],
+      'template' => 'active-reference-formatter',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_node_access().
+ */
+function raleigh_site_node_access(NodeInterface $node, $op, AccountInterface $account) {
+  if ($op == 'update') {
+    $node_owner = $node->getOwner();
+
+    if ($account->isAnonymous()) {
+      // No opinion.
+      return AccessResult::neutral();
+    }
+
+    if ($node_owner->isAnonymous()) {
+      // If there is no node owner, all users can edit this node.
+      return AccessResult::allowed();
+    }
+
+    $user = User::load($account->id());
+    if ($user->hasField('field_user_organizational_unit')) {
+      $account_unit = $user->get('field_user_organizational_unit')->target_id;
+      if (!$account_unit) {
+        // If the current user has no organizational unit,
+        // they can edit all nodes.
+        return AccessResult::allowed();
+      }
+
+      $node_owner_unit = $node_owner->get('field_user_organizational_unit')->target_id;
+      if (!$node_owner_unit) {
+        // If the node owner has no organizational unit,
+        // any user can edit this node.
+        return AccessResult::allowed();
+      }
+
+      if ($account_unit == $node_owner_unit) {
+        // The current user can this node if their organizational
+        // unit matches the owner's unit.
+        return AccessResult::allowed();
+      }
+    }
+  }
+
+  // No opinion.
+  return AccessResult::neutral();
+}
+
+/**
+ * Alter mail information before sending.
+ * check access before creating sent to array.
+ *
+ * Called by
+ * Drupal\content_moderation_notifications\Notification::sendNotification().
+ *
+ * @param \Drupal\Core\Entity\EntityInterface $entity
+ *   The moderated entity.
+ * @param array $data
+ *   The mail information.
+ */
+function raleigh_site_content_moderation_notification_mail_data_alter(EntityInterface $entity, array &$data) {
+  // Check if entity is a node.
+  $entity_type = $entity->getEntityTypeId();
+  // If entity is node get the node id.
+  if ($entity_type = 'node') {
+    $node = \Drupal\node\Entity\Node::load($entity->id());
+  }
+  // parse array of emails
+  foreach ($data['to'] as $index => $email) {
+    $user = user_load_by_mail($email);
+    // Check user access to node
+    if ($user) {
+      $has_access = $node->access('update', $user);
+      if (!$has_access) {
+        unset($data['to'][$index]);
+      }
+    } else {
+      unset($data['to'][$index]);
+    }
+  }
+}
+
+
+
+/**
+ * Implements hook_field_widget_WIDGET_TYPE_form_alter().
+ */
+function raleigh_site_field_widget_scheduler_moderation_form_alter(&$element, FormStateInterface $form_state, $context) {
+  if (!isset($context['form']['#attributes'])) {
+    return;
+  }
+
+  $form_attributes = $context['form']['#attributes'];
+  if (in_array('node-news-form', $form_attributes['class'])) {
+    if (isset($element['#options']['published']) && $element['#options']['published']) {
+      $element['#value']['#default_value'] = 'published';
+    }
+    if (isset($element['#options']['archived']) && $element['#options']['archived']) {
+      $element['#value']['#default_value'] = 'archived';
+    }
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for node entities.
+ *
+ * NOTE: COR-642: This has been disabled due to it's potential to cause an infinite loop.
+ */
+// function raleigh_site_node_update(EntityInterface $node) {
+//   if ($node->bundle() == 'news') {
+//     /** @var \Drupal\scheduler\SchedulerManager $scheduler_manager */
+//     $scheduler_manager = \Drupal::service('scheduler.manager');
+//     $scheduler_manager->unpublish();
+//   }
+// }
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for node entities.
+ */
+function raleigh_site_node_insert(EntityInterface $node) {
+  if ($node->bundle() == 'news') {
+    /** @var \Drupal\scheduler\SchedulerManager $scheduler_manager */
+    $scheduler_manager = \Drupal::service('scheduler.manager');
+    $scheduler_manager->unpublish();
+  }
+}
+
+function raleigh_site_update_8001(){
+  $schema = Database::getConnection()->query("UPDATE `content_moderation_state_field_data` SET workflow='author_workflow' WHERE workflow='content_moderation'");
+  $schema = Database::getConnection()->query("UPDATE `content_moderation_state_field_revision` SET workflow='author_workflow' WHERE workflow='content_moderation'");
+}
+
+/**
+ * Reinstalls TAC Lite and reinstalls its configuration to resolve issues on /revisions pages.
+ */
+function raleigh_site_update_8002(&$sandbox) {
+  $module_installer = \Drupal::service('module_installer');
+  $module_installer->uninstall(['tac_lite']);
+  drupal_flush_all_caches();
+  $module_installer->install(['tac_lite']);
+  $tac_lite = 'tac_lite.settings';
+  $config_path = realpath('../config/default');
+  $source = new FileStorage($config_path);
+  $config_storage = \Drupal::service('config.storage');
+  $config_storage->write($tac_lite, $source->read($tac_lite));
+}
+
+/**
+ * Implements hook_token_info().
+ */
+function raleigh_site_token_info() {
+  //todo: name token group something about organizational units.
+  $info = [];
+  $info['types']['organizational_unit'] = [
+    'name' => t('Organizational Unit'),
+    'description' => t('Tokens related to organizational unit.')
+  ];
+  $info['tokens']['organizational_unit']['path'][] = 'A token to extract desired characters from Node body to be used in meta descriptions';
+  return $info;
+}
+
+/**
+ * Implements hook_tokens().
+ */
+function raleigh_site_tokens($type, $tokens, array $data, array $options, BubbleableMetadata $bubbleable_metadata) {
+  if ($type == 'organizational_unit') {
+    $replacements = [];
+    if (!empty($data['node'])) {
+      $node = $data['node'];
+      $department = '';
+      if (!empty($node->field_organizational_unit->entity)) {
+        $department = _raleigh_site_url_cleanup($node->field_organizational_unit->entity->label());
+      }
+      $unit_type_tid = $node->field_organizational_unit_type->target_id;
+      $unit_type = _raleigh_site_url_cleanup($node->field_organizational_unit_type->entity->label());
+      $title = _raleigh_site_url_cleanup($node->title->value);
+      if (!empty($department) && !empty($unit_type_tid)) {
+        switch ($unit_type_tid) {
+          case '81': // Board or Commission
+          case '766': // Department Unit
+          case '86': // Council Committee
+          case '71': // Office
+            $path = $department . '/' . $title;
+            break;
+          case '66': // Department
+            $path = 'departments/' . $department;
+            break;
+          case '76': // Service Unit
+            $path = $department . '/' . $unit_type . '/' . $title;
+            break;
+          default:
+            $path = $title;
+            break;
+        }
+      }
+      else {
+        $path = $title;
+      }
+      foreach ($tokens as $name => $original) {
+        // Find the desired token by name.
+        switch ($name) {
+          case 'path':
+            $replacements[$original] = $path;
+            break;
+        }
+      }
+    }
+    return $replacements;
+  }
+}
+
+/**
+ * Cleans up a given string into a url-friendly one.
+ *
+ * @param $string
+ *   The raw string to be converted to a url-friendly one.
+ *
+ * @return string
+ *   A string with spaces replaced with hyphens and special characters removed.
+ */
+function _raleigh_site_url_cleanup($string){
+  $clean_string = str_replace(' ', '-', strtolower($string));
+  return preg_replace('/[^A-Za-z0-9\-]/', '', $clean_string);
+}
+
+/**
+ * Implements hook_page_attachments_alter.
+ */
+function raleigh_site_page_attachments_alter(array &$attachments) {
+  // COR-884: Add an OpenSearch plugin.
+  // See: https://developer.mozilla.org/en-US/docs/Web/OpenSearch#autodiscovery_of_search_plugins
+  $attachments['#attached']['html_head_link'][][] = [
+    'rel' => 'search',
+    'type' => 'application/opensearchdescription+xml',
+    'href' => '/openSearch.xml',
+    'title' => t('Raleigh NC'),
+  ];
+
+  return $attachments;
+}

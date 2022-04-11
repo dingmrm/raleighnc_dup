@@ -1,0 +1,129 @@
+//
+// @file
+// Link styles.
+//
+// These styles deal with icons and hover effects.
+//
+
+@mixin link--underline-on-hover {
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    text-decoration: underline;
+  }
+}
+
+@mixin link--icon($width: 30px, $height: $width, $display: block ) {
+  display: $display;
+  width: $width;
+  height: $height;
+  background-position: center;
+  text-indent: $width * 2;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@mixin link--social {
+  @include link--icon(24px, 30px);
+}
+
+@mixin link--arrow {
+  @include fs(button);
+  @include lh(0);
+  color: $black-midnight-80;
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  letter-spacing: (2 / 18) + em;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:after {
+    content: "";
+    background: inline-svg('<svg width="18" height="10" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path d="M14.586 4l-2.293-2.293A1 1 0 1 1 13.707.293l4 4a1 1 0 0 1 0 1.414l-4 4a1 1 0 1 1-1.414-1.414L14.586 6H1a1 1 0 1 1 0-2h13.586z" id="a"/></defs><g fill="none" fill-rule="evenodd"><mask id="b" fill="#fff"><use xlink:href="#a"/></mask><use fill="#4C8C2B" fill-rule="nonzero" xlink:href="#a"/><g mask="url(#b)" fill="#4C8C2B"><path d="M0-4h18v18H0z"/></g></g></svg>') no-repeat right center;
+    display: inline-block;
+    background-size: 100%;
+    background-position: center;
+    height: rem(10px);
+    margin-left: rem(12px);
+    width: rem(18px);
+  }
+}
+
+@mixin link--arrow-white {
+  @include link--arrow;
+  color: $white;
+
+  &:after {
+    background: inline-svg('<svg width="18" height="10" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path d="M14.586 4l-2.293-2.293A1 1 0 1 1 13.707.293l4 4a1 1 0 0 1 0 1.414l-4 4a1 1 0 1 1-1.414-1.414L14.586 6H1a1 1 0 1 1 0-2h13.586z" id="a"/></defs><g fill="none" fill-rule="evenodd"><mask id="b" fill="#fff"><use xlink:href="#a"/></mask><use fill="#ffffff" fill-rule="nonzero" xlink:href="#a"/><g mask="url(#b)" fill="#ffffff"><path d="M0-4h18v18H0z"/></g></g></svg>') no-repeat right center;
+  }
+}
+
+@mixin link--arrow-light-green {
+  @include link--arrow;
+  color: $white;
+
+  &:after {
+    background: inline-svg('<svg width="18" height="10" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path d="M14.586 4l-2.293-2.293A1 1 0 1 1 13.707.293l4 4a1 1 0 0 1 0 1.414l-4 4a1 1 0 1 1-1.414-1.414L14.586 6H1a1 1 0 1 1 0-2h13.586z" id="a"/></defs><g fill="none" fill-rule="evenodd"><mask id="b" fill="#fff"><use xlink:href="#a"/></mask><use fill="#A9C23F" fill-rule="nonzero" xlink:href="#a"/><g mask="url(#b)" fill="#A9C23F"><path d="M0-4h18v18H0z"/></g></g></svg>') no-repeat right center;
+  }
+}
+
+@mixin link--arrow-black {
+  @include link--arrow;
+  color: $black;
+
+  &:after {
+    background: inline-svg('<svg width="18" height="10" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path d="M14.586 4l-2.293-2.293A1 1 0 1 1 13.707.293l4 4a1 1 0 0 1 0 1.414l-4 4a1 1 0 1 1-1.414-1.414L14.586 6H1a1 1 0 1 1 0-2h13.586z" id="a"/></defs><g fill="none" fill-rule="evenodd"><mask id="b" fill="#000000"><use xlink:href="#a"/></mask><use fill="#000000" fill-rule="nonzero" xlink:href="#a"/><g mask="url(#b)" fill="#000000"><path d="M0-4h18v18H0z"/></g></g></svg>') no-repeat right center;
+  }
+}
+
+@mixin link--primary {
+  color: $blue-computer;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: $blue-twilight;
+  }
+
+  &:active,
+  &.active--trail {
+    color: $blue-twilight;
+  }
+}
+
+@mixin link--secondary {
+  color: $black-midnight-80;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    text-decoration: none;
+  }
+
+  &:active,
+  &.active--trail {
+  }
+}
+
+@mixin link--title {
+  color: $green-dark;
+  text-decoration: underline;
+
+  &:hover,
+  &:focus {
+    color: $green-forest;
+  }
+
+  &:focus {
+    background-color: $blue-sky;
+  }
+
+  &:active,
+  &.active--trail {
+  }
+}

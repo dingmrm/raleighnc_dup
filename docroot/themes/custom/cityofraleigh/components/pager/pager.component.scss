@@ -1,0 +1,81 @@
+//
+// @file
+// Progress Bar Styles
+//
+
+@import "_partials";
+
+.c-pager {
+  border-top: 1px solid $clr-border;
+  padding-top: rem(30px);
+}
+
+.c-pager__items {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+
+.c-pager__item {
+  display: block;
+  font-family: $ff-sans;
+  margin: 0;
+
+  &.is-active a {
+    border-bottom: 2px solid $green-dark;
+    color: $clr-text;
+  }
+}
+
+.c-pager__span,
+.c-pager__link {
+  display: block;
+  padding: (6 / 18) + em (15 / 18) + em;
+}
+
+.c-pager__link {
+  color: $blue-twilight;
+  text-decoration: none;
+
+  &:hover {
+    background-color: $blue-sky;
+    text-decoration: underline;
+  }
+}
+
+.c-pager__link--icon {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  padding: (5 / 18) + em;
+
+  .icon {
+    height: rem(30px);
+    width: rem(30px);
+  }
+}
+
+@include bp(large) {
+  .c-pager {
+    padding-top: rem(18px);
+  }
+
+  .c-pager__item {
+    &:not(:last-child) {
+      margin-right: rem(18px);
+    }
+  }
+}
+
+@include bp(x-large) {
+  .c-pager {
+    padding-top: rem(30px);
+  }
+
+  .c-pager__item {
+    &:not(:last-child) {
+      margin-right: rem(30px);
+    }
+  }
+}

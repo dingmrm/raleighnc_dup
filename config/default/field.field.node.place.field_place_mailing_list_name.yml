@@ -1,0 +1,21 @@
+uuid: a10c6ae8-b251-4aad-b273-9a82a55d5697
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_place_mailing_list_name
+    - node.type.place
+  module:
+    - text
+id: node.place.field_place_mailing_list_name
+field_name: field_place_mailing_list_name
+entity_type: node
+bundle: place
+label: 'Mailing list name'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text

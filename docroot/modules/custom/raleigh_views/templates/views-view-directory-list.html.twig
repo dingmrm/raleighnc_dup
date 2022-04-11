@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a view template to display a list of rows.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the container.
+ * - rows: A list of rows for this list.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's contents.
+ * - title: The title of this group of rows. May be empty.
+ *
+ * @see template_preprocess_views_view_raleigh_grid()
+ *
+ * @ingroup themeable
+ */
+#}
+{{ attach_library('cityofraleigh/directory-list') }}
+{% if attributes -%}
+  <div{{ attributes.addClass('c-directory-list') }}>
+{% endif %}
+  {% if title %}
+    <h3 class="c-directory-list__title">{{ title }}</h3>
+  {% endif %}
+
+  <ol class="c-directory-list__list">
+    {% for row in rows %}
+      <li{{ row.attributes.addClass('c-directory-list__item') }}>
+        {{- row.content -}}
+      </li>
+    {% endfor %}
+  </ol>
+
+{% if attributes -%}
+  </div>
+{% endif %}

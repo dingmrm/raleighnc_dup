@@ -1,0 +1,66 @@
+<?php
+
+/**
+ * @file
+ * Functions for raleigh_feedback.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use \Drupal\Core\Datetime\DrupalDateTime;
+use \Drupal\Core\Entity\EntityInterface;
+use \Drupal\Core\Session\AccountInterface;
+use \Drupal\Core\Access\AccessResult;
+
+
+/**
+ * Implements hook_webform_access_rules().
+ */
+function raleigh_petition_council_webform_access_rules() {
+  return [
+    // A custom operation.
+    'follow_schedule' => [
+      'title' => t('Follow Schedule'),
+      'description' => t('If anonymous is checked, this form will follow the first and third tuesday closure schedule, else the form will be open always'),
+      'weight' => -100,
+    ],
+  ];
+}
+/**
+ * Implements hook_webform_access().
+ */
+function raleigh_petition_council_webform_access(EntityInterface $entity, $operation, AccountInterface $account) {
+  $request_handler = Drupal::service('webform.request');
+  $webform = $request_handler->getCurrentWebform();
+  if (!$webform) {
+    return AccessResult::neutral();
+  }
+  $operations = ['submission_create', 'submission_page', 'submission_view_own'];
+  if(!in_array($operation, $operations)) {
+    return AccessResult::neutral();
+  }
+  $access_rules = $webform->getAccessRules();
+  // Has not been enabled for "Follow Schedule".
+  if (!isset($access_rules['follow_schedule']['roles']) || empty($access_rules['follow_schedule']['roles'])) {
+    return AccessResult::neutral();
+  }
+  $roles = $access_rules['follow_schedule']['roles'];
+  // Only check for anonymous users and if anonymous is assigned to follow schedule.
+  if ($account->isAnonymous() && in_array('anonymous', $roles)) {
+    // Run your code to check for Time of day, etc.
+      $config = \Drupal::config('system.date');
+      $timezone = $config->get('timezone.default');
+      $today = new DrupalDateTime('today');
+      $now = new DrupalDateTime('now');
+      $now_formatted = $now->format('G', $timezone);
+      $first_tuesday = new DrupalDateTime('first tuesday of this month');
+      $is_first_tuesday = $today == $first_tuesday && $now_formatted > 18 && $now_formatted < 22;
+      $third_tuesday = new DrupalDateTime('third tuesday of this month');
+      $is_third_tuesday = $today == $third_tuesday && $now_formatted > 12 && $now_formatted < 18;
+      if ($is_first_tuesday || $is_third_tuesday) {
+        Drupal::messenger()->addStatus('The petition form is closed twice a month.');
+        return AccessResult::forbidden();
+      }
+    }
+  return AccessResult::neutral();
+}

@@ -1,0 +1,91 @@
+{{ attach_library('cityofraleigh/addtocalendar') }}
+{{ attach_library('cityofraleigh/page-header') }}
+{{ attach_library('cityofraleigh/page-info') }}
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+
+<article{{ attributes }}>
+  <div class="o-layout-sidebar-after o-layout-section">
+    <div class="o-layout-sidebar-after__primary">
+      <header class="c-page-header {{ header_image }}">
+        <div class="c-page-header__image o-layout-subsection">
+          {{ content.field_image_primary|field_value }}
+        </div>
+        <div class="c-page-header__icon">
+          {{ content.field_core_service|field_value|first }}
+        </div>
+
+      <div class="o-layout-h-offset-content">
+        <h1{{ title_attributes }}>
+          {{ label }}
+        </h1>
+        {% if drupal_view_result('events_by_relation', 'by_series', node.id()) %}
+        <div class="c-page-header__cta">
+          <div class="c-page-header__cta-block">
+            <div class="addtocalendar--series">
+             <a class="addtocalendar__link cta-link" href="{{ path('entity.node.canonical', {'node': node.id()}) }}/{{ node.id() }}/events.ics"><span>{{ 'Add All Events to Calendar'|t }}</span></a>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+      </div>
+      </header>
+        <div class="page-content o-layout-h-offset-content">
+        {{ content.field_text_intro }}
+
+        {{ content.field_content_primary|field_value }}
+
+        {% if drupal_view_result('events_by_relation', 'by_series', node.id()) %}
+          <div class="paragraph">
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Upcoming'|t,
+            modifiers: ['spaced']
+          } %}
+          {{ drupal_view('events_by_relation', 'by_series', node.id()) }}
+          </div>
+        {% endif %}
+
+        {{ drupal_region('midcontent') }}
+        {{ drupal_region('postcontent') }}
+      </div>
+    </div>
+
+    <div class="o-layout-sidebar-after__secondary">
+      {% if (content.field_email|field_value or content.field_telephone_number|field_value) %}
+      <div class="o-layout-inset--tight t-sky c-page-info">
+        <div class="paragraph">
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Contact Information'|t,
+            modifiers: ['secondary']
+          } %}
+
+          {{ icon.inline('information') }}
+          <div class="c-page-info__email">
+            <div class="field__item"><a href="mailto:{{ content.field_email|field_value }}">{{ content.field_email|field_value }}</a>
+            </div>
+          </div>
+
+          <div class="c-page-info__telephone">
+              <div class="field__item">
+                {{ content.field_telephone_number|field_value }}
+              </div>
+            </div>
+        </div>
+      </div>
+      {% endif %}
+      {% if content.field_event_ser_mailing_list_id|field_value %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicid: content.field_event_ser_mailing_list_id|field_value,
+          }
+          %}
+        </div>
+      {% else %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+</article>

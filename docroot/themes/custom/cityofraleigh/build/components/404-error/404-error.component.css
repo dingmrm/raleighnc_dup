@@ -1,0 +1,23 @@
+.c-404-page ul,
+.c-404-page ol {
+  padding-left: 1.66667rem; }
+
+.c-404-page ul:not([class]) li,
+.c-404-page ol:not([class]) li {
+  counter-increment: content-list;
+  margin: 0; }
+
+.c-404-page ul:not([class]) li:not(:first-child),
+.c-404-page ol:not([class]) li:not(:first-child) {
+  margin-top: 1em; }
+
+.c-404-page ul:not([class]) li::before,
+.c-404-page ol:not([class]) li::before {
+  content: counter(content-list) ". ";
+  color: #01426A;
+  font-family: "Typold W05", sans-serif;
+  font-weight: 500;
+  display: inline-block;
+  width: 0;
+  position: absolute;
+  left: 0.33333rem; }

@@ -1,0 +1,9 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+
+{{ attach_library('cityofraleigh/jump-link') }}
+
+{% set newLink = '#' ~ link %}
+
+{% set attr = attr|default({})|merge({href: newLink })%}
+
+<a {{component.attributes('c-jump-link', modifiers, attr)}}>{{ text }}</a>

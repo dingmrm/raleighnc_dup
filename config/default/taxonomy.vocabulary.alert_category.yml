@@ -1,0 +1,8 @@
+uuid: 315b074b-77a9-4f2a-b0ce-f5e1f4de67f3
+langcode: en
+status: true
+dependencies: {  }
+name: 'Alert Category'
+vid: alert_category
+description: 'taxonomy vocabulary for alert categories'
+weight: 0

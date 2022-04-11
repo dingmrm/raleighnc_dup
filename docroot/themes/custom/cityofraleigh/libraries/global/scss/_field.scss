@@ -1,0 +1,19 @@
+//
+// @file
+// Field Styles
+//
+// Classes to support field elements
+//
+
+// Field Item Wrapper
+.field {
+  // margin-bottom: 2em;
+
+  &:last-child {
+    // margin-bottom: 0;
+  }
+}
+
+.field__label {
+  font-weight: bold;
+}

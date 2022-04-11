@@ -1,0 +1,9 @@
+{% include '@cityofraleigh-components/featured/featured.twig' with {
+  title: label,
+  title_url: url,
+  description: content.field_text_teaser,
+  attr: attributes,
+  dateline: node.getCreatedTime()|date('F j, Y'),
+  image: content.field_image_primary|field_value,
+  modifiers: ['large']
+} only %}

@@ -1,0 +1,44 @@
+diff --git a/src/Plugin/Field/FieldWidget/EntityReferenceLayoutWidget.php b/src/Plugin/Field/FieldWidget/EntityReferenceLayoutWidget.php
+index 3547c6e0..e437df8a 100644
+--- a/src/Plugin/Field/FieldWidget/EntityReferenceLayoutWidget.php
++++ b/src/Plugin/Field/FieldWidget/EntityReferenceLayoutWidget.php
+@@ -600,13 +600,15 @@ public function layoutOptionsForm($element, $form_state) {
+       ],
+       '#required' => TRUE,
+       '#after_build' => [[get_class($this), 'processLayoutOptions']],
+-      '#ajax' => [
++    ];
++    if ($this->currentUser->hasPermission('edit entity reference layout plugin config')) {
++      $element['layout_selection']['layout']['#ajax'] = [
+         'event' => 'change',
+         'callback' => [$this, 'buildLayoutConfigurationFormAjaxCallback'],
+         'wrapper' => 'layout-config',
+         'trigger_as' => ['name' => 'update_layout'],
+-      ],
+-    ];
++      ];
++    }
+     // Add update button and submit handler to switch between layouts.
+     $element['layout_selection']['update'] = [
+       '#type' => 'submit',
+@@ -616,14 +618,16 @@ public function layoutOptionsForm($element, $form_state) {
+         [$this, 'updateLayoutOptionsForm'],
+       ],
+       '#limit_validation_errors' => [],
+-      '#ajax' => [
+-        'callback' => [$this, 'buildLayoutConfigurationFormAjaxCallback'],
+-        'wrapper' => 'layout-config',
+-      ],
+       '#attributes' => [
+         'class' => ['js-hide'],
+       ],
+     ];
++    if ($this->currentUser->hasPermission('edit entity reference layout plugin config')) {
++      $element['layout_selection']['update']['#ajax'] = [
++        'callback' => [$this, 'buildLayoutConfigurationFormAjaxCallback'],
++        'wrapper' => 'layout-config',
++      ];
++    }
+     if (isset($defaults['is_new'])) {
+       $element['layout_selection']['update']['#submit'][] = 'inline_entity_form_open_form';
+       $element['layout_selection']['update']['#ief_form'] = 'add';

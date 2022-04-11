@@ -1,0 +1,9 @@
+<div{{ attributes }}>
+  {% if content.field_video_local_image|field_value is not empty %}
+    {{ drupal_image(content.field_video_local_image|field_value[0]['#context']['value'], 'slideshow') }}
+    <h3 class="c-slideshow__nav__title">{{ name }}</h3>
+  {% else %}
+    <img src="http://img.youtube.com/vi/{{ content['#ytid'] }}/maxresdefault.jpg" />
+    <h3 class="c-slideshow__nav__title">{{ name }}</h3>
+  {% endif %}
+</div>

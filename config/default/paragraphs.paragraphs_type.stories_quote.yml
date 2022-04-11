@@ -1,0 +1,11 @@
+uuid: a808af92-003a-437e-b1b1-837695acceff
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: vclwnELneqEQB_Gca0_hsAOwQLqq6uwkpATnvOcMzHc
+id: stories_quote
+label: Quote
+icon_uuid: null
+description: null
+behavior_plugins: {  }

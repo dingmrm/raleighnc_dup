@@ -1,0 +1,91 @@
+//
+// @file
+// Breakpoint variables.
+//
+
+//
+// Typefaces.
+//
+$ff-mono:  monospace;
+$ff-sans:  'Typold W05', sans-serif;
+$ff-serif: 'Merriweather', serif;
+
+//
+// Semantic fonts.
+//
+$ff-body:    $ff-serif;
+$ff-heading: $ff-sans;
+$ff-display: $ff-sans;
+
+//
+// Base
+//
+$base-font-size:    18px;
+$base-line-height:  1.333;
+
+$font-sizes: (
+  "none": (
+    "meta": 12px,
+    "input": 16px, // Inputs less than 16px will zoom when focused in iOS
+    "cta": 12px, // Inputs less than 16px will zoom when focused in iOS
+    "label": 15px,
+    "button": 15px,
+    "tiny": 13px,
+    "small": 14px,
+    "body": 18px,
+    "intro": 18px,
+    "blockquote": 18px,
+    "h4": 18px,
+    "h3": 20px,
+    "h2": 24px,
+    "h1": 34px,
+    "title": 30px,
+    "featured": 36px,
+    "date": 36px
+  ),
+  "small": (
+    "meta": 12px,
+    "input": 14px,
+    "cta": 14px,
+    "label": 15px,
+    "button": 15px,
+    "tiny": 13px,
+    "small": 14px,
+    "body": 18px,
+    "intro": 21px,
+    "blockquote": 21px,
+    "h4": 21px,
+    "h3": 24px,
+    "h2": 30px,
+    "h1": 54px,
+    "title": 42px,
+    "featured": 48px,
+    "date": 60px
+  )
+);
+
+// Line heights map
+$lh: (
+  -3: .8,
+  -2: 1,
+  -1: 1.1,
+  0: $base-line-height,
+  1: (36 / 21),
+  2: (36 / 18)
+);
+
+//
+// Font Weights
+//
+$fw-thin: 200;
+$fw-light: 300;
+$fw-regular: 400;
+$fw-medium: 500;
+$fw-semibold: 500;
+$fw-bold: 700;
+$fw-black: 900;
+
+//
+// Indentation.
+//
+$indent-amount: 1.5rem;

@@ -1,0 +1,27 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/card') }}
+<article {{ component.attributes('card', modifiers, attr) }}>
+
+  {% if image %}
+  <figure class="c-card__image">
+    {{ image }}
+  </figure>
+  {% endif %}
+
+  <div class="c-card__content">
+
+    <header class="c-card__header">
+      <h3 class="c-card__title">{{ title }}</h3>
+      {% if subTitle %}<h4 class="c-card__subtitle">{{ subTitle }}</h4>{% endif %}
+    </header>
+
+    {% if body %}<div class="c-card__body">{{ body }}</div>{% endif %}
+
+    {% if link %}
+    <footer class="c-card__footer">
+      <a href="{{ link }}">{{ 'More'|t }}</a>
+    </footer>
+    {% endif %}
+
+  </div>
+</article>

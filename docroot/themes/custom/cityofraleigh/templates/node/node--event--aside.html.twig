@@ -1,0 +1,5 @@
+{% include '@cityofraleigh-components/event-aside/event-aside.twig' with {
+  title: label,
+  title_url: url,
+  dateline: node.field_date.start_date|date('U')|format_date('long_date_time')
+} %}

@@ -1,0 +1,34 @@
+uuid: e0cb95af-fd9a-4817-81df-46ad150d921b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.sitewide_alert.field_alert_date
+    - field.field.paragraph.sitewide_alert.field_sitewide_alert
+    - paragraphs.paragraphs_type.sitewide_alert
+  module:
+    - datetime_range
+id: paragraph.sitewide_alert.default
+targetEntityType: paragraph
+bundle: sitewide_alert
+mode: default
+content:
+  field_alert_date:
+    type: daterange_default
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_sitewide_alert:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

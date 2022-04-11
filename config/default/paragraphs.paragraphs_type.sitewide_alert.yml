@@ -1,0 +1,10 @@
+uuid: 3b11b9cc-d31e-4fec-991a-2e1848211ebe
+langcode: en
+status: true
+dependencies: {  }
+id: sitewide_alert
+label: 'Sitewide Alert'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

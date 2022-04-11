@@ -1,0 +1,64 @@
+@import "_partials";
+
+.c-list-link {
+  display: flex;
+
+  &:not(:last-child) {
+    margin-bottom: rem(18px);
+  }
+}
+
+.c-list-link__icon {
+  height: rem(18px);
+  margin-right: rem(18px);
+  margin-top: rem(3px);
+  width: rem(18px);
+  flex-shrink: 0;
+
+  svg {
+    max-width: 100%;
+  }
+}
+
+.c-list-link__title {
+  @include fs(small);
+  @include lh(1);
+}
+
+.c-list-link__title a {
+  color: #fff;
+}
+
+.link-list-wrapper-2 {
+  display: block;
+}
+
+@media (min-width: 37.5em) {
+  .link-list-wrapper-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-column-gap: 30px;
+  }
+}
+
+.link-list-wrapper-3 {
+  display: block;
+}
+
+@media (min-width: 48em) {
+  .link-list-wrapper-3 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-column-gap: 30px;
+  }
+}
+
+@media (min-width: 87.5em) {
+  .link-list-wrapper-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-column-gap: 30px;
+  }
+}
+
+

@@ -1,0 +1,16 @@
+{% 
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+   'icon--' ~ content.field_social_media_type|field_raw.value|lower,
+  ]
+%}
+{% block paragraph %}
+  <div{{ attributes.addClass(classes) }}>
+    {% block content %}
+      <a href="{{ content.field_social_media_link['#object'].field_social_media_link[0].uri }}" title="Go to {{ content.field_social_media_type|field_value }}"><strong class="visually-hidden">{{ content.field_social_media_type|field_value }}</strong><span class="icon"></span></a>
+    {% endblock %}
+  </div>
+{% endblock paragraph %}

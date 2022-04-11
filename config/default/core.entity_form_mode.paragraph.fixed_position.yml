@@ -1,0 +1,10 @@
+uuid: d4a46860-9425-4a92-92e8-dcad4e898dfc
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.fixed_position
+label: 'Fixed position'
+targetEntityType: paragraph
+cache: true

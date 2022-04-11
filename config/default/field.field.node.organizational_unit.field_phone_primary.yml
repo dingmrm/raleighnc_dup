@@ -1,0 +1,21 @@
+uuid: 63fb1123-22ee-4338-9d7f-fd0789de9f45
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_phone_primary
+    - node.type.organizational_unit
+  module:
+    - telephone
+id: node.organizational_unit.field_phone_primary
+field_name: field_phone_primary
+entity_type: node
+bundle: organizational_unit
+label: 'Primary Phone Number'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

@@ -1,0 +1,9 @@
+name: City of Raleigh - Alerts
+type: module
+description: Provides additional functionality for Alert content types
+core: 8.x
+core_version_requirement: ">=8"
+package: Custom
+dependencies:
+  - config_pages:config_pages
+  - drupal:datetime_range

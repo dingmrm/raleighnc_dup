@@ -1,0 +1,23 @@
+{% 
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished'
+  ]
+%}
+{% if content is not empty %}
+{% block paragraph %}
+  <div{{ attributes.addClass(classes).setAttribute('id', 'paragraph--' ~ paragraph.id()) }}>
+    {% if content.field_stories_heading %}
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: content.field_stories_heading|field_value,
+        modifiers: ['secondary', 'tight']
+      } %}
+    {% endif %}
+    {% block content %}
+      {{ content.field_hours }}
+    {% endblock %}
+  </div>
+{% endblock paragraph %}
+{% endif %}

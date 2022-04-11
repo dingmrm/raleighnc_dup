@@ -1,0 +1,17 @@
+entity_list:
+  css:
+    theme:
+      css/entity-list.css: {}
+erl_widget:
+  version: 1.0.x
+  css:
+    theme:
+      css/erl-widget.css: { preprocess: true }
+non_production:
+  css:
+    theme:
+      css/non-production.css: {preprocess: true}
+node_form:
+  css:
+    theme:
+      css/node-form.css: {preprocess: true}

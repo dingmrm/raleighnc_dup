@@ -1,0 +1,19 @@
+uuid: c2a6d60f-11e9-4258-a836-7e5ce0194db2
+langcode: en
+status: true
+dependencies:
+  config:
+    - config_pages.type.homepage
+    - field.storage.config_pages.field_subtitle
+id: config_pages.homepage.field_subtitle
+field_name: field_subtitle
+entity_type: config_pages
+bundle: homepage
+label: Sub-title
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

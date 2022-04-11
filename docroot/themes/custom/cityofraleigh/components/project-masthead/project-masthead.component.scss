@@ -1,0 +1,48 @@
+@import "_partials";
+
+.c-project-masthead {
+  // overflow: hidden;
+  // padding-bottom: 50%;
+  padding-bottom: percentage(480 / 1380);
+  // max-height: rem(600px);
+  position: relative;
+
+  + .o-layout-section:not(:first-child) {
+    margin-top: 0;
+  }
+
+  .contextual-region {
+    position: static;
+  }
+
+  @include bp(large) {
+    margin-bottom: -(percentage(2/22));
+  }
+}
+
+.c-project-masthead__image {
+  .media__image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+  }
+  img {
+    object-fit: cover;
+    object-position: 50% 50%;
+    height: 100%;
+    width: 100%;
+  }
+}
+
+.c-project-masthead + .c-page-header {
+  .c-page-header__icon {
+    @include bp(none large) {
+      position: absolute;
+      left: 0;
+      bottom: 100%;
+      margin: 0;
+    }
+  }
+}

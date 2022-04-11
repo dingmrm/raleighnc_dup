@@ -1,0 +1,18 @@
+raleigh_dashboard.add_content:
+  route_name: node.add_page
+  title: 'Add Content'
+  appears_on:
+    - page_manager.page_view_total_control_dashboard_total_control_dashboard-http_status_code-0
+
+raleigh_dashboard.moderated_content:
+  route_name: content_moderation.admin_moderated_content
+  title: 'View All Moderated Content'
+  appears_on:
+    - page_manager.page_view_total_control_dashboard_total_control_dashboard-http_status_code-0
+
+raleigh_dashboard.add_content_moderated:
+  route_name: node.add_page
+  title: 'Add Content'
+  appears_on:
+    - content_moderation.admin_moderated_content
+

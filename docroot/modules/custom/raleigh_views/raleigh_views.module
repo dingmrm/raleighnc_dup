@@ -1,0 +1,251 @@
+<?php
+
+/**
+ * @file
+ * Raleigh Views module functions.
+ */
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\Core\Template\Attribute;
+use Drupal\views\ViewExecutable;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+
+/**
+ * Implements hook_theme().
+ */
+function raleigh_views_theme($existing, $type, $theme, $path) {
+  return [
+    'raleigh_code_legend' => [
+      'variables' => [
+        'title' => NULL,
+        'codes' => NULL
+      ],
+    ],
+    'raleigh_directory_list' => [
+      'variables' => ['view' => NULL, 'rows' => NULL],
+    ],
+    'raleigh_grid' => [
+      'variables' => ['view' => NULL, 'rows' => NULL],
+    ],
+  ];
+}
+
+/**
+ * Implements template_preprocess_HOOK().
+ */
+function raleigh_views_preprocess_views_view_raleigh_grid(&$variables) {
+  // View options set by user.
+  $options = $variables['view']->style_plugin->options;
+  // Update options for twig.
+  $variables['options'] = $options;
+
+  if (!empty($options['classes'])) {
+    $variables['attributes'] = new Attribute(['class' => explode(" ", $options['classes'])]);
+  }
+
+  template_preprocess_views_view_unformatted($variables);
+}
+
+/**
+ * Implements template_preprocess_HOOK().
+ */
+function raleigh_views_preprocess_views_view_directory_list(&$variables) {
+  template_preprocess_views_view_unformatted($variables);
+}
+
+// if(!is_null($node)){ //this breaks when the $node var is null so let's check to see if it's null first RESJ 20201205
+
+function raleigh_views_preprocess_views_view_status_alerts_places($node) {
+  $nid = $node->id();
+  $query = \Drupal::entityQuery('node')
+    ->condition('type', 'status_alert')
+    ->condition('field_place_affected', $nid)
+    ->condition('status', 1)
+    ->sort('created', 'DESC')
+    ->range(0, 1)
+    ->execute();
+
+  return $query;
+}
+
+function raleigh_views_preprocess_views_view_status_alerts_projects($node) {
+  $nid = $node->id();
+  $query = \Drupal::entityQuery('node')
+    ->condition('type', 'status_alert')
+    ->condition('field_project_affected', $nid)
+    ->condition('status', 1)
+    ->sort('created', 'DESC')
+    ->range(0, 1)
+    ->execute();
+  return $query;
+}
+function raleigh_views_preprocess_views_view_status_alerts_events($node) {
+  $nid = $node->id();
+  $query = \Drupal::entityQuery('node')
+    ->condition('type', 'status_alert')
+    ->condition('field_event_affected', $nid)
+    ->condition('status', 1)
+    ->sort('created', 'DESC')
+    ->range(0, 1)
+    ->execute();
+  return $query;
+}
+
+function raleigh_views_preprocess_views_view_status_alerts_services($node) {
+  $nid = $node->id();
+  $query = \Drupal::entityQuery('node')
+    ->condition('type', 'status_alert')
+    ->condition('field_service_affected', $nid)
+    ->condition('status', 1)
+    ->sort('created', 'DESC')
+    ->range(0, 1)
+    ->execute();
+  return $query;
+}
+
+
+function raleigh_views_status_alerts_title(ViewExecutable $view) {
+  $exposed_input = $view->getExposedInput();
+  if (isset($exposed_input['alert_category']) && $exposed_input['alert_category'] !== 'All' && $exposed_input['alert_category'] !== null) {
+    $cat = $exposed_input['alert_category'];
+    $term = \Drupal\taxonomy\Entity\Term::load($cat);
+    $name = $term->getName();
+    return $name;
+  }
+  return 'All';
+}
+// }//closing the null check function RESJ 20201205
+
+/**
+ * Implements hook_views_pre_view().
+ */
+function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &$args) {
+  if ($view->id() == 'events' && $view->current_display == 'page_1') {
+    $exposed_input = $view->getExposedInput();
+    if (!isset($exposed_input['start'])) {
+      $date = new DateTime('now');
+      $view->setExposedInput(array_merge($exposed_input, ['start' => $date->format('m/d/Y')]));
+    }
+  }
+  if ($view->id() == 'petitionview') {
+    $ip = \Drupal::request()->getClientIp();
+    $valid = preg_match('~(^149\.168\.131\.(1[4-9]|[2-9][0-9]|2(6[ -9]|[7-9][0-9])|1([0-9][0-9])|2([0-9][0-9])|300)$)|(^208\.81\.142\.([8-9]|1[0-9]|20)$)|(^208\.81\.143\.([8-9]|1[0-9]|20)$)~', $ip);
+    if(!$valid) {
+      throw new AccessDeniedHttpException();
+    }
+  }
+
+  if ($view->id() == 'services_by_relation') {
+    switch ($display_id) {
+      case 'by_department':
+        if (isset($args[0])) {
+          if ($parent_id = $view->args[0]) {
+            $unit_children = raleigh_views_org_unit_children($parent_id);
+            $children_services = raleigh_views_org_unit_children_services($unit_children);
+            $args[1] = implode('+', $children_services);
+          }
+        }
+        break;
+    }
+  }
+  if(is_object($view)){
+    if ($view->id() === 'status_alerts_by_relation') {
+      switch ($display_id) {
+        case 'by_projects':
+          $nids = [];
+          $node = \Drupal::routeMatch()->getParameter('node');
+          if(is_string($node)){
+            $node = \Drupal::routeMatch()->getParameter('node_preview');
+          }
+          if($node !== null) {
+            $nids = raleigh_views_preprocess_views_view_status_alerts_projects($node);
+            $view->args[0] = implode('+', $nids);
+          }
+          break;
+        case 'by_events':
+          $nids = [];
+          $node = \Drupal::routeMatch()->getParameter('node');
+          if(is_string($node)){
+            $node = \Drupal::routeMatch()->getParameter('node_preview');
+          }
+          if($node !== null) {
+            $nids = raleigh_views_preprocess_views_view_status_alerts_events($node);
+            $view->args[0] = implode('+', $nids);
+          }
+          break;
+        case 'by_service':
+          $nids = [];
+          $node = \Drupal::routeMatch()->getParameter('node');
+          if(is_string($node)){
+            $node = \Drupal::routeMatch()->getParameter('node_preview');
+          }
+          if($node !== null) {
+            $nids = raleigh_views_preprocess_views_view_status_alerts_services($node);
+            $view->args[0] = implode('+', $nids);
+          }
+          break;
+        case 'by_place':
+          $nids = [];
+          $node = \Drupal::routeMatch()->getParameter('node');
+          if(is_string($node)){
+            $node = \Drupal::routeMatch()->getParameter('node_preview');
+          }
+          if($node !== null) {
+            $nids = raleigh_views_preprocess_views_view_status_alerts_places($node);
+            $view->args[0] = implode('+', $nids);
+          }
+          break;
+      }
+    }
+
+    if ($view->id() === 'status_alerts') {
+      $alert = raleigh_views_status_alerts_title($view);
+      $view->alert_category = $alert;
+    }
+  }
+}
+
+/**
+ * Gets referenced child Organizational Unit Node IDs.
+ *
+ * @param array $org_ids
+ *   The parent Organizational Unit ID.
+ *
+ * @return array|null
+ *   An array of Organizational Unit node IDs, or NULL.
+ */
+function raleigh_views_org_unit_children_services(array $org_ids = []) {
+  $query = \Drupal::entityQuery('node')
+    ->condition('type', 'service');
+  $orCondition = $query->orConditionGroup();
+  $orCondition->condition('field_lead_organizational_unit.target_id', $org_ids, 'IN');
+  $orCondition->condition('field_organizational_unit.target_id', $org_ids, 'IN');
+  $org_service_ids = $query
+    ->condition($orCondition)
+    ->execute();
+  return array_unique($org_service_ids);
+}
+
+/**
+ * Gets referenced child Organizational Unit Node IDs.
+ *
+ * @param int $parent_id
+ *   The parent Organizational Unit ID.
+ *
+ * @return array|null
+ *   An array of Organizational Unit node IDs, or NULL.
+ */
+function raleigh_views_org_unit_children($parent_id) {
+  $unit_ids = [$parent_id];
+  $org_children_ids = \Drupal::entityQuery('node')
+    ->condition('type', 'organizational_unit')
+    ->condition('field_organizational_unit.target_id', $parent_id, 'IN')
+    ->execute();
+  foreach ($org_children_ids as $id) {
+    if (!in_array($id, $unit_ids)) {
+      $unit_ids = array_merge($unit_ids, raleigh_views_org_unit_children($id));
+    }
+  }
+  return $unit_ids;
+}

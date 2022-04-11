@@ -1,0 +1,10 @@
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/"
+                       xmlns:moz="http://www.mozilla.org/2006/browser/search/">
+  <ShortName>Raleigh NC</ShortName>
+  <Description>Search using the City of Raleigh, NC's site search.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="16" height="16" type="image/x-icon">https://raleighnc.gov/sites/default/files/cor_favicon.ico</Image>
+  <Url type="text/html" template="https://raleighnc.gov/site-search#?cludoquery={searchTerms}">
+  </Url>
+  <moz:SearchForm>https://raleighnc.gov/site-search#</moz:SearchForm>
+</OpenSearchDescription>

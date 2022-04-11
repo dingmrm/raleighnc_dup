@@ -1,0 +1,8 @@
+{% include '@cityofraleigh-components/project-teaser/project-teaser.twig' with {
+  label: label,
+  url: url,
+  block_url: url,
+  attr: attributes,
+  image: content.field_image_primary|field_value,
+  service: content.field_core_service|field_value,
+} only %}

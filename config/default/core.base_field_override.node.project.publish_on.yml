@@ -1,0 +1,18 @@
+uuid: 91149a3b-3194-4464-bb80-d2f489473524
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.project
+id: node.project.publish_on
+field_name: publish_on
+entity_type: node
+bundle: project
+label: 'Publish on'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: timestamp

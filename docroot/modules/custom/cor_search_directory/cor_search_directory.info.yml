@@ -1,0 +1,6 @@
+name: Search and Directory Module
+description: Adds the Javascript and HTML files for the site search and directory
+package: City of Raleigh
+type: module
+core: 8.x
+core_version_requirement: ">=8"

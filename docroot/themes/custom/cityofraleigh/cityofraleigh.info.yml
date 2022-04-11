@@ -1,0 +1,38 @@
+name: City of Raleigh
+type: theme
+description: 'Theme for City of Raleigh'
+package: Aten
+core: 8.x
+core_version_requirement: ">=8"
+base theme: prototype
+dependencies:
+  - 'jquery_ui_datepicker:jquery_ui_datepicker'
+
+regions:
+  header: Header
+  drawer: Drawer
+  drawer_mobile: 'Drawer: Mobile'
+  above_content: 'Above Content'
+  content: Content
+  midcontent: Mid-Content
+  postcontent: Post-Content
+  footer: Footer
+
+libraries:
+  - cityofraleigh/global
+  - cityofraleigh/fonts
+  #- cityofraleigh/maps
+  - cityofraleigh/stencil
+  - cityofraleigh/tablesaw
+  # - cityofraleigh/parksevents
+
+libraries-extend:
+  jquery_ui_datepicker/datepicker:
+    - cityofraleigh/datepickerFix
+
+components:
+  namespaces:
+    cityofraleigh-components:
+      - components
+    cityofraleigh-icons:
+      - images/icons

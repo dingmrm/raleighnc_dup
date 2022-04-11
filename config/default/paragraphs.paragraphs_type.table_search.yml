@@ -1,0 +1,10 @@
+uuid: 85bc458f-ec79-4687-b392-34a25603ff95
+langcode: en
+status: true
+dependencies: {  }
+id: table_search
+label: 'Table Search'
+icon_uuid: null
+icon_default: null
+description: 'Provides a search across all content entered in tables within the Table component.'
+behavior_plugins: {  }

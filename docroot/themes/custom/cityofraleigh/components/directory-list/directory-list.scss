@@ -1,0 +1,33 @@
+@import "_partials";
+
+.c-directory-list {
+  &:not(:last-child) {
+    margin-bottom: rem(40px);
+  }
+}
+
+.c-directory-list__title {
+  margin-bottom: rem(20px);
+
+  a {
+    color: $green-medium;
+    text-decoration: underline;
+  }
+}
+
+.c-directory-list__list {
+  display: block;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.c-directory-list__item {
+  border-top: 1px #999 solid;
+  margin: 0;
+  padding: rem(20px) 0;
+}
+
+.c-directory-list__item:last-child {
+  border-bottom: 1px #999 solid;
+}

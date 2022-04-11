@@ -1,0 +1,7 @@
+.search_autocomplete li[role="option"] {
+  padding: .5em 1em;
+  font-size: .875em; }
+  .search_autocomplete li[role="option"]:hover, .search_autocomplete li[role="option"]:focus {
+    background-color: #E0EFF4; }
+  .search_autocomplete li[role="option"]:focus {
+    outline-width: 1px; }

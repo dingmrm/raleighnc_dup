@@ -1,0 +1,18 @@
+uuid: 6f5d6d49-c5e2-480c-97cb-62ebfd40b59b
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.place
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: false
+    bundle_settings:
+      untranslatable_fields_hide: '1'
+id: node.place
+target_entity_type_id: node
+target_bundle: place
+default_langcode: site_default
+language_alterable: false

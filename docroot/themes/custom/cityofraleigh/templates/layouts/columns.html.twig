@@ -1,0 +1,64 @@
+{%
+  set classes = [
+    'layout',
+    'l--' ~ layout.id|clean_class,
+  ]
+%}
+{% if content %}
+<div{{ attributes.addClass(classes) }}>
+  {% if content.header %}
+    <div {{ region_attributes.header.addClass('l__region', 'l__header', 'o-layout-subsection') }}>
+      {{ content.header }}
+    </div>
+  {% endif %}
+
+  <div class="l__main o-layout-subsection">
+  {% if attributes.hasClass('column-priority-right') %}
+    {% if content.tertiary %}
+      <div {{ region_attributes.tertiary.addClass('l__region', 'l__tertiary') }}>
+        {{ content.tertiary }}
+      </div>
+    {% endif %}
+
+    {% if content.secondary %}
+      <div {{ region_attributes.secondary.addClass('l__region', 'l__secondary') }}>
+        {{ content.secondary }}
+      </div>
+    {% endif %}
+
+    {% if content.primary %}
+      <div {{ region_attributes.primary.addClass('l__region', 'l__primary') }}>
+        {{ content.primary }}
+      </div>
+    {% endif %}
+
+  {% else %}
+
+    {% if content.primary %}
+      <div {{ region_attributes.primary.addClass('l__region', 'l__primary') }}>
+        {{ content.primary }}
+      </div>
+    {% endif %}
+
+    {% if content.secondary %}
+      <div {{ region_attributes.secondary.addClass('l__region', 'l__secondary') }}>
+        {{ content.secondary }}
+      </div>
+    {% endif %}
+
+    {% if content.tertiary %}
+      <div {{ region_attributes.tertiary.addClass('l__region', 'l__tertiary') }}>
+        {{ content.tertiary }}
+      </div>
+    {% endif %}
+
+  {% endif %}
+  </div>
+
+  {% if content.footer %}
+    <div {{ region_attributes.footer.addClass('l__region', 'l__footer', 'o-layout-subsection') }}>
+      {{ content.footer }}
+    </div>
+  {% endif %}
+</div>
+{% endif %}

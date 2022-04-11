@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a Raleigh code legend.
+ *
+ * Available variables:
+ * - codes: A list of codes.
+ *   - label: Code label.
+ *   - description: Code description.
+ * - title: The title of this legend.
+ *
+ * @see template_preprocess_raleigh_code_legend()
+ *
+ * @ingroup themeable
+ */
+#}
+<div class="code-legend t-sky">
+  {% if title %}
+    <p class="code-legend__title">{{title}}</p>
+  {% endif %}
+  {% if codes %}
+    <ul class="code-legend__list">
+    {% for id, code in codes %}
+      <li class="code-legend__item"><span class="code-legend__code code-legend__code--{{id}}">{{code.label}}</span> <span class="code-legend__description">{{code.description}}</span></li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+</div>

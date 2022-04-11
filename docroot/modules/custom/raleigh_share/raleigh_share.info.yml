@@ -1,0 +1,6 @@
+name: City of Raleigh - Share Bar
+type: module
+description: Provides share and print links as extra fields
+core: 8.x
+core_version_requirement: ">=8"
+package: Custom

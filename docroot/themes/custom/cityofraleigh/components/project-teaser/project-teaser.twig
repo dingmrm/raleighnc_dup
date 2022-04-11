@@ -1,0 +1,31 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/project-teaser') }}
+
+{% if (block_url) %}
+{% set attr = attr.addClass('js--block-link').setAttribute('data-href', block_url) %}
+{{ attach_library('cityofraleigh/block-link') }}
+{% endif %}
+
+<article {{ component.attributes('c-project-teaser', modifiers, attr) }}>
+  {% if image or service %}
+  <div class="c-project-teaser__thumbnail">
+    {% if image %}
+      <div class="c-project-teaser__image">
+        {{ image }}
+      </div>
+    {% endif %}
+    {% if service %}
+      <div class="c-project-teaser__service-icon">
+        {{ service }}
+      </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {{ title_prefix }}
+  <h3 class="c-project-teaser__title">
+    <a class="c-project-teaser__title-link" href="{{ url }}" rel="bookmark">{{ label }}</a>
+  </h3>
+  {{ title_suffix }}
+
+</article>

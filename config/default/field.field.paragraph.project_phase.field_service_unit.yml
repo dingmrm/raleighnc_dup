@@ -1,0 +1,25 @@
+uuid: 3dc4e30b-4e41-4a79-8cc9-c29a93d68670
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_service_unit
+    - paragraphs.paragraphs_type.project_phase
+id: paragraph.project_phase.field_service_unit
+field_name: field_service_unit
+entity_type: paragraph
+bundle: project_phase
+label: 'Service Unit'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: divisions
+      display_name: divisions_list
+      arguments: {  }
+field_type: entity_reference

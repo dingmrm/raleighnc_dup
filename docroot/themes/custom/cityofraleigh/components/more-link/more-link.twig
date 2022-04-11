@@ -1,0 +1,9 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/more-link') }}
+{% set attr = attr|default({})|merge({href: url})%}
+{% if back %}
+{% set modifiers = modifiers|default([])|merge(['back']) %}
+<a {{component.attributes('c-more-link', modifiers, attr)}}><span class="c-more-link__arrow">←</span>&nbsp;{{ text }}</a>
+{% else %}
+<a {{component.attributes('c-more-link', modifiers, attr)}}>{{ text }}&nbsp;<span class="c-more-link__arrow">→</span></a>
+{% endif %}

@@ -1,0 +1,66 @@
+<?php
+
+/**
+ * @file
+ * Functions for raleigh_alerts.
+ */
+
+use Drupal\Core\Datetime\DrupalDateTime;
+use Drupal\datetime\Plugin\Field\FieldType\DateTimeItemInterface;
+
+/**
+ * Returns the loaded Sitewide Alert config page.
+ *
+ * This function differs from raleigh_alerts_get_current_alert in that this
+ * function is intended to retrieve the sitewide alert for the end user only
+ * if the current date falls between the field_alert_date start and end values.
+ *
+ * @return \Drupal\Core\Entity\EntityInterface|null
+ *   The loaded sitewide alert entity or NULL.
+ */
+function raleigh_alerts_get_alert() {
+  $now = new DrupalDateTime('now', 'UTC');
+
+  $storage = Drupal::getContainer()->get('entity_type.manager')->getStorage('config_pages');
+  $config_page = $storage->loadByProperties(['type' => 'sitewide_alert']);
+  $config_page = reset($config_page);
+  $alert_ids = $config_page->get('field_sitewide_alert')->getValue();
+  $alert_ids = array_column($alert_ids, 'target_id');
+
+  $paragraph_storage = Drupal::getContainer()->get('entity_type.manager')->getStorage('paragraph');
+  if(!empty($alert_ids)) {
+    $alerts = $paragraph_storage->getQuery()
+      ->condition('type', 'sitewide_alert')
+      ->condition('id', $alert_ids, 'IN')
+      ->condition('field_alert_date.value', $now->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT), '<=')
+      ->condition('field_alert_date.end_value', $now->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT), '>=')
+      ->sort('field_alert_date.end_value', 'DESC')
+      ->execute();
+  }
+
+  if(empty($alerts)) {
+    return null;
+  }
+  return $paragraph_storage->loadMultiple($alerts);
+
+}
+
+/**
+ * Returns the current Sitewide Alert config page.
+ *
+ * This function differs from raleigh_alerts_get_alert in that this function is
+ * intended to retrieve the sitewide alert for the administrative form.
+ *
+ * @return \Drupal\Core\Entity\EntityInterface|null
+ *   The loaded sitewide alert entity or NULL.
+ */
+function raleigh_alerts_get_current_alert() {
+  $alert_ids = \Drupal::entityQuery('config_pages')
+    ->condition('type', 'sitewide_alert')
+    ->sort('id', 'DESC')
+    ->execute();
+  if ($id = array_shift($alert_ids)) {
+    return \Drupal::entityTypeManager()->getStorage('config_pages')->load($id);
+  }
+  return NULL;
+}

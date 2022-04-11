@@ -1,0 +1,23 @@
+uuid: 204717a7-d1a8-4117-802a-0db96514b639
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_place_address_override
+    - paragraphs.paragraphs_type.place
+id: paragraph.place.field_place_address_override
+field_name: field_place_address_override
+entity_type: paragraph
+bundle: place
+label: 'Address Override'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Override Address'
+  off_label: 'Use Default Address'
+field_type: boolean

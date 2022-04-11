@@ -1,0 +1,5 @@
+name: Autocomplete Alter
+description: The module alters entity autocomplete suggestion list.
+type: module
+core: 8.x
+core_version_requirement: ">=8"

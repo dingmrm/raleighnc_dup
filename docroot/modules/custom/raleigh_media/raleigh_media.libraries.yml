@@ -1,0 +1,7 @@
+# Custom module library for general purposes.
+text_and_image_form:
+  js:
+    js/text-and-image-form.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal

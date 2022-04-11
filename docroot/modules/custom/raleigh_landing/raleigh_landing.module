@@ -1,0 +1,443 @@
+<?php
+
+/**
+ * @file
+ * Functions for raleigh_landing.
+ */
+
+use Drupal\Core\Datetime\DrupalDateTime;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\datetime\Plugin\Field\FieldType\DateTimeItemInterface;
+use Drupal\node\Entity\Node;
+use Drupal\views\Plugin\views\query\QueryPluginBase;
+use Drupal\views\ViewExecutable;
+
+/**
+ * Adds a promoted node to the Homepage config page entity.
+ *
+ * Implements hook_ENTITY_TYPE_update() for Node.
+ */
+function raleigh_landing_node_update(EntityInterface $node) {
+  if (\Drupal::routeMatch()->getRouteName() != 'entity.node.edit_form') {
+    return;
+  }
+  if ((bool) $node->get('promote')->value) {
+    raleigh_landing_add_homepage_reference($node);
+  }
+  else {
+    raleigh_landing_remove_homepage_reference($node);
+  }
+}
+
+/**
+ * Adds a promoted node to the Homepage config page entity.
+ *
+ * Implements hook_ENTITY_TYPE_insert() for Node.
+ */
+function raleigh_landing_node_insert(EntityInterface $node) {
+  raleigh_landing_add_homepage_reference($node);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave() for Config Pages.
+ */
+function raleigh_landing_config_pages_presave(EntityInterface $config_page) {
+  if (\Drupal::routeMatch()->getRouteName() != 'config_pages.add_form') {
+    return;
+  }
+  if (($config_page->bundle() == 'homepage') && $referenced_entities = $config_page->referencedEntities()) {
+    $referenced_entity_ids = raleigh_landing_get_referenced_node_ids($referenced_entities);
+    // Check if this config page is being updated.
+    if ($original_page = $config_page->original) {
+      $original_refs = $original_page->referencedEntities();
+      $original_ref_ids = raleigh_landing_get_referenced_node_ids($original_refs);
+      if (($deleted_entities = array_diff($original_ref_ids, $referenced_entity_ids)) && !empty($deleted_entities)) {
+        $entities = array_filter($original_refs, function ($entity, $key) use ($deleted_entities) {
+          return (in_array($entity->id(), $deleted_entities));
+        }, ARRAY_FILTER_USE_BOTH);
+        foreach ($entities as $entity) {
+          if ($entity->hasField('promote') && ($entity->bundle() != 'project') && (bool) $entity->get('promote')->value == TRUE) {
+            $entity->set('promote', FALSE);
+            $entity->save();
+          }
+        }
+      }
+    }
+    foreach ($referenced_entities as $entity) {
+      if (($entity instanceof Node) && ($entity->bundle() != 'project') && $entity->hasField('promote') && !$entity->isPromoted()) {
+        $entity->setPromoted(TRUE);
+        $entity->save();
+      }
+    }
+  }
+}
+
+/**
+ * Returns the entity types referenced by the Homepage config page.
+ */
+function raleigh_landing_get_homepage_entity_types() {
+  $types = [];
+  // Drupal\Core\Field\FieldDefinitionInterface[].
+  if ($reference_fields = raleigh_landing_get_homepage_reference_fields()) {
+    foreach ($reference_fields as $field) {
+      $settings = $field->getSettings();
+      $types = array_merge($types, $settings['handler_settings']['target_bundles']);
+    }
+  }
+  $types = array_diff($types, ['project']);
+  return $types;
+}
+
+/**
+ * Returns the entity Node IDs from an array of entities.
+ *
+ * @param array $entities
+ *   An array of EntityInterface objects.
+ *
+ * @return array
+ *   An array of Node IDs.
+ */
+function raleigh_landing_get_referenced_node_ids(array $entities) {
+  $ids = [];
+  foreach ($entities as $entity) {
+    if ($entity instanceof Node) {
+      $ids[] = $entity->id();
+    }
+  }
+  return $ids;
+}
+
+/**
+ * Returns the entity reference fields on the Homepage config page.
+ *
+ * @return array
+ *   An array of field definitions.
+ */
+function raleigh_landing_get_homepage_reference_fields() {
+  $fields = [];
+  // Drupal\Core\Field\FieldDefinitionInterface[].
+  if ($homepage_fields = \Drupal::service('entity_field.manager')->getFieldDefinitions('config_pages', 'homepage')) {
+    foreach ($homepage_fields as $field) {
+      $settings = $field->getSettings();
+      if (($field->getType() == 'entity_reference') && $settings['target_type'] == 'node') {
+        $fields[] = $field;
+      }
+    }
+  }
+  return $fields;
+}
+
+/**
+ * Adds a node to the correct homepage field.
+ *
+ * @param \Drupal\Core\Entity\EntityInterface $node
+ *   The node to add to the homepage config page entity.
+ */
+function raleigh_landing_add_homepage_reference(EntityInterface $node) {
+  if (array_key_exists($node->bundle(), raleigh_landing_get_homepage_entity_types()) && (bool) $node->get('promote')->value) {
+    $homepage = raleigh_landing_get_homepage();
+    $fields = raleigh_landing_get_homepage_reference_fields();
+    foreach ($fields as $field) {
+      $settings = $field->getSettings();
+      if (in_array($node->bundle(), $settings['handler_settings']['target_bundles'])) {
+        if ($homepage->{$field->getName()} && $current_ids = array_column($homepage->{$field->getName()}->getValue(), 'target_id')) {
+          if (!in_array($node->id(), $current_ids)) {
+            array_push($current_ids, $node->id());
+            $homepage->set($field->getName(), $current_ids);
+            $homepage->save();
+          }
+        }
+        else {
+          $homepage->set($field->getName(), [$node->id()]);
+          $homepage->save();
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Removes a node from the correct homepage field.
+ *
+ * @param \Drupal\Core\Entity\EntityInterface $node
+ *   The node to add to the homepage config page entity.
+ */
+function raleigh_landing_remove_homepage_reference(EntityInterface $node) {
+  if (array_key_exists($node->bundle(), raleigh_landing_get_homepage_entity_types()) && (bool) $node->get('promote')->value === FALSE && ($homepage = raleigh_landing_get_homepage())) {
+    $homepage = raleigh_landing_get_homepage();
+    $fields = raleigh_landing_get_homepage_reference_fields();
+    foreach ($fields as $field) {
+      $settings = $field->getSettings();
+      if (in_array($node->bundle(), $settings['handler_settings']['target_bundles'])) {
+        $current_ids = array_column($homepage->{$field->getName()}->getValue(), 'target_id');
+        if (in_array($node->id(), $current_ids)) {
+          $node_id = $node->id();
+          $ids = array_filter($current_ids, function ($id, $key) use ($node_id) {
+            return ($node_id !== $id);
+          }, ARRAY_FILTER_USE_BOTH);
+          $homepage->set($field->getName(), $ids);
+          $homepage->save();
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Returns the loaded Homepage config page.
+ *
+ * @return \Drupal\Core\Entity\EntityInterface|null
+ *   The loaded homepage entity or NULL.
+ */
+function raleigh_landing_get_homepage() {
+  $homepage_ids = \Drupal::entityQuery('config_pages')
+    ->condition('type', 'homepage')
+    ->execute();
+  if ($id = array_shift($homepage_ids)) {
+    return \Drupal::entityTypeManager()->getStorage('config_pages')->load($id);
+  }
+  return NULL;
+}
+
+/**
+ * Gets the referenced Nodes by field on the Homepage config page.
+ *
+ * @param string $field_name
+ *   The name of the field to return referenced entities for.
+ *
+ * @return array|null
+ *   An array of News node IDs, or NULL.
+ */
+function raleigh_landing_homepage_entities_by_type(string $field_name) {
+  $homepage = raleigh_landing_get_homepage();
+  if (!$homepage->hasField($field_name)) {
+    return NULL;
+  }
+  return array_column($homepage->{$field_name}->getValue(), 'target_id');
+}
+
+/**
+ * Gets the most recent upcoming event Node IDs.
+ *
+ * @return array|null
+ *   An array of Event Node IDs, or NULL.
+ */
+function raleigh_landing_homepage_events() {
+  $event_ids = [];
+  $event_type_ids = \Drupal::entityQuery('taxonomy_term')
+    ->condition('vid', 'event_type')
+    ->execute();
+  if (!empty($event_type_ids)) {
+    $now = new DrupalDateTime('now');
+    $system_timezone = \Drupal::config('system.date')->get('timezone')['default'];
+    $now->setTimezone(new \DateTimeZone($system_timezone));
+    $query = \Drupal::entityQuery('node')
+      ->condition('type', 'event')
+      ->condition('field_date', $now->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT), '>=')
+      ->condition('status', 1);
+    $orCondition = $query->orConditionGroup()
+      ->notExists('field_exclude_sitewide')
+      ->condition('field_exclude_sitewide', '1', '<>');
+    foreach ($event_type_ids as $event_type) {
+      $event = $query
+        ->condition('field_event_type', $event_type)
+        ->condition($orCondition)
+        ->execute();
+      if ($id = array_shift($event)) {
+        $event_ids[] = $id;
+      }
+    }
+    if ((6 - count($event_ids)) > 0) {
+      $events = $query
+        ->condition('field_event_type', $event_type)
+        ->condition($orCondition)
+        ->sort('field_date', 'ASC')
+        ->range(0, (6 - count($event_ids)));
+      if (!empty($event_ids)) {
+        $events->condition('nid', $event_ids, 'NOT IN');
+      }
+      $events->execute();
+      if (is_array($events)) {
+        $event_ids += $events;
+      }
+    }
+  }
+  return $event_ids;
+}
+
+/**
+ * Gets the most recent upcoming news related to Core Service Node IDs.
+ *
+ * @return array|null
+ *   An array of News Node IDs, or most recent news Node IDs.
+ */
+function raleigh_landing_core_service_news($node) {
+  $query = \Drupal::entityQuery('node')
+    ->condition('type', 'news')
+    ->condition('field_featured', TRUE)
+    ->condition('field_core_service', $node->id())
+    ->condition('status', 1)
+    ->sort('created', 'desc')
+    ->execute();
+  if(!empty($query)) {
+    return $query;
+  }
+  $query = \Drupal::entityQuery('node')
+    ->condition('type', 'news')
+    ->condition('status', 1)
+    ->condition('field_core_service', $node->id())
+    ->sort('created', 'DESC')
+    ->range(0, 4)
+    ->execute();
+//  asort($query);
+  return $query;
+}
+
+/**
+ * Implements hook_views_pre_view().
+ */
+function raleigh_landing_views_pre_view(ViewExecutable $view, $display_id, &$args) {
+  if ($view->id() == 'news') {
+    switch ($display_id) {
+      case 'featured_primary':
+      case 'featured_secondary':
+      case 'featured_primary_by_core_service':
+      case 'featured_secondary_by_core_service':
+      case 'featured_tertiary':
+        $nids = [];
+        $node = \Drupal::routeMatch()->getParameter('node');
+        if ($node instanceof \Drupal\node\NodeInterface && $node->getType() === 'service_core') {
+          $nids = raleigh_landing_core_service_news($node);
+        } else {
+          $nids = raleigh_landing_homepage_entities_by_type('field_news');
+        }
+        $view->args[0] = implode('+', $nids);
+        break;
+    }
+  }
+  if ($view->id() == 'services') {
+    switch ($display_id) {
+      case 'homepage':
+        $service_ids = implode('+', raleigh_landing_homepage_entities_by_type('field_services'));
+        $view->args[0] = $service_ids;
+        break;
+    }
+  }
+  if ($view->id() == 'events') {
+    switch ($display_id) {
+      case 'by_term':
+        $event_ids = implode('+', raleigh_landing_homepage_events());
+        $view->args[0] = $event_ids;
+        break;
+    }
+  }
+  if ($view->id() == 'directory') {
+    switch ($display_id) {
+      case 'homepage':
+        $directory_ids = implode('+', raleigh_landing_homepage_entities_by_type('field_city_council'));
+        $view->args[0] = $directory_ids;
+        break;
+    }
+  }
+
+  if($view->id() == 'news') {
+    $exposed = $view->getExposedInput();
+    if($exposed) {
+      $view->removeHandler($display_id, 'header', 'view');
+      $view->removeHandler($display_id, 'header', 'view_1');
+    }
+  }
+}
+
+/**
+ * Implements hook_views_query_alter().
+ */
+function raleigh_landing_views_query_alter(ViewExecutable $view, QueryPluginBase $query) {
+  if (($view->id() == 'news') && $view->current_display == 'page_1') {
+    $param = \Drupal::request()->query->all();
+    if(count($param) == 0) {
+      $homepage_news = raleigh_landing_homepage_entities_by_type('field_news');
+      if (empty($homepage_news)) {
+        return;
+      }
+      $homepage_news = array_slice($homepage_news, 0, 5);
+      foreach ($query->where as &$condition_group) {
+        foreach ($condition_group['conditions'] as &$condition) {
+          if ($condition['field'] == 'node_field_data.promote') {
+            $condition = [
+              'field' => 'node_field_data.nid',
+              'value' => $homepage_news,
+              'operator' => 'NOT IN',
+            ];
+          }
+        }
+      }
+    }
+  }
+}
+
+
+/**
+ * Implements hook_ENTITY_TYPE_view_alter().
+ */
+function raleigh_landing_config_pages_view_alter(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display) {
+  // Exit if not the homepage.
+  if ($entity->bundle() !== 'homepage') {
+    return;
+  }
+
+  // Add a custom cache tag.
+  $build['#cache']['tags'][] = 'raleigh_landing:expire_hero';
+  $config = \Drupal::config('system.date');
+  $timezone = $config->get('timezone.default');
+  $now = new DrupalDateTime('now');
+  $nowTimestamp = $now->format('U', ['timezone' => $timezone]);
+
+  if (isset($entity->field_header_special_image_dates->start_date)) {
+    $startDate = $entity->field_header_special_image_dates->start_date->format('U', $timezone);
+    $endDate = $entity->field_header_special_image_dates->end_date->format('U', $timezone);
+
+    // Show special image if the date range is correct.
+    if (isset($build['field_header_special_image'])  && ($nowTimestamp > $startDate && $nowTimestamp < $endDate)) {
+      unset($build['field_header_day_image'], $build['field_header_night_image']);
+      return;
+    }
+  }
+
+  // Exit if both fields don't exist.
+  if (!isset($build['field_header_day_image'], $build['field_header_night_image'])) {
+    return;
+  }
+
+  unset($build['field_header_special_image']);
+  // Grab the servers current time.
+  $now = new DrupalDateTime('now');
+  $nowTwentyFourHour = $now->format('G', $timezone);
+  // Between 6am and 7pm, hide the night time image.
+  if ($nowTwentyFourHour > 6 && $nowTwentyFourHour < 16) {
+    unset($build['field_header_night_image']);
+  }
+  else {
+    unset($build['field_header_day_image']);
+  }
+}
+
+/**
+ * Implements hook_cron().
+ */
+function raleigh_landing_cron() {
+  $config = \Drupal::config('system.date');
+  $timezone = $config->get('timezone.default');
+  $lastCleared = Drupal::state()->get('raleigh_landing.expire_hero');
+  $future = new DrupalDateTime('now +30min', $timezone);
+  $futureTimestamp = $future->format('U');
+
+  $now = new DrupalDateTime('now');
+  $nowTimestamp = $now->format('U', $timezone);
+  if ($nowTimestamp > $lastCleared) {
+    Drupal::service('cache_tags.invalidator')->invalidateTags(['raleigh_landing:expire_hero']);
+    Drupal::state()->set('raleigh_landing.expire_hero', $futureTimestamp);
+  }
+
+}

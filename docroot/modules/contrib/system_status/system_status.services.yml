@@ -1,3 +1,0 @@
-services:
-  system_status.encrypt:
-    class: Drupal\system_status\Services\SystemStatusEncryption

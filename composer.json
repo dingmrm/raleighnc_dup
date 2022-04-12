@@ -16,19 +16,187 @@
     "require": {
         "pantheon-upstreams/upstream-configuration": "self.version",
         "composer/installers": "^1.9",
-        "drupal/core-composer-scaffold": "^9.2",
-        "drupal/core-recommended": "^9.2",
-        "pantheon-systems/drupal-integrations": "^9",
         "cweagans/composer-patches": "^1.7",
-        "drush/drush": "^10"
+        "drupal/acquia_purge": "^1.1",
+        "drupal/address": "^1.7",
+        "drupal/addtocalendar": "^3.1",
+        "drupal/admin_toolbar": "^2.0",
+        "drupal/adminimal_admin_toolbar": "^1.0",
+        "drupal/adminimal_theme": "^1.5",
+        "drupal/advagg": "^4.1",
+        "drupal/auditfiles": "^2.11",
+        "drupal/better_exposed_filters": "^5",
+        "drupal/blazy": "^2.3",
+        "drupal/bootstrap": "^3.1",
+        "drupal/bulk_update_fields": "^2.0",
+        "drupal/cache_control_override": "^1.0@alpha",
+        "drupal/captcha": "^1.1",
+        "drupal/change_author_action": "^1.0@alpha",
+        "drupal/components": "2.4.0",
+        "drupal/config_direct_save": "^2.1",
+        "drupal/config_ignore": "^2.1",
+        "drupal/config_pages": "^2.2",
+        "drupal/content_lock": "^2.0",
+        "drupal/content_moderation_notifications": "^3.2",
+        "drupal/core-composer-scaffold": "^9",
+        "drupal/core-recommended": "^9.3",
+        "drupal/critical_css": "^1.17",
+        "drupal/ctools": "^3.2",
+        "drupal/date_popup": "^1.1",
+        "drupal/devel_entity_updates": "^3.0",
+        "drupal/draggable_dashboard": "^1.1",
+        "drupal/draggableviews": "^2",
+        "drupal/drupal-driver": "^2.0.0",
+        "drupal/editor_file": "^1.4",
+        "drupal/entity_browser": "^2.5",
+        "drupal/entity_extra_field": "^2.0@alpha",
+        "drupal/entity_reference_layout": "^1.0@alpha",
+        "drupal/entity_reference_revisions": "^1.8",
+        "drupal/entity_usage": "^2.0@beta",
+        "drupal/entityqueue": "^1.0",
+        "drupal/extlink": "^1.1",
+        "drupal/field_group": "^3.0",
+        "drupal/file_browser": "^1.2",
+        "drupal/file_delete": "^1.0",
+        "drupal/file_replace": "^1.1",
+        "drupal/filehash": "^1.4",
+        "drupal/focal_point": "^1.0",
+        "drupal/fullcalendar_view": "^2.5",
+        "drupal/google_analytics": "^3.0",
+        "drupal/google_tag": "^1.4",
+        "drupal/honeypot": "^2",
+        "drupal/inline_entity_form": "^1.0@RC",
+        "drupal/jquery_ui_autocomplete": "^1.1",
+        "drupal/jquery_ui_checkboxradio": "^1.2",
+        "drupal/layout_paragraphs": "2.0.x",
+        "drupal/linkchecker": "^1.0@beta",
+        "drupal/linkit": "6.0.0-beta3",
+        "drupal/masquerade": "^2.0",
+        "drupal/media_bulk_upload": "^1.0@alpha",
+        "drupal/media_entity_file_replace": "^1.0",
+        "drupal/memcache": "^2.1",
+        "drupal/metatag": "^1.11",
+        "drupal/moderated_content_bulk_publish": "^2.0",
+        "drupal/module_filter": "^3.1",
+        "drupal/multiple_selects": "^1.0",
+        "drupal/node_revision_delete": "^1.0@beta",
+        "drupal/office_hours": "^1.2",
+        "drupal/optional_end_date": "^1.0@beta",
+        "drupal/pages_restriction": "^1.2",
+        "drupal/paragraphs": "^1.7",
+        "drupal/path_redirect_import": "^1.0",
+        "drupal/pathauto": "^1.6",
+        "drupal/protected_pages": "^1.1",
+        "drupal/prototype": "^2.0@alpha",
+        "drupal/quick_node_clone": "^1.14",
+        "drupal/redirect": "^1.3",
+        "drupal/reroute_email": "^2.0",
+        "drupal/resave_all_nodes": "^1.0@alpha",
+        "drupal/revision_log_default": "^1.1",
+        "drupal/robotstxt": "^1.4",
+        "drupal/rules": "^3.0@alpha",
+        "drupal/scanner": "^1.0@RC",
+        "drupal/scheduled_transitions": "^2.0",
+        "drupal/scheduler": "^1.0",
+        "drupal/scheduler_content_moderation_integration": "^1.1",
+        "drupal/seckit": "^2.0",
+        "drupal/simple_block": "^1.0@beta",
+        "drupal/simple_recaptcha": "^1.0@alpha",
+        "drupal/simplesamlphp_auth": "^3.2",
+        "drupal/siteimprove": "^1.10",
+        "drupal/stage_file_proxy": "^1.0@beta",
+        "drupal/stories": "^2.0@alpha",
+        "drupal/svg_image": "^1.9",
+        "drupal/system_status": "^2.8",
+        "drupal/tablefield": "^2.1",
+        "drupal/tac_lite": "^1.5",
+        "drupal/total_control": "^3.0",
+        "drupal/twig_field_value": "^2",
+        "drupal/twig_tweak": "^2.3",
+        "drupal/twig_vardumper": "^2",
+        "drupal/upgrade_status": "^3.7",
+        "drupal/viewfield": "^3.0@alpha",
+        "drupal/views_bulk_operations": "^4",
+        "drupal/views_entity_form_field": "^1.0@beta",
+        "drupal/views_filters_populate": "^2.0",
+        "drupal/views_ical": "^1.0",
+        "drupal/webform": "^6",
+        "drupal/webform_scheduled_tasks": "^2.0",
+        "drupal/webform_views": "^5.0@alpha",
+        "drupal/xmlsitemap": "^1.0",
+        "pantheon-systems/drupal-integrations": "^9",
+        "drush/drush": "^10.2",
+        "geerlingguy/drupal-vm": "^6.0",
+        "league/csv": "^9.2",
+        "simplesamlphp/composer-module-installer": "^1.1"
     },
     "require-dev": {
-        "drupal/core-dev": "^9.2"
+        "behat/behat": "3.*",
+        "behat/mink": "^1.7",
+        "behat/mink-extension": "^2.2",
+        "behat/mink-goutte-driver": "^1.2",
+        "drush-ops/behat-drush-endpoint": "^0.0.4",
+        "jcalderonzumba/gastonjs": "^1.0.2",
+        "jcalderonzumba/mink-phantomjs-driver": "^0.3.1",
+        "mikey179/vfsstream": "^1.2",
+        "phpunit/phpunit": "^6.5",
+        "pr0ject-x/px": "^1.0",
+        "pr0ject-x/px-drupal": "^1.0",
+        "pr0ject-x/px-drupalvm": "^1.0",
+        "symfony/css-selector": "^2.8"
+    },
+    "patches": {
+      "drupal/addtocalendar": {
+        "Issue #3002818: Allow to alter the values in the widget by contrib/custom modules": "https://www.drupal.org/files/issues/2021-01-19/3002818-10.addtocalendar.Allow-to-alter-the-values-in-the-widget-by-contribcustom-modules.patch"
+      },
+      "drupal/config_ignore": {
+        "Issue #2857247: Support for export filtering via Drush": "https://www.drupal.org/files/issues/2020-01-11/support-for-export-2857247-44.patch"
+      },
+      "drupal/core": {
+        "Issue #2429699: Generalize TaxonomyIndexTid filter to be available for all entity reference fields": "https://www.drupal.org/files/issues/2021-12-02/2429699-453-9.3.x.patch",
+        "Issue #2734255: Support a per-instance all-day option for datetime and datetime range fields" : "patches/2734255-all-day.patch",
+        "Issue #2457999: Cannot use relationship for rendered entity on Views" : "https://www.drupal.org/files/issues/2021-05-13/9.1.x-2457999-267-views-relationship-rendered-entity.patch",
+        "Issue #2940605: Can only intentionally re-render an entity with references 20 times": "https://www.drupal.org/files/issues/2019-12-04/drupal-entity_re-rendering_limited-2940605-19.patch",
+        "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2021-10-20/2977362-31.drupal.Revision-user-incorrectly-appears-as-anonymous-user-when-node-author-is-cancelled.patch",
+        "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",
+        "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch"
+      },
+      "drupal/entity_reference_layout": {
+         "Issue #3165916: Type Error on EntityReferenceLayoutFormatter": "https://www.drupal.org/files/issues/2020-08-18/changed_config_to_equal_empty_array_0.patch"
+      },
+      "drupal/entity_usage": {
+         "Issue #2955078: Track file/image fields": "https://www.drupal.org/files/issues/2018-04-06/2955078-5.patch"
+      },
+      "drupal/linkit": {
+         "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2021-10-14/2877535-30.linkit.Link-shown-after-the-autocomplete-selection-is-the-bare-nodexxx-link-not-the-alias.patch"
+      },
+      "drupal/quick_node_clone": {
+         "Issue #2979426: Clone operation shows regardless of permission": "https://www.drupal.org/files/issues/2021-06-17/quick_node_clone-permissions_not_respected-2979426-30.patch"
+      },
+      "drupal/honeypot": {
+        "Issue #2943526: Honey Pot missing Primary Key": "https://www.drupal.org/files/issues/2018-07-31/honeypot-fix_missing_primary_key-8.x-2943526-6.patch",
+        "Issue Drupal Core (8.8.4) Update Forces Honeypot to Recall Hook_Update_N": "https://www.drupal.org/files/issues/2020-04-01/update_hook-3121331-4.patch"
+      },
+      "drupal/node_revisions_autoclean": {
+        "Drupal 9 Readiness": "./patches/node_revisions_autoclean_d9.patch"
+      },
+      "drupal/optional_end_date": {
+        "Add try catch to handle Entity Storage Exception": "./patches/optional-end-date-entity-storage-exception.patch"
+      },
+      "drupal/scheduler_content_moderation_integration": {
+        "issue undefined offset": "https://www.drupal.org/files/issues/2020-06-30/3077147-28.patch"
+      },
+      "drupal/simplesamlphp_auth": {
+        "Issue #2837029: All site forms fail after allowing Authenticated user role to log in with local accounts": "https://www.drupal.org/files/issues/2837029-2.patch"
+      },
+      "drupal/video_embed_field": {
+        "Issue #2913598: Provide title attribute in iframe tag for accessibility": "https://www.drupal.org/files/issues/2019-09-19/video_embed_field-title_attribute-2913598-29.patch"
+      }
     },
     "conflict": {
             "drupal/drupal": "*"
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "extra": {
         "drupal-scaffold": {
@@ -66,6 +234,12 @@
         "sort-packages": true,
         "platform": {
             "php": "7.4"
+        },
+        "allow-plugins": {
+            "cweagans/composer-patches": true,
+            "drupal/core-composer-scaffold": true,
+            "composer/installers": true,
+            "simplesamlphp/composer-module-installer": true
         }
     }
 }

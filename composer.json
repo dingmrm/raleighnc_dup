@@ -5,6 +5,58 @@
     "license": "MIT",
     "repositories": [
         {
+            "type": "package",
+            "package": {
+                "name": "enyo/dropzone",
+                "version": "5.7.1",
+                "type": "drupal-library",
+                "dist": {
+                    "url": "https://github.com/enyo/dropzone/archive/v5.7.1.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "desandro/imagesloaded",
+                "version": "4.1.4",
+                "type": "drupal-library",
+                "dist": {
+                    "url": "https://github.com/desandro/imagesloaded/archive/refs/tags/v4.1.4.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "desandro/masonry",
+                "version": "4.2.2",
+                "type": "drupal-library",
+                "dist": {
+                    "url": "https://github.com/desandro/masonry/archive/refs/tags/v4.2.2.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+          "type": "package",
+          "package": {
+            "name": "dinbror/blazy",
+            "version": "1.8.2",
+            "type": "drupal-library",
+            "extra": {
+              "installer-name": "blazy"
+            },
+            "source": {
+              "type": "git",
+              "url": "https://github.com/dinbror/blazy",
+              "reference": "1.8.2"
+            }
+          }
+        },
+        {
             "type": "composer",
             "url": "https://packages.drupal.org/8"
         },
@@ -16,6 +68,9 @@
     "require": {
         "composer/installers": "^1.9",
         "cweagans/composer-patches": "^1.7",
+        "desandro/imagesloaded": "^4.1",
+        "desandro/masonry": "^4.2",
+        "dinbror/blazy": "^1.8",
         "drupal/acquia_purge": "^1.1",
         "drupal/address": "^1.7",
         "drupal/addtocalendar": "^3.1",
@@ -25,7 +80,7 @@
         "drupal/advagg": "^4.1",
         "drupal/auditfiles": "^2.11",
         "drupal/better_exposed_filters": "^5",
-        "drupal/blazy": "^2.3",
+        "drupal/blazy": "^2.9",
         "drupal/bootstrap": "^3.1",
         "drupal/bulk_update_fields": "^2.0",
         "drupal/cache_control_override": "^1.0@alpha",
@@ -45,6 +100,7 @@
         "drupal/devel_entity_updates": "^3.0",
         "drupal/draggable_dashboard": "^1.1",
         "drupal/draggableviews": "^2",
+        "drupal/dropzonejs": "^2.6",
         "drupal/drupal-driver": "^2.0.0",
         "drupal/editor_file": "^1.4",
         "drupal/entity_browser": "^2.5",
@@ -126,6 +182,7 @@
         "drupal/webform_views": "^5.0@alpha",
         "drupal/xmlsitemap": "^1.0",
         "drush/drush": "^10.2",
+        "enyo/dropzone": "^5.7",
         "geerlingguy/drupal-vm": "^6.0",
         "league/csv": "^9.2",
         "pantheon-systems/drupal-integrations": "^9",

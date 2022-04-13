@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c710d399ca3bdaec0c0d29b7501d1572",
+    "content-hash": "9f37618eb6eb2c3d55467e0b13810b06",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1107,6 +1107,24 @@
             "time": "2022-01-25T19:21:20+00:00"
         },
         {
+            "name": "desandro/imagesloaded",
+            "version": "4.1.4",
+            "dist": {
+                "type": "zip",
+                "url": "https://github.com/desandro/imagesloaded/archive/refs/tags/v4.1.4.zip"
+            },
+            "type": "drupal-library"
+        },
+        {
+            "name": "desandro/masonry",
+            "version": "4.2.2",
+            "dist": {
+                "type": "zip",
+                "url": "https://github.com/desandro/masonry/archive/refs/tags/v4.2.2.zip"
+            },
+            "type": "drupal-library"
+        },
+        {
             "name": "dflydev/dot-access-data",
             "version": "v1.1.0",
             "source": {
@@ -1168,6 +1186,19 @@
                 "source": "https://github.com/dflydev/dflydev-dot-access-data/tree/master"
             },
             "time": "2017-01-20T21:14:22+00:00"
+        },
+        {
+            "name": "dinbror/blazy",
+            "version": "1.8.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/dinbror/blazy",
+                "reference": "1.8.2"
+            },
+            "type": "drupal-library",
+            "extra": {
+                "installer-name": "blazy"
+            }
         },
         {
             "name": "doctrine/annotations",
@@ -10864,6 +10895,15 @@
                 "source": "https://github.com/darylldoyle/svg-sanitizer/tree/0.15.4"
             },
             "time": "2022-02-21T09:13:59+00:00"
+        },
+        {
+            "name": "enyo/dropzone",
+            "version": "5.7.1",
+            "dist": {
+                "type": "zip",
+                "url": "https://github.com/enyo/dropzone/archive/v5.7.1.zip"
+            },
+            "type": "drupal-library"
         },
         {
             "name": "geerlingguy/drupal-vm",

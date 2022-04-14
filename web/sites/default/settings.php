@@ -16,6 +16,9 @@ $settings['container_yamls'][] = __DIR__ . '/services.yml';
  */
 include __DIR__ . "/settings.pantheon.php";
 
+$settings['hash_salt'] = file_get_contents(dirname(DRUPAL_ROOT) . '/salt.txt');
+
+
 /**
  * If there is a local settings file, then include it
  */

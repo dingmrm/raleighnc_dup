@@ -100,7 +100,7 @@
         "drupal/devel_entity_updates": "^3.0",
         "drupal/draggable_dashboard": "^1.1",
         "drupal/draggableviews": "^2",
-        "drupal/dropzonejs": "^2.6",
+        "drupal/dropzonejs": "^2.5",
         "drupal/drupal-driver": "^2.0.0",
         "drupal/editor_file": "^1.4",
         "drupal/entity_browser": "^2.5",

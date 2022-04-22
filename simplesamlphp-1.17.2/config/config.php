@@ -1185,9 +1185,6 @@ if (isset($_ENV['PANTHEON_ENVIRONMENT'])) {
 
   $config['metadatadir'] = "/code/simplesamlphp-1.17.2/metadata";
 
-  if($_ENV['PANTHEON_ENVIRONMENT'] != 'live'){
-      $config['metadatadir'] = "/code/simplesamlphp-1.17.2/metadata-dev";
-  }
   $config['baseurlpath'] = 'simplesaml/';
 
   // Setup basic logging.

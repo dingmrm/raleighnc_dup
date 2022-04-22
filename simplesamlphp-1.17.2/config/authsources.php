@@ -1,6 +1,6 @@
 <?php
 
-$env = !empty($_ENV['AH_SITE_ENVIRONMENT']) ? '-' . $_ENV['AH_SITE_ENVIRONMENT'] : '';
+$env = !empty($_ENV['PANTHEON_ENVIRONMENT']) ? '-' . $_ENV['PANTHEON_ENVIRONMENT'] : '';
 
 $config = [
 

@@ -1178,24 +1178,31 @@ $config['baseurlpath'] = $protocol . $_SERVER['HTTP_HOST'] . $port . '/simplesam
  * @link https://docs.acquia.com/resource/using-simplesamlphp-acquia-cloud-site
  */
 // setcookie('NO_CACHE', '1');.
-/**
- * Generate Acquia session storage via hosting creds.json.
- *
- * Session sorage defaults using the database for the current request.
- *
- * @link https://docs.acquia.com/resource/using-simplesamlphp-acquia-cloud-site/#storing-session-information-using-the-acquia-cloud-sql-database
- */
 
-$ah_options = array(
-  'database_name' => 'raleighncportal',
-  'session_store' => array(
-    'prod' => 'memcache', // This can be either `memcache` or `database`
-    'test' => 'memcache', // This can be either `memcache` or `database`
-    'dev'  => 'memcache', // This can be either `memcache` or `database`
-  ),
-);
+if (isset($_ENV['PANTHEON_ENVIRONMENT'])) {
+  $ps = json_decode($_SERVER['PRESSFLOW_SETTINGS'], TRUE);
+  $db = $ps['databases']['default']['default'];
 
-if (!getenv('PANTHEON_ENVIRONMENT')) {
+  $config['metadatadir'] = "/code/simplesamlphp-1.17.2/metadata";
+
+  if($_ENV['PANTHEON_ENVIRONMENT'] != 'live'){
+      $config['metadatadir'] = "/code/simplesamlphp-1.17.2/metadata-dev";
+  }
+  $config['baseurlpath'] = 'simplesaml/';
+
+  // Setup basic logging.
+  $config['logging.handler'] = 'file';
+  $config['loggingdir'] = '/logs/php/';
+  $config['logging.logfile'] = 'simplesamlphp-' . date('Ymd') . '.log';
+
+  // DB config. Set SQL database session storage.
+  $config['store.type'] = 'sql';
+  $config['store.sql.dsn'] = 'mysql:host='. $db['host'] .';port='. $db['port'] .';dbname='. $db['database'];
+  $config['store.sql.username'] = $db['username'];
+  $config['store.sql.password'] = $db['password'];
+  $config['store.sql.prefix'] = 'simplesaml';
+}
+else {
   // Add / modify your local configuration here.
   // $config['store.type'] = 'sql';
   // $config['store.sql.dsn'] = sprintf('mysql:host=%s;port=%s;dbname=%s', '127.0.0.1', '', 'raleighncportal__dev');
@@ -1207,51 +1214,17 @@ if (!getenv('PANTHEON_ENVIRONMENT')) {
   // $config['baseurlpath'] = 'simplesaml/';
   // $config['loggingdir'] = '/var/www/simplesamlphp/log/';
 
-    $ah_options = array(
-      'database_name' => 'raleighncportal',
-      'session_store' => array(
-        'prod' => 'phpsession', // This can be either `memcache` or `database`
-        'test' => 'phpsession', // This can be either `memcache` or `database`
-        'dev'  => 'phpsession', // This can be either `memcache` or `database`
-      ),
-    );
-
+  $ah_options = array(
+    'database_name' => 'raleighncportal',
+    'session_store' => array(
+      'prod' => 'phpsession', // This can be either `memcache` or `database`
+      'test' => 'phpsession', // This can be either `memcache` or `database`
+      'dev'  => 'phpsession', // This can be either `memcache` or `database`
+    ),
+  );
 }
-elseif (getenv('PANTHEON_ENVIRONMENT')) {
-  $ps = json_decode($_SERVER['PRESSFLOW_SETTINGS'], TRUE);
-  $db = $ps['databases']['default']['default'];  
-  // Set  ACE ad ACSF sites based on hosting database and site name.
-  // $config['certdir'] = "/mnt/www/html/raleighncportal/simplesamlphp-1.17.2/cert/";
-  // $config['metadatadir'] = "/mnt/www/html/{$_ENV['AH_SITE_GROUP']}.{$_ENV['AH_SITE_ENVIRONMENT']}/simplesamlphp/metadata";
-
-  $config['metadatadir'] = "code/simplesamlphp-1.17.2/metadata";
-
-  /*if((getenv('PANTHEON_ENVIRONMENT') == 'dev') or (getenv("PANTHEON_ENVIRONMENT") == 'test')){
-      $config['metadatadir'] = "/mnt/www/html/raleighncportaldev/simplesamlphp-1.17.2/metadata"; 
-  }*/
-  $config['baseurlpath'] = 'simplesaml/';
-  // Setup basic logging.
-  $config['logging.handler'] = 'file';
-  $config['loggingdir'] = '/logs/php/';
-  $config['logging.logfile'] = 'simplesamlphp-' . date('Ymd') . '.log';
-  // DB config. Set SQL database session storage.
-  $config['store.type'] = 'sql';
-  $config['store.sql.dsn'] = 'mysql:host='. $db['host'] .';port='. $db['port'] .';dbname='. $db['database'];
-  $config['store.sql.username'] = $db['username'];
-  $config['store.sql.password'] = $db['password'];
-  $config['store.sql.prefix'] = 'simplesaml';
-}
-
-
 
 #Custom
 
 // Prevent Varnish from interfering with SimpleSAMLphp.
-/*setcookie('NO_CACHE', '1');
-if (empty($_ENV['PANTHEON_ENVIRONMENT'])) {
-  // add any local configuration here
-} else {
-  $ah_options['env'] = $_ENV['PANTHEON_ENVIRONMENT'];
-  $config = acquia_logging_config($config);
-  $config = acquia_session_store_config($config, $ah_options);
-}*/
+setcookie('NO_CACHE', '1');

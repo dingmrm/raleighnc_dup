@@ -43,7 +43,7 @@ $metadata['https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/'] = arr
     ),
   ),
 );
-if($_ENV['AH_SITE_ENVIRONMENT'] == "dev"){
+if(isset($_ENV['PANTHEON_ENVIRONMENT']) && $_ENV['PANTHEON_ENVIRONMENT'] != "live"){
     $metadata['https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/'] = array (
     'entityid' => 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/',
     'contacts' => 

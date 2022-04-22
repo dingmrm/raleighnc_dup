@@ -4,6 +4,10 @@
  *
  */
 
+if (!ini_get('session.save_handler')) {
+  ini_set('session.save_handler', 'file');
+}
+
 $config = [
 
     /*******************************
@@ -1174,24 +1178,28 @@ $config['baseurlpath'] = $protocol . $_SERVER['HTTP_HOST'] . $port . '/simplesam
  * @link https://docs.acquia.com/resource/using-simplesamlphp-acquia-cloud-site
  */
 // setcookie('NO_CACHE', '1');.
-/**
- * Generate Acquia session storage via hosting creds.json.
- *
- * Session sorage defaults using the database for the current request.
- *
- * @link https://docs.acquia.com/resource/using-simplesamlphp-acquia-cloud-site/#storing-session-information-using-the-acquia-cloud-sql-database
- */
 
-$ah_options = array(
-  'database_name' => 'raleighncportal',
-  'session_store' => array(
-    'prod' => 'memcache', // This can be either `memcache` or `database`
-    'test' => 'memcache', // This can be either `memcache` or `database`
-    'dev'  => 'memcache', // This can be either `memcache` or `database`
-  ),
-);
+if (isset($_ENV['PANTHEON_ENVIRONMENT'])) {
+  $ps = json_decode($_SERVER['PRESSFLOW_SETTINGS'], TRUE);
+  $db = $ps['databases']['default']['default'];
 
-if (!getenv('AH_SITE_ENVIRONMENT')) {
+  $config['metadatadir'] = "/code/simplesamlphp-1.17.2/metadata";
+
+  $config['baseurlpath'] = 'simplesaml/';
+
+  // Setup basic logging.
+  $config['logging.handler'] = 'file';
+  $config['loggingdir'] = '/logs/php/';
+  $config['logging.logfile'] = 'simplesamlphp-' . date('Ymd') . '.log';
+
+  // DB config. Set SQL database session storage.
+  $config['store.type'] = 'sql';
+  $config['store.sql.dsn'] = 'mysql:host='. $db['host'] .';port='. $db['port'] .';dbname='. $db['database'];
+  $config['store.sql.username'] = $db['username'];
+  $config['store.sql.password'] = $db['password'];
+  $config['store.sql.prefix'] = 'simplesaml';
+}
+else {
   // Add / modify your local configuration here.
   // $config['store.type'] = 'sql';
   // $config['store.sql.dsn'] = sprintf('mysql:host=%s;port=%s;dbname=%s', '127.0.0.1', '', 'raleighncportal__dev');
@@ -1203,122 +1211,17 @@ if (!getenv('AH_SITE_ENVIRONMENT')) {
   // $config['baseurlpath'] = 'simplesaml/';
   // $config['loggingdir'] = '/var/www/simplesamlphp/log/';
 
-    $ah_options = array(
-      'database_name' => 'raleighncportal',
-      'session_store' => array(
-        'prod' => 'phpsession', // This can be either `memcache` or `database`
-        'test' => 'phpsession', // This can be either `memcache` or `database`
-        'dev'  => 'phpsession', // This can be either `memcache` or `database`
-      ),
-    );
-
+  $ah_options = array(
+    'database_name' => 'raleighncportal',
+    'session_store' => array(
+      'prod' => 'phpsession', // This can be either `memcache` or `database`
+      'test' => 'phpsession', // This can be either `memcache` or `database`
+      'dev'  => 'phpsession', // This can be either `memcache` or `database`
+    ),
+  );
 }
-elseif (getenv('AH_SITE_ENVIRONMENT')) {
-  // Set  ACE ad ACSF sites based on hosting database and site name.
-  // $config['certdir'] = "/mnt/www/html/raleighncportal/simplesamlphp-1.17.2/cert/";
-  // $config['metadatadir'] = "/mnt/www/html/{$_ENV['AH_SITE_GROUP']}.{$_ENV['AH_SITE_ENVIRONMENT']}/simplesamlphp/metadata";
-  $config['metadatadir'] = "/mnt/www/html/raleighncportal/simplesamlphp-1.17.2/metadata";
-  if((getenv('AH_SITE_ENVIRONMENT') == 'dev') or (getenv("AH_SITE_ENVIRONMENT") == 'test')){
-      $config['metadatadir'] = "/mnt/www/html/raleighncportaldev/simplesamlphp-1.17.2/metadata"; 
-  }
-  $config['baseurlpath'] = 'simplesaml/';
-  // Setup basic logging.
-  $config['logging.handler'] = 'file';
-  $config['loggingdir'] = dirname(getenv('ACQUIA_HOSTING_DRUPAL_LOG'));
-  $config['logging.logfile'] = 'simplesamlphp-' . date('Ymd') . '.log';
-  $creds_json = file_get_contents('/var/www/site-php/' . $_ENV['AH_SITE_GROUP'] . '.' . $_ENV['AH_SITE_ENVIRONMENT'] . '/creds.json');
-  $databases = json_decode($creds_json, TRUE);
-  $creds = $databases['databases'][$_ENV['AH_SITE_GROUP']];
-  require_once "/usr/share/php/Net/DNS2_wrapper.php";
-  try {
-    $resolver = new Net_DNS2_Resolver(array(
-      'nameservers' => array(
-        '127.0.0.1',
-        'dns-master',
-      ),
-    ));
-    $response = $resolver->query("cluster-{$creds['db_cluster_id']}.mysql", 'CNAME');
-    $creds['host'] = $response->answer[0]->cname;
-  }
-  catch (Net_DNS2_Exception $e) {
-    $creds['host'] = "";
-  }
-  $config['store.type'] = 'sql';
-  $config['store.sql.dsn'] = sprintf('mysql:host=%s;port=%s;dbname=%s', $creds['host'], $creds['port'], $creds['name']);
-  $config['store.sql.username'] = $creds['user'];
-  $config['store.sql.password'] = $creds['pass'];
-  $config['store.sql.prefix'] = 'simplesaml';
-}
-
-
 
 #Custom
 
 // Prevent Varnish from interfering with SimpleSAMLphp.
 setcookie('NO_CACHE', '1');
-if (empty($_ENV['AH_SITE_ENVIRONMENT'])) {
-  // add any local configuration here
-} else {
-  $ah_options['env'] = $_ENV['AH_SITE_ENVIRONMENT'];
-  $config = acquia_logging_config($config);
-  $config = acquia_session_store_config($config, $ah_options);
-}
-function acquia_session_store_config($config, $ah_options) {
-  if ($ah_options['session_store'][$ah_options['env']] == 'memcache') {
-    $config = mc_session_store($config);
-  } elseif ($ah_options['session_store'][$ah_options['env']] == 'database') {
-    $config = sql_session_store($config, $ah_options['database_name']);
-  }
-  return $config;
-}
-function acquia_logging_config($config) {
-  // Set log location, as specified by Acquia
-  $config['logging.handler'] = 'file';
-  $config['loggingdir'] = dirname($_ENV['ACQUIA_HOSTING_DRUPAL_LOG']);
-  $config['logging.logfile'] = 'simplesamlphp-' . date("Ymd") . '.log';
-  return $config;
-}
-function mc_session_store($config) {
-  $config['store.type'] = 'memcache';
-  $config['memcache_store.servers'] = mc_info();
-  return $config;
-}
-function mc_info() {
-  $creds_json = file_get_contents('/var/www/site-php/' . $_ENV['AH_SITE_NAME'] . '/creds.json');
-  $creds = json_decode($creds_json, TRUE);
-  $mc_server = array();
-  $mc_pool = array();
-  foreach ($creds['memcached_servers'] as $fqdn) {
-    $mc_server['hostname'] = preg_replace('/:.*?$/', '', $fqdn);
-    array_push($mc_pool, $mc_server);
-  }
-  return array($mc_pool);
-}
-function sql_session_store($config, $database_name) {
-  $creds = db_info($database_name);
-  $config['store.type'] = 'sql';
-  $config['store.sql.dsn'] = sprintf('mysql:host=%s;port=%s;dbname=%s', $creds['host'], $creds['port'], $creds['name']);
-  $config['store.sql.username'] = $creds['user'];
-  $config['store.sql.password'] = $creds['pass'];
-  $config['store.sql.prefix'] = 'simplesaml';
-  return $config;
-}
-function db_info($db_name) {
-  $creds_json = file_get_contents('/var/www/site-php/' . $_ENV['AH_SITE_NAME'] . '/creds.json');
-  $databases = json_decode($creds_json, TRUE);
-  $db = $databases['databases'][$db_name];
-  $db['host'] = ($host = ah_db_current_host($db['db_cluster_id'])) ? $host : key($db['db_url_ha']);
-  return $db;
-}
-function ah_db_current_host($db_cluster_id) {
-  require_once("/usr/share/php/Net/DNS2_wrapper.php");
-  try {
-    $resolver = new Net_DNS2_Resolver(array('nameservers' => array('127.0.0.1', 'dns-master')));
-    $response = $resolver->query("cluster-{$db_cluster_id}.mysql", 'CNAME');
-    $cached_id = $response->answer[0]->cname;
-  }
-  catch (Net_DNS2_Exception $e) {
-    $cached_id = "";
-  }
-  return $cached_id;
-}

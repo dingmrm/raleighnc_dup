@@ -1,6 +1,6 @@
 <?php
 
-$env = !empty($_ENV['AH_SITE_ENVIRONMENT']) ? '-' . $_ENV['AH_SITE_ENVIRONMENT'] : '';
+$env = !empty($_ENV['PANTHEON_ENVIRONMENT']) ? '-' . $_ENV['PANTHEON_ENVIRONMENT'] : '';
 
 $config = [
 
@@ -76,7 +76,7 @@ $config = [
 
         // 'privatekey' => '/mnt/www/html/raleighncportaldev/simplesamlphp-1.17.2/cert/saml.pem',
         // 'certificate' => '/mnt/www/html/raleighncportaldev/simplesamlphp-1.17.2/cert/saml.crt',
-               'privatekey' => '/home/raleighncportal/private_keys/saml.pem',
+        'privatekey' => '/home/raleighncportal/private_keys/saml.pem',
         'certificate' => '/home/raleighncportal/private_keys/saml.crt',
 
         'signature.algorithm' => 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha256',
@@ -135,8 +135,8 @@ $config = [
        'sign.logout'          => true,
 
 
-        'privatekey' => '/mnt/www/html/raleighncportal/simplesamlphp-1.17.2/cert/saml.pem',
-        'certificate' => '/mnt/www/html/raleighncportal/simplesamlphp-1.17.2/cert/saml.crt',
+        'privatekey' => '/code/simplesamlphp-1.17.2/cert/saml.pem',
+        'certificate' => '/code/simplesamlphp-1.17.2/cert/saml.crt',
         'signature.algorithm' => 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha256',
 
         // The entity ID of this SP.
@@ -192,8 +192,8 @@ $config = [
        'sign.logout'          => true,
 
 
-        'privatekey' => '/mnt/www/html/raleighncportal/simplesamlphp-1.17.2/cert/saml.pem',
-        'certificate' => '/mnt/www/html/raleighncportal/simplesamlphp-1.17.2/cert/saml.crt',
+        'privatekey' => '/code/simplesamlphp-1.17.2/cert/saml.pem',
+        'certificate' => '/code/simplesamlphp-1.17.2/cert/saml.crt',
         'signature.algorithm' => 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha256',
 
         // The entity ID of this SP.

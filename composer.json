@@ -181,7 +181,6 @@
         "drupal/webform_views": "^5.0@alpha",
         "drupal/xmlsitemap": "^1.0",
         "drush/drush": "^10.2",
-        "enyo/dropzone": "^5.7",
         "geerlingguy/drupal-vm": "^6.0",
         "league/csv": "^9.2",
         "pantheon-systems/drupal-integrations": "^9",

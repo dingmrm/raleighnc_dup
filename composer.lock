@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c7d5429215f7ad4c36aedad39b95f348",
+    "content-hash": "651e9fc6b396c17f4735771e275d1ef0",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -10896,15 +10896,6 @@
             "time": "2022-02-21T09:13:59+00:00"
         },
         {
-            "name": "enyo/dropzone",
-            "version": "5.7.4",
-            "dist": {
-                "type": "zip",
-                "url": "https://github.com/dropzone/dropzone/releases/download/v5.7.4/dist.zip"
-            },
-            "type": "drupal-library"
-        },
-        {
             "name": "geerlingguy/drupal-vm",
             "version": "6.0.4",
             "source": {
@@ -21663,5 +21654,5 @@
     "platform-overrides": {
         "php": "7.4"
     },
-    "plugin-api-version": "2.2.0"
+    "plugin-api-version": "2.3.0"
 }

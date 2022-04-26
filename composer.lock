@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "651e9fc6b396c17f4735771e275d1ef0",
+    "content-hash": "35930c5664ce36ad5494155010213874",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -10894,6 +10894,15 @@
                 "source": "https://github.com/darylldoyle/svg-sanitizer/tree/0.15.4"
             },
             "time": "2022-02-21T09:13:59+00:00"
+        },
+        {
+            "name": "enyo/dropzone",
+            "version": "5.7.1",
+            "dist": {
+                "type": "zip",
+                "url": "https://github.com/enyo/dropzone/archive/v5.7.1.zip"
+            },
+            "type": "drupal-library"
         },
         {
             "name": "geerlingguy/drupal-vm",

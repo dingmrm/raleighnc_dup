@@ -1,10 +1,7 @@
 <?php
 
-// Created at: 2022-04-12 13:16:40
-
 /**
- * Added by Pantheon Migration Tool.
- * Includes Pantheon-specific configs.
+ * Includes Pantheon site-specific configs and Redis cache configuration.
  */
 
 /**

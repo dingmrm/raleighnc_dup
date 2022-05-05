@@ -76,8 +76,8 @@ $config = [
 
         // 'privatekey' => '/mnt/www/html/raleighncportaldev/simplesamlphp-1.17.2/cert/saml.pem',
         // 'certificate' => '/mnt/www/html/raleighncportaldev/simplesamlphp-1.17.2/cert/saml.crt',
-        'privatekey' => '/home/raleighncportal/private_keys/saml.pem',
-        'certificate' => '/home/raleighncportal/private_keys/saml.crt',
+        'privatekey' => 'saml.pem',
+        'certificate' => 'saml.crt',
 
         'signature.algorithm' => 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha256',
 

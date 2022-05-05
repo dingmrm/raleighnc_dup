@@ -30,8 +30,8 @@ $config = [
         // Can be NULL/unset, in which case a builtin discovery service will be used.
         'discoURL' => null,
 
-        'privatekey' => '/home/raleighncportal/private_keys/saml.pem',
-        'certificate' => '/home/raleighncportal/private_keys/saml.crt',
+        'privatekey' => 'saml.pem',
+        'certificate' => 'saml.crt',
         'signature.algorithm' => 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha256',
         'NameIDPolicy'         => null,
        'redirect.sign'        => true,

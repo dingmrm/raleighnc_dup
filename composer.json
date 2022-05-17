@@ -156,6 +156,7 @@
         "drupal/scheduler": "^1.0",
         "drupal/scheduler_content_moderation_integration": "^1.1",
         "drupal/seckit": "^2.0",
+        "drupal/sendgrid_integration": "^1.7",
         "drupal/simple_block": "^1.0@beta",
         "drupal/simple_recaptcha": "^1.0@alpha",
         "drupal/simplesamlphp_auth": "^3.2",

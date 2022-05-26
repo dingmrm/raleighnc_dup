@@ -31,6 +31,32 @@ else {
   $settings['reroute_email.settings.mapping.enable'] = FALSE;
 }
 
+$redirect_targets = array(
+  'parks.raleighnc.gov' => 'raleighnc.gov/parks',
+  'raleighpd.org' => 'raleighnc.gov/police',
+  'awa.raleighnc.gov' => 'raleighnc.gov/awa',
+  'budget.raleighnc.gov' => 'raleighnc.gov/budget-and-management-services',
+  'raleigh4u.com' => 'raleighnc.gov/business',
+  'affordablehousing.raleighnc.gov' => 'raleighnc.gov/affordable-housing',
+  'ecp.raleighnc.gov' => 'raleighnc.gov/services/housing/east-college-park',
+  'hillsboroughst.raleighnc.gov' => 'raleighnc.gov/hillsborough-street',
+  'walkraleigh.org' => 'raleighnc.gov/walk-raleigh',
+  'engage.raleighnc.gov' => 'publicinput.com/hub/1',
+  'energov.raleighnc.gov' => 'raleighnc-energov.tylerhost.net/Apps/EnerGovShell/#/menu/user',
+  'permitportal.raleighnc.gov' => 'raleighnc-energovpub.tylerhost.net/apps/selfservice',
+  'onlinedevcenter.raleighnc.gov' => 'permitportal.raleighnc.gov',
+);
+
+if ( (isset($redirect_targets[ $_SERVER['HTTP_HOST'] ] ) ) && (php_sapi_name() != "cli") ) {
+  header('HTTP/1.0 301 Moved Permanently');
+  header('Location: https://'. $redirect_targets[ $_SERVER['HTTP_HOST'] ]);
+
+  if (extension_loaded('newrelic')) {
+    newrelic_name_transaction("redirect");
+  }
+  exit();
+}
+
 /**
  * If there is a Pantheon site settings file, then include it
  *

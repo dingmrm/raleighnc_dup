@@ -64,6 +64,7 @@ if (!defined('PANTHEON_ENVIRONMENT')) {
       11 => 'energov.raleighnc.gov',
       12 => 'permitportal.raleighnc.gov',
       13 => 'onlinedevcenter.raleighnc.gov',
+      14 => 'jobs.raleighnc.gov',
     ),
   ),
   'redis' => false,

@@ -67,7 +67,7 @@ if (!defined('PANTHEON_ENVIRONMENT')) {
       14 => 'jobs.raleighnc.gov',
     ),
   ),
-  'redis' => false,
+  'redis' => true,
 );
 
 

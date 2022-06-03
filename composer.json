@@ -250,7 +250,8 @@
             "Issue #2940605: Can only intentionally re-render an entity with references 20 times": "https://www.drupal.org/files/issues/2019-12-04/drupal-entity_re-rendering_limited-2940605-19.patch",
             "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2021-10-20/2977362-31.drupal.Revision-user-incorrectly-appears-as-anonymous-user-when-node-author-is-cancelled.patch",
             "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",
-            "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch"
+            "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch",
+            "Issue #3007424: Multiple usages of FieldPluginBase::getEntity do not check for NULL, leading to WSOD": "https://www.drupal.org/files/issues/2020-09-03/3007424-108.patch"
           },
           "drupal/entity_reference_layout": {
             "Issue #3165916: Type Error on EntityReferenceLayoutFormatter": "https://www.drupal.org/files/issues/2020-08-18/changed_config_to_equal_empty_array_0.patch"

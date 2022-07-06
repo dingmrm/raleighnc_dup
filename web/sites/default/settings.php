@@ -46,6 +46,7 @@ $redirect_targets = array(
   'permitportal.raleighnc.gov' => 'raleighnc-energovpub.tylerhost.net/apps/selfservice',
   'onlinedevcenter.raleighnc.gov' => 'permitportal.raleighnc.gov',
   'jobs.raleighnc.gov' => 'www.governmentjobs.com/careers/raleighnc',
+  'strategicplan.raleighnc.gov' => 'strategic-plan-ral.opendata.arcgis.com',
 );
 
 if ( (isset($redirect_targets[ $_SERVER['HTTP_HOST'] ] ) ) && (php_sapi_name() != "cli") ) {

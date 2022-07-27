@@ -115,3 +115,7 @@ Thumbs.db
 # SASS #
 ##########
 .sass-cache
+
+# Local Config Files #
+######################
+web/sites/default/settings.local.php

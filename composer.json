@@ -164,6 +164,7 @@
         "drupal/stage_file_proxy": "^1.0@beta",
         "drupal/stories": "^2.0@alpha",
         "drupal/svg_image": "^1.9",
+        "drupal/swiftmailer": "^2.2",
         "drupal/system_status": "^2.8",
         "drupal/tablefield": "^2.1",
         "drupal/tac_lite": "^1.5",

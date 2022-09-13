@@ -1,0 +1,3 @@
+# Specific Page Overrides
+Disallow: /manager-presents-faq
+Disallow: /manager-presents

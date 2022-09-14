@@ -95,6 +95,7 @@
         "drupal/core-recommended": "^9.3",
         "drupal/critical_css": "^1.17",
         "drupal/ctools": "^3.2",
+        "drupal/datalayer": "^1.0@beta",
         "drupal/date_popup": "^1.1",
         "drupal/devel_entity_updates": "^3.0",
         "drupal/draggable_dashboard": "^1.1",
@@ -221,7 +222,10 @@
             "file-mapping": {
                 "[project-root]/.editorconfig": false,
                 "[project-root]/pantheon.upstream.yml": false,
-                "[project-root]/.gitattributes": false
+                "[project-root]/.gitattributes": false,
+                "[web-root]/robots.txt": {
+                  "append": "assets/robots-additions.txt"
+              }
             }
         },
         "installer-paths": {

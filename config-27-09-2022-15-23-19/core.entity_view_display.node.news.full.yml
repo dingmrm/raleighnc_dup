@@ -1,0 +1,155 @@
+uuid: 4e82c31f-4f8b-4106-99ac-a1baa0d8b737
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - field.field.node.news.field_associated_events
+    - field.field.node.news.field_contact
+    - field.field.node.news.field_content_primary
+    - field.field.node.news.field_core_service
+    - field.field.node.news.field_department
+    - field.field.node.news.field_division_or_service_unit
+    - field.field.node.news.field_featured
+    - field.field.node.news.field_image_primary
+    - field.field.node.news.field_metatags
+    - field.field.node.news.field_news_document
+    - field.field.node.news.field_news_mailing_list_id
+    - field.field.node.news.field_news_mailing_list_name
+    - field.field.node.news.field_organizational_unit
+    - field.field.node.news.field_place
+    - field.field.node.news.field_related_content
+    - field.field.node.news.field_subtitle
+    - field.field.node.news.field_text_intro
+    - field.field.node.news.field_text_teaser
+    - node.type.news
+  module:
+    - entity_reference_revisions
+    - raleigh_site
+    - text
+    - user
+id: node.news.full
+targetEntityType: node
+bundle: news
+mode: full
+content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_associated_events:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: aside
+      link: false
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_contact:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_content_primary:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: full
+      link: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_core_service:
+    type: entity_reference_entity_view_proxy
+    label: hidden
+    settings:
+      view_mode: icon
+      link: false
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_image_primary:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: primary
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_news_mailing_list_id:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_news_mailing_list_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_organizational_unit:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_place:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_related_content:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: teaser_small
+      link: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_subtitle:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_text_intro:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  share:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+hidden:
+  field_department: true
+  field_division_or_service_unit: true
+  field_featured: true
+  field_metatags: true
+  field_news_document: true
+  field_news_mailing_list_id: true
+  field_news_mailing_list_name: true
+  field_text_teaser: true
+  langcode: true
+  links: true

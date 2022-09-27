@@ -1,0 +1,21 @@
+uuid: 0043e9c1-5875-46f3-af91-f3e570f932fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_affected_date
+    - node.type.status_alert
+  module:
+    - datetime_range
+id: node.status_alert.field_affected_date
+field_name: field_affected_date
+entity_type: node
+bundle: status_alert
+label: 'Affected Date'
+description: 'Date range for alert to appear on categorized page'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: daterange

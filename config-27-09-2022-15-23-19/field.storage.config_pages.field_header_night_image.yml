@@ -1,0 +1,30 @@
+uuid: fb15d1b8-2a72-4f06-b980-f7fa8debdd98
+langcode: en
+status: true
+dependencies:
+  module:
+    - config_pages
+    - file
+    - image
+id: config_pages.field_header_night_image
+field_name: field_header_night_image
+entity_type: config_pages
+type: image
+settings:
+  target_type: file
+  display_field: false
+  display_default: false
+  uri_scheme: public
+  default_image:
+    uuid: ''
+    alt: ''
+    title: ''
+    width: null
+    height: null
+module: image
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

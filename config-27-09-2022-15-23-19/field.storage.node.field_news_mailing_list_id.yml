@@ -1,0 +1,21 @@
+uuid: 6e0dd9bc-5963-4cd9-aef2-293df0b27f74
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_news_mailing_list_id
+field_name: field_news_mailing_list_id
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

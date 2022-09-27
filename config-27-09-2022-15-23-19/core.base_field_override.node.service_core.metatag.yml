@@ -1,0 +1,18 @@
+uuid: a77342c7-95dd-46cc-9353-2974ff2f17a0
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.service_core
+id: node.service_core.metatag
+field_name: metatag
+entity_type: node
+bundle: service_core
+label: Metatags
+description: 'The meta tags for the entity.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: map

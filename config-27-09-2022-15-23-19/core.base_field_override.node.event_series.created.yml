@@ -1,0 +1,18 @@
+uuid: dcb50c68-c413-486f-908c-33f2a02fd26d
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.event_series
+id: node.event_series.created
+field_name: created
+entity_type: node
+bundle: event_series
+label: 'Authored on'
+description: 'The time that the node was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

@@ -1,0 +1,19 @@
+uuid: ca3a383d-4e8a-4fb7-90a4-18a39c8331bb
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - telephone
+id: node.field_directory_phone_numbers
+field_name: field_directory_phone_numbers
+entity_type: node
+type: telephone
+settings: {  }
+module: telephone
+locked: false
+cardinality: 2
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

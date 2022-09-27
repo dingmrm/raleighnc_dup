@@ -1,0 +1,14 @@
+uuid: 9ce43deb-14cd-48de-b1e2-f4e332f2dddf
+langcode: en
+status: true
+dependencies: {  }
+id: homepage
+label: Homepage
+context:
+  show_warning: false
+  group:
+    language: false
+menu:
+  path: ''
+  weight: 0
+  description: ''

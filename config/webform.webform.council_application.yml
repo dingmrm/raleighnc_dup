@@ -1,0 +1,541 @@
+uuid: 1abe3ef0-ce84-4690-953f-88c08ea7797d
+langcode: en
+status: closed
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 331
+template: false
+archive: false
+id: council_application
+title: 'Council Application'
+description: ''
+category: ''
+elements: |-
+  markup:
+    '#type': webform_markup
+    '#markup': |
+      <p paraeid="{a59d9908-8cf2-4471-95ec-145f250ede0b}{243}" paraid="269267793">This application must be submitted&nbsp;with a resume&nbsp;by 4:00&nbsp;p.m.&nbsp;on&nbsp;Friday,&nbsp;July 10, 2020.&nbsp;All information is required for a complete application,&nbsp;failure to do so may&nbsp;result in an application being deemed ineligible.<br />
+      <br />
+      From the applicant pool, the City Council will select five (5) applicants to participate in a virtual forum. The virtual forum is scheduled to take place&nbsp;on Sunday, July 12 at 3:00 P.M.</p>
+      
+  contact:
+    '#type': webform_wizard_page
+    '#title': Contact
+    name:
+      '#type': webform_name
+      '#title': name
+      '#required': true
+      '#title__access': false
+      '#first__required': true
+      '#last__required': true
+      '#suffix__access': false
+      '#degree__access': false
+      '#flexbox': '1'
+    date_of_birth:
+      '#type': datelist
+      '#title': 'Date of Birth'
+      '#date_part_order':
+        - month
+        - day
+        - year
+      '#date_year_range': '1940:2005'
+      '#required': true
+    permanent_address_fieldset:
+      '#type': fieldset
+      '#title': Address
+      permanent_address:
+        '#type': webform_address
+        '#title': 'Permanent Address'
+        '#title_display': before
+        '#required': true
+        '#address__required': true
+        '#city__required': true
+        '#state_province__required': true
+        '#postal_code__required': true
+        '#country__access': false
+        '#flexbox': '1'
+      mailing_address_is_the_same_as_above:
+        '#type': webform_same
+        '#title': "Mailing Address is the same as\_above"
+        '#title_display': inline
+        '#default_value': true
+        '#source': permanent_address
+        '#destination': mailing_address
+      mailing_address:
+        '#type': webform_address
+        '#title': 'Mailing Address'
+        '#title_display': before
+        '#states':
+          visible:
+            ':input[name="mailing_address_is_the_same_as_above"]':
+              unchecked: true
+        '#country__access': false
+    email:
+      '#type': email
+      '#title': email
+      '#required': true
+      '#required_error': 'Please provide valid email address'
+    north_carolinia_drivers_license_or_state_issued_id:
+      '#type': fieldset
+      '#title': 'North Carolinia Drivers License or State Issued ID'
+      id_type:
+        '#type': select
+        '#title': 'Type of ID'
+        '#options':
+          'NC DL': 'NC Drivers License'
+          'State Issued ID': 'NC State Issued ID'
+        '#options_display': two_columns
+        '#select2': true
+        '#default_value': 'NC DL'
+        '#wrapper_type': form_element
+        '#required': true
+      nc_drivers_license_or_state_issued_id_number:
+        '#type': textfield
+        '#title': 'NC Drivers License or State Issued ID Number'
+        '#required': true
+      nc_dl_or_state_id_image:
+        '#type': webform_image_file
+        '#title': 'NC DL or State ID image'
+        '#title_display': invisible
+        '#description_display': tooltip
+        '#help_display': element_after
+        '#required': true
+        '#file_placeholder': 'Please upload an image of your State issued drivers license or ID'
+        '#file_preview': name
+        '#file_extensions': 'gif jpg png jpeg'
+        '#file_name': 'DL_[webform_submission:values:name]'
+        '#sanitize': true
+    cell_phone:
+      '#type': tel
+      '#title': 'Cell Phone'
+      '#required': true
+    home_phone:
+      '#type': tel
+      '#title': 'Home Phone'
+  details:
+    '#type': webform_wizard_page
+    '#title': Details
+    employer:
+      '#type': textfield
+      '#title': Employer
+      '#required': true
+    position:
+      '#type': textfield
+      '#title': Position
+      '#required': true
+    gender:
+      '#type': textfield
+      '#title': Gender
+      '#required': true
+    race:
+      '#type': select
+      '#title': race
+      '#options':
+        'Black/African American': 'Black/African American'
+        'American Indian/Alaska Native': 'American Indian/Alaska Native'
+        Asian: Asian
+        'Native Hawaiian/Pacific Islander': 'Native Hawaiian/Pacific Islander'
+        White: White
+        Other: Other
+      '#required': true
+    hispanic:
+      '#type': webform_buttons
+      '#title': hispanic
+      '#description': 'Are you Hispanic'
+      '#description_display': before
+      '#options': yes_no
+      '#format_items': comma
+      '#format_items_html': ''
+      '#format_items_text': ''
+      '#required': true
+    lgbtq:
+      '#type': webform_buttons
+      '#title': lgbtq
+      '#description': 'Do you identify as LGBTQ?'
+      '#description_display': before
+      '#options':
+        'Yes': 'Yes'
+        'No': 'No'
+        'Prefer Not to Answer': 'Prefer Not to Answer'
+      '#format_items': comma
+      '#format_items_html': ''
+      '#format_items_text': ''
+      '#required': true
+    corporate_limits:
+      '#type': webform_buttons
+      '#title': 'Corporate Limits'
+      '#description': 'Do you live within the corporate city limits?'
+      '#description_display': before
+      '#options': yes_no
+      '#required': true
+      '#format_items': comma
+      '#format_items_html': ''
+      '#format_items_text': ''
+    district_d:
+      '#type': webform_buttons
+      '#title': 'District D'
+      '#description': 'Do you live in District D?'
+      '#description_display': before
+      '#options': yes_no
+      '#format_items': comma
+      '#format_items_html': ''
+      '#format_items_text': ''
+      '#required': true
+    processed_text:
+      '#type': processed_text
+      '#states':
+        visible:
+          - ':input[name="district_d"]':
+              value: 'No'
+          - or
+          - ':input[name="corporate_limits"]':
+              value: 'No'
+      '#text': |
+        <h3>All Applicants must reside in the Raleigh city limits and District D</h3>
+        
+        <p>&nbsp;</p>
+        
+      '#format': full_html
+    registered:
+      '#type': webform_buttons
+      '#title': Registered
+      '#description': 'Are you a registered voter in Wake County?'
+      '#description_display': before
+      '#options': yes_no
+      '#format_items': comma
+      '#format_items_html': ''
+      '#format_items_text': ''
+      '#required': true
+    districtd_date:
+      '#type': datelist
+      '#title': 'District Date'
+      '#description': '<strong>I have lived in District D since</strong>'
+      '#title_display': invisible
+      '#description_display': before
+      '#required': true
+      '#date_part_order':
+        - month
+        - year
+      '#date_year_range': '1940:2020'
+  qualifications:
+    '#type': webform_wizard_page
+    '#title': Qualifications
+    civic_expierence:
+      '#type': textarea
+      '#title': 'Civic Experience'
+      '#description': 'Detail your current civic engagement and other related experience'
+      '#description_display': before
+      '#maxlength': 500
+      '#counter_type': character
+      '#counter_minimum': 1
+      '#counter_maximum': 500
+      '#required': true
+    priorities:
+      '#type': textarea
+      '#title': Priorities
+      '#description': 'What do you consider to be the top three priorities for the City of Raleigh and why?'
+      '#maxlength': 500
+      '#counter_type': character
+      '#counter_minimum': 1
+      '#counter_maximum': 494
+      '#required': true
+    pressing_issue:
+      '#type': textarea
+      '#title': 'Pressing Issue'
+      '#description': 'What do you believe is the most pressing issue for District D and if appointed, how would you propose to address this issue?'
+      '#maxlength': 500
+      '#counter_type': character
+      '#counter_minimum': 1
+      '#counter_maximum': 499
+      '#required': true
+    benefits_for_city:
+      '#type': textarea
+      '#title': 'Benefits for City'
+      '#description': 'Based on your qualifications and experiences, briefly describe why your service on the City Council would be beneficial to the City of Raleigh.'
+      '#maxlength': 497
+      '#counter_type': character
+      '#counter_minimum': 1
+      '#counter_maximum': 493
+      '#required': true
+    resume:
+      '#type': managed_file
+      '#title': Resume
+      '#description_display': tooltip
+      '#help_display': element_after
+      '#required': true
+      '#file_preview': name
+      '#file_extensions': 'txt rtf pdf doc docx '
+      '#file_name': 'resume_[webform_submission:values:name]'
+      '#sanitize': true
+    i_verifiy_that_the_above_information_is_true_and_accurate_:
+      '#type': checkbox
+      '#title': 'I verify that the above information is true and accurate.'
+      '#title_display': inline
+      '#required': true
+css: ''
+javascript: ''
+settings:
+  ajax: false
+  ajax_scroll_top: form
+  ajax_progress_type: ''
+  ajax_effect: ''
+  ajax_speed: null
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  page_theme_name: ''
+  form_title: source_entity_webform
+  form_submit_once: false
+  form_open_message: ''
+  form_close_message: 'This application form is now closed.'
+  form_exception_message: ''
+  form_previous_submissions: true
+  form_confidential: false
+  form_confidential_message: ''
+  form_disable_remote_addr: false
+  form_convert_anonymous: false
+  form_prepopulate: false
+  form_prepopulate_source_entity: false
+  form_prepopulate_source_entity_required: false
+  form_prepopulate_source_entity_type: ''
+  form_unsaved: false
+  form_disable_back: false
+  form_submit_back: false
+  form_disable_autocomplete: false
+  form_novalidate: false
+  form_disable_inline_errors: false
+  form_required: true
+  form_autofocus: false
+  form_details_toggle: false
+  form_reset: false
+  form_access_denied: default
+  form_access_denied_title: ''
+  form_access_denied_message: ''
+  form_access_denied_attributes: {  }
+  form_file_limit: ''
+  form_attributes: {  }
+  form_method: ''
+  form_action: ''
+  share: false
+  share_node: false
+  share_theme_name: ''
+  share_title: true
+  share_page_body_attributes: {  }
+  submission_label: ''
+  submission_exception_message: ''
+  submission_locked_message: ''
+  submission_log: false
+  submission_excluded_elements: {  }
+  submission_exclude_empty: false
+  submission_exclude_empty_checkbox: false
+  submission_views: {  }
+  submission_views_replace: {  }
+  submission_user_columns: {  }
+  submission_user_duplicate: false
+  submission_access_denied: default
+  submission_access_denied_title: ''
+  submission_access_denied_message: ''
+  submission_access_denied_attributes: {  }
+  previous_submission_message: ''
+  previous_submissions_message: ''
+  autofill: false
+  autofill_message: ''
+  autofill_excluded_elements: {  }
+  wizard_progress_bar: true
+  wizard_progress_pages: false
+  wizard_progress_percentage: false
+  wizard_progress_link: false
+  wizard_progress_states: false
+  wizard_start_label: ''
+  wizard_preview_link: false
+  wizard_confirmation: true
+  wizard_confirmation_label: ''
+  wizard_auto_forward: true
+  wizard_auto_forward_hide_next_button: false
+  wizard_keyboard: true
+  wizard_track: ''
+  wizard_prev_button_label: ''
+  wizard_next_button_label: ''
+  wizard_toggle: false
+  wizard_toggle_show_label: ''
+  wizard_toggle_hide_label: ''
+  preview: 0
+  preview_label: ''
+  preview_title: ''
+  preview_message: ''
+  preview_attributes: {  }
+  preview_excluded_elements: {  }
+  preview_exclude_empty: true
+  preview_exclude_empty_checkbox: false
+  draft: none
+  draft_multiple: false
+  draft_auto_save: false
+  draft_saved_message: ''
+  draft_loaded_message: ''
+  draft_pending_single_message: ''
+  draft_pending_multiple_message: ''
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_title: 'Thank you'
+  confirmation_message: 'Thank you for your application for the District D Council Member position.&nbsp; Your information has been received and will be shared with the City Council.&nbsp; Thank you for your interest in serving the city of Raleigh.&nbsp;'
+  confirmation_attributes: {  }
+  confirmation_back: false
+  confirmation_back_label: ''
+  confirmation_back_attributes: {  }
+  confirmation_exclude_query: false
+  confirmation_exclude_token: false
+  confirmation_update: false
+  limit_total: null
+  limit_total_interval: null
+  limit_total_message: ''
+  limit_total_unique: false
+  limit_user: null
+  limit_user_interval: null
+  limit_user_message: ''
+  limit_user_unique: false
+  entity_limit_total: null
+  entity_limit_total_interval: null
+  entity_limit_user: null
+  entity_limit_user_interval: null
+  purge: none
+  purge_days: null
+  results_disabled: false
+  results_disabled_ignore: false
+  results_customize: false
+  token_view: false
+  token_update: false
+  token_delete: false
+  serial_disabled: false
+access:
+  follow_schedule:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+  view_any:
+    roles:
+      - administrator
+    users:
+      - 1936
+      - 346
+      - 2501
+    permissions: {  }
+  update_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  purge_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  view_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  update_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  administer:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  test:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  configuration:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+handlers:
+  email:
+    id: email
+    handler_id: email
+    label: Email
+    notes: ''
+    status: false
+    conditions: {  }
+    weight: 0
+    settings:
+      states:
+        - completed
+      to_mail: '[webform_submission:values:email:raw]'
+      to_options: {  }
+      bcc_mail: james.alberque@raleighnc.gov
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: cityclerkpetition@raleighnc.gov
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Raleigh City Council District D vacancy'
+      body: 'Thank you for your application for the District D Council Member position.&nbsp; Your information has been received and will be shared with the City Council.&nbsp; Thank you for your interest in serving the city of Raleigh.&nbsp;'
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+  email_1:
+    id: email
+    handler_id: email_1
+    label: Email2
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: '[webform_submission:values:email:raw]'
+      to_options: {  }
+      bcc_mail: 'james.alberque@raleighnc.gov, cassidy.pritchard@raleighnc.gov, Gail.Smith@raleighnc.gov, Louis.Buonpane@raleighnc.gov'
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: cityclerkpetition@raleighnc.gov
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Raleigh City Council District D vacancy'
+      body: "Thank you for your application for the District D Council Member position.&nbsp; Your information has been received and will be shared with the City Council.&nbsp; Thank you for your interest in serving the city of Raleigh.&nbsp;<br />\r\n<br />\r\n&nbsp;Name: [webform_submission:values:name]&nbsp;<br />\r\n&nbsp;Address: [webform_submission:values:permanent_address]&nbsp;<br />\r\n&nbsp;DOB: [webform_submission:values:date_of_birth]&nbsp;<br />\r\n&nbsp;Cell Phone: [webform_submission:values:cell_phone]<br />\r\n&nbsp;City Limits:[webform_submission:values:corporate_limits]&nbsp;<br />\r\n&nbsp;District D, resident since: [webform_submission:values:district_d],&nbsp;&nbsp;[webform_submission:values:districtd_date]<br />\r\n&nbsp;Registered Voter: [webform_submission:values:registered]&nbsp;<br />\r\n&nbsp;Civic Expierence: [webform_submission:values:civic_expierence]&nbsp;<br />\r\n&nbsp;Priorities: [webform_submission:values:priorities]&nbsp;<br />\r\n&nbsp;Pressing Issues: [webform_submission:values:pressing_issue]&nbsp;<br />\r\n&nbsp;Benefits: [webform_submission:values:benefits_for_city]"
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

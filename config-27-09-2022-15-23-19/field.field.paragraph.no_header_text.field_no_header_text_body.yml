@@ -1,0 +1,21 @@
+uuid: 7b523cd0-6f3f-4bfe-88e6-4a904e5330f4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_no_header_text_body
+    - paragraphs.paragraphs_type.no_header_text
+  module:
+    - text
+id: paragraph.no_header_text.field_no_header_text_body
+field_name: field_no_header_text_body
+entity_type: paragraph
+bundle: no_header_text
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

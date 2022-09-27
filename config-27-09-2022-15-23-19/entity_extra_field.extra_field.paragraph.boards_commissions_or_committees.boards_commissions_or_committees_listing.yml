@@ -1,0 +1,56 @@
+uuid: fe70e358-a3d6-4512-87b7-db80e41829d2
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.featured
+    - core.entity_view_mode.node.listing
+    - field.storage.node.field_department
+    - field.storage.node.field_division_or_service_unit
+    - node.type.directory_entry
+  module:
+    - draggableviews
+    - node
+    - raleigh_views
+    - raleigh_views_arg_order_sort
+    - user
+id: paragraph.boards_commissions_or_committees.boards_commissions_or_committees_listing
+label: 'Member Directory'
+display_label: true
+name: boards_commissions_or_committees_listing
+description: ''
+base_entity_type_id: paragraph
+base_bundle_type_id: boards_commissions_or_committees
+field_type_id: views
+field_type_config:
+  view_name: directory
+  display: block_5
+  arguments: '[paragraph:field_boards_commissions_or_comm:target_id]'
+field_type_condition:
+  config_pages_values_access:
+    id: config_pages_values_access
+  'entity_bundle:paragraph':
+    id: 'entity_bundle:paragraph'
+    negate: false
+    bundles: {  }
+  rules_data_is_empty:
+    id: rules_data_is_empty
+    negate: false
+  rules_entity_is_new:
+    id: rules_entity_is_new
+    negate: false
+  request_path:
+    id: request_path
+    negate: false
+    pages: ''
+  current_theme:
+    id: current_theme
+    negate: false
+    theme: ''
+  webform:
+    id: webform
+    negate: false
+    webforms: {  }
+field_conditions_all_pass: false
+display:
+  type: view

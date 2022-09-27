@@ -1,0 +1,11 @@
+uuid: d7632a3c-34e5-487f-9b89-78ca7a35c769
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_base_field_override
+label: 'Bulk Update Base field override Fields'
+type: base_field_override
+plugin: bulk_update_fields_action_base
+configuration: {  }

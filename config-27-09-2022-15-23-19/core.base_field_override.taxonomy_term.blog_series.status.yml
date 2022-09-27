@@ -1,0 +1,22 @@
+uuid: 7ec5673c-00db-4521-8d71-c7f734c11f83
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.blog_series
+id: taxonomy_term.blog_series.status
+field_name: status
+entity_type: taxonomy_term
+bundle: blog_series
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

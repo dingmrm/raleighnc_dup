@@ -1,0 +1,22 @@
+uuid: 5da15f63-fa58-46cb-a4dc-6245adc91114
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: directory_entry
+label: 'Directory Entry'
+type: 'canonical_entities:node'
+pattern: '[node:field_department]/[node:title]'
+selection_criteria:
+  1163f30d-c44e-4c8a-8b0d-ab8337b2e23c:
+    id: node_type
+    negate: false
+    uuid: 1163f30d-c44e-4c8a-8b0d-ab8337b2e23c
+    context_mapping:
+      node: node
+    bundles:
+      directory_entry: directory_entry
+selection_logic: and
+weight: -5
+relationships: {  }

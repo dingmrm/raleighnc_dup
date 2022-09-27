@@ -1,0 +1,18 @@
+uuid: ad5beadd-daa1-44ba-8168-bb6c936f0f40
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.alert
+id: block_content.alert.info
+field_name: info
+entity_type: block_content
+bundle: alert
+label: 'Block description'
+description: 'A brief description of your block.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

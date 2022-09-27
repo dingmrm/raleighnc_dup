@@ -304,7 +304,7 @@ display:
           entity_type: node
           entity_field: title
           plugin_id: string
-          operator: allwords
+          operator: contains
           value: ''
           group: 1
           exposed: true
@@ -324,11 +324,9 @@ display:
               anonymous: anonymous
               authenticated: '0'
               administrator: '0'
-              developer: '0'
-              content_administrator: '0'
               editor: '0'
               author: '0'
-              content_reviewer: '0'
+              developer: '0'
             placeholder: 'Project Name'
           is_grouped: false
           group_info:

@@ -1,0 +1,8 @@
+uuid: 9ace39f8-d829-420f-b895-e34a29742198
+langcode: en
+status: true
+dependencies: {  }
+id: time
+label: Time
+locked: false
+pattern: 'g:i A'

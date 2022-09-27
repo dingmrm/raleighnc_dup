@@ -1,0 +1,76 @@
+uuid: 0594a9a5-3092-4024-b6c0-8301dfc02e47
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.featured
+    - field.field.node.directory_entry.body
+    - field.field.node.directory_entry.field_boards_commissions_or_comm
+    - field.field.node.directory_entry.field_core_service
+    - field.field.node.directory_entry.field_current_term
+    - field.field.node.directory_entry.field_department
+    - field.field.node.directory_entry.field_directory_email
+    - field.field.node.directory_entry.field_directory_first_name
+    - field.field.node.directory_entry.field_directory_headshot
+    - field.field.node.directory_entry.field_directory_job_title
+    - field.field.node.directory_entry.field_directory_last_name
+    - field.field.node.directory_entry.field_directory_machine_imported
+    - field.field.node.directory_entry.field_directory_phone_numbers
+    - field.field.node.directory_entry.field_division_or_service_unit
+    - field.field.node.directory_entry.field_position
+    - field.field.node.directory_entry.field_terms_serving
+    - node.type.directory_entry
+  module:
+    - user
+id: node.directory_entry.featured
+targetEntityType: node
+bundle: directory_entry
+mode: featured
+content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  department_:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_directory_headshot:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: contact
+      link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_directory_job_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  body: true
+  field_boards_commissions_or_comm: true
+  field_core_service: true
+  field_current_term: true
+  field_department: true
+  field_directory_email: true
+  field_directory_first_name: true
+  field_directory_last_name: true
+  field_directory_machine_imported: true
+  field_directory_phone_numbers: true
+  field_division_or_service_unit: true
+  field_position: true
+  field_terms_serving: true
+  langcode: true

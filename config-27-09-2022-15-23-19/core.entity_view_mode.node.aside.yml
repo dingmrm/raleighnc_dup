@@ -1,0 +1,10 @@
+uuid: be552d7f-1164-4048-a693-788d7612d5d0
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.aside
+label: Aside
+targetEntityType: node
+cache: true

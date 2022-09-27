@@ -1,0 +1,21 @@
+uuid: 6c220d75-1382-4fac-aca4-496c05745a2f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_metatags
+    - node.type.blog_post
+  module:
+    - metatag
+id: node.blog_post.field_metatags
+field_name: field_metatags
+entity_type: node
+bundle: blog_post
+label: Metatags
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

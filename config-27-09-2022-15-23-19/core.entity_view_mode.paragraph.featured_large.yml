@@ -1,0 +1,10 @@
+uuid: 5347be0d-14e4-48b0-8a25-16669c8c0cca
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.featured_large
+label: 'Featured Large'
+targetEntityType: paragraph
+cache: true

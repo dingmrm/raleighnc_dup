@@ -1,0 +1,35 @@
+uuid: b9bd8c31-54d1-4633-bc01-82141a9dea9d
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.teaser_small
+    - field.field.paragraph.sitewide_alert.field_alert_date
+    - field.field.paragraph.sitewide_alert.field_sitewide_alert
+    - paragraphs.paragraphs_type.sitewide_alert
+  module:
+    - datetime_range
+id: paragraph.sitewide_alert.teaser_small
+targetEntityType: paragraph
+bundle: sitewide_alert
+mode: teaser_small
+content:
+  field_alert_date:
+    type: daterange_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: medium
+      separator: '-'
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_sitewide_alert:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

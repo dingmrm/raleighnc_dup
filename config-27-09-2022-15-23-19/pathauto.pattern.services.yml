@@ -1,0 +1,22 @@
+uuid: c3f43766-3ce4-4f61-a6b1-352e85afb5af
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: services
+label: Services
+type: 'canonical_entities:node'
+pattern: '[node:field_core_service:0:entity:title]/[node:title]'
+selection_criteria:
+  59f26086-81e2-4050-a5a0-a70e1e92289b:
+    id: node_type
+    negate: false
+    uuid: 907a1d44-cdab-4724-b950-7a60b17d3b81
+    context_mapping:
+      node: node
+    bundles:
+      service: service
+selection_logic: and
+weight: -5
+relationships: {  }

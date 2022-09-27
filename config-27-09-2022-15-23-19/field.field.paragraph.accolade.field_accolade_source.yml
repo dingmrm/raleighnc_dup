@@ -1,0 +1,19 @@
+uuid: aac989c5-a52e-464f-b81d-0ff579cdb2c2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_accolade_source
+    - paragraphs.paragraphs_type.accolade
+id: paragraph.accolade.field_accolade_source
+field_name: field_accolade_source
+entity_type: paragraph
+bundle: accolade
+label: Source
+description: 'If applicable, also include context, e.g. "CardRates.com named Raleigh" or "WalletHub.com ranked Raleigh"'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,38 @@
+uuid: 3c03b332-cd6e-4b3b-87a6-85b87fdfc296
+langcode: en
+status: true
+dependencies:
+  config:
+    - config_pages.type.homepage
+    - field.storage.config_pages.field_header_night_image
+  module:
+    - image
+id: config_pages.homepage.field_header_night_image
+field_name: field_header_night_image
+entity_type: config_pages
+bundle: homepage
+label: 'Header Night Image'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: home-header-images
+  file_extensions: 'png gif jpg jpeg'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: ''
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

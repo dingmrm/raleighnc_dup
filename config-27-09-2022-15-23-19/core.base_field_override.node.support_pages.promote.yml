@@ -1,0 +1,22 @@
+uuid: b0026085-dbca-4fbf-bce3-45977d7c2276
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.support_pages
+id: node.support_pages.promote
+field_name: promote
+entity_type: node
+bundle: support_pages
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

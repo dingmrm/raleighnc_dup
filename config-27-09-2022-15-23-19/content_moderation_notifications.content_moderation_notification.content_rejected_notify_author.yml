@@ -1,0 +1,16 @@
+uuid: d9f4d479-a3b1-4e96-a093-0816a82528a9
+langcode: en
+status: true
+dependencies: {  }
+id: content_rejected_notify_author
+workflow: content_moderation
+transitions:
+  changes_needed: changes_needed
+roles: {  }
+author: true
+emails: rickey.smith@raleighnc.gov
+subject: 'Content Rjected - Please Review'
+body:
+  value: "<p>Your content [node:title] has been rejected.</p>\r\n\r\n<p>Please review your content at [node:edit-url] and re-submit your content.</p>\r\n"
+  format: full_html
+label: 'Content rejected - Notify author'

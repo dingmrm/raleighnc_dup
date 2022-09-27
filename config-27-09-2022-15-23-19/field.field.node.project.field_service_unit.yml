@@ -1,0 +1,25 @@
+uuid: 3c671585-956d-4e70-91f1-da99e83e65de
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_service_unit
+    - node.type.project
+id: node.project.field_service_unit
+field_name: field_service_unit
+entity_type: node
+bundle: project
+label: 'Service Unit'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: divisions
+      display_name: divisions_list
+      arguments: {  }
+field_type: entity_reference

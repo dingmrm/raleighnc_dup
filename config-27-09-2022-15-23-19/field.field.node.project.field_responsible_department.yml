@@ -1,0 +1,25 @@
+uuid: a11ad716-44b6-4d05-82cc-bfec49c544fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_responsible_department
+    - node.type.project
+id: node.project.field_responsible_department
+field_name: field_responsible_department
+entity_type: node
+bundle: project
+label: 'Responsible Department'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: departments
+      display_name: entity_reference_1
+      arguments: {  }
+field_type: entity_reference

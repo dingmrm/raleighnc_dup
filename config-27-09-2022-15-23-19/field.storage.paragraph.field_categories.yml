@@ -1,0 +1,39 @@
+uuid: 4a653ec4-5464-4788-b58a-a0f8e64b5923
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_categories
+field_name: field_categories
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 'Solid Waste'
+      label: 'Solid Waste'
+    -
+      value: 'Leaf Collection'
+      label: 'Leaf Collection'
+    -
+      value: Recreation
+      label: Recreation
+    -
+      value: Environmental
+      label: Environmental
+    -
+      value: Elections
+      label: Elections
+    -
+      value: Community
+      label: Community
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

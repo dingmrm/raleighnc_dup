@@ -1,0 +1,11 @@
+uuid: 9db6cf55-064c-4fec-bfaa-d229fe4ecbaa
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.internal_update_type
+id: taxonomy_term.internal_update_type
+target_entity_type_id: taxonomy_term
+target_bundle: internal_update_type
+default_langcode: site_default
+language_alterable: false

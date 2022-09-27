@@ -1,0 +1,26 @@
+uuid: 0e8180f0-8f9b-45e8-b485-3306c6f14dab
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_user_organizational_unit
+  module:
+    - user
+id: user.user.field_user_organizational_unit
+field_name: field_user_organizational_unit
+entity_type: user
+bundle: user
+label: 'Organizational Unit'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: departments
+      display_name: entity_reference_1
+      arguments: {  }
+field_type: entity_reference

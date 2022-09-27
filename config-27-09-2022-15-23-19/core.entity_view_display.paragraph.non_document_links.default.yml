@@ -1,0 +1,21 @@
+uuid: 66c98880-3a19-4628-8cd9-8aebf8d4f883
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.non_document_links.field_non_doc_link
+    - paragraphs.paragraphs_type.non_document_links
+id: paragraph.non_document_links.default
+targetEntityType: paragraph
+bundle: non_document_links
+mode: default
+content:
+  field_non_doc_link:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

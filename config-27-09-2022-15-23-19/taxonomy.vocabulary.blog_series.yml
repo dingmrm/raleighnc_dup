@@ -1,0 +1,8 @@
+uuid: 32bd551b-1af9-4655-92c0-f5d2619333fd
+langcode: en
+status: true
+dependencies: {  }
+name: 'Blog Series'
+vid: blog_series
+description: ''
+weight: 0

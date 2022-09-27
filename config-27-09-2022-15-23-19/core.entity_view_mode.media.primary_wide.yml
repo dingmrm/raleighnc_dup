@@ -1,0 +1,10 @@
+uuid: c9de9e05-97bc-44c1-994e-8298433a6240
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.primary_wide
+label: 'Primary - Wide'
+targetEntityType: media
+cache: true

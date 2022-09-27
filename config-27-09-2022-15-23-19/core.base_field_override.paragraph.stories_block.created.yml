@@ -1,0 +1,18 @@
+uuid: b9aa6379-2b80-4b63-bfc0-1d14873e2d79
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.stories_block
+id: paragraph.stories_block.created
+field_name: created
+entity_type: paragraph
+bundle: stories_block
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

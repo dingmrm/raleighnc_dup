@@ -1,0 +1,29 @@
+uuid: f9f118a6-427a-4bf1-8c92-039b36ffa3b6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_organizational_unit_type
+    - node.type.organizational_unit
+    - taxonomy.vocabulary.organizational_unit_type
+id: node.organizational_unit.field_organizational_unit_type
+field_name: field_organizational_unit_type
+entity_type: node
+bundle: organizational_unit
+label: 'Organizational Unit Type'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      organizational_unit_type: organizational_unit_type
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

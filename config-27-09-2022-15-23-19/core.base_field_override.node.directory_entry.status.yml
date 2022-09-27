@@ -1,0 +1,22 @@
+uuid: 66738f64-d0a2-490a-8f41-1a76f226b142
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.directory_entry
+id: node.directory_entry.status
+field_name: status
+entity_type: node
+bundle: directory_entry
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

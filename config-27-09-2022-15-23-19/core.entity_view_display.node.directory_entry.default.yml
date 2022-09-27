@@ -1,0 +1,165 @@
+uuid: 71bfbb53-ff0c-4266-858f-6558ebda1663
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.directory_entry.body
+    - field.field.node.directory_entry.field_boards_commissions_or_comm
+    - field.field.node.directory_entry.field_core_service
+    - field.field.node.directory_entry.field_current_term
+    - field.field.node.directory_entry.field_department
+    - field.field.node.directory_entry.field_directory_email
+    - field.field.node.directory_entry.field_directory_first_name
+    - field.field.node.directory_entry.field_directory_headshot
+    - field.field.node.directory_entry.field_directory_job_title
+    - field.field.node.directory_entry.field_directory_last_name
+    - field.field.node.directory_entry.field_directory_machine_imported
+    - field.field.node.directory_entry.field_directory_phone_numbers
+    - field.field.node.directory_entry.field_division_or_service_unit
+    - field.field.node.directory_entry.field_position
+    - field.field.node.directory_entry.field_terms_serving
+    - node.type.directory_entry
+  module:
+    - datetime_range
+    - telephone
+    - text
+    - user
+id: node.directory_entry.default
+targetEntityType: node
+bundle: directory_entry
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  department_:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_core_service:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_current_term:
+    type: daterange_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: medium
+      separator: '-'
+    third_party_settings: {  }
+    weight: 16
+    region: content
+  field_department:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_directory_email:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_directory_first_name:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_directory_headshot:
+    type: entity_reference_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_directory_job_title:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_directory_last_name:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_directory_machine_imported:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_directory_phone_numbers:
+    type: telephone_link
+    label: above
+    settings:
+      title: ''
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_division_or_service_unit:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_position:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  field_terms_serving:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 15
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_boards_commissions_or_comm: true
+  langcode: true

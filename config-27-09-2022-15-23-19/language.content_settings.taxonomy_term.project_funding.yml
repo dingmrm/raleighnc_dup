@@ -1,0 +1,18 @@
+uuid: b44ceaa7-6f5a-46f6-a393-c43d6bfaf1b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.project_funding
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: false
+    bundle_settings:
+      untranslatable_fields_hide: '0'
+id: taxonomy_term.project_funding
+target_entity_type_id: taxonomy_term
+target_bundle: project_funding
+default_langcode: site_default
+language_alterable: false

@@ -1,0 +1,10 @@
+uuid: 377bcd89-a865-4695-b3a5-6f7183df2c87
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: kCCMJC8539uI76hYNx3Jzpmp_sibvEO3Q-EuxyDogho
+id: views_ical
+label: 'Views iCal date'
+locked: true
+pattern: Ymd\THis\Z

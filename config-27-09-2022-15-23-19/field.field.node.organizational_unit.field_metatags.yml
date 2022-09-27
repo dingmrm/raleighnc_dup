@@ -1,0 +1,21 @@
+uuid: aeebaf21-b451-4a81-a85a-1dbed6efb2af
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_metatags
+    - node.type.organizational_unit
+  module:
+    - metatag
+id: node.organizational_unit.field_metatags
+field_name: field_metatags
+entity_type: node
+bundle: organizational_unit
+label: Metatags
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

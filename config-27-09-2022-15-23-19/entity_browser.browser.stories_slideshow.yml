@@ -1,0 +1,33 @@
+uuid: 6f832d8f-1cba-4eb3-b093-4546f9f6b28c
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stories_media_selectors
+  module:
+    - views
+_core:
+  default_config_hash: LevEjUmixHOPqRJCxIBhFeTUA61WZE9kUtxbbU-KZwc
+name: stories_slideshow
+label: Slideshow
+display: modal
+display_configuration:
+  width: ''
+  height: ''
+  link_text: 'Select Slideshows'
+  auto_open: false
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: single
+widget_selector_configuration: {  }
+widgets:
+  38769132-7d3e-4790-8e3b-78f41010b368:
+    id: view
+    uuid: 38769132-7d3e-4790-8e3b-78f41010b368
+    label: Slideshows
+    weight: 1
+    settings:
+      submit_text: 'Select Slideshows'
+      auto_select: false
+      view: stories_media_selectors
+      view_display: slideshow

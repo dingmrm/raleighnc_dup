@@ -1,0 +1,32 @@
+uuid: 30ba80c5-b83d-4b17-9091-050a056974f9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hours.field_hours
+    - field.field.paragraph.hours.field_stories_heading
+    - paragraphs.paragraphs_type.hours
+  module:
+    - office_hours
+id: paragraph.hours.default
+targetEntityType: paragraph
+bundle: hours
+mode: default
+content:
+  field_hours:
+    type: office_hours_default
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_stories_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

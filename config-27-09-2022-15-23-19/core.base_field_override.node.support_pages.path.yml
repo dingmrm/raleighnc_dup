@@ -1,0 +1,20 @@
+uuid: b126d08f-68e0-402d-9a90-1e31ca4ead33
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.support_pages
+  module:
+    - path
+id: node.support_pages.path
+field_name: path
+entity_type: node
+bundle: support_pages
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

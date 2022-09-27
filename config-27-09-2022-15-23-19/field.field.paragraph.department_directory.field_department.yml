@@ -1,0 +1,25 @@
+uuid: c92feea8-2c01-4ba4-955a-c9f1a4ad0c1c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_department
+    - paragraphs.paragraphs_type.department_directory
+id: paragraph.department_directory.field_department
+field_name: field_department
+entity_type: paragraph
+bundle: department_directory
+label: Department
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: departments
+      display_name: entity_reference_1
+      arguments: {  }
+field_type: entity_reference

@@ -1,0 +1,8 @@
+uuid: 5f0aabd6-5a5e-40f4-ac17-74b941faed4c
+langcode: en
+status: true
+dependencies: {  }
+name: 'Address Type'
+vid: address_type
+description: ''
+weight: 0

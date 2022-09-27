@@ -1,0 +1,13 @@
+uuid: 037da9e5-03dc-41ea-9a73-fb875be681df
+langcode: en
+status: true
+dependencies:
+  module:
+    - content_moderation
+id: content_reviewer
+label: 'Content Reviewer'
+weight: -3
+is_admin: null
+permissions:
+  - 'view any unpublished content'
+  - 'view latest version'

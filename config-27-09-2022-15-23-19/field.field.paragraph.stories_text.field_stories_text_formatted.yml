@@ -1,0 +1,23 @@
+uuid: 50d6fe78-e7bb-46c0-b73c-aa1731653283
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_stories_text_formatted
+    - paragraphs.paragraphs_type.stories_text
+  module:
+    - text
+_core:
+  default_config_hash: XfCqBdm46_PGYTVp4pcl5NhmjajBrww5loZOa8x_T7U
+id: paragraph.stories_text.field_stories_text_formatted
+field_name: field_stories_text_formatted
+entity_type: paragraph
+bundle: stories_text
+label: Text
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

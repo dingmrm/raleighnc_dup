@@ -1,9 +1,0 @@
-uuid: 224dc97b-2c67-43d9-acd6-3d57fe10ec3d
-langcode: en
-status: true
-dependencies: {  }
-id: hours
-label: Hours
-icon_uuid: null
-description: ''
-behavior_plugins: {  }

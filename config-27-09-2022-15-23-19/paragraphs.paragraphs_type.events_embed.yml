@@ -1,9 +1,0 @@
-uuid: b518d7e7-e7fc-4603-8a1f-da4cf7ff8dd5
-langcode: en
-status: true
-dependencies: {  }
-id: events_embed
-label: 'Events Embed'
-icon_uuid: null
-description: ''
-behavior_plugins: {  }

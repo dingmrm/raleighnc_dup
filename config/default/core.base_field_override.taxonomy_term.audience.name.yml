@@ -1,0 +1,18 @@
+uuid: 3f3ae5d6-58e7-48eb-8cf9-7c950e7de946
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.audience
+id: taxonomy_term.audience.name
+field_name: name
+entity_type: taxonomy_term
+bundle: audience
+label: Name
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

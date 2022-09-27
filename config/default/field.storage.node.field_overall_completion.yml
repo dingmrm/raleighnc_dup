@@ -1,0 +1,20 @@
+uuid: 6809be44-049b-4c78-9f5d-4d9e5c2c988e
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_overall_completion
+field_name: field_overall_completion
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

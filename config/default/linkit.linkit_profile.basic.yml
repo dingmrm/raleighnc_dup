@@ -1,0 +1,35 @@
+uuid: f40a913a-b44d-4300-95ac-2ea827fe7020
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+label: Basic
+id: basic
+description: ''
+matchers:
+  df0cda7c-5331-4646-b02c-ead24df7baac:
+    id: 'entity:node'
+    uuid: df0cda7c-5331-4646-b02c-ead24df7baac
+    settings:
+      metadata: ''
+      bundles:
+        alert: alert
+        blog_post: blog_post
+        directory_entry: directory_entry
+        event: event
+        event_series: event_series
+        news: news
+        organizational_unit: organizational_unit
+        page: page
+        place: place
+        project: project
+        service: service
+        service_core: service_core
+        status_alert: status_alert
+        support_pages: support_pages
+      group_by_bundle: true
+      substitution_type: canonical
+      limit: 100
+      include_unpublished: false
+    weight: 0

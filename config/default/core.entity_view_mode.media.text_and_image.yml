@@ -1,0 +1,10 @@
+uuid: 449ce13d-5b84-4189-9450-bdb84c8be91a
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.text_and_image
+label: 'Text and Image'
+targetEntityType: media
+cache: true

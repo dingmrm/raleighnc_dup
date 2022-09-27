@@ -1,0 +1,9 @@
+uuid: 66d0a892-79bc-47f0-9f45-0afe2576a75f
+langcode: en
+status: true
+dependencies: {  }
+id: accolade
+label: Accolade
+icon_uuid: null
+description: ''
+behavior_plugins: {  }

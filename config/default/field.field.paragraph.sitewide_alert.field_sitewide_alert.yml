@@ -1,0 +1,28 @@
+uuid: 0f1af382-c9fb-45e7-9437-ef0227d31a50
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_sitewide_alert
+    - node.type.alert
+    - paragraphs.paragraphs_type.sitewide_alert
+id: paragraph.sitewide_alert.field_sitewide_alert
+field_name: field_sitewide_alert
+entity_type: paragraph
+bundle: sitewide_alert
+label: 'Sitewide Alert'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      alert: alert
+    sort:
+      field: _none
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

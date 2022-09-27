@@ -1,0 +1,31 @@
+uuid: 3d6307e1-cc69-43bd-8065-0a1602b7035c
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+    - scheduler
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+  scheduler:
+    expand_fieldset: always
+    fields_display_mode: vertical_tab
+    publish_enable: true
+    publish_past_date: publish
+    publish_past_date_created: false
+    publish_required: false
+    publish_revision: true
+    publish_touch: false
+    unpublish_enable: true
+    unpublish_required: false
+    unpublish_revision: false
+name: Alert
+type: alert
+description: 'Time sensitive announcements and emergencies that fall in the news feed with an ''Alert'' tag and optionally displayed as a site-wide banner. '
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

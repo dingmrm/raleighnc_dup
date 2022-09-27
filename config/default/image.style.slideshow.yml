@@ -1,0 +1,23 @@
+uuid: f861f40d-c2ad-4bb1-a805-c81a87d15cfe
+langcode: en
+status: true
+dependencies: {  }
+name: slideshow
+label: Slideshow
+effects:
+  df444039-ad91-4b34-bf27-cf24012e6755:
+    uuid: df444039-ad91-4b34-bf27-cf24012e6755
+    id: image_scale
+    weight: 1
+    data:
+      width: 210
+      height: null
+      upscale: false
+  8f541e55-1d5d-45d9-984e-aa4f6c08ac1b:
+    uuid: 8f541e55-1d5d-45d9-984e-aa4f6c08ac1b
+    id: image_crop
+    weight: 2
+    data:
+      width: 210
+      height: 120
+      anchor: center-center

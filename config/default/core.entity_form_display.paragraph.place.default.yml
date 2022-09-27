@@ -1,0 +1,48 @@
+uuid: 4c84307f-9af3-4b2e-ba11-bff4ed74b401
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.place.field_place
+    - field.field.paragraph.place.field_place_address
+    - field.field.paragraph.place.field_place_address_override
+    - field.field.paragraph.place.field_place_special_instructions
+    - paragraphs.paragraphs_type.place
+  module:
+    - address
+    - text
+id: paragraph.place.default
+targetEntityType: paragraph
+bundle: place
+mode: default
+content:
+  field_place:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_place_address:
+    type: address_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_place_address_override:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings:
+      display_label: false
+    third_party_settings: {  }
+  field_place_special_instructions:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 1
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

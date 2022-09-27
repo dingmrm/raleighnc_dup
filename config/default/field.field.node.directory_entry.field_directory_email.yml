@@ -1,0 +1,19 @@
+uuid: d778eadb-4a0f-4afc-a7fa-a4855572c905
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_directory_email
+    - node.type.directory_entry
+id: node.directory_entry.field_directory_email
+field_name: field_directory_email
+entity_type: node
+bundle: directory_entry
+label: Email
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

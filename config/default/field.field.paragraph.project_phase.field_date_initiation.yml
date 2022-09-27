@@ -1,0 +1,21 @@
+uuid: c9a9403c-f990-4ee6-8805-27fb47db5878
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_date_initiation
+    - paragraphs.paragraphs_type.project_phase
+  module:
+    - datetime
+id: paragraph.project_phase.field_date_initiation
+field_name: field_date_initiation
+entity_type: paragraph
+bundle: project_phase
+label: 'Initiation Date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

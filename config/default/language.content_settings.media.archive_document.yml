@@ -1,0 +1,11 @@
+uuid: 75bc6db7-0cd5-4995-b013-2ea6ec3beb95
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.archive_document
+id: media.archive_document
+target_entity_type_id: media
+target_bundle: archive_document
+default_langcode: site_default
+language_alterable: false

@@ -1,0 +1,301 @@
+uuid: dc781910-c2e0-4ded-bd21-2c9596c19725
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.basic_html
+    - filter.format.full_html
+    - filter.format.raw_html
+    - filter.format.restricted_html
+    - media.type.archive_document
+    - media.type.file
+    - media.type.icon
+    - media.type.image
+    - media.type.slideshow
+    - media.type.web_video
+    - node.type.alert
+    - node.type.alert_update
+    - node.type.blog_post
+    - node.type.directory_entry
+    - node.type.event
+    - node.type.event_series
+    - node.type.news
+    - node.type.organizational_unit
+    - node.type.page
+    - node.type.place
+    - node.type.project
+    - node.type.service
+    - node.type.service_core
+    - node.type.status_alert
+    - node.type.support_pages
+    - taxonomy.vocabulary.address_type
+    - taxonomy.vocabulary.alert_type
+    - taxonomy.vocabulary.audience
+    - taxonomy.vocabulary.blog_series
+    - taxonomy.vocabulary.event_type
+    - taxonomy.vocabulary.keywords
+    - taxonomy.vocabulary.organizational_unit_type
+    - taxonomy.vocabulary.place_type
+    - taxonomy.vocabulary.project_phase_status
+    - taxonomy.vocabulary.project_type
+    - taxonomy.vocabulary.status_alert
+  module:
+    - block
+    - block_content
+    - comment
+    - config
+    - config_pages
+    - contact
+    - content_moderation
+    - content_moderation_notifications
+    - contextual
+    - crop
+    - dropzonejs
+    - entity_browser
+    - field_ui
+    - file
+    - file_delete
+    - filter
+    - google_analytics
+    - google_tag
+    - image
+    - media
+    - metatag
+    - module_filter
+    - node
+    - panels
+    - paragraphs
+    - path
+    - pathauto
+    - redirect
+    - scheduler
+    - search
+    - shortcut
+    - siteimprove
+    - system
+    - tablefield
+    - taxonomy
+    - views_ui
+    - webform
+    - workflows
+    - xmlsitemap
+id: developer
+label: Developer
+weight: -7
+is_admin: null
+permissions:
+  - 'access administration pages'
+  - 'access any webform configuration'
+  - 'access config_pages overview'
+  - 'access contextual links'
+  - 'access department_entity_reference entity browser pages'
+  - 'access devel information'
+  - 'access files overview'
+  - 'access own webform configuration'
+  - 'access rules debug'
+  - 'access shortcuts'
+  - 'access site in maintenance mode'
+  - 'access site reports'
+  - 'access site-wide contact form'
+  - 'access user contact forms'
+  - 'access user profiles'
+  - 'add JS snippets for google analytics'
+  - 'addrow tablefield'
+  - 'adjust entity reference layout options'
+  - 'administer account settings'
+  - 'administer advanced pane settings'
+  - 'administer block_content display'
+  - 'administer block_content fields'
+  - 'administer block_content form display'
+  - 'administer blocks'
+  - 'administer comment display'
+  - 'administer comment fields'
+  - 'administer comment form display'
+  - 'administer config_pages display'
+  - 'administer config_pages fields'
+  - 'administer config_pages form display'
+  - 'administer config_pages types'
+  - 'administer contact forms'
+  - 'administer contact_message display'
+  - 'administer contact_message fields'
+  - 'administer contact_message form display'
+  - 'administer content moderation notifications'
+  - 'administer crop'
+  - 'administer crop types'
+  - 'administer devel_generate'
+  - 'administer display modes'
+  - 'administer entity browsers'
+  - 'administer filters'
+  - 'administer google analytics'
+  - 'administer google tag manager'
+  - 'administer image styles'
+  - 'administer media'
+  - 'administer media display'
+  - 'administer media fields'
+  - 'administer media form display'
+  - 'administer media types'
+  - 'administer menu'
+  - 'administer meta tags'
+  - 'administer migrations'
+  - 'administer module_filter'
+  - 'administer modules'
+  - 'administer node display'
+  - 'administer node fields'
+  - 'administer node form display'
+  - 'administer pane access'
+  - 'administer panels layouts'
+  - 'administer panels styles'
+  - 'administer paragraph display'
+  - 'administer paragraph fields'
+  - 'administer paragraph form display'
+  - 'administer paragraphs settings'
+  - 'administer paragraphs types'
+  - 'administer pathauto'
+  - 'administer permissions'
+  - 'administer redirect settings'
+  - 'administer redirects'
+  - 'administer rules'
+  - 'administer rules components'
+  - 'administer rules reactions'
+  - 'administer scheduler'
+  - 'administer search'
+  - 'administer shortcuts'
+  - 'administer site configuration'
+  - 'administer siteimprove'
+  - 'administer software updates'
+  - 'administer taxonomy'
+  - 'administer taxonomy_term display'
+  - 'administer taxonomy_term fields'
+  - 'administer taxonomy_term form display'
+  - 'administer themes'
+  - 'administer url aliases'
+  - 'administer user display'
+  - 'administer user fields'
+  - 'administer user form display'
+  - 'administer users'
+  - 'administer views'
+  - 'administer webform'
+  - 'administer webform element access'
+  - 'administer workflows'
+  - 'administer xmlsitemap'
+  - 'bypass rules access'
+  - 'cancel account'
+  - 'change own username'
+  - 'configure tablefield'
+  - 'create archive_document media'
+  - 'create file media'
+  - 'create media'
+  - 'create terms in address_type'
+  - 'create terms in alert_type'
+  - 'create terms in audience'
+  - 'create terms in blog_series'
+  - 'create terms in event_type'
+  - 'create terms in keywords'
+  - 'create terms in organizational_unit_type'
+  - 'create terms in place_type'
+  - 'create terms in project_phase_status'
+  - 'create terms in project_type'
+  - 'create terms in status_alert'
+  - 'create url aliases'
+  - 'create webform'
+  - 'customize shortcut links'
+  - 'delete any file media'
+  - 'delete any icon media'
+  - 'delete any image media'
+  - 'delete any media'
+  - 'delete any slideshow media'
+  - 'delete any web_video media'
+  - 'delete any webform'
+  - 'delete any webform submission'
+  - 'delete config_pages entity'
+  - 'delete files'
+  - 'delete media'
+  - 'delete own webform submission'
+  - 'delete terms in address_type'
+  - 'delete terms in alert_type'
+  - 'delete terms in audience'
+  - 'delete terms in blog_series'
+  - 'delete terms in event_type'
+  - 'delete terms in keywords'
+  - 'delete terms in organizational_unit_type'
+  - 'delete terms in place_type'
+  - 'delete terms in project_phase_status'
+  - 'delete terms in project_type'
+  - 'delete terms in status_alert'
+  - 'dropzone upload files'
+  - 'edit any alert content'
+  - 'edit any alert_update content'
+  - 'edit any blog_post content'
+  - 'edit any directory_entry content'
+  - 'edit any event content'
+  - 'edit any event_series content'
+  - 'edit any file media'
+  - 'edit any icon media'
+  - 'edit any image media'
+  - 'edit any news content'
+  - 'edit any organizational_unit content'
+  - 'edit any page content'
+  - 'edit any place content'
+  - 'edit any project content'
+  - 'edit any service content'
+  - 'edit any service_core content'
+  - 'edit any slideshow media'
+  - 'edit any status_alert content'
+  - 'edit any support_pages content'
+  - 'edit any web_video media'
+  - 'edit behavior plugin settings'
+  - 'edit config_pages entity'
+  - 'edit entity reference layout plugin config'
+  - 'edit homepage config page entity'
+  - 'edit own file media'
+  - 'edit own webform submission'
+  - 'edit sitewide_alert config page entity'
+  - 'edit terms in address_type'
+  - 'edit terms in alert_type'
+  - 'edit terms in audience'
+  - 'edit terms in blog_series'
+  - 'edit terms in event_type'
+  - 'edit terms in keywords'
+  - 'edit terms in organizational_unit_type'
+  - 'edit terms in place_type'
+  - 'edit terms in project_phase_status'
+  - 'edit terms in project_type'
+  - 'edit terms in status_alert'
+  - 'edit webform assets'
+  - 'edit webform source'
+  - 'edit webform twig'
+  - 'export configuration'
+  - 'export tablefield'
+  - 'gtranslate settings'
+  - 'import configuration'
+  - 'import tablefield'
+  - 'link to any page'
+  - 'notify of path changes'
+  - 'opt-in or out of google analytics tracking'
+  - 'rebuild tablefield'
+  - 'replace files'
+  - 'schedule publishing of nodes'
+  - 'search content'
+  - 'select account cancellation method'
+  - 'switch shortcut sets'
+  - 'switch users'
+  - 'synchronize configuration'
+  - 'update any media'
+  - 'update media'
+  - 'use PHP for google analytics tracking visibility'
+  - 'use advanced search'
+  - 'use ipe with page manager'
+  - 'use panels caching features'
+  - 'use panels dashboard'
+  - 'use panels locks'
+  - 'use text format basic_html'
+  - 'use text format full_html'
+  - 'use text format raw_html'
+  - 'use text format restricted_html'
+  - 'view any webform submission'
+  - 'view config_pages entity'
+  - 'view latest version'
+  - 'view pane admin links'
+  - 'view scheduled content'
+  - 'view the administration theme'
+  - 'view unpublished paragraphs'

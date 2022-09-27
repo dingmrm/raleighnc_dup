@@ -1,0 +1,11 @@
+uuid: e3b7855d-9f61-4933-91a6-4f68e7a396b2
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_workflow
+label: 'Bulk Update Workflow Fields'
+type: workflow
+plugin: bulk_update_fields_action_base
+configuration: {  }

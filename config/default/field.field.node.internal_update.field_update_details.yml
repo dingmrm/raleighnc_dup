@@ -1,0 +1,106 @@
+uuid: a88f4865-0dad-4b58-a618-f3d0bca5504c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_update_details
+    - node.type.internal_update
+    - paragraphs.paragraphs_type.stories_text
+  module:
+    - entity_reference_revisions
+id: node.internal_update.field_update_details
+field_name: field_update_details
+entity_type: node
+bundle: internal_update
+label: 'Update Details'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      stories_text: stories_text
+    negate: 0
+    target_bundles_drag_drop:
+      accolade:
+        weight: 27
+        enabled: false
+      address:
+        weight: 28
+        enabled: false
+      erl_section:
+        weight: 29
+        enabled: false
+      events_embed:
+        weight: 30
+        enabled: false
+      file:
+        weight: 31
+        enabled: false
+      findmyservice:
+        weight: 32
+        enabled: false
+      hours:
+        weight: 33
+        enabled: false
+      map:
+        weight: 34
+        enabled: false
+      place:
+        weight: 35
+        enabled: false
+      project_phase:
+        weight: 36
+        enabled: false
+      social_media:
+        weight: 37
+        enabled: false
+      social_media_embed:
+        weight: 38
+        enabled: false
+      social_media_link:
+        weight: 39
+        enabled: false
+      stories_block:
+        weight: 40
+        enabled: false
+      stories_cta:
+        weight: 41
+        enabled: false
+      stories_curated_content:
+        weight: 42
+        enabled: false
+      stories_image:
+        weight: 43
+        enabled: false
+      stories_link_list:
+        weight: 44
+        enabled: false
+      stories_quote:
+        weight: 45
+        enabled: false
+      stories_slideshow:
+        weight: 46
+        enabled: false
+      stories_table:
+        weight: 47
+        enabled: false
+      stories_text:
+        weight: 48
+        enabled: true
+      stories_views:
+        weight: 49
+        enabled: false
+      stories_web_video:
+        weight: 50
+        enabled: false
+      text_and_image:
+        weight: 51
+        enabled: false
+      video_gallery:
+        weight: 52
+        enabled: false
+field_type: entity_reference_revisions

@@ -1,0 +1,21 @@
+uuid: 4f93c47c-2a7a-4f42-ad38-6937cf26d657
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_description
+    - paragraphs.paragraphs_type.table_search
+  module:
+    - text
+id: paragraph.table_search.field_description
+field_name: field_description
+entity_type: paragraph
+bundle: table_search
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

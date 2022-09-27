@@ -1,0 +1,19 @@
+uuid: a0e52a84-675f-4fb7-b053-2b0839a876d2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_stories_heading
+    - paragraphs.paragraphs_type.hours
+id: paragraph.hours.field_stories_heading
+field_name: field_stories_heading
+entity_type: paragraph
+bundle: hours
+label: Heading
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

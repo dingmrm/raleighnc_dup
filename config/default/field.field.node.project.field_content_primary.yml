@@ -1,0 +1,166 @@
+uuid: 1858afce-2c09-47e0-809c-7cd1a289daa4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_content_primary
+    - node.type.project
+    - paragraphs.paragraphs_type.events_embed
+    - paragraphs.paragraphs_type.key_links
+    - paragraphs.paragraphs_type.map
+    - paragraphs.paragraphs_type.social_media_embed
+    - paragraphs.paragraphs_type.stories_block
+    - paragraphs.paragraphs_type.stories_image
+    - paragraphs.paragraphs_type.stories_link_list
+    - paragraphs.paragraphs_type.stories_quote
+    - paragraphs.paragraphs_type.stories_slideshow
+    - paragraphs.paragraphs_type.stories_table
+    - paragraphs.paragraphs_type.stories_text
+    - paragraphs.paragraphs_type.stories_web_video
+    - paragraphs.paragraphs_type.table
+    - paragraphs.paragraphs_type.table_search
+    - paragraphs.paragraphs_type.text_and_image
+    - paragraphs.paragraphs_type.video_gallery
+  module:
+    - entity_reference_revisions
+id: node.project.field_content_primary
+field_name: field_content_primary
+entity_type: node
+bundle: project
+label: 'Project Details'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      stories_text: stories_text
+      stories_block: stories_block
+      stories_image: stories_image
+      stories_link_list: stories_link_list
+      stories_quote: stories_quote
+      stories_slideshow: stories_slideshow
+      stories_table: stories_table
+      stories_web_video: stories_web_video
+      map: map
+      social_media_embed: social_media_embed
+      events_embed: events_embed
+      table_search: table_search
+      table: table
+      text_and_image: text_and_image
+      video_gallery: video_gallery
+      key_links: key_links
+    negate: 0
+    target_bundles_drag_drop:
+      accolade:
+        weight: -52
+        enabled: false
+      address:
+        weight: -68
+        enabled: false
+      boards_commissions_or_committees:
+        weight: -43
+        enabled: false
+      department_directory:
+        weight: -42
+        enabled: false
+      document_links:
+        weight: -41
+        enabled: false
+      erl_section:
+        weight: -67
+        enabled: false
+      events_embed:
+        weight: -47
+        enabled: true
+      file:
+        weight: -65
+        enabled: false
+      findmyservice:
+        weight: -46
+        enabled: false
+      hours:
+        weight: -49
+        enabled: false
+      key_link:
+        weight: 37
+        enabled: false
+      key_links:
+        weight: 48
+        enabled: true
+      map:
+        weight: -53
+        enabled: true
+      no_header_text:
+        weight: -38
+        enabled: false
+      non_document_links:
+        weight: -37
+        enabled: false
+      place:
+        weight: -66
+        enabled: false
+      project_phase:
+        weight: -64
+        enabled: false
+      sitewide_alert:
+        weight: -36
+        enabled: false
+      social_media:
+        weight: -51
+        enabled: false
+      social_media_embed:
+        weight: -48
+        enabled: true
+      social_media_link:
+        weight: -50
+        enabled: false
+      stories_block:
+        weight: -63
+        enabled: true
+      stories_cta:
+        weight: -62
+        enabled: false
+      stories_curated_content:
+        weight: -61
+        enabled: false
+      stories_image:
+        weight: -60
+        enabled: true
+      stories_link_list:
+        weight: -59
+        enabled: true
+      stories_quote:
+        weight: -58
+        enabled: true
+      stories_slideshow:
+        weight: -57
+        enabled: true
+      stories_table:
+        weight: -56
+        enabled: true
+      stories_text:
+        weight: -69
+        enabled: true
+      stories_views:
+        weight: -55
+        enabled: false
+      stories_web_video:
+        weight: -54
+        enabled: true
+      table:
+        weight: -44
+        enabled: true
+      table_search:
+        weight: -45
+        enabled: true
+      text_and_image:
+        weight: -40
+        enabled: true
+      video_gallery:
+        weight: -39
+        enabled: true
+field_type: entity_reference_revisions

@@ -1,0 +1,10 @@
+uuid: cc4338e8-a3df-482f-989a-03b10611c39a
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.primary
+label: Primary
+targetEntityType: media
+cache: true

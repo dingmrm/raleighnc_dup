@@ -1,0 +1,21 @@
+uuid: 069adadd-ea5d-442e-936b-3e479151a267
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_text_intro
+    - node.type.alert
+  module:
+    - text
+id: node.alert.field_text_intro
+field_name: field_text_intro
+entity_type: node
+bundle: alert
+label: 'Intro Text'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

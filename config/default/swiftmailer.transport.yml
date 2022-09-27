@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: RSNbRD3ekSaZoE19f3eHhm93gKOcD2PtmaAVmV3XMes
+transport: smtp
+smtp_host: smtp.sendgrid.net
+smtp_port: 465
+smtp_encryption: ssl
+sendmail_path: /usr/sbin/sendmail
+sendmail_mode: bs
+smtp_credential_provider: swiftmailer
+smtp_credentials:
+  swiftmailer:
+    username: apikey
+    password: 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
+spool_directory: ''

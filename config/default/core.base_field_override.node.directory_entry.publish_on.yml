@@ -1,0 +1,18 @@
+uuid: 3d3d1f50-deea-439d-b34a-124385df18a1
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.directory_entry
+id: node.directory_entry.publish_on
+field_name: publish_on
+entity_type: node
+bundle: directory_entry
+label: 'Publish on'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: timestamp

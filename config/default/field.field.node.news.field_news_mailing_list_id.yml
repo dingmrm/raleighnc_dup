@@ -1,0 +1,19 @@
+uuid: bbdaac16-ddfc-4f9f-9bd8-73073ea3ff24
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_news_mailing_list_id
+    - node.type.news
+id: node.news.field_news_mailing_list_id
+field_name: field_news_mailing_list_id
+entity_type: node
+bundle: news
+label: 'Mailing List ID'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

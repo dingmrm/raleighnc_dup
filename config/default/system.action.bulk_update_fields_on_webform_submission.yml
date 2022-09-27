@@ -1,0 +1,11 @@
+uuid: 56f65d04-7775-4be8-b14b-8d69bf944ef1
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_webform_submission
+label: 'Bulk Update Webform submission Fields'
+type: webform_submission
+plugin: bulk_update_fields_action_base
+configuration: {  }

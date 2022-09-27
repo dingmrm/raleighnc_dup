@@ -1,0 +1,54 @@
+uuid: 55049529-d52c-425b-a44f-2f9d9560a9e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.featured
+    - core.entity_view_mode.node.listing
+    - field.storage.node.field_division_or_service_unit
+    - node.type.directory_entry
+  module:
+    - node
+    - raleigh_views
+    - user
+    - raleigh_views_arg_order_sort
+id: paragraph.department_directory.directory_listing
+label: 'Directory Listing'
+display_label: false
+name: directory_listing
+description: ''
+base_entity_type_id: paragraph
+base_bundle_type_id: department_directory
+field_type_id: views
+field_type_config:
+  view_name: directory
+  display: block_3
+  arguments: '[paragraph:field_department:target_id]'
+field_type_condition:
+  config_pages_values_access:
+    id: config_pages_values_access
+  'entity_bundle:paragraph':
+    id: 'entity_bundle:paragraph'
+    negate: false
+    bundles: {  }
+  rules_entity_is_new:
+    id: rules_entity_is_new
+    negate: false
+  rules_data_is_empty:
+    id: rules_data_is_empty
+    negate: false
+  current_theme:
+    id: current_theme
+    negate: false
+    theme: ''
+  request_path:
+    id: request_path
+    negate: false
+    pages: ''
+  webform:
+    id: webform
+    negate: false
+    webforms: {  }
+field_conditions_all_pass: false
+display:
+  type: view

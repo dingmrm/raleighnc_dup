@@ -1,0 +1,20 @@
+uuid: 4548b955-8706-46d1-bdbc-1502286e11ef
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.directory_entry
+id: node.directory_entry.uid
+field_name: uid
+entity_type: node
+bundle: directory_entry
+label: 'Authored by'
+description: 'The username of the content author.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: 'Drupal\node\Entity\Node::getDefaultEntityOwner'
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

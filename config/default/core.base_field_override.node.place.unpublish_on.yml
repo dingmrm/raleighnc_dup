@@ -1,0 +1,18 @@
+uuid: 79d35c37-5442-419a-8d66-8a90798ea313
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.place
+id: node.place.unpublish_on
+field_name: unpublish_on
+entity_type: node
+bundle: place
+label: 'Unpublish on'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: timestamp

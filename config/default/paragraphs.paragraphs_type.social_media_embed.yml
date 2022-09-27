@@ -1,0 +1,9 @@
+uuid: be5f1f00-7c29-46b9-b511-4741fc3e6f4c
+langcode: en
+status: true
+dependencies: {  }
+id: social_media_embed
+label: 'Social Media Embed'
+icon_uuid: null
+description: ''
+behavior_plugins: {  }

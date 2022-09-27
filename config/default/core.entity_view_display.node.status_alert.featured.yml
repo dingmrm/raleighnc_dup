@@ -1,0 +1,59 @@
+uuid: 25e4c368-8c14-4cb2-bd59-be3df1e76f61
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.featured
+    - field.field.node.status_alert.field_affected_date
+    - field.field.node.status_alert.field_alert_category
+    - field.field.node.status_alert.field_alert_type
+    - field.field.node.status_alert.field_content_primary
+    - field.field.node.status_alert.field_core_service
+    - field.field.node.status_alert.field_department
+    - field.field.node.status_alert.field_division_or_service_unit
+    - field.field.node.status_alert.field_event_affected
+    - field.field.node.status_alert.field_featured
+    - field.field.node.status_alert.field_mailing_list_id
+    - field.field.node.status_alert.field_place_affected
+    - field.field.node.status_alert.field_project_affected
+    - field.field.node.status_alert.field_service_affected
+    - field.field.node.status_alert.field_service_unit
+    - field.field.node.status_alert.field_status_alert
+    - field.field.node.status_alert.field_subtitle
+    - field.field.node.status_alert.field_text_intro
+    - node.type.status_alert
+  module:
+    - user
+id: node.status_alert.featured
+targetEntityType: node
+bundle: status_alert
+mode: featured
+content:
+  field_alert_type:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  content_moderation_control: true
+  field_affected_date: true
+  field_alert_category: true
+  field_content_primary: true
+  field_core_service: true
+  field_department: true
+  field_division_or_service_unit: true
+  field_event_affected: true
+  field_featured: true
+  field_mailing_list_id: true
+  field_place_affected: true
+  field_project_affected: true
+  field_service_affected: true
+  field_service_unit: true
+  field_status_alert: true
+  field_subtitle: true
+  field_text_intro: true
+  langcode: true
+  links: true

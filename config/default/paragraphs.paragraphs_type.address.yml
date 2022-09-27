@@ -1,0 +1,9 @@
+uuid: 6818311b-e7c0-488b-ad19-cf41a750bc7b
+langcode: en
+status: true
+dependencies: {  }
+id: address
+label: Address
+icon_uuid: null
+description: ''
+behavior_plugins: {  }

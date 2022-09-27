@@ -1,0 +1,25 @@
+uuid: 575b41c6-275e-43ef-9538-f256115409f1
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.alert
+    - field.storage.block_content.field_alert
+id: block_content.alert.field_alert
+field_name: field_alert
+entity_type: block_content
+bundle: alert
+label: Alert
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: alerts
+      display_name: entity_reference_1
+      arguments: {  }
+field_type: entity_reference

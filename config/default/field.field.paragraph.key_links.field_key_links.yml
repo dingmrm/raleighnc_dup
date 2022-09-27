@@ -1,0 +1,136 @@
+uuid: 87cbf0e5-dcc3-42b8-8c49-5a89e815bb94
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_key_links
+    - paragraphs.paragraphs_type.key_link
+    - paragraphs.paragraphs_type.key_links
+  module:
+    - entity_reference_revisions
+id: paragraph.key_links.field_key_links
+field_name: field_key_links
+entity_type: paragraph
+bundle: key_links
+label: 'Key Links'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      key_link: key_link
+    negate: 0
+    target_bundles_drag_drop:
+      accolade:
+        weight: 38
+        enabled: false
+      address:
+        weight: 39
+        enabled: false
+      boards_commissions_or_committees:
+        weight: 40
+        enabled: false
+      department_directory:
+        weight: 41
+        enabled: false
+      document_links:
+        weight: 42
+        enabled: false
+      erl_section:
+        weight: 43
+        enabled: false
+      events_embed:
+        weight: 44
+        enabled: false
+      file:
+        weight: 45
+        enabled: false
+      findmyservice:
+        weight: 46
+        enabled: false
+      hours:
+        weight: 47
+        enabled: false
+      key_link:
+        weight: 37
+        enabled: true
+      key_links:
+        weight: 48
+        enabled: false
+      map:
+        weight: 49
+        enabled: false
+      no_header_text:
+        weight: 50
+        enabled: false
+      non_document_links:
+        weight: 51
+        enabled: false
+      place:
+        weight: 52
+        enabled: false
+      project_phase:
+        weight: 53
+        enabled: false
+      sitewide_alert:
+        weight: 54
+        enabled: false
+      social_media:
+        weight: 55
+        enabled: false
+      social_media_embed:
+        weight: 56
+        enabled: false
+      social_media_link:
+        weight: 57
+        enabled: false
+      stories_block:
+        weight: 58
+        enabled: false
+      stories_cta:
+        weight: 59
+        enabled: false
+      stories_curated_content:
+        weight: 60
+        enabled: false
+      stories_image:
+        weight: 61
+        enabled: false
+      stories_link_list:
+        weight: 62
+        enabled: false
+      stories_quote:
+        weight: 63
+        enabled: false
+      stories_slideshow:
+        weight: 64
+        enabled: false
+      stories_table:
+        weight: 65
+        enabled: false
+      stories_text:
+        weight: 66
+        enabled: false
+      stories_views:
+        weight: 67
+        enabled: false
+      stories_web_video:
+        weight: 68
+        enabled: false
+      table:
+        weight: 69
+        enabled: false
+      table_search:
+        weight: 70
+        enabled: false
+      text_and_image:
+        weight: 71
+        enabled: false
+      video_gallery:
+        weight: 72
+        enabled: false
+field_type: entity_reference_revisions

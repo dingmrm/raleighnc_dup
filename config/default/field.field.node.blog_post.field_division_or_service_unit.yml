@@ -1,0 +1,25 @@
+uuid: 5de71f81-a730-459d-8b36-786cd48091c7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_division_or_service_unit
+    - node.type.blog_post
+id: node.blog_post.field_division_or_service_unit
+field_name: field_division_or_service_unit
+entity_type: node
+bundle: blog_post
+label: 'Division or Service Unit'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: divisions
+      display_name: divisions_list
+      arguments: {  }
+field_type: entity_reference

@@ -1,0 +1,22 @@
+uuid: 4fe880e7-8eb0-45f7-9262-1d6d50d49f9b
+langcode: en
+status: true
+dependencies:
+  theme:
+    - prototype
+_core:
+  default_config_hash: qHdtze2DZ2mFfaJadxjZz6epm92_SN9SAFY4yJGl8Fo
+id: prototype_local_tasks
+theme: prototype
+region: content
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

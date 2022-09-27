@@ -1,0 +1,9 @@
+uuid: 16333702-d6b7-4e54-b0da-c7b1d069396c
+langcode: en
+status: true
+dependencies: {  }
+id: project_phase
+label: 'Project Phase'
+icon_uuid: null
+description: ''
+behavior_plugins: {  }

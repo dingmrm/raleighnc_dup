@@ -1,0 +1,19 @@
+uuid: 877459f9-5864-441b-adf0-8fb05a44749b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_non_doc_link
+    - paragraphs.paragraphs_type.non_document_links
+id: paragraph.non_document_links.field_non_doc_link
+field_name: field_non_doc_link
+entity_type: paragraph
+bundle: non_document_links
+label: Link
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

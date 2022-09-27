@@ -1,0 +1,17 @@
+uuid: d42f8d93-6790-4fd7-8547-e44cd8e0f8f9
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: 23_8_1380x480
+label: '23:8_1380x480'
+effects:
+  94f9aadc-ce3b-4618-a038-c0aa679656d3:
+    uuid: 94f9aadc-ce3b-4618-a038-c0aa679656d3
+    id: focal_point_scale_and_crop
+    weight: 2
+    data:
+      width: 1380
+      height: 480
+      crop_type: focal_point

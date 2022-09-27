@@ -1,0 +1,19 @@
+uuid: d0d65b7c-0513-41e6-ab5c-aa558d8f2637
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_file_alt_text
+    - media.type.file
+id: media.file.field_file_alt_text
+field_name: field_file_alt_text
+entity_type: media
+bundle: file
+label: 'Alt Text'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

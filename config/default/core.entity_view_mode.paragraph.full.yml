@@ -1,0 +1,10 @@
+uuid: 4b8e831b-c72d-48c8-8a3a-b269295b7c9f
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.full
+label: 'Full content'
+targetEntityType: paragraph
+cache: true

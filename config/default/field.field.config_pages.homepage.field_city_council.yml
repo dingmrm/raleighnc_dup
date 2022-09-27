@@ -1,0 +1,29 @@
+uuid: 3cde2e33-7b7d-4f3b-9d9b-985cef8a4176
+langcode: en
+status: true
+dependencies:
+  config:
+    - config_pages.type.homepage
+    - field.storage.config_pages.field_city_council
+    - node.type.directory_entry
+id: config_pages.homepage.field_city_council
+field_name: field_city_council
+entity_type: config_pages
+bundle: homepage
+label: 'City Council'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      directory_entry: directory_entry
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

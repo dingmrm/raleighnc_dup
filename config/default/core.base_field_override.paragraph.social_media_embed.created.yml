@@ -1,0 +1,18 @@
+uuid: fdebee27-fff8-44f2-95ef-7a9665707618
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.social_media_embed
+id: paragraph.social_media_embed.created
+field_name: created
+entity_type: paragraph
+bundle: social_media_embed
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

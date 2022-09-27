@@ -1,0 +1,23 @@
+uuid: d63e49c2-9872-4b16-b2ae-06a96ccd85bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_directory_machine_imported
+    - node.type.directory_entry
+id: node.directory_entry.field_directory_machine_imported
+field_name: field_directory_machine_imported
+entity_type: node
+bundle: directory_entry
+label: 'Machine Imported'
+description: 'Automatically populated field based on if the entry was input manually or automatically. '
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'true'
+  off_label: 'false'
+field_type: boolean

@@ -1,0 +1,10 @@
+uuid: cedf007c-bfb7-420e-8074-d91c4b90deaa
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.subsection
+label: Subsection
+targetEntityType: paragraph
+cache: true

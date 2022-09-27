@@ -1,0 +1,8 @@
+uuid: a1c0be6b-5834-4304-b3ed-af75dadd0c51
+langcode: en
+status: true
+dependencies: {  }
+id: blog_comment
+label: 'Blog Comment'
+target_entity_type_id: node
+description: ''

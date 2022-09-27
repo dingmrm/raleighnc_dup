@@ -1,0 +1,11 @@
+uuid: e4d7f8bc-adb2-4755-90f1-6b085e2c1984
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.internal_update
+id: node.internal_update
+target_entity_type_id: node
+target_bundle: internal_update
+default_langcode: site_default
+language_alterable: false

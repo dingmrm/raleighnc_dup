@@ -1,5 +1,0 @@
-purgers:
-  -
-    instance_id: d937623aa4
-    plugin_id: acquia_purge
-    order_index: 2

@@ -1,0 +1,317 @@
+uuid: bdb6f2f9-e9c6-43c1-ae6a-078d0f957c17
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.basic_html
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - media.type.archive_document
+    - media.type.file
+    - media.type.icon
+    - media.type.image
+    - media.type.slideshow
+    - media.type.web_video
+    - node.type.alert
+    - node.type.alert_update
+    - node.type.blog_post
+    - node.type.directory_entry
+    - node.type.event
+    - node.type.event_series
+    - node.type.news
+    - node.type.organizational_unit
+    - node.type.page
+    - node.type.place
+    - node.type.project
+    - node.type.service
+    - node.type.service_core
+    - node.type.status_alert
+    - node.type.support_pages
+    - workflows.workflow.author_workflow
+    - workflows.workflow.content_administrator_workflow
+    - workflows.workflow.content_moderation
+    - workflows.workflow.editor_workflow
+    - workflows.workflow.editorial_workflow
+  module:
+    - auditfiles
+    - bulk_update_fields
+    - config_pages
+    - contact
+    - content_lock
+    - content_moderation
+    - entity_browser
+    - entity_reference_layout
+    - file
+    - file_delete
+    - filter
+    - media
+    - node
+    - page_manager
+    - paragraphs
+    - quick_node_clone
+    - redirect
+    - scheduled_transitions
+    - scheduler
+    - system
+    - tablefield
+    - total_control
+    - webform
+id: content_administrator
+label: 'Content Administrator'
+weight: -6
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access audit files reports'
+  - 'access department_entity_reference entity browser pages'
+  - 'access files overview'
+  - 'access site in maintenance mode'
+  - 'access user profiles'
+  - 'add scheduled transitions node alert'
+  - 'add scheduled transitions node alert_update'
+  - 'add scheduled transitions node blog_post'
+  - 'add scheduled transitions node directory_entry'
+  - 'add scheduled transitions node event'
+  - 'add scheduled transitions node event_series'
+  - 'add scheduled transitions node news'
+  - 'add scheduled transitions node organizational_unit'
+  - 'add scheduled transitions node page'
+  - 'add scheduled transitions node place'
+  - 'add scheduled transitions node project'
+  - 'add scheduled transitions node service'
+  - 'add scheduled transitions node service_core'
+  - 'add scheduled transitions node status_alert'
+  - 'add scheduled transitions node support_pages'
+  - 'addrow tablefield'
+  - 'administer bulk_update_fields'
+  - 'administer contact forms'
+  - 'administer media'
+  - 'administer nodes'
+  - 'administer pages'
+  - 'administer redirect settings'
+  - 'administer redirects'
+  - 'break content lock'
+  - 'clone alert content'
+  - 'clone alert_update content'
+  - 'clone blog_post content'
+  - 'clone directory_entry content'
+  - 'clone event_series content'
+  - 'clone internal_update content'
+  - 'clone news content'
+  - 'clone organizational_unit content'
+  - 'clone page content'
+  - 'clone place content'
+  - 'clone project content'
+  - 'clone service content'
+  - 'clone service_core content'
+  - 'clone status_alert content'
+  - 'clone support_pages content'
+  - 'create alert content'
+  - 'create alert_update content'
+  - 'create archive_document media'
+  - 'create directory_entry content'
+  - 'create event content'
+  - 'create event_series content'
+  - 'create file media'
+  - 'create media'
+  - 'create news content'
+  - 'create organizational_unit content'
+  - 'create page content'
+  - 'create place content'
+  - 'create project content'
+  - 'create service content'
+  - 'create status_alert content'
+  - 'create support_pages content'
+  - 'create webform'
+  - 'delete alert revisions'
+  - 'delete alert_update revisions'
+  - 'delete any alert content'
+  - 'delete any alert_update content'
+  - 'delete any blog_post content'
+  - 'delete any directory_entry content'
+  - 'delete any event content'
+  - 'delete any event_series content'
+  - 'delete any file media'
+  - 'delete any icon media'
+  - 'delete any image media'
+  - 'delete any media'
+  - 'delete any news content'
+  - 'delete any organizational_unit content'
+  - 'delete any page content'
+  - 'delete any place content'
+  - 'delete any project content'
+  - 'delete any service content'
+  - 'delete any service_core content'
+  - 'delete any slideshow media'
+  - 'delete any status_alert content'
+  - 'delete any support_pages content'
+  - 'delete any web_video media'
+  - 'delete any webform'
+  - 'delete any webform submission'
+  - 'delete blog_post revisions'
+  - 'delete directory_entry revisions'
+  - 'delete event revisions'
+  - 'delete event_series revisions'
+  - 'delete files'
+  - 'delete media'
+  - 'delete news revisions'
+  - 'delete organizational_unit revisions'
+  - 'delete own alert content'
+  - 'delete own alert_update content'
+  - 'delete own blog_post content'
+  - 'delete own directory_entry content'
+  - 'delete own event content'
+  - 'delete own event_series content'
+  - 'delete own news content'
+  - 'delete own organizational_unit content'
+  - 'delete own page content'
+  - 'delete own place content'
+  - 'delete own project content'
+  - 'delete own service content'
+  - 'delete own service_core content'
+  - 'delete own status_alert content'
+  - 'delete own support_pages content'
+  - 'delete own webform submission'
+  - 'delete page revisions'
+  - 'delete place revisions'
+  - 'delete project revisions'
+  - 'delete service revisions'
+  - 'delete status_alert revisions'
+  - 'delete support_pages revisions'
+  - 'edit any alert content'
+  - 'edit any alert_update content'
+  - 'edit any blog_post content'
+  - 'edit any directory_entry content'
+  - 'edit any event content'
+  - 'edit any event_series content'
+  - 'edit any file media'
+  - 'edit any icon media'
+  - 'edit any image media'
+  - 'edit any news content'
+  - 'edit any organizational_unit content'
+  - 'edit any place content'
+  - 'edit any project content'
+  - 'edit any service content'
+  - 'edit any service_core content'
+  - 'edit any slideshow media'
+  - 'edit any status_alert content'
+  - 'edit any support_pages content'
+  - 'edit any web_video media'
+  - 'edit any webform'
+  - 'edit homepage config page entity'
+  - 'edit own file media'
+  - 'edit own status_alert content'
+  - 'edit own support_pages content'
+  - 'edit own webform submission'
+  - 'edit sitewide_alert config page entity'
+  - 'export tablefield'
+  - 'have total control'
+  - 'import tablefield'
+  - 'manage entity reference layout sections'
+  - 'rebuild tablefield'
+  - 'replace files'
+  - 'reschedule scheduled transitions node alert'
+  - 'reschedule scheduled transitions node alert_update'
+  - 'reschedule scheduled transitions node blog_post'
+  - 'reschedule scheduled transitions node directory_entry'
+  - 'reschedule scheduled transitions node event'
+  - 'reschedule scheduled transitions node event_series'
+  - 'reschedule scheduled transitions node news'
+  - 'reschedule scheduled transitions node organizational_unit'
+  - 'reschedule scheduled transitions node page'
+  - 'reschedule scheduled transitions node place'
+  - 'reschedule scheduled transitions node project'
+  - 'reschedule scheduled transitions node service'
+  - 'reschedule scheduled transitions node service_core'
+  - 'reschedule scheduled transitions node status_alert'
+  - 'reschedule scheduled transitions node support_pages'
+  - 'revert alert revisions'
+  - 'revert alert_update revisions'
+  - 'revert blog_post revisions'
+  - 'revert directory_entry revisions'
+  - 'revert event revisions'
+  - 'revert event_series revisions'
+  - 'revert news revisions'
+  - 'revert organizational_unit revisions'
+  - 'revert page revisions'
+  - 'revert place revisions'
+  - 'revert project revisions'
+  - 'revert service revisions'
+  - 'revert status_alert revisions'
+  - 'revert support_pages revisions'
+  - 'schedule publishing of nodes'
+  - 'update any media'
+  - 'update media'
+  - 'use author_workflow transition approve'
+  - 'use author_workflow transition archive'
+  - 'use author_workflow transition create_new_draft'
+  - 'use author_workflow transition publish'
+  - 'use author_workflow transition reject'
+  - 'use author_workflow transition restore'
+  - 'use author_workflow transition submit_for_approval'
+  - 'use author_workflow transition submit_for_review'
+  - 'use author_workflow transition to_be_published'
+  - 'use content_administrator_workflow transition approve'
+  - 'use content_administrator_workflow transition archive'
+  - 'use content_administrator_workflow transition create_new_draft'
+  - 'use content_administrator_workflow transition publish'
+  - 'use content_administrator_workflow transition reject'
+  - 'use content_administrator_workflow transition restore'
+  - 'use content_administrator_workflow transition submit_for_approval'
+  - 'use content_administrator_workflow transition submit_for_review'
+  - 'use content_administrator_workflow transition to_be_published'
+  - 'use content_moderation transition archive'
+  - 'use content_moderation transition changes_needed'
+  - 'use content_moderation transition publish'
+  - 'use content_moderation transition restore_from_archive'
+  - 'use editor_workflow transition approve'
+  - 'use editor_workflow transition archive'
+  - 'use editor_workflow transition create_new_draft'
+  - 'use editor_workflow transition publish'
+  - 'use editor_workflow transition reject'
+  - 'use editor_workflow transition restore'
+  - 'use editor_workflow transition submit_for_approval'
+  - 'use editor_workflow transition submit_for_review'
+  - 'use editor_workflow transition to_be_published'
+  - 'use editorial_workflow transition archive'
+  - 'use editorial_workflow transition publish'
+  - 'use text format basic_html'
+  - 'use text format full_html'
+  - 'use text format restricted_html'
+  - 'view alert revisions'
+  - 'view alert_update revisions'
+  - 'view all revisions'
+  - 'view any unpublished content'
+  - 'view blog_post revisions'
+  - 'view directory_entry revisions'
+  - 'view event revisions'
+  - 'view event_series revisions'
+  - 'view latest version'
+  - 'view news revisions'
+  - 'view organizational_unit revisions'
+  - 'view own webform submission'
+  - 'view page revisions'
+  - 'view place revisions'
+  - 'view project revisions'
+  - 'view scheduled content'
+  - 'view scheduled transitions node alert'
+  - 'view scheduled transitions node alert_update'
+  - 'view scheduled transitions node blog_post'
+  - 'view scheduled transitions node directory_entry'
+  - 'view scheduled transitions node event'
+  - 'view scheduled transitions node event_series'
+  - 'view scheduled transitions node news'
+  - 'view scheduled transitions node organizational_unit'
+  - 'view scheduled transitions node page'
+  - 'view scheduled transitions node place'
+  - 'view scheduled transitions node project'
+  - 'view scheduled transitions node service'
+  - 'view scheduled transitions node service_core'
+  - 'view scheduled transitions node status_alert'
+  - 'view scheduled transitions node support_pages'
+  - 'view service revisions'
+  - 'view service_core revisions'
+  - 'view status_alert revisions'
+  - 'view support_pages revisions'
+  - 'view the administration theme'
+  - 'view unpublished paragraphs'

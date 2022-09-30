@@ -38,7 +38,7 @@ set classes = [
     </div>
   </div>
   {% endif %}
-  {% if content.field_online_services %}
+  {% if not config_pages.field_online_services.isEmpty()  %}
   <div class="o-layout--section c-homepage__services">
     {% include '@cityofraleigh-components/section-header/section-header.twig' with {
       text: 'Online Services'|t,

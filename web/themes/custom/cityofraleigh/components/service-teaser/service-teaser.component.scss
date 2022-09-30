@@ -25,6 +25,18 @@
   }
 }
 
+.c-service-teaser--featured {
+  background: $blue-twilight;
+  border-color: $blue-twilight;
+
+  &.js--block-link {
+    &:hover {
+      border-color: $blue-deep;
+    }
+  }
+}
+
+
 .c-service-teaser__icon {
   max-width: rem(48px);
   padding-bottom: rem(10px);

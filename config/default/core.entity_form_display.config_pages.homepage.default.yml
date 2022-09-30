@@ -12,6 +12,7 @@ dependencies:
     - field.field.config_pages.homepage.field_header_special_image
     - field.field.config_pages.homepage.field_header_special_image_dates
     - field.field.config_pages.homepage.field_news
+    - field.field.config_pages.homepage.field_online_services
     - field.field.config_pages.homepage.field_projects
     - field.field.config_pages.homepage.field_services
     - field.field.config_pages.homepage.field_subtitle
@@ -83,6 +84,7 @@ third_party_settings:
         required_fields: true
     group_homepage_services:
       children:
+        - field_online_services
         - field_services
       label: Services
       region: content
@@ -189,6 +191,16 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_online_services:
+    type: entity_reference_autocomplete
+    weight: 16
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_projects:
     type: entity_reference_autocomplete
     weight: 15
@@ -201,7 +213,7 @@ content:
     third_party_settings: {  }
   field_services:
     type: entity_reference_autocomplete
-    weight: 2
+    weight: 17
     region: content
     settings:
       match_operator: CONTAINS

@@ -21,6 +21,12 @@
     .c-service-teaser.js--block-link:hover .c-service-teaser__title a {
       text-decoration: underline; }
 
+.c-service-teaser--featured {
+  background: #01426A;
+  border-color: #01426A; }
+  .c-service-teaser--featured.js--block-link:hover {
+    border-color: #00416b; }
+
 .c-service-teaser__icon {
   max-width: 2.66667rem;
   padding-bottom: 0.55556rem;

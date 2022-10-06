@@ -10,12 +10,37 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\raleigh_site\Plugin\Field\FieldFormatter\ActiveReferenceFieldFormatter;
 
+
+
 /**
  * Add a prefix to a path for use with array_walk().
  */
 function _cityofraleigh_get_absolute_path(&$value, $key, $prefix) {
   $value = $prefix . $value;
 }
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter()
+ */
+function cityofraleigh_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+  // Get the current route
+  $route_match = \Drupal::routeMatch();
+
+  // Get the name of the current route
+  $route_name = $route_match->getRouteName();  
+
+  // Check if we are on a revision or preview of a node
+  if( $route_name == 'entity.node.revision' || $route_name == 'entity.node.preview' ) {
+
+    // Attempt to load the current node
+    if( $node = \Drupal::request()->attributes->get( 'node' ) ) {
+
+      // Add to our suggestions so our custom page--node templates are used
+      $suggestions[] = 'page__' . $node->bundle();
+    }
+  } 
+}
+
 
 /**
  * Implements hook_theme_suggestions_HOOK_alter().
@@ -188,9 +213,6 @@ function cityofraleigh_preprocess_node(array &$variables) {
         }
       }
       $variables['link_list'] = $link_list;
-      break;
-    case 'project':
-      dpm( $variables );
       break;
   }
 }

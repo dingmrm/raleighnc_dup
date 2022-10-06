@@ -113,7 +113,6 @@
         "drupal/field_group": "^3.0",
         "drupal/file_browser": "^1.2",
         "drupal/file_delete": "^1.0",
-        "drupal/file_replace": "^1.1",
         "drupal/filehash": "^1.4",
         "drupal/focal_point": "^1.0",
         "drupal/fullcalendar_view": "^2.5",

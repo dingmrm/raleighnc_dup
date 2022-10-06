@@ -1,8 +1,0 @@
-uuid: ee3ddf3d-58cb-44d7-beb1-6b982a7cb34f
-langcode: en
-status: true
-dependencies: {  }
-id: dashboard
-label: Dashboard
-description: ''
-locked: false

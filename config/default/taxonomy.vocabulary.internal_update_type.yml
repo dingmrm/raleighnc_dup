@@ -1,8 +1,0 @@
-uuid: 233ec016-8e6d-4e90-a522-ad2f52067ede
-langcode: en
-status: true
-dependencies: {  }
-name: 'Internal Update Type'
-vid: internal_update_type
-description: ''
-weight: 0

@@ -1,8 +1,0 @@
-uuid: 4b0f6a70-0179-4da3-aa1e-a15307585902
-langcode: en
-status: true
-dependencies: {  }
-id: day_of_the_week
-label: 'Day of the Week'
-locked: false
-pattern: l

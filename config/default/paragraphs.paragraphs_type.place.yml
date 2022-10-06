@@ -1,9 +1,0 @@
-uuid: 6bba703d-7e5f-4d63-aef9-d6c1429e6957
-langcode: en
-status: true
-dependencies: {  }
-id: place
-label: 'Place with Address'
-icon_uuid: null
-description: ''
-behavior_plugins: {  }

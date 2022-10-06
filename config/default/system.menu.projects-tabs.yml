@@ -1,8 +1,0 @@
-uuid: bcf85aa9-dab3-429f-8195-5c3e12fe049b
-langcode: en
-status: true
-dependencies: {  }
-id: projects-tabs
-label: 'Projects Tabs'
-description: 'Toggles between views on the projects landing page'
-locked: false

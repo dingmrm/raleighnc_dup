@@ -189,6 +189,9 @@ function cityofraleigh_preprocess_node(array &$variables) {
       }
       $variables['link_list'] = $link_list;
       break;
+    case 'project':
+      dpm( $variables );
+      break;
   }
 }
 

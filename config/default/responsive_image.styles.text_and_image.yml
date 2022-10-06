@@ -1,0 +1,25 @@
+uuid: eaefa809-1b70-4b52-99cf-bb679b40b5b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.max_325x325
+    - image.style.max_372x372
+    - image.style.max_650x650
+    - image.style.max_710x710
+id: text_and_image
+label: 'Text and Image'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(min-width: 100em) 372px, (min-width: 87.5em) calc((100vw - 240px)  * .682 * .867 * .462), (min-width: 62em) calc((100vw - 144px)  * .682 * .867 * .462), (min-width: 48em) calc((100vw - 144px) * .867 * .462 ), calc(100vw - 60px)'
+      sizes_image_styles:
+        - max_325x325
+        - max_372x372
+        - max_650x650
+        - max_710x710
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: max_325x325

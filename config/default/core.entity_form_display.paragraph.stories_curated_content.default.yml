@@ -1,0 +1,37 @@
+uuid: c526f1a1-1d73-47fc-b4d7-8f1d2fda1c8b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.stories_curated_content.field_stories_curated_content
+    - field.field.paragraph.stories_curated_content.field_stories_heading
+    - paragraphs.paragraphs_type.stories_curated_content
+_core:
+  default_config_hash: qvDOe8VkoTEvXThC51hbYN478GgQ1CVw-G-ERdUHXuc
+id: paragraph.stories_curated_content.default
+targetEntityType: paragraph
+bundle: stories_curated_content
+mode: default
+content:
+  field_stories_curated_content:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_stories_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true
+  uid: true

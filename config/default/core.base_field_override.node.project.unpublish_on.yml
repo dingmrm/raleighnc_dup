@@ -1,0 +1,18 @@
+uuid: f1f73db0-e907-47db-ac80-05b39e5958b3
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.project
+id: node.project.unpublish_on
+field_name: unpublish_on
+entity_type: node
+bundle: project
+label: 'Unpublish on'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: timestamp

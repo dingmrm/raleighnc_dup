@@ -1,0 +1,107 @@
+uuid: 4e4e0490-80fd-4304-886b-523bb7f763c9
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.basic_html
+    - media.type.file
+    - media.type.icon
+    - media.type.image
+    - media.type.slideshow
+    - media.type.web_video
+    - node.type.alert
+    - node.type.alert_update
+    - node.type.blog_post
+    - node.type.directory_entry
+    - node.type.event
+    - node.type.event_series
+    - node.type.news
+    - node.type.organizational_unit
+    - node.type.page
+    - node.type.place
+    - node.type.project
+    - node.type.service
+    - node.type.service_core
+    - workflows.workflow.content_moderation
+    - workflows.workflow.editorial_workflow
+  module:
+    - contact
+    - content_moderation
+    - dropzonejs
+    - entity_browser
+    - filter
+    - google_analytics
+    - media
+    - node
+    - quick_node_clone
+    - siteimprove
+    - system
+    - taxonomy
+    - toolbar
+    - webform
+_core:
+  default_config_hash: dJ0L2DNSj5q6XVZAGsuVDpJTh5UeYkIPwKrUOOpr8YI
+id: authenticated
+label: 'Authenticated user'
+weight: -9
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access content overview'
+  - 'access media overview'
+  - 'access site-wide contact form'
+  - 'access stories_file entity browser pages'
+  - 'access stories_file_uploader entity browser pages'
+  - 'access stories_image entity browser pages'
+  - 'access stories_image_uploader entity browser pages'
+  - 'access stories_slideshow entity browser pages'
+  - 'access stories_web_video entity browser pages'
+  - 'access taxonomy overview'
+  - 'access toolbar'
+  - 'access user contact forms'
+  - 'access webform overview'
+  - 'access webform submission user'
+  - 'administer nodes'
+  - 'clone event content'
+  - 'create blog_post content'
+  - 'create icon media'
+  - 'create image media'
+  - 'create slideshow media'
+  - 'create web_video media'
+  - 'delete own file media'
+  - 'delete own icon media'
+  - 'delete own image media'
+  - 'delete own slideshow media'
+  - 'delete own web_video media'
+  - 'delete own webform'
+  - 'dropzone upload files'
+  - 'edit own alert content'
+  - 'edit own alert_update content'
+  - 'edit own blog_post content'
+  - 'edit own directory_entry content'
+  - 'edit own event content'
+  - 'edit own event_series content'
+  - 'edit own icon media'
+  - 'edit own image media'
+  - 'edit own news content'
+  - 'edit own organizational_unit content'
+  - 'edit own page content'
+  - 'edit own place content'
+  - 'edit own project content'
+  - 'edit own service content'
+  - 'edit own service_core content'
+  - 'edit own slideshow media'
+  - 'edit own web_video media'
+  - 'edit own webform'
+  - 'opt-in or out of google analytics tracking'
+  - 'use content_moderation transition create_new_draft'
+  - 'use content_moderation transition re_submit_for_approval'
+  - 'use content_moderation transition submit_for_approval'
+  - 'use editorial_workflow transition create_new_draft'
+  - 'use siteimprove'
+  - 'use text format basic_html'
+  - 'view all media revisions'
+  - 'view media'
+  - 'view own unpublished content'
+  - 'view own unpublished media'
+  - 'view the administration theme'

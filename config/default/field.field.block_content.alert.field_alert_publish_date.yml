@@ -1,0 +1,26 @@
+uuid: 2ce84dc9-a83a-4a28-87a1-c4251218c4bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.alert
+    - field.storage.block_content.field_alert_publish_date
+  module:
+    - datetime_range
+id: block_content.alert.field_alert_publish_date
+field_name: field_alert_publish_date
+entity_type: block_content
+bundle: alert
+label: 'Publish Date'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    default_date_type: now
+    default_date: now
+    default_end_date_type: relative
+    default_end_date: '+1 day'
+default_value_callback: ''
+settings: {  }
+field_type: daterange

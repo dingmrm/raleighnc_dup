@@ -1,0 +1,28 @@
+uuid: 01cf8b11-0253-4ce6-b59a-49dd75cacb59
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_event_places
+    - node.type.place
+    - paragraphs.paragraphs_type.events_embed
+id: paragraph.events_embed.field_event_places
+field_name: field_event_places
+entity_type: paragraph
+bundle: events_embed
+label: Place(s)
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      place: place
+    sort:
+      field: _none
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

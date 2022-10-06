@@ -1,0 +1,11 @@
+uuid: 13aeb38c-ee26-4527-8e1b-6433c5d8daec
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_settings
+label: 'Bulk Update Settings Fields'
+type: settings
+plugin: bulk_update_fields_action_base
+configuration: {  }

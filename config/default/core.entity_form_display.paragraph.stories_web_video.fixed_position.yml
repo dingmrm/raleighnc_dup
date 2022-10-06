@@ -1,0 +1,36 @@
+uuid: aeb26e15-f62e-4ea9-b2fb-fc2e2c7d0aa7
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_form_mode.media.inline
+    - core.entity_form_mode.paragraph.fixed_position
+    - field.field.paragraph.stories_web_video.field_stories_alignment
+    - field.field.paragraph.stories_web_video.field_stories_web_video
+    - paragraphs.paragraphs_type.stories_web_video
+  module:
+    - inline_entity_form
+_core:
+  default_config_hash: cQlbccyGpo9f-7d-t2MqwqN0xWoN88kA3Ghj1ISsjZU
+id: paragraph.stories_web_video.fixed_position
+targetEntityType: paragraph
+bundle: stories_web_video
+mode: fixed_position
+content:
+  field_stories_web_video:
+    type: inline_entity_form_simple
+    weight: 0
+    region: content
+    settings:
+      form_mode: inline
+      override_labels: true
+      label_singular: video
+      label_plural: videos
+      collapsible: false
+      collapsed: false
+    third_party_settings: {  }
+hidden:
+  created: true
+  field_stories_alignment: true
+  status: true
+  uid: true

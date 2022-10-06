@@ -1,0 +1,20 @@
+uuid: 4730c8aa-00b4-4d62-95c8-cfbe6fd1e251
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.slideshow
+id: media.slideshow.name
+field_name: name
+entity_type: media
+bundle: slideshow
+label: Name
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: ''
+default_value_callback: ''
+settings: {  }
+field_type: string

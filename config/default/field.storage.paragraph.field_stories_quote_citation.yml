@@ -1,0 +1,23 @@
+uuid: d11db2ef-f412-4ada-b87a-f3d36f8b936e
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+_core:
+  default_config_hash: mBWgzr8s-Ma7OspLZeBkBCpFiSTS2AKwhYDaH9kVvug
+id: paragraph.field_stories_quote_citation
+field_name: field_stories_quote_citation
+entity_type: paragraph
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

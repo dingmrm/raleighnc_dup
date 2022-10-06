@@ -1,0 +1,20 @@
+uuid: 70f306ef-4ea4-4524-a6a6-63c1965cd092
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.project_funding
+  module:
+    - path
+id: taxonomy_term.project_funding.path
+field_name: path
+entity_type: taxonomy_term
+bundle: project_funding
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

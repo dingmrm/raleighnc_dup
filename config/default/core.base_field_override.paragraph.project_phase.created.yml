@@ -1,0 +1,18 @@
+uuid: 276bee23-d548-4f7e-8d3e-5dce4dfc1982
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.project_phase
+id: paragraph.project_phase.created
+field_name: created
+entity_type: paragraph
+bundle: project_phase
+label: 'Authored on'
+description: 'The time that the Paragraph was created.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

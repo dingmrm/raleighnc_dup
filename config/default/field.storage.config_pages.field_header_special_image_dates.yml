@@ -1,0 +1,21 @@
+uuid: 437d8613-fcba-42cb-9fbd-77831f4b7d53
+langcode: en
+status: true
+dependencies:
+  module:
+    - config_pages
+    - datetime_range
+id: config_pages.field_header_special_image_dates
+field_name: field_header_special_image_dates
+entity_type: config_pages
+type: daterange
+settings:
+  datetime_type: datetime
+  optional_end_date: false
+module: datetime_range
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

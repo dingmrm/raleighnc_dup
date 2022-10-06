@@ -1,0 +1,32 @@
+uuid: 8f54fe8e-6c2d-464c-bbc2-59999650f332
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.accolade.field_accolade_accolade
+    - field.field.paragraph.accolade.field_accolade_source
+    - paragraphs.paragraphs_type.accolade
+id: paragraph.accolade.default
+targetEntityType: paragraph
+bundle: accolade
+mode: default
+content:
+  field_accolade_accolade:
+    type: string_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings: {  }
+  field_accolade_source:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

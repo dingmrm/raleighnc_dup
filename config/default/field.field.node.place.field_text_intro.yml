@@ -1,0 +1,21 @@
+uuid: 3af6d67e-c50c-4936-b93f-4f114f2cdec8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_text_intro
+    - node.type.place
+  module:
+    - text
+id: node.place.field_text_intro
+field_name: field_text_intro
+entity_type: node
+bundle: place
+label: 'Intro Text'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

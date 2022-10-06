@@ -1,0 +1,31 @@
+uuid: 51848333-716b-4f58-bddc-7ff12bb87294
+langcode: en
+status: true
+dependencies:
+  config:
+    - config_pages.type.homepage
+    - field.storage.config_pages.field_news
+    - node.type.alert
+    - node.type.news
+id: config_pages.homepage.field_news
+field_name: field_news
+entity_type: config_pages
+bundle: homepage
+label: News
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      alert: alert
+      news: news
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: alert
+field_type: entity_reference

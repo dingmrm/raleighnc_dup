@@ -1,0 +1,25 @@
+uuid: 451ba033-8410-47c2-82bb-e12ecb7dff1e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_department
+    - node.type.support_pages
+id: node.support_pages.field_department
+field_name: field_department
+entity_type: node
+bundle: support_pages
+label: Department
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: departments
+      display_name: entity_reference_1
+      arguments: {  }
+field_type: entity_reference

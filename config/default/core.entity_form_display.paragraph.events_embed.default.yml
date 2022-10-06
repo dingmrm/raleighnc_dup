@@ -1,0 +1,50 @@
+uuid: 4b6fff41-4f62-4caf-a2ee-89b373d0710e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.events_embed.field_event_places
+    - field.field.paragraph.events_embed.field_event_tags
+    - field.field.paragraph.events_embed.field_event_types
+    - field.field.paragraph.events_embed.field_heading
+    - paragraphs.paragraphs_type.events_embed
+  module:
+    - multiple_selects
+id: paragraph.events_embed.default
+targetEntityType: paragraph
+bundle: events_embed
+mode: default
+content:
+  field_event_places:
+    type: entity_reference_autocomplete
+    weight: 3
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_event_tags:
+    type: multiple_options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_event_types:
+    type: multiple_options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,29 @@
+uuid: 6b03b69e-793d-4ff1-b25e-9cec505fea10
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.teaser
+    - field.field.paragraph.address.field_address
+    - field.field.paragraph.address.field_address_type
+    - field.field.paragraph.address.field_display_to_public
+    - field.field.paragraph.address.field_place_special_instructions
+    - paragraphs.paragraphs_type.address
+  module:
+    - address
+id: paragraph.address.teaser
+targetEntityType: paragraph
+bundle: address
+mode: teaser
+content:
+  field_address:
+    type: address_plain
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_address_type: true
+  field_display_to_public: true
+  field_place_special_instructions: true

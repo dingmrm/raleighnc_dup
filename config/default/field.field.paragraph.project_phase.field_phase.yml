@@ -1,0 +1,29 @@
+uuid: cdfc4fd8-8959-407a-adc9-bfc0fa35bf11
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_phase
+    - paragraphs.paragraphs_type.project_phase
+    - taxonomy.vocabulary.project_phase_status
+id: paragraph.project_phase.field_phase
+field_name: field_phase
+entity_type: paragraph
+bundle: project_phase
+label: Phase
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      project_phase_status: project_phase_status
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

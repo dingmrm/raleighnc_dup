@@ -1,0 +1,18 @@
+uuid: 59c362a9-fe8c-4725-93c4-29c7a08518ea
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.organizational_unit
+id: node.organizational_unit.title
+field_name: title
+entity_type: node
+bundle: organizational_unit
+label: 'Unit Name'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

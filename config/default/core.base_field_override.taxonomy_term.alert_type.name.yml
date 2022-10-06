@@ -1,0 +1,18 @@
+uuid: 1f8224ee-b14f-499b-8e9c-e6a029f522d2
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.alert_type
+id: taxonomy_term.alert_type.name
+field_name: name
+entity_type: taxonomy_term
+bundle: alert_type
+label: Name
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

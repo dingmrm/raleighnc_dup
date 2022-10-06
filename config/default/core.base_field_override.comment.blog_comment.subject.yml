@@ -1,0 +1,18 @@
+uuid: 101a02d0-947c-421c-9188-892787233a16
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.blog_comment
+id: comment.blog_comment.subject
+field_name: subject
+entity_type: comment
+bundle: blog_comment
+label: Subject
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,18 @@
+uuid: a977651a-5194-48ad-9ce3-7e8c914f193e
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.address_type
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: false
+    bundle_settings:
+      untranslatable_fields_hide: '0'
+id: taxonomy_term.address_type
+target_entity_type_id: taxonomy_term
+target_bundle: address_type
+default_langcode: site_default
+language_alterable: false

@@ -1,0 +1,21 @@
+uuid: 7b47f6c8-0d08-47db-96ae-91f03e66ecf9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_contact
+    - node.type.alert
+  module:
+    - text
+id: node.alert.field_contact
+field_name: field_contact
+entity_type: node
+bundle: alert
+label: Contact
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

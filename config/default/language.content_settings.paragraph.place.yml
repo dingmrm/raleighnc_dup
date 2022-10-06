@@ -1,0 +1,18 @@
+uuid: 852ab771-3548-444e-94cd-4dabc0bfe299
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.place
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: false
+    bundle_settings:
+      untranslatable_fields_hide: '0'
+id: paragraph.place
+target_entity_type_id: paragraph
+target_bundle: place
+default_langcode: site_default
+language_alterable: false

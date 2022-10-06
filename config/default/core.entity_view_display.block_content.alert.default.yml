@@ -1,0 +1,25 @@
+uuid: 9e6f9f55-e89f-42c3-b9c1-cf1c2ddd07a2
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.alert
+    - field.field.block_content.alert.field_alert
+    - field.field.block_content.alert.field_alert_publish_date
+id: block_content.alert.default
+targetEntityType: block_content
+bundle: alert
+mode: default
+content:
+  field_alert:
+    type: entity_reference_entity_view
+    label: visually_hidden
+    settings:
+      view_mode: teaser
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_alert_publish_date: true
+  langcode: true

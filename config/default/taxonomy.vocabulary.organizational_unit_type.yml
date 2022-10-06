@@ -1,0 +1,8 @@
+uuid: 9bd29379-8239-4a61-ba7b-f3c42858fafa
+langcode: en
+status: true
+dependencies: {  }
+name: 'Organizational Unit Type'
+vid: organizational_unit_type
+description: ''
+weight: 0

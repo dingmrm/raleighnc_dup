@@ -1,0 +1,8 @@
+uuid: 4f6a7207-9535-4196-bfa5-d849d78441ae
+langcode: en
+status: true
+dependencies: {  }
+id: long_date_time
+label: 'Long Date with Time'
+locked: false
+pattern: 'F j, Y g:iA'

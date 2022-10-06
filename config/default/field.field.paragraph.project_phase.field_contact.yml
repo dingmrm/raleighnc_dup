@@ -1,0 +1,21 @@
+uuid: 7f586a6d-9d93-43c1-9204-1b2eadadd3c5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_contact
+    - paragraphs.paragraphs_type.project_phase
+  module:
+    - text
+id: paragraph.project_phase.field_contact
+field_name: field_contact
+entity_type: paragraph
+bundle: project_phase
+label: Contact
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

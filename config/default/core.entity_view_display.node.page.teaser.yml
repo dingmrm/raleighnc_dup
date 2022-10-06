@@ -1,0 +1,38 @@
+uuid: e4341eda-0fbb-4e9c-ad3e-89e8b7a02c18
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.page.field_content_erl
+    - field.field.node.page.field_core_service
+    - field.field.node.page.field_department
+    - field.field.node.page.field_division_or_service_unit
+    - field.field.node.page.field_image_primary
+    - field.field.node.page.field_metatags
+    - node.type.page
+  module:
+    - user
+_core:
+  default_config_hash: rN2zrScZAJ9xB16hm_Deb9QJKy6JXnn0PdI2n5Z3KRs
+id: node.page.teaser
+targetEntityType: node
+bundle: page
+mode: teaser
+content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
+  links:
+    weight: 101
+    region: content
+hidden:
+  field_content_erl: true
+  field_core_service: true
+  field_department: true
+  field_division_or_service_unit: true
+  field_image_primary: true
+  field_metatags: true
+  langcode: true

@@ -1,0 +1,18 @@
+uuid: 76680c13-6de1-4e82-ba85-a3b5a4c7bd57
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_distribution_lists
+field_name: field_distribution_lists
+entity_type: node
+type: email
+settings: {  }
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

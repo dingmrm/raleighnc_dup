@@ -1,0 +1,21 @@
+uuid: e85e14f4-d585-4033-9c51-0b7b4f740a7b
+langcode: en
+status: true
+dependencies:
+  module:
+    - config_pages
+    - entity_reference_revisions
+    - paragraphs
+id: config_pages.field_accolades
+field_name: field_accolades
+entity_type: config_pages
+type: entity_reference_revisions
+settings:
+  target_type: paragraph
+module: entity_reference_revisions
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

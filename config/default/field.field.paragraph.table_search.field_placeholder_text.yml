@@ -1,0 +1,19 @@
+uuid: 6807c25a-7bd2-4178-8b50-ca525f9bb7b8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_placeholder_text
+    - paragraphs.paragraphs_type.table_search
+id: paragraph.table_search.field_placeholder_text
+field_name: field_placeholder_text
+entity_type: paragraph
+bundle: table_search
+label: 'Placeholder Text'
+description: 'For adding placeholder text to the search input field itself.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

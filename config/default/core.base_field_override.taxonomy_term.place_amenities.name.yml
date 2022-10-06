@@ -1,0 +1,18 @@
+uuid: a4e9f6eb-402e-4105-9ce7-321e56efd015
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.place_amenities
+id: taxonomy_term.place_amenities.name
+field_name: name
+entity_type: taxonomy_term
+bundle: place_amenities
+label: Name
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

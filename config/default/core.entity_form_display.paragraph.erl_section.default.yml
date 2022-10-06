@@ -1,0 +1,30 @@
+uuid: 9249d1d6-9397-4271-8f3a-426e38219294
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.erl_section.field_title
+    - paragraphs.paragraphs_type.erl_section
+  enforced:
+    module:
+      - erl_paragraphs
+_core:
+  default_config_hash: FMYPWrrzqLm7rg0nO3nwSQ8nJQtFLTmQV4LNguzJCBM
+id: paragraph.erl_section.default
+targetEntityType: paragraph
+bundle: erl_section
+mode: default
+content:
+  field_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  moderation_state: true
+  status: true
+  uid: true

@@ -1,0 +1,21 @@
+uuid: 7ad57548-2e6d-406c-bc7d-44f5beffaa1f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_current_term
+    - node.type.directory_entry
+  module:
+    - datetime_range
+id: node.directory_entry.field_current_term
+field_name: field_current_term
+entity_type: node
+bundle: directory_entry
+label: 'Current Term'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: daterange

@@ -1,0 +1,8 @@
+uuid: 33a6bf8d-8b5e-4da2-9362-9c8cb446ccaa
+langcode: en
+status: true
+dependencies: {  }
+id: date_long_year
+label: 'Long date with year'
+locked: false
+pattern: 'F j, Y'

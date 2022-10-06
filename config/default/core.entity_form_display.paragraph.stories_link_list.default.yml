@@ -1,0 +1,44 @@
+uuid: 4832e885-e6b2-4a7f-83f1-ef16d269b8e6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.stories_link_list.field_amount_of_display_columns
+    - field.field.paragraph.stories_link_list.field_stories_heading
+    - field.field.paragraph.stories_link_list.field_stories_link_list_links
+    - paragraphs.paragraphs_type.stories_link_list
+  module:
+    - link
+_core:
+  default_config_hash: z5NJYJe0SjXeb9so04X-tlDBRNykWi0nxPjqQkuMJEo
+id: paragraph.stories_link_list.default
+targetEntityType: paragraph
+bundle: stories_link_list
+mode: default
+content:
+  field_amount_of_display_columns:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_stories_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_stories_link_list_links:
+    type: link_default
+    weight: 1
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true
+  uid: true

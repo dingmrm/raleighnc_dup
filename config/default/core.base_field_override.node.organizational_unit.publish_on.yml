@@ -1,0 +1,18 @@
+uuid: ac8ec68e-db03-46bc-8f4c-b58ee8c8fba2
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.organizational_unit
+id: node.organizational_unit.publish_on
+field_name: publish_on
+entity_type: node
+bundle: organizational_unit
+label: 'Publish on'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: timestamp

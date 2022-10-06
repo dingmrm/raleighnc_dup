@@ -1,0 +1,21 @@
+uuid: 21830594-5672-474d-a068-584a9491470a
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime_range
+    - node
+id: node.field_current_term
+field_name: field_current_term
+entity_type: node
+type: daterange
+settings:
+  datetime_type: date
+  optional_end_date: true
+module: datetime_range
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

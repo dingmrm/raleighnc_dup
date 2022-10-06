@@ -1,0 +1,11 @@
+uuid: eb19a53a-88c5-412d-9122-cc942de975e9
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_config_pages_type
+label: 'Bulk Update Config page type Fields'
+type: config_pages_type
+plugin: bulk_update_fields_action_base
+configuration: {  }

@@ -1,0 +1,17 @@
+favicon:
+  mimetype: image/vnd.microsoft.icon
+  path: 'public://cor_favicon.ico'
+  url: 'http://raleighportal.dev.dd:8083/themes/contrib/bootstrap/favicon.ico'
+  use_default: 0
+features:
+  comment_user_picture: 0
+  comment_user_verification: 1
+  favicon: 1
+  node_user_picture: 0
+logo:
+  path: ''
+  url: ''
+  use_default: 1
+schemas:
+  bootstrap: 8000
+  cityofraleigh: 8000

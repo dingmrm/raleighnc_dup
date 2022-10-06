@@ -1,0 +1,21 @@
+uuid: f4f14c04-b72d-4d05-a67e-c0973dc0f146
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_alert_date
+    - paragraphs.paragraphs_type.sitewide_alert
+  module:
+    - datetime_range
+id: paragraph.sitewide_alert.field_alert_date
+field_name: field_alert_date
+entity_type: paragraph
+bundle: sitewide_alert
+label: 'Alert Date'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: daterange

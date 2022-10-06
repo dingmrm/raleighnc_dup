@@ -1,0 +1,19 @@
+uuid: dfc3757b-47e0-4829-b524-3eb02ef60c4b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.table_search
+id: paragraph.table_search.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: table_search
+label: Heading
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

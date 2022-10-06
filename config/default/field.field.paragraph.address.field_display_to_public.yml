@@ -1,0 +1,23 @@
+uuid: 20f01caa-b4a7-42f0-9ee5-848afc7dd0aa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_display_to_public
+    - paragraphs.paragraphs_type.address
+id: paragraph.address.field_display_to_public
+field_name: field_display_to_public
+entity_type: paragraph
+bundle: address
+label: 'Display to Public'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

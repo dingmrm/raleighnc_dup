@@ -1,0 +1,10 @@
+uuid: d7d8c82e-f00b-442f-9a91-6ca4d110b04b
+langcode: en
+status: true
+dependencies: {  }
+id: document_links
+label: 'Document Links'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

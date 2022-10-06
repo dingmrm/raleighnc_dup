@@ -1,0 +1,22 @@
+uuid: 4a76b95f-1d87-4e27-a5f9-4e460b251c5c
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.video_gallery
+id: paragraph.video_gallery.status
+field_name: status
+entity_type: paragraph
+bundle: video_gallery
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

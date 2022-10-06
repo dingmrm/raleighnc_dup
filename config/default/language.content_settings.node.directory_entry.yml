@@ -1,0 +1,18 @@
+uuid: 39c335f2-01bf-4cba-91c4-1bf7c7ab45ff
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.directory_entry
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: false
+    bundle_settings:
+      untranslatable_fields_hide: '1'
+id: node.directory_entry
+target_entity_type_id: node
+target_bundle: directory_entry
+default_langcode: site_default
+language_alterable: false

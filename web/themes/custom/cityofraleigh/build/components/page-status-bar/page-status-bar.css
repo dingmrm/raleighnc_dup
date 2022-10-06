@@ -1,0 +1,24 @@
+.page-status {
+  font-size: 2rem;
+  padding: .5rem 6.66667rem;
+  position: fixed;
+  top: 163px;
+  -webkit-transition: all 0.3s ease-in-out;
+  -o-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+  width: 100%;
+  z-index: 2; }
+  .page-status.page-status-draft {
+    background: #A6C141;
+    color: black; }
+  .page-status.page-status-archived {
+    background: #006A3A;
+    color: white; }
+
+.page-status-visible {
+  margin-top: 55px; }
+
+.nav-trigger.nav-opened ~ .page-status {
+  -webkit-transform: translateX(360px);
+      -ms-transform: translateX(360px);
+          transform: translateX(360px); }

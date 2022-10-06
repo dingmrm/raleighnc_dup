@@ -20,6 +20,29 @@ function _cityofraleigh_get_absolute_path(&$value, $key, $prefix) {
 }
 
 /**
+ * Implemenets hook_theme_preprocess_html
+ */
+function cityofraleigh_preprocess_page( &$variables ) {
+
+  // Attempt to load the current node
+  if( $node = \Drupal::request()->attributes->get( 'node' ) ) {
+
+    // Get the current moderation state of the current view
+    $state = $node->get('moderation_state')->getValue();
+
+    // Switch based on the current state
+    switch( $state[ 0 ][ 'value' ] ) {
+
+      // Archived & draft pages need a variable set to display the status bar
+      case 'archived':
+      case 'draft':
+        $variables[ 'page_status' ] = $state[ 0 ][ 'value' ];
+        break;
+    }
+  }
+}
+
+/**
  * Implements hook_theme_suggestions_HOOK_alter()
  */
 function cityofraleigh_theme_suggestions_page_alter(array &$suggestions, array $variables) {
@@ -124,6 +147,7 @@ function cityofraleigh_preprocess_field__field_project_phases(array &$variables)
  */
 function cityofraleigh_preprocess_node(array &$variables) {
   $node = $variables['node'];
+
   switch ($node->bundle()) {
     case 'service':
       $content = $node->field_content_primary->referencedEntities();

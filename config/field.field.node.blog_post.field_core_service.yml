@@ -11,7 +11,7 @@ field_name: field_core_service
 entity_type: node
 bundle: blog_post
 label: 'Core Service(s)'
-description: ''
+description: 'Core Services are categories grouped by topic to help you find the service you need more easily.'
 required: false
 translatable: true
 default_value: {  }
@@ -23,6 +23,7 @@ settings:
       service_core: service_core
     sort:
       field: _none
+      direction: ASC
     auto_create: false
     auto_create_bundle: ''
 field_type: entity_reference

@@ -23,9 +23,19 @@ function _cityofraleigh_get_absolute_path(&$value, $key, $prefix) {
  * Implemenets hook_theme_preprocess_html
  */
 function cityofraleigh_preprocess_page( &$variables ) {
+  
+  // Attempt to load the current node revision
+  $node = \Drupal::request()->attributes->get( 'node_revision' );
 
-  // Attempt to load the current node
-  if( $node = \Drupal::request()->attributes->get( 'node' ) ) {
+  // Check if we loaded a node
+  if( $node === null ) {
+
+    // Try just loading the node itself instead of the current revision
+    $node = \Drupal::request()->attributes->get( 'node' );
+  }
+
+  // Check if we got a node loaded
+  if( $node !== null ) {
 
     // Get the current moderation state of the current view
     $state = $node->get('moderation_state')->getValue();

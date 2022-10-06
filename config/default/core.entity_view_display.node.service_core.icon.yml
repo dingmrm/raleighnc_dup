@@ -10,6 +10,8 @@ dependencies:
     - field.field.node.service_core.field_core_svc_mailing_list_id
     - field.field.node.service_core.field_department
     - field.field.node.service_core.field_division_or_service_unit
+    - field.field.node.service_core.field_engage_url
+    - field.field.node.service_core.field_featured_services
     - field.field.node.service_core.field_icon
     - field.field.node.service_core.field_image_primary
     - field.field.node.service_core.field_metatags
@@ -46,6 +48,8 @@ hidden:
   field_core_svc_mailing_list_id: true
   field_department: true
   field_division_or_service_unit: true
+  field_engage_url: true
+  field_featured_services: true
   field_image_primary: true
   field_metatags: true
   field_social_media: true

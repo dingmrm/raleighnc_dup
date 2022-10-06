@@ -9,6 +9,8 @@ dependencies:
     - field.field.node.service_core.field_core_svc_mailing_list_id
     - field.field.node.service_core.field_department
     - field.field.node.service_core.field_division_or_service_unit
+    - field.field.node.service_core.field_engage_url
+    - field.field.node.service_core.field_featured_services
     - field.field.node.service_core.field_icon
     - field.field.node.service_core.field_image_primary
     - field.field.node.service_core.field_metatags
@@ -18,6 +20,7 @@ dependencies:
     - node.type.service_core
   module:
     - field_group
+    - link
     - metatag
     - paragraphs
     - path
@@ -32,12 +35,33 @@ third_party_settings:
       label: Organization
       region: content
       parent_name: ''
-      weight: 20
+      weight: 21
       format_type: fieldset
       format_settings:
         classes: ''
         id: ''
         description: ''
+        required_fields: true
+    group_featured:
+      children:
+        - field_featured_services
+        - field_engage_url
+      label: Featured
+      region: content
+      parent_name: ''
+      weight: 7
+      format_type: html_element
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        element: div
+        show_label: true
+        label_element: h3
+        label_element_classes: ''
+        attributes: ''
+        effect: none
+        speed: fast
         required_fields: true
 id: node.service_core.default
 targetEntityType: node
@@ -46,13 +70,13 @@ mode: default
 content:
   created:
     type: datetime_timestamp
-    weight: 9
+    weight: 10
     region: content
     settings: {  }
     third_party_settings: {  }
   field_contact:
     type: text_textarea
-    weight: 14
+    weight: 15
     region: content
     settings:
       rows: 5
@@ -72,7 +96,7 @@ content:
     third_party_settings: {  }
   field_core_svc_mailing_list_id:
     type: string_textfield
-    weight: 15
+    weight: 16
     region: content
     settings:
       size: 60
@@ -89,6 +113,24 @@ content:
     weight: 22
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_engage_url:
+    type: link_default
+    weight: 23
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_featured_services:
+    type: entity_reference_autocomplete
+    weight: 22
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_icon:
     type: options_select
@@ -117,14 +159,15 @@ content:
     third_party_settings: {  }
   field_metatags:
     type: metatag_firehose
-    weight: 12
+    weight: 13
     region: content
     settings:
       sidebar: true
+      use_details: true
     third_party_settings: {  }
   field_social_media:
     type: entity_reference_paragraphs
-    weight: 7
+    weight: 8
     region: content
     settings:
       title: 'social media'
@@ -159,25 +202,25 @@ content:
     third_party_settings: {  }
   path:
     type: path
-    weight: 10
+    weight: 11
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 16
+    weight: 17
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
     type: options_select
-    weight: 18
+    weight: 19
     region: content
     settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 13
+    weight: 14
     region: content
     settings:
       display_label: true
@@ -192,7 +235,7 @@ content:
     third_party_settings: {  }
   uid:
     type: entity_reference_autocomplete
-    weight: 8
+    weight: 9
     region: content
     settings:
       match_operator: CONTAINS
@@ -202,18 +245,18 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 17
+    weight: 18
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
     type: options_select
-    weight: 19
+    weight: 20
     region: content
     settings: {  }
     third_party_settings: {  }
   url_redirects:
-    weight: 11
+    weight: 12
     region: content
     settings: {  }
     third_party_settings: {  }

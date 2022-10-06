@@ -10,6 +10,8 @@ dependencies:
     - field.field.node.service_core.field_core_svc_mailing_list_id
     - field.field.node.service_core.field_department
     - field.field.node.service_core.field_division_or_service_unit
+    - field.field.node.service_core.field_engage_url
+    - field.field.node.service_core.field_featured_services
     - field.field.node.service_core.field_icon
     - field.field.node.service_core.field_image_primary
     - field.field.node.service_core.field_metatags
@@ -19,6 +21,7 @@ dependencies:
     - node.type.service_core
   module:
     - entity_reference_revisions
+    - link
     - raleigh_site
     - text
     - user
@@ -30,14 +33,14 @@ content:
   content_moderation_control:
     settings: {  }
     third_party_settings: {  }
-    weight: -20
+    weight: 0
     region: content
   field_contact:
     type: text_default
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 6
+    weight: 9
     region: content
   field_content_primary:
     type: entity_reference_revisions_entity_view
@@ -46,7 +49,7 @@ content:
       view_mode: full
       link: ''
     third_party_settings: {  }
-    weight: 5
+    weight: 6
     region: content
   field_core_service_mailing_list_:
     type: string
@@ -54,7 +57,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 7
+    weight: 10
     region: content
   field_core_svc_mailing_list_id:
     type: string
@@ -62,7 +65,28 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
+    weight: 11
+    region: content
+  field_engage_url:
+    type: link_separate
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
     weight: 8
+    region: content
+  field_featured_services:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: featured_small
+      link: false
+    third_party_settings: {  }
+    weight: 7
     region: content
   field_icon:
     type: entity_reference_entity_view_proxy
@@ -71,7 +95,7 @@ content:
       link: false
       view_mode: default
     third_party_settings: {  }
-    weight: 3
+    weight: 4
     region: content
   field_image_primary:
     type: entity_reference_revisions_entity_view
@@ -80,7 +104,7 @@ content:
       view_mode: header
       link: ''
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   field_social_media:
     type: entity_reference_revisions_entity_view
@@ -89,7 +113,7 @@ content:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
   field_subtitle:
     type: string
@@ -97,14 +121,14 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 0
+    weight: 1
     region: content
   field_text_intro:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 1
+    weight: 2
     region: content
   share:
     settings: {  }

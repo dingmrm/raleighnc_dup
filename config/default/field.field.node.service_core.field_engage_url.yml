@@ -1,0 +1,23 @@
+uuid: 3011b031-da15-4e59-a8c7-4e713a918d6f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_engage_url
+    - node.type.service_core
+  module:
+    - link
+id: node.service_core.field_engage_url
+field_name: field_engage_url
+entity_type: node
+bundle: service_core
+label: 'Engage Raleigh URL'
+description: 'Fully qualified external url to this service''s page on engage.raleighnc.gov. e.g. <em>http://engage.raleighnc.gov/parks</em>'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

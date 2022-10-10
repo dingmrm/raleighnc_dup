@@ -1,0 +1,9 @@
+<div class="c-related-list__item">
+{% for item in items %}
+<div{{ item.attributes.addClass('field__item','c-related-list__item') }}>
+<a href="{{ item.content['#url'].toString() }}" title="{{ item.content['#title'] }}">
+  {{'Back to %service'|t({'%service': item.content['#title'] })}}
+</a>
+</div>
+{% endfor %}
+</div>

@@ -189,9 +189,27 @@ function cityofraleigh_preprocess_node(array &$variables) {
       // Check if there is a value set for the mailing list id field
       if( isset( $node->field_mailing_list_id ) ) {
 
-        // Get the name associated with that code
-        $name = _cityofraleigh_govdelivery_topic_code_lookup( $node->field_mailing_list_id->value );
+        // Shortcut for the code
+        $code = $node->field_mailing_list_id->value;
 
+        // Check if our code already contains the raleigh prefix
+        if( strpos( $code, 'NCRALEIGH_' ) === false ) {
+
+          // Prefix needs to be added
+          $code = 'NCRALEIGH_' . $code;
+        }
+
+        // Get the name associated with that code
+        $name = _cityofraleigh_govdelivery_topic_code_lookup( $code );
+
+        // If we didn't get a name, add a view all topics per COR-1048
+        if( strlen( $name ) == 0 ) {
+
+          // Set our name for no code found
+          $name = 'View all topics';
+        }
+
+        // Pass the name to the template
         $variables[ 'content' ][ 'mailing_list_name' ] = $name;
       }
 

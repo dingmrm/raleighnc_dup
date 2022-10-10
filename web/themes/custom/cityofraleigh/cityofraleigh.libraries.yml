@@ -498,8 +498,6 @@ subscription-form:
   css:
     component:
       build/components/subscription-form/subscription-form.component.css: {}
-  js:
-    js/subscription-form.js: {}
 
 # Tabs
 tabs:

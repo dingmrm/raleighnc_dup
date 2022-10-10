@@ -1,3 +1,7 @@
+/**
+ * This code has been retired by nicole.benes@raleighnc.gov for october spring 2022
+ * New v2 api call is in _cityofraleigh_govdelivery_topic_code_lookup() in cityofraleigh.theme
+ */
 var topicID = jQuery("#topic_id").val();
 if(topicID == null){
 	console.log("no topic id");

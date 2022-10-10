@@ -156,7 +156,51 @@ function cityofraleigh_preprocess_field__field_project_phases(array &$variables)
  * Implements hook_preprocess_node().
  */
 function cityofraleigh_preprocess_node(array &$variables) {
+
+  // Shortcut for the current node
   $node = $variables['node'];
+ 
+  // Only run the subscription lookup for the full view mode
+  if( isset( $variables[ 'view_mode' ] ) && $variables[ 'view_mode' ] == 'full' ) {
+
+    // Set $code for scope
+    $code = false;
+
+    // Check if there is a value set for the mailing list id field
+    if( isset( $node->field_mailing_list_id ) ) {
+
+      // Set code to the value of the mailing list ID field
+      $code = $node->field_mailing_list_id->value;
+
+    // Check if there is a value set for the "ou" mailing list ID field
+    } else if( isset( $node->field_ou_mailing_list_id ) ) {
+
+      // Set code to the value of the "ou" mailing list ID field
+      $code = $node->field_ou_mailing_list_id->value;
+    }
+
+    if( $code !== false ) {
+      // Check if our code already contains the raleigh prefix
+      if( strpos( $code, 'NCRALEIGH_' ) === false ) {
+
+        // Prefix needs to be added
+        $code = 'NCRALEIGH_' . $code;
+      }
+
+      // Get the name associated with that code
+      $name = _cityofraleigh_govdelivery_topic_code_lookup( $code );
+
+      // If we didn't get a name, add a view all topics per COR-1048
+      if( strlen( $name ) == 0 ) {
+
+        // Set our name for no code found
+        $name = 'View all topics';
+      }
+
+      // Pass the name to the template
+      $variables[ 'content' ][ 'mailing_list_name' ] = $name;
+    }
+  }
 
   switch ($node->bundle()) {
     case 'service':
@@ -185,34 +229,6 @@ function cityofraleigh_preprocess_node(array &$variables) {
         }
       }
       $variables['link_list'] = $link_list;
-
-      // Check if there is a value set for the mailing list id field
-      if( isset( $node->field_mailing_list_id ) ) {
-
-        // Shortcut for the code
-        $code = $node->field_mailing_list_id->value;
-
-        // Check if our code already contains the raleigh prefix
-        if( strpos( $code, 'NCRALEIGH_' ) === false ) {
-
-          // Prefix needs to be added
-          $code = 'NCRALEIGH_' . $code;
-        }
-
-        // Get the name associated with that code
-        $name = _cityofraleigh_govdelivery_topic_code_lookup( $code );
-
-        // If we didn't get a name, add a view all topics per COR-1048
-        if( strlen( $name ) == 0 ) {
-
-          // Set our name for no code found
-          $name = 'View all topics';
-        }
-
-        // Pass the name to the template
-        $variables[ 'content' ][ 'mailing_list_name' ] = $name;
-      }
-
       break;
 
     case 'support_pages':

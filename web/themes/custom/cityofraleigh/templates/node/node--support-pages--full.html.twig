@@ -113,12 +113,15 @@
         <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
           {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
             topicid: content.field_support_mailing_list_id|field_value,
+            topicname: content.mailing_list_name,
           }
           %}
         </div>
       {% else %}
         <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
-          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' %}
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicname: content.mailing_list_name,
+          } %}
         </div>
       {% endif %}
     </div>

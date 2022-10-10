@@ -377,6 +377,12 @@ pager:
     component:
       build/components/pager/pager.component.css: {}
 
+# Page status bar (draft, archive)
+page-status-bar:
+  css:
+    component:
+      build/components/page-status-bar/page-status-bar.css: {}  
+
 # Parks Glossary
 parks-glossary:
   css:

@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.user.user.field_department
     - field.field.user.user.field_user_organizational_unit
     - field.field.user.user.user_picture
     - image.style.thumbnail
@@ -16,6 +17,14 @@ targetEntityType: user
 bundle: user
 mode: default
 content:
+  field_department:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 51
+    region: content
   field_user_organizational_unit:
     type: entity_reference_label
     label: above

@@ -10,12 +10,70 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\raleigh_site\Plugin\Field\FieldFormatter\ActiveReferenceFieldFormatter;
 
+
+
 /**
  * Add a prefix to a path for use with array_walk().
  */
 function _cityofraleigh_get_absolute_path(&$value, $key, $prefix) {
   $value = $prefix . $value;
 }
+
+/**
+ * Implemenets hook_theme_preprocess_html
+ */
+function cityofraleigh_preprocess_page( &$variables ) {
+  
+  // Attempt to load the current node revision
+  $node = \Drupal::request()->attributes->get( 'node_revision' );
+
+  // Check if we loaded a node
+  if( $node === null ) {
+
+    // Try just loading the node itself instead of the current revision
+    $node = \Drupal::request()->attributes->get( 'node' );
+  }
+
+  // Check if we got a node loaded
+  if( $node !== null ) {
+
+    // Get the current moderation state of the current view
+    $state = $node->get('moderation_state')->getValue();
+
+    // Switch based on the current state
+    switch( $state[ 0 ][ 'value' ] ) {
+
+      // Archived & draft pages need a variable set to display the status bar
+      case 'archived':
+      case 'draft':
+        $variables[ 'page_status' ] = $state[ 0 ][ 'value' ];
+        break;
+    }
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter()
+ */
+function cityofraleigh_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+  // Get the current route
+  $route_match = \Drupal::routeMatch();
+
+  // Get the name of the current route
+  $route_name = $route_match->getRouteName();  
+
+  // Check if we are on a revision or preview of a node
+  if( $route_name == 'entity.node.revision' || $route_name == 'entity.node.preview' ) {
+
+    // Attempt to load the current node
+    if( $node = \Drupal::request()->attributes->get( 'node' ) ) {
+
+      // Add to our suggestions so our custom page--node templates are used
+      $suggestions[] = 'page__' . $node->bundle();
+    }
+  } 
+}
+
 
 /**
  * Implements hook_theme_suggestions_HOOK_alter().
@@ -99,6 +157,7 @@ function cityofraleigh_preprocess_field__field_project_phases(array &$variables)
  */
 function cityofraleigh_preprocess_node(array &$variables) {
   $node = $variables['node'];
+
   switch ($node->bundle()) {
     case 'service':
       $content = $node->field_content_primary->referencedEntities();

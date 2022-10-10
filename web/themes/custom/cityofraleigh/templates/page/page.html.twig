@@ -16,9 +16,18 @@
       }
     %}
   {% endblock %}
+
+  {% if page_status == 'draft' or page_status == 'archived' %}
+    {% 
+      include '@cityofraleigh-components/page-status-bar/page-status-bar.twig' with {
+        status: page_status
+      }
+    %}    
+  {% endif %}
+
   <div class="site__content o-layout-v-inset--top o-layout-constrained">
     {% block main %}
-    <main class="site__main o-layout-section o-layout-h-inset--asym">
+    <main class="site__main o-layout-section o-layout-h-inset--asym{% if page_status == 'draft' or page_status == 'archived' %} page-status-visible{% endif %}">
       <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
       {{ page.breadcrumb }}
       {{ page.highlighted }}

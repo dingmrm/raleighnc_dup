@@ -11,7 +11,7 @@ field_name: field_user_organizational_unit
 entity_type: user
 bundle: user
 label: 'Organizational Unit'
-description: ''
+description: '<b>Do not use this field! Use "Department" instead!</b>'
 required: false
 translatable: false
 default_value: {  }

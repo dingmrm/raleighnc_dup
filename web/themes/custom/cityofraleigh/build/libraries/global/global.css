@@ -1159,7 +1159,8 @@ a.skip-link.visually-hidden:active {
 .c-related-list:not(:first-child) {
   margin-top: 3.33333rem; }
 
-.c-related-list__item {
+* + .c-related-list__items,
+* + .c-related-list__item {
   margin-top: 1.66667rem; }
 
 .c-list__title {

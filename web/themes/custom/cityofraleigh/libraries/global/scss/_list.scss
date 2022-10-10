@@ -60,7 +60,8 @@
   }
 }
 
-.c-related-list__item {
+* + .c-related-list__items,
+* + .c-related-list__item {
   margin-top: rem(30px);
 }
 

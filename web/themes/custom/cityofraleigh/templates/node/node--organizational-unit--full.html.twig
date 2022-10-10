@@ -4,7 +4,7 @@
 {% import '@cityofraleigh-components/icons/icon.twig' as icon %}
 {% set events_by_relation = drupal_view_result('events_by_relation', 'by_department', node.id()) %}
 {% set news_by_relation = drupal_view_result('news_by_relation', 'by_department', node.id()) %}
-{% set projects_by_relation = drupal_view_result('projects_by_relation', 'by_department', content.field_responsible_department|field_target_entity|first.id()) %}
+{% set projects_by_relation = drupal_view_result('projects_by_relation', 'by_department', node.id() ) %}
 
 {% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
 <article{{ attributes }}>
@@ -160,7 +160,7 @@
       },
       modifiers: ['ruled']
     } %}
-    {{ drupal_view('projects_by_relation', 'by_department', content.field_responsible_department|field_target_entity|first.id()) }}
+    {{ drupal_view('projects_by_relation', 'by_department', node.id() ) }}
   </div>
 {% endif %}
 

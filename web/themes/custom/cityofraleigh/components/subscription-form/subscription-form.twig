@@ -3,7 +3,7 @@
 <div {{ component.attributes('c-subscription-form', modifiers, attr) }}>
   {% include '@cityofraleigh-components/section-header/section-header.twig' with {
     text: 'Subscribe'|t,
-    modifiers: ['secondary']
+    modifiers: ['secondary'],
   } %}
   <form class="c-subscription-form__form" accept-charset="UTF-8" action="https://public.govdelivery.com/accounts/NCRALEIGH/subscribers/qualify" method="post">
     <input name="utf8" type="hidden" value="✓">

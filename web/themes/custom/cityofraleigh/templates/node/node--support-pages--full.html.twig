@@ -124,6 +124,27 @@
           <dd class="c-term-list__value">{{ content.field_boards_commissions_or_comm|field_value }}</dd>
         </dl>
       {% endif %}
+      {% if content.field_supported_services|field_value %}
+        <dl class="c-term-list">
+          <dt class="c-term-list__label">{{ "Related Services:"|t }}</dt>
+          <dd class="c-term-list__value">{{ content.field_supported_services|field_value }}</dd>
+        </dl>
+      {% endif %}
+      {% if content.field_support_mailing_list_id|field_value %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicid: content.field_support_mailing_list_id|field_value,
+            topicname: content.mailing_list_name,
+          }
+          %}
+        </div>
+      {% else %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicname: content.mailing_list_name,
+          } %}
+        </div>
+      {% endif %}
     </div>
 
   </div>

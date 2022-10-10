@@ -18,9 +18,8 @@
           {% endif %}
         {% if content.field_icon %}
         <div class="c-page-header__icon t-green">
-          {# {{ content.field_core_service|field_value|first }} #}
-            {{ content.field_icon }}
-          </div>
+          {{ content.field_icon }}
+        </div>
         {% endif %}
         <div class="o-layout-h-offset-content">
           {{ title_prefix }}
@@ -89,18 +88,7 @@
           {{ content.field_place }}
         </div>
       {% endif %}
-      {% if content.field_lead_organizational_unit|field_value %}
-        <dl class="c-term-list">
-          <dt class="c-term-list__label">{{ "Lead Department:"|t }}</dt>
-          <dd class="c-term-list__value">{{ content.field_lead_organizational_unit|field_value }}</dd>
-        </dl>
-      {% endif %}
-      {% if content.field_organizational_unit|field_value %}
-        <dl class="c-term-list">
-          <dt class="c-term-list__label">{{ "Service Categories:"|t }}</dt>
-          <dd class="c-term-list__value">{{ content.field_organizational_unit|field_value }}</dd>
-        </dl>
-      {% endif %}
+
       {% if content.field_mailing_list_id|field_value %}
       <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
         {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
@@ -116,6 +104,33 @@
           }
           %}
         </div>
+      {% endif %}
+
+      {% if drupal_view_result('support_by_relation', 'by_service', node.id()) %}
+      <div class="o-layout-inset--tight t-twilight c-page-info">
+        {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+          text: 'Knowledge Base Articles'|t,
+          modifiers: ['secondary']
+        } %}
+        {{ drupal_view('support_by_relation', 'by_service', node.id()) }}
+      </div>
+      {% endif %}
+      {% if content.field_core_service|field_value %}
+        <div class="o-layout-inset--tight t-green c-page-info">
+         {{ content.field_core_service }}
+        </div>
+      {% endif %}
+      {% if content.field_lead_organizational_unit|field_value %}
+        <dl class="c-term-list">
+          <dt class="c-term-list__label">{{ "Lead Department:"|t }}</dt>
+          <dd class="c-term-list__value">{{ content.field_lead_organizational_unit|field_value }}</dd>
+        </dl>
+      {% endif %}
+      {% if content.field_organizational_unit|field_value %}
+        <dl class="c-term-list">
+          <dt class="c-term-list__label">{{ "Service Categories:"|t }}</dt>
+          <dd class="c-term-list__value">{{ content.field_organizational_unit|field_value }}</dd>
+        </dl>
       {% endif %}
     </div>
 

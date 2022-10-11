@@ -13,15 +13,15 @@
     content: counter(content-list, decimal) ". ";
   }
 
-  ol > li:before {
+  ol:not([class]) > li:before {
     content: counter(content-list, lower-alpha) ". ";
   }
 
-  ol ol > li:before {
+  ol:not([class]) ol > li:before {
     content: counter(content-list, lower-roman) ". ";
   }
 
-  ol ol ol > li:before {
+  ol:not([class]) ol ol > li:before {
     content: counter(content-list,  lower-greek) ". ";
   }
 }
@@ -33,19 +33,19 @@
     content: counter(content-list, upper-alpha) ". ";
   }
 
-  ol > li:before {
+  ol:not([class]) > li:before {
     content: counter(content-list, decimal) ". ";
   }
 
-  ol ol:not([class]) > li:before {
+  ol:not([class]) ol > li:before {
     content: counter(content-list, lower-alpha) ". ";
   }
 
-  ol ol:not([class]) ol > li:before {
+  ol:not([class]) ol ol > li:before {
     content: counter(content-list, lower-roman) ". ";
   }
 
-  ol ol:not([class]) ol ol > li:before {
+  ol:not([class]) ol ol ol > li:before {
     content: counter(content-list, lower-greek) ". ";
   }
 }
@@ -57,19 +57,19 @@
     content: counter(content-list, upper-alpha) ". ";
   }
 
-  ol > li:before {
+  ol:not([class]) > li:before {
     content: counter(content-list, decimal) ". ";
   }
 
-  ol ol:not([class]) > li:before {
+  ol:not([class]) ol > li:before {
     content: counter(content-list, lower-alpha) ". ";
   }
 
-  ol ol:not([class]) ol > li:before {
+  ol:not([class]) ol ol > li:before {
     content: counter(content-list, lower-roman) ". ";
   }
 
-  ol ol:not([class]) ol ol > li:before {
+  ol:not([class]) ol ol ol > li:before {
     content: counter(content-list, lower-greek) ". ";
   }
 }

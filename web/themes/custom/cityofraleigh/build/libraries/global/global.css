@@ -1144,11 +1144,11 @@ a.skip-link.visually-hidden:active {
     max-width: calc(100% - 1.66667rem); }
   .list--number > li:before {
     content: counter(content-list, decimal) ". "; }
-  .list--number ol > li:before {
+  .list--number ol:not([class]) > li:before {
     content: counter(content-list, lower-alpha) ". "; }
-  .list--number ol ol > li:before {
+  .list--number ol:not([class]) ol > li:before {
     content: counter(content-list, lower-roman) ". "; }
-  .list--number ol ol ol > li:before {
+  .list--number ol:not([class]) ol ol > li:before {
     content: counter(content-list, lower-greek) ". "; }
 
 .list--letter {
@@ -1176,13 +1176,13 @@ a.skip-link.visually-hidden:active {
     max-width: calc(100% - 1.66667rem); }
   .list--letter > li:before {
     content: counter(content-list, upper-alpha) ". "; }
-  .list--letter ol > li:before {
+  .list--letter ol:not([class]) > li:before {
     content: counter(content-list, decimal) ". "; }
-  .list--letter ol ol:not([class]) > li:before {
+  .list--letter ol:not([class]) ol > li:before {
     content: counter(content-list, lower-alpha) ". "; }
-  .list--letter ol ol:not([class]) ol > li:before {
+  .list--letter ol:not([class]) ol ol > li:before {
     content: counter(content-list, lower-roman) ". "; }
-  .list--letter ol ol:not([class]) ol ol > li:before {
+  .list--letter ol:not([class]) ol ol ol > li:before {
     content: counter(content-list, lower-greek) ". "; }
 
 .list--mix {
@@ -1210,13 +1210,13 @@ a.skip-link.visually-hidden:active {
     max-width: calc(100% - 1.66667rem); }
   .list--mix > li:before {
     content: counter(content-list, upper-alpha) ". "; }
-  .list--mix ol > li:before {
+  .list--mix ol:not([class]) > li:before {
     content: counter(content-list, decimal) ". "; }
-  .list--mix ol ol:not([class]) > li:before {
+  .list--mix ol:not([class]) ol > li:before {
     content: counter(content-list, lower-alpha) ". "; }
-  .list--mix ol ol:not([class]) ol > li:before {
+  .list--mix ol:not([class]) ol ol > li:before {
     content: counter(content-list, lower-roman) ". "; }
-  .list--mix ol ol:not([class]) ol ol > li:before {
+  .list--mix ol:not([class]) ol ol ol > li:before {
     content: counter(content-list, lower-greek) ". "; }
 
 .c-term-list {

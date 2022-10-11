@@ -6,6 +6,74 @@
   @include list--ruled(rem(30px), "inner");
 }
 
+.list--number {
+  @include list--ordered();
+
+  > li:before {
+    content: counter(content-list, decimal) ". ";
+  }
+
+  ol > li:before {
+    content: counter(content-list, lower-alpha) ". ";
+  }
+
+  ol ol > li:before {
+    content: counter(content-list, lower-roman) ". ";
+  }
+
+  ol ol ol > li:before {
+    content: counter(content-list,  lower-greek) ". ";
+  }
+}
+
+.list--letter {
+  @include list--ordered();
+
+  > li:before {
+    content: counter(content-list, upper-alpha) ". ";
+  }
+
+  ol > li:before {
+    content: counter(content-list, decimal) ". ";
+  }
+
+  ol ol:not([class]) > li:before {
+    content: counter(content-list, lower-alpha) ". ";
+  }
+
+  ol ol:not([class]) ol > li:before {
+    content: counter(content-list, lower-roman) ". ";
+  }
+
+  ol ol:not([class]) ol ol > li:before {
+    content: counter(content-list, lower-greek) ". ";
+  }
+}
+
+.list--mix {
+  @include list--ordered();
+
+  > li:before {
+    content: counter(content-list, upper-alpha) ". ";
+  }
+
+  ol > li:before {
+    content: counter(content-list, decimal) ". ";
+  }
+
+  ol ol:not([class]) > li:before {
+    content: counter(content-list, lower-alpha) ". ";
+  }
+
+  ol ol:not([class]) ol > li:before {
+    content: counter(content-list, lower-roman) ". ";
+  }
+
+  ol ol:not([class]) ol ol > li:before {
+    content: counter(content-list, lower-greek) ". ";
+  }
+}
+
 .c-term-list {
   @include fs(label);
   @include lh(2);

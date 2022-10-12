@@ -287,6 +287,7 @@ ol {
       &::before {
         color: $blue-twilight;
         content: counter(content-list) ". ";
+        white-space: nowrap;
       }
     }
   }
@@ -301,6 +302,7 @@ ul {
       &::before {
         color: $blue-twilight;
         content: "•";
+        white-space: nowrap;
       }
     }
   }

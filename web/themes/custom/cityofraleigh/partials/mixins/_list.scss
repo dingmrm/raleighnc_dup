@@ -21,6 +21,7 @@
   > #{$item-selector}:before {
     content: "\2022";
     font-weight: $fw-bold;
+    white-space: nowrap;
   }
 
   ul {
@@ -38,6 +39,7 @@
   > #{$item-selector}:before {
     content: counters(number, ".") ".";
     counter-increment: number;
+    white-space: nowrap;
   }
 
   // Second Level
@@ -60,11 +62,13 @@
 
 @mixin list--ordered {
   padding-left: rem(30px);
-  list-style: none;
-  counter-reset: content-list;
+  list-style: numeric;
+
+  ::marker {
+    font-family: $ff-sans;
+  }
 
   li {
-    counter-increment: content-list;
     margin: 0;
     position: relative;
 
@@ -73,21 +77,8 @@
     }
 
     &::before {
-      content: counter(content-list) ". ";
-      color: $blue-twilight;
-      font-family: $ff-sans;
-      font-weight: $fw-medium;
-      display: inline-block;
-      width: 0;
-      position: relative;
-      left: rem(-30px);
-      white-space: nowrap;
+      content: none !important;
     }
-  }
-
-  li > :first-child {
-    display: inline-block;
-    max-width: calc(100% - 1.66667rem);
   }
 }
 

@@ -71,7 +71,7 @@ settings:
     language:
       language_list: un
     stylescombo:
-      styles: "span.uppercase|Uppercase\r\nol.list--number|Number List\r\nol.list--letter|Letter List"
+      styles: "span.uppercase|Uppercase\r\nol.list--number|Number List\r\nol.list--letter|Letter List\r\nol.list--mix|Mix List"
 image_upload:
   status: false
   scheme: public

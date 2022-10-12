@@ -8,69 +8,76 @@
 
 .list--number {
   @include list--ordered();
+  list-style: decimal;
 
-  > li:before {
-    content: counter(content-list, decimal) ". ";
+  ::marker {
+    font-weight: 500;
   }
 
-  ol:not([class]) > li:before {
-    content: counter(content-list, lower-alpha) ". ";
+  ol:not([class]) {
+    list-style: lower-alpha;
+
+    ::marker {
+      font-weight: 400;
+    }
   }
 
-  ol:not([class]) ol > li:before {
-    content: counter(content-list, lower-roman) ". ";
+  ol:not([class]) > li > ol {
+    list-style: lower-roman;
   }
 
-  ol:not([class]) ol ol > li:before {
-    content: counter(content-list,  lower-greek) ". ";
+  ol:not([class]) > li > ol > li > ol {
+    list-style: lower-greek;
   }
 }
 
 .list--letter {
   @include list--ordered();
+  list-style: upper-alpha;
 
-  > li:before {
-    content: counter(content-list, upper-alpha) ". ";
+  ::marker {
+    font-weight: 500;
   }
 
-  ol:not([class]) > li:before {
-    content: counter(content-list, decimal) ". ";
+  ol:not([class]) {
+    list-style: decimal;
+
+    ::marker {
+      font-weight: 400;
+    }
   }
 
-  ol:not([class]) ol > li:before {
-    content: counter(content-list, lower-alpha) ". ";
+  ol:not([class]) > li > ol {
+    list-style: lower-alpha;
   }
 
-  ol:not([class]) ol ol > li:before {
-    content: counter(content-list, lower-roman) ". ";
-  }
-
-  ol:not([class]) ol ol ol > li:before {
-    content: counter(content-list, lower-greek) ". ";
+  ol:not([class]) > li > ol > li > ol {
+    list-style: lower-greek;
   }
 }
 
 .list--mix {
   @include list--ordered();
+  list-style: upper-alpha;
 
-  > li:before {
-    content: counter(content-list, upper-alpha) ". ";
+  ::marker {
+    font-weight: 500;
   }
 
-  ol:not([class]) > li:before {
-    content: counter(content-list, decimal) ". ";
+  ol:not([class]) {
+    list-style: decimal;
   }
 
-  ol:not([class]) ol > li:before {
-    content: counter(content-list, lower-alpha) ". ";
+  ol:not([class]) > li > ol {
+    list-style: lower-alpha;
+
+    ::marker {
+      font-weight: 400;
+    }
   }
 
-  ol:not([class]) ol ol > li:before {
-    content: counter(content-list, lower-roman) ". ";
-  }
-
-  ol:not([class]) ol ol ol > li:before {
-    content: counter(content-list, lower-greek) ". ";
+  ol:not([class]) > li > ol > li > ol {
+    list-style: lower-greek;
   }
 }
 

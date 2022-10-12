@@ -1121,103 +1121,75 @@ a.skip-link.visually-hidden:active {
 
 .list--number {
   padding-left: 1.66667rem;
-  list-style: none;
-  counter-reset: content-list; }
+  list-style: numeric;
+  list-style: decimal; }
+  .list--number ::marker {
+    font-family: "Typold W05", sans-serif; }
   .list--number li {
-    counter-increment: content-list;
     margin: 0;
     position: relative; }
     .list--number li:not(:first-child) {
       margin-top: 1em; }
     .list--number li::before {
-      content: counter(content-list) ". ";
-      color: #01426A;
-      font-family: "Typold W05", sans-serif;
-      font-weight: 500;
-      display: inline-block;
-      width: 0;
-      position: relative;
-      left: -1.66667rem;
-      white-space: nowrap; }
-  .list--number li > :first-child {
-    display: inline-block;
-    max-width: calc(100% - 1.66667rem); }
-  .list--number > li:before {
-    content: counter(content-list, decimal) ". "; }
-  .list--number ol:not([class]) > li:before {
-    content: counter(content-list, lower-alpha) ". "; }
-  .list--number ol:not([class]) ol > li:before {
-    content: counter(content-list, lower-roman) ". "; }
-  .list--number ol:not([class]) ol ol > li:before {
-    content: counter(content-list, lower-greek) ". "; }
+      content: none !important; }
+  .list--number ::marker {
+    font-weight: 500; }
+  .list--number ol:not([class]) {
+    list-style: lower-alpha; }
+    .list--number ol:not([class]) ::marker {
+      font-weight: 400; }
+  .list--number ol:not([class]) > li > ol {
+    list-style: lower-roman; }
+  .list--number ol:not([class]) > li > ol > li > ol {
+    list-style: lower-greek; }
 
 .list--letter {
   padding-left: 1.66667rem;
-  list-style: none;
-  counter-reset: content-list; }
+  list-style: numeric;
+  list-style: upper-alpha; }
+  .list--letter ::marker {
+    font-family: "Typold W05", sans-serif; }
   .list--letter li {
-    counter-increment: content-list;
     margin: 0;
     position: relative; }
     .list--letter li:not(:first-child) {
       margin-top: 1em; }
     .list--letter li::before {
-      content: counter(content-list) ". ";
-      color: #01426A;
-      font-family: "Typold W05", sans-serif;
-      font-weight: 500;
-      display: inline-block;
-      width: 0;
-      position: relative;
-      left: -1.66667rem;
-      white-space: nowrap; }
-  .list--letter li > :first-child {
-    display: inline-block;
-    max-width: calc(100% - 1.66667rem); }
-  .list--letter > li:before {
-    content: counter(content-list, upper-alpha) ". "; }
-  .list--letter ol:not([class]) > li:before {
-    content: counter(content-list, decimal) ". "; }
-  .list--letter ol:not([class]) ol > li:before {
-    content: counter(content-list, lower-alpha) ". "; }
-  .list--letter ol:not([class]) ol ol > li:before {
-    content: counter(content-list, lower-roman) ". "; }
-  .list--letter ol:not([class]) ol ol ol > li:before {
-    content: counter(content-list, lower-greek) ". "; }
+      content: none !important; }
+  .list--letter ::marker {
+    font-weight: 500; }
+  .list--letter ol:not([class]) {
+    list-style: decimal; }
+    .list--letter ol:not([class]) ::marker {
+      font-weight: 400; }
+  .list--letter ol:not([class]) > li > ol {
+    list-style: lower-alpha; }
+  .list--letter ol:not([class]) > li > ol > li > ol {
+    list-style: lower-greek; }
 
 .list--mix {
   padding-left: 1.66667rem;
-  list-style: none;
-  counter-reset: content-list; }
+  list-style: numeric;
+  list-style: upper-alpha; }
+  .list--mix ::marker {
+    font-family: "Typold W05", sans-serif; }
   .list--mix li {
-    counter-increment: content-list;
     margin: 0;
     position: relative; }
     .list--mix li:not(:first-child) {
       margin-top: 1em; }
     .list--mix li::before {
-      content: counter(content-list) ". ";
-      color: #01426A;
-      font-family: "Typold W05", sans-serif;
-      font-weight: 500;
-      display: inline-block;
-      width: 0;
-      position: relative;
-      left: -1.66667rem;
-      white-space: nowrap; }
-  .list--mix li > :first-child {
-    display: inline-block;
-    max-width: calc(100% - 1.66667rem); }
-  .list--mix > li:before {
-    content: counter(content-list, upper-alpha) ". "; }
-  .list--mix ol:not([class]) > li:before {
-    content: counter(content-list, decimal) ". "; }
-  .list--mix ol:not([class]) ol > li:before {
-    content: counter(content-list, lower-alpha) ". "; }
-  .list--mix ol:not([class]) ol ol > li:before {
-    content: counter(content-list, lower-roman) ". "; }
-  .list--mix ol:not([class]) ol ol ol > li:before {
-    content: counter(content-list, lower-greek) ". "; }
+      content: none !important; }
+  .list--mix ::marker {
+    font-weight: 500; }
+  .list--mix ol:not([class]) {
+    list-style: decimal; }
+  .list--mix ol:not([class]) > li > ol {
+    list-style: lower-alpha; }
+    .list--mix ol:not([class]) > li > ol ::marker {
+      font-weight: 400; }
+  .list--mix ol:not([class]) > li > ol > li > ol {
+    list-style: lower-greek; }
 
 .c-term-list {
   font-size: 0.83333rem;

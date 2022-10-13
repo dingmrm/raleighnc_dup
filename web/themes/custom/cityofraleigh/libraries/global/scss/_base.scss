@@ -376,8 +376,16 @@ input[type="file"] {
   height: inherit;
 }
 
-input[type="checkbox"] {
+input[type="checkbox"],
+input[type="radio"] {
   height: auto;
+  margin-right: -2em;
+}
+
+input[type="checkbox"] + label,
+input[type="radio"] + label {
+  display: inline-block;
+  margin-left: 2.5em;
 }
 
 input[type="submit"],
@@ -391,7 +399,6 @@ button {
   letter-spacing: .1em;
   line-height: rem(18px);
   padding: rem(9px) rem(12px);
-  text-transform: uppercase;
 
   @include bp(small) {
     padding: rem(12px) rem(18px);
@@ -420,7 +427,6 @@ legend,
   font-family: $ff-sans;
   font-weight: $fw-medium;
   margin: 1em 0;
-  text-transform: uppercase;
 }
 
 select {
@@ -525,7 +531,6 @@ thead {
     font-family: $ff-sans;
     font-weight: $fw-medium;
     letter-spacing: (1/15) + em;
-    text-transform: uppercase;
     vertical-align: bottom;
 
     &:not(:last-child) {
@@ -590,7 +595,6 @@ td {
 th {
   @include fs(label);
   font-family: $ff-sans;
-  text-transform: uppercase;
   font-weight: $fw-medium;
   letter-spacing: (1/15) + em;
 }

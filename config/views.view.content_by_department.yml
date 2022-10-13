@@ -821,6 +821,21 @@ display:
                 operator: in
                 value:
                   author_workflow-needs_approval: author_workflow-needs_approval
+              4:
+                title: Rejected
+                operator: in
+                value:
+                  author_workflow-rejected: author_workflow-rejected
+              5:
+                title: Published
+                operator: in
+                value:
+                  author_workflow-published: author_workflow-published
+              6:
+                title: Archived
+                operator: in
+                value:
+                  author_workflow-archived: author_workflow-archived
         field_organizational_unit_target_id:
           id: field_organizational_unit_target_id
           table: node__field_organizational_unit

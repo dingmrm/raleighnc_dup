@@ -4,6 +4,9 @@
 //
 // Classes to support form elements
 //
+.description {
+  @include fs('meta');
+}
 
 // Form Item Wrapper
 .form-item {

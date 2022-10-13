@@ -1329,6 +1329,12 @@ a.skip-link.visually-hidden:active {
 .uppercase {
   text-transform: uppercase; }
 
+.description {
+  font-size: 0.66667rem; }
+  @media (min-width: 37.5em) {
+    .description {
+      font-size: 0.66667rem; } }
+
 .form-item {
   margin: 1em 0; }
 

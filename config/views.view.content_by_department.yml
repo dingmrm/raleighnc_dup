@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.storage.node.field_department
     - field.storage.node.field_organizational_unit
+    - user.role.authenticated
   module:
     - content_moderation
     - node
@@ -605,9 +606,10 @@ display:
           sort_asc_label: Asc
           sort_desc_label: Desc
       access:
-        type: perm
+        type: role
         options:
-          perm: 'view all revisions'
+          role:
+            authenticated: authenticated
       cache:
         type: tag
         options: {  }
@@ -990,7 +992,7 @@ display:
         - url
         - url.query_args
         - 'user.node_grants:view'
-        - user.permissions
+        - user.roles
       tags:
         - 'config:field.storage.node.field_department'
         - 'config:field.storage.node.field_organizational_unit'
@@ -1023,7 +1025,7 @@ display:
         - url
         - url.query_args
         - 'user.node_grants:view'
-        - user.permissions
+        - user.roles
       tags:
         - 'config:field.storage.node.field_department'
         - 'config:field.storage.node.field_organizational_unit'

@@ -1,0 +1,12 @@
+{% extends 'views-view.html.twig' %}
+
+{% block more %}
+ {% if more is not empty %}
+  <footer class="o-layout-v-inset--top--tight">
+  {% include '@cityofraleigh-components/more-link/more-link.twig' with {
+    text: more['#title'],
+    url: more['#url'].toString(),
+  } only %}
+  </footer>
+ {% endif %}
+{% endblock %}

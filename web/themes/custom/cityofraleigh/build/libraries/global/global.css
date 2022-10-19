@@ -831,6 +831,9 @@ a.skip-link.visually-hidden:active {
 .o-layout-v-inset--top {
   padding-top: 1.66667rem; }
 
+.o-layout-v-inset--top--tight {
+  padding-top: 0.83333rem; }
+
 .o-layout-v-inset--bottom {
   padding-bottom: 0.83333rem; }
 

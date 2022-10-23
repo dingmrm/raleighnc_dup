@@ -266,9 +266,6 @@
           "drupal/linkit": {
             "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2021-10-14/2877535-30.linkit.Link-shown-after-the-autocomplete-selection-is-the-bare-nodexxx-link-not-the-alias.patch"
           },
-          "drupal/quick_node_clone": {
-            "Issue #2979426: Clone operation shows regardless of permission": "https://www.drupal.org/files/issues/2021-06-17/quick_node_clone-permissions_not_respected-2979426-30.patch"
-          },
           "drupal/honeypot": {
             "Issue #2943526: Honey Pot missing Primary Key": "https://www.drupal.org/files/issues/2018-07-31/honeypot-fix_missing_primary_key-8.x-2943526-6.patch",
             "Issue Drupal Core (8.8.4) Update Forces Honeypot to Recall Hook_Update_N": "https://www.drupal.org/files/issues/2020-04-01/update_hook-3121331-4.patch"

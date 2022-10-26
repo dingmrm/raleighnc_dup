@@ -28,8 +28,10 @@ $smimeSigner->setEncryptCertificate('wildcard_raleighnc_gov.cer');
 $message->attachSigner($smimeSigner);
 
 // Send the message
-$result = $mailer->send($message);
+$result = $mailer->send($message,$failures);
 
+echo 'Result: ' . $result;
+echo '<pre>' . print_r( $failures, 1 ) . '</pre>';
 
 /*
 use Symfony\Component\Mime\Crypto\SMimeEncrypter;

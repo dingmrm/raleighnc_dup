@@ -38,7 +38,27 @@ set classes = [
     </div>
   </div>
   {% endif %}
+  {% if not config_pages.field_online_services.isEmpty()  %}
+  <div class="o-layout--section c-homepage__services">
+    {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+      text: 'Online Services'|t,
+      link: {
+        text: 'All online services'|t,
+        url: '/services?service=191&populate=',
+      },
+      modifiers: ['primary']
+    } %}
+    <a href="#find-my-service" class="visually-hidden focusable skip-link">Skip online services</a>
+      {{ content.field_online_services }}
 
+    <ol class="o-layout-grid o-layout-grid--6">
+    {% for service in content.field_online_services['#items']['list'] %}
+    <li class="o-layout-grid__item">
+      {{ content.field_online_services[loop.index0] }}
+    </li>
+    {% endfor %}
+  </div>
+  {% endif %}
   {% if drupal_view_result('services', 'homepage') %}
   <div class="o-layout--section c-homepage__services">
     {% include '@cityofraleigh-components/section-header/section-header.twig' with {

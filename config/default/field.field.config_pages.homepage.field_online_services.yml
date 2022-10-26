@@ -1,0 +1,29 @@
+uuid: 6ff938e7-68ad-4db6-ac02-93feebc8f68b
+langcode: en
+status: true
+dependencies:
+  config:
+    - config_pages.type.homepage
+    - field.storage.config_pages.field_online_services
+    - node.type.service
+id: config_pages.homepage.field_online_services
+field_name: field_online_services
+entity_type: config_pages
+bundle: homepage
+label: 'Online Services'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      service: service
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

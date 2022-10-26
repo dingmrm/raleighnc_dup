@@ -410,13 +410,15 @@ ol:not([class]) {
     counter-increment: content-list; }
     ol:not([class]) li::before {
       color: #01426A;
-      content: counter(content-list) ". "; }
+      content: counter(content-list) ". ";
+      white-space: nowrap; }
 
 ul:not([class]) {
   list-style: none; }
   ul:not([class]) li::before {
     color: #01426A;
-    content: "•"; }
+    content: "•";
+    white-space: nowrap; }
 
 dt {
   font-weight: 700; }
@@ -463,8 +465,15 @@ input[type="text"].hasDatepicker {
 input[type="file"] {
   height: inherit; }
 
-input[type="checkbox"] {
-  height: auto; }
+input[type="checkbox"],
+input[type="radio"] {
+  height: auto;
+  margin-right: -2em; }
+
+input[type="checkbox"] + label,
+input[type="radio"] + label {
+  display: inline-block;
+  margin-left: 2.5em; }
 
 input[type="submit"],
 button {
@@ -476,8 +485,7 @@ button {
   font-weight: 500;
   letter-spacing: .1em;
   line-height: 1rem;
-  padding: 0.5rem 0.66667rem;
-  text-transform: uppercase; }
+  padding: 0.5rem 0.66667rem; }
   @media (min-width: 37.5em) {
     input[type="submit"],
     button {
@@ -506,8 +514,7 @@ legend,
   display: block;
   font-family: "Typold W05", sans-serif;
   font-weight: 500;
-  margin: 1em 0;
-  text-transform: uppercase; }
+  margin: 1em 0; }
   @media (min-width: 37.5em) {
     label,
     legend,
@@ -613,7 +620,6 @@ thead {
     font-family: "Typold W05", sans-serif;
     font-weight: 500;
     letter-spacing: 0.06667em;
-    text-transform: uppercase;
     vertical-align: bottom; }
     @media (min-width: 37.5em) {
       thead td, thead th {
@@ -647,7 +653,6 @@ td {
 th {
   font-size: 0.83333rem;
   font-family: "Typold W05", sans-serif;
-  text-transform: uppercase;
   font-weight: 500;
   letter-spacing: 0.06667em; }
   @media (min-width: 37.5em) {
@@ -825,6 +830,9 @@ a.skip-link.visually-hidden:active {
 
 .o-layout-v-inset--top {
   padding-top: 1.66667rem; }
+
+.o-layout-v-inset--top--tight {
+  padding-top: 0.83333rem; }
 
 .o-layout-v-inset--bottom {
   padding-bottom: 0.83333rem; }
@@ -1119,6 +1127,78 @@ a.skip-link.visually-hidden:active {
     margin-top: 0;
     padding-top: 0; }
 
+.list--number {
+  padding-left: 1.66667rem;
+  list-style: numeric;
+  list-style: decimal; }
+  .list--number ::marker {
+    font-family: "Typold W05", sans-serif; }
+  .list--number li {
+    margin: 0;
+    position: relative; }
+    .list--number li:not(:first-child) {
+      margin-top: 1em; }
+    .list--number li::before {
+      content: none !important; }
+  .list--number ::marker {
+    font-weight: 500; }
+  .list--number ol:not([class]) {
+    list-style: lower-alpha; }
+    .list--number ol:not([class]) ::marker {
+      font-weight: 400; }
+  .list--number ol:not([class]) > li > ol {
+    list-style: lower-roman; }
+  .list--number ol:not([class]) > li > ol > li > ol {
+    list-style: lower-greek; }
+
+.list--letter {
+  padding-left: 1.66667rem;
+  list-style: numeric;
+  list-style: upper-alpha; }
+  .list--letter ::marker {
+    font-family: "Typold W05", sans-serif; }
+  .list--letter li {
+    margin: 0;
+    position: relative; }
+    .list--letter li:not(:first-child) {
+      margin-top: 1em; }
+    .list--letter li::before {
+      content: none !important; }
+  .list--letter ::marker {
+    font-weight: 500; }
+  .list--letter ol:not([class]) {
+    list-style: decimal; }
+    .list--letter ol:not([class]) ::marker {
+      font-weight: 400; }
+  .list--letter ol:not([class]) > li > ol {
+    list-style: lower-alpha; }
+  .list--letter ol:not([class]) > li > ol > li > ol {
+    list-style: lower-greek; }
+
+.list--mix {
+  padding-left: 1.66667rem;
+  list-style: numeric;
+  list-style: upper-alpha; }
+  .list--mix ::marker {
+    font-family: "Typold W05", sans-serif; }
+  .list--mix li {
+    margin: 0;
+    position: relative; }
+    .list--mix li:not(:first-child) {
+      margin-top: 1em; }
+    .list--mix li::before {
+      content: none !important; }
+  .list--mix ::marker {
+    font-weight: 500; }
+  .list--mix ol:not([class]) {
+    list-style: decimal; }
+  .list--mix ol:not([class]) > li > ol {
+    list-style: lower-alpha; }
+    .list--mix ol:not([class]) > li > ol ::marker {
+      font-weight: 400; }
+  .list--mix ol:not([class]) > li > ol > li > ol {
+    list-style: lower-greek; }
+
 .c-term-list {
   font-size: 0.83333rem;
   line-height: 2;
@@ -1159,7 +1239,8 @@ a.skip-link.visually-hidden:active {
 .c-related-list:not(:first-child) {
   margin-top: 3.33333rem; }
 
-.c-related-list__item {
+* + .c-related-list__items,
+* + .c-related-list__item {
   margin-top: 1.66667rem; }
 
 .c-list__title {
@@ -1250,6 +1331,12 @@ a.skip-link.visually-hidden:active {
 
 .uppercase {
   text-transform: uppercase; }
+
+.description {
+  font-size: 0.66667rem; }
+  @media (min-width: 37.5em) {
+    .description {
+      font-size: 0.66667rem; } }
 
 .form-item {
   margin: 1em 0; }

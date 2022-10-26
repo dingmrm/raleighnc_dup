@@ -6,6 +6,81 @@
   @include list--ruled(rem(30px), "inner");
 }
 
+.list--number {
+  @include list--ordered();
+  list-style: decimal;
+
+  ::marker {
+    font-weight: 500;
+  }
+
+  ol:not([class]) {
+    list-style: lower-alpha;
+
+    ::marker {
+      font-weight: 400;
+    }
+  }
+
+  ol:not([class]) > li > ol {
+    list-style: lower-roman;
+  }
+
+  ol:not([class]) > li > ol > li > ol {
+    list-style: lower-greek;
+  }
+}
+
+.list--letter {
+  @include list--ordered();
+  list-style: upper-alpha;
+
+  ::marker {
+    font-weight: 500;
+  }
+
+  ol:not([class]) {
+    list-style: decimal;
+
+    ::marker {
+      font-weight: 400;
+    }
+  }
+
+  ol:not([class]) > li > ol {
+    list-style: lower-alpha;
+  }
+
+  ol:not([class]) > li > ol > li > ol {
+    list-style: lower-greek;
+  }
+}
+
+.list--mix {
+  @include list--ordered();
+  list-style: upper-alpha;
+
+  ::marker {
+    font-weight: 500;
+  }
+
+  ol:not([class]) {
+    list-style: decimal;
+  }
+
+  ol:not([class]) > li > ol {
+    list-style: lower-alpha;
+
+    ::marker {
+      font-weight: 400;
+    }
+  }
+
+  ol:not([class]) > li > ol > li > ol {
+    list-style: lower-greek;
+  }
+}
+
 .c-term-list {
   @include fs(label);
   @include lh(2);
@@ -60,7 +135,8 @@
   }
 }
 
-.c-related-list__item {
+* + .c-related-list__items,
+* + .c-related-list__item {
   margin-top: rem(30px);
 }
 

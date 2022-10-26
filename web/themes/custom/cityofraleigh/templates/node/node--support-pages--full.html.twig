@@ -17,7 +17,6 @@
         {% endif %}
         {% if content.field_icon %}
           <div class="c-page-header__icon t-green">
-            {# {{ content.field_core_service|field_value|first }} #}
             {{ content.field_icon }}
           </div>
         {% endif %}
@@ -83,6 +82,28 @@
           {{ icon.inline('information') }}
           {{ content.field_contact|field_value }}
           {{ content.field_place }}
+        </div>
+      {% endif %}
+      {% if content.field_support_mailing_list_id|field_value %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicid: content.field_support_mailing_list_id|field_value,
+          }
+          %}
+        </div>
+      {% else %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' %}
+        </div>
+      {% endif %}
+      {% if content.field_supported_services|field_value %}
+        <div class="o-layout-inset--tight t-twilight c-page-info">
+         {{ content.field_supported_services }}
+        </div>
+      {% endif %}
+      {% if content.field_core_service|field_value %}
+        <div class="o-layout-inset--tight t-green c-page-info">
+         {{ content.field_core_service }}
         </div>
       {% endif %}
       {% if content.field_department|field_value %}

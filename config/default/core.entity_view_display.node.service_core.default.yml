@@ -9,6 +9,8 @@ dependencies:
     - field.field.node.service_core.field_core_svc_mailing_list_id
     - field.field.node.service_core.field_department
     - field.field.node.service_core.field_division_or_service_unit
+    - field.field.node.service_core.field_engage_url
+    - field.field.node.service_core.field_featured_services
     - field.field.node.service_core.field_icon
     - field.field.node.service_core.field_image_primary
     - field.field.node.service_core.field_metatags
@@ -18,6 +20,7 @@ dependencies:
     - node.type.service_core
   module:
     - entity_reference_revisions
+    - link
     - metatag
     - text
     - user
@@ -78,6 +81,26 @@ content:
       link: true
     third_party_settings: {  }
     weight: 11
+    region: content
+  field_engage_url:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_featured_services:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 12
     region: content
   field_icon:
     type: entity_reference_entity_view

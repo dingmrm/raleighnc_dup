@@ -35,7 +35,7 @@
 
 {{ attach_library('cityofraleigh/page-header') }}
 
-{% 
+{%
   set classes = [
     dom_id ? 'js-view-dom-id-' ~ dom_id,
   ]
@@ -80,7 +80,10 @@
     </div>
   {% endif %}
   {{ attachment_after }}
+
+  {% block more %}
   {{ more }}
+  {% endblock more %}
 
   {% if footer %}
     <footer>

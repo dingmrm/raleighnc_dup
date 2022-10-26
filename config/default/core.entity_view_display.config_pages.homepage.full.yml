@@ -13,6 +13,7 @@ dependencies:
     - field.field.config_pages.homepage.field_header_special_image
     - field.field.config_pages.homepage.field_header_special_image_dates
     - field.field.config_pages.homepage.field_news
+    - field.field.config_pages.homepage.field_online_services
     - field.field.config_pages.homepage.field_projects
     - field.field.config_pages.homepage.field_services
     - field.field.config_pages.homepage.field_subtitle
@@ -32,7 +33,7 @@ content:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 7
+    weight: 8
     region: content
   field_city_council:
     type: entity_reference_entity_view
@@ -41,7 +42,7 @@ content:
       view_mode: featured
       link: false
     third_party_settings: {  }
-    weight: 6
+    weight: 7
     region: content
   field_city_council_subtitle:
     type: string
@@ -49,7 +50,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 5
+    weight: 6
     region: content
   field_header_day_image:
     type: image
@@ -64,7 +65,7 @@ content:
       image_loading:
         attribute: lazy
     third_party_settings: {  }
-    weight: 11
+    weight: 9
     region: content
   field_header_night_image:
     type: image
@@ -79,7 +80,7 @@ content:
       image_loading:
         attribute: lazy
     third_party_settings: {  }
-    weight: 12
+    weight: 10
     region: content
   field_header_special_image:
     type: image
@@ -94,7 +95,7 @@ content:
       image_loading:
         attribute: lazy
     third_party_settings: {  }
-    weight: 13
+    weight: 11
     region: content
   field_news:
     type: entity_reference_entity_view
@@ -103,7 +104,16 @@ content:
       view_mode: teaser
       link: false
     third_party_settings: {  }
-    weight: 3
+    weight: 4
+    region: content
+  field_online_services:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: featured_small
+      link: false
+    third_party_settings: {  }
+    weight: 2
     region: content
   field_projects:
     type: entity_reference_entity_view
@@ -112,7 +122,7 @@ content:
       view_mode: teaser
       link: false
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   field_services:
     type: entity_reference_entity_view
@@ -121,7 +131,7 @@ content:
       view_mode: teaser
       link: false
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
   field_subtitle:
     type: string

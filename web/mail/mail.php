@@ -2,6 +2,8 @@
 
 require_once 'vendor/autoload.php';
 
+echo '<h1>Sending mail...</h1>';
+
 // Create the Transport
 $transport = (new Swift_SmtpTransport('raleighnc-gov.mail.protection.outlook.com', 25, 'tls'));
 
@@ -18,6 +20,8 @@ $message = (new Swift_Message('Wonderful !!!  Subject'))
 $smimeSigner = new Swift_Signers_SMimeSigner();
 
 $smimeSigner->setEncryptCertificate('wildcard_raleighnc_gov.cer');
+
+$message->attachSigner($smimeSigner);
 
 // Send the message
 $result = $mailer->send($message);

@@ -15,10 +15,10 @@ $transport = (new Swift_SmtpTransport('raleighnc-gov.mail.protection.outlook.com
 $mailer = new Swift_Mailer($transport);
 
 // Create a message
-$message = (new Swift_Message('Wonderful !!!  Subject'))
-  ->setFrom(['noreply@raleighnc.gov' => 'No Reply'])
+$message = (new Swift_Message('Testing sending from Pantheon'))
+  ->setFrom(['nicole.benes@raleighnc.gov' => 'No Reply'])
   ->setTo(['nicole.benes@raleighnc.gov'])
-  ->setBody('Here is the message itself!!!')
+  ->setBody('HBlargh.')
   ;
 
 $smimeSigner = new Swift_Signers_SMimeSigner();

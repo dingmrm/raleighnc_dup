@@ -1,0 +1,17 @@
+uuid: 31ee6bb1-8e70-4d12-ba77-785e24b8bfd1
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: 16_9_768x432
+label: '16:9_768x432'
+effects:
+  1fc84004-da7a-4e2d-987e-bbb2daa90b69:
+    uuid: 1fc84004-da7a-4e2d-987e-bbb2daa90b69
+    id: focal_point_scale_and_crop
+    weight: 1
+    data:
+      width: 768
+      height: 432
+      crop_type: focal_point

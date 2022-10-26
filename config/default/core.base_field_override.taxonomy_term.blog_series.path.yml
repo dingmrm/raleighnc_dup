@@ -1,0 +1,20 @@
+uuid: 1ef7cb64-cc90-4bd4-b8bc-ccbbe3b5f2ae
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.blog_series
+  module:
+    - path
+id: taxonomy_term.blog_series.path
+field_name: path
+entity_type: taxonomy_term
+bundle: blog_series
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

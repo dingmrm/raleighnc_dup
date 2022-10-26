@@ -1,0 +1,143 @@
+uuid: 740510b4-9e6d-4d5e-8f21-e1d30a74c599
+langcode: en
+status: true
+dependencies:
+  config:
+    - config_pages.type.homepage
+    - core.entity_view_mode.config_pages.full
+    - field.field.config_pages.homepage.field_accolades
+    - field.field.config_pages.homepage.field_city_council
+    - field.field.config_pages.homepage.field_city_council_subtitle
+    - field.field.config_pages.homepage.field_header_day_image
+    - field.field.config_pages.homepage.field_header_night_image
+    - field.field.config_pages.homepage.field_header_special_image
+    - field.field.config_pages.homepage.field_header_special_image_dates
+    - field.field.config_pages.homepage.field_news
+    - field.field.config_pages.homepage.field_projects
+    - field.field.config_pages.homepage.field_services
+    - field.field.config_pages.homepage.field_subtitle
+    - field.field.config_pages.homepage.field_title
+  module:
+    - entity_reference_revisions
+    - svg_image
+id: config_pages.homepage.full
+targetEntityType: config_pages
+bundle: homepage
+mode: full
+content:
+  field_accolades:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_city_council:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: featured
+      link: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_city_council_subtitle:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_header_day_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_header_night_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_header_special_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_news:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: teaser
+      link: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_projects:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: teaser
+      link: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_services:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: teaser
+      link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_subtitle:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_header_special_image_dates: true

@@ -1,0 +1,23 @@
+uuid: a810ffde-c0cb-4b3f-a864-f5af9f814030
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.non_document_links.field_non_doc_link
+    - paragraphs.paragraphs_type.non_document_links
+id: paragraph.non_document_links.default
+targetEntityType: paragraph
+bundle: non_document_links
+mode: default
+content:
+  field_non_doc_link:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,26 @@
+uuid: b2302065-a7c7-4635-bb10-b467fc790134
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.stories_image.field_stories_alignment
+    - field.field.paragraph.stories_image.field_stories_image
+    - paragraphs.paragraphs_type.stories_image
+_core:
+  default_config_hash: e83HJp77YU5WqHacOIsy1Bl_lJjTBkxmdKePoYa2s04
+id: paragraph.stories_image.default
+targetEntityType: paragraph
+bundle: stories_image
+mode: default
+content:
+  field_stories_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: primary
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_stories_alignment: true

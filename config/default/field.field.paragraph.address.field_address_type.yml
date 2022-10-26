@@ -1,0 +1,29 @@
+uuid: 0d31bee2-2d38-4d49-8fcb-23f57815141f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_address_type
+    - paragraphs.paragraphs_type.address
+    - taxonomy.vocabulary.address_type
+id: paragraph.address.field_address_type
+field_name: field_address_type
+entity_type: paragraph
+bundle: address
+label: 'Address Type'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      address_type: address_type
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

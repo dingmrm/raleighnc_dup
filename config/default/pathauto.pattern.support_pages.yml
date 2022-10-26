@@ -1,0 +1,22 @@
+uuid: 15d162c0-aeba-499b-8461-46b2bd94dc31
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: support_pages
+label: 'Support Pages'
+type: 'canonical_entities:node'
+pattern: '[node:field_core_service:0:entity:title]/[node:title]'
+selection_criteria:
+  43d03944-838d-4be4-a026-eb895e8086cf:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 39e1711f-ad0b-4f21-88ff-63594965604e
+    context_mapping:
+      node: node
+    bundles:
+      support_pages: support_pages
+selection_logic: and
+weight: -5
+relationships: {  }

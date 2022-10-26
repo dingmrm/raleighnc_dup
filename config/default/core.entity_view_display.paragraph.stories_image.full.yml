@@ -1,0 +1,27 @@
+uuid: f12f14bb-42a1-412d-a53a-816845f9e5d8
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.full
+    - field.field.paragraph.stories_image.field_stories_alignment
+    - field.field.paragraph.stories_image.field_stories_image
+    - paragraphs.paragraphs_type.stories_image
+_core:
+  default_config_hash: e83HJp77YU5WqHacOIsy1Bl_lJjTBkxmdKePoYa2s04
+id: paragraph.stories_image.full
+targetEntityType: paragraph
+bundle: stories_image
+mode: full
+content:
+  field_stories_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: full
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_stories_alignment: true

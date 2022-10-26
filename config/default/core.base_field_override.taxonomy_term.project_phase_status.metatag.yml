@@ -1,0 +1,18 @@
+uuid: 3c6b5ad7-6c87-44d4-9054-4a7ddc727a3d
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.project_phase_status
+id: taxonomy_term.project_phase_status.metatag
+field_name: metatag
+entity_type: taxonomy_term
+bundle: project_phase_status
+label: Metatags
+description: 'The meta tags for the entity.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: map

@@ -1,0 +1,85 @@
+uuid: 7ac96e57-5138-4b24-a86f-d96973b7808b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.featured
+    - field.field.node.project.field_associated_events
+    - field.field.node.project.field_contact
+    - field.field.node.project.field_content_primary
+    - field.field.node.project.field_core_service
+    - field.field.node.project.field_date_completion
+    - field.field.node.project.field_date_initiation
+    - field.field.node.project.field_department
+    - field.field.node.project.field_division_or_service_unit
+    - field.field.node.project.field_gis_map
+    - field.field.node.project.field_image_primary
+    - field.field.node.project.field_metatags
+    - field.field.node.project.field_overall_completion
+    - field.field.node.project.field_participating_departments
+    - field.field.node.project.field_project_budget
+    - field.field.node.project.field_project_contractors
+    - field.field.node.project.field_project_funding
+    - field.field.node.project.field_project_mailing_list_id
+    - field.field.node.project.field_project_mailing_list_name
+    - field.field.node.project.field_project_manager
+    - field.field.node.project.field_project_phases
+    - field.field.node.project.field_project_status
+    - field.field.node.project.field_project_type
+    - field.field.node.project.field_responsible_department
+    - field.field.node.project.field_service_unit
+    - field.field.node.project.field_subtitle
+    - field.field.node.project.field_text_intro
+    - field.field.node.project.field_video_feature
+    - node.type.project
+  module:
+    - entity_reference_revisions
+    - user
+id: node.project.featured
+targetEntityType: node
+bundle: project
+mode: featured
+content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
+  field_image_primary:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_associated_events: true
+  field_contact: true
+  field_content_primary: true
+  field_core_service: true
+  field_date_completion: true
+  field_date_initiation: true
+  field_department: true
+  field_division_or_service_unit: true
+  field_gis_map: true
+  field_metatags: true
+  field_overall_completion: true
+  field_participating_departments: true
+  field_project_budget: true
+  field_project_contractors: true
+  field_project_funding: true
+  field_project_mailing_list_id: true
+  field_project_mailing_list_name: true
+  field_project_manager: true
+  field_project_phases: true
+  field_project_status: true
+  field_project_type: true
+  field_responsible_department: true
+  field_service_unit: true
+  field_subtitle: true
+  field_text_intro: true
+  field_video_feature: true
+  langcode: true
+  links: true

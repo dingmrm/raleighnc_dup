@@ -1,0 +1,19 @@
+uuid: d677d3fe-c010-41eb-bc9c-38b6b386fb9f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_distribution_lists
+    - node.type.organizational_unit
+id: node.organizational_unit.field_distribution_lists
+field_name: field_distribution_lists
+entity_type: node
+bundle: organizational_unit
+label: 'Distribution List(s)'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

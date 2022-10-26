@@ -1,0 +1,351 @@
+uuid: 8e39d305-0cdd-44bf-be47-d0f0d4c29976
+langcode: en
+status: closed
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 331
+template: false
+archive: false
+id: rhdc
+title: 'RHDC COA'
+description: ''
+category: ''
+elements: |-
+  markup:
+    '#type': webform_markup
+    '#markup': '<p>The RHDC Certificate of Appropriateness Committee will conduct evidentiary hearings on the cases listed on the August 27, 2020 meeting agenda. Individuals with competent and material evidence relevant to a case or cases listed on the meeting agenda may participate in the evidentiary hearing for that case or cases. Please complete the form below for each case in which you are signing-up to participate.&nbsp;</p>'
+  rhdcdate:
+    '#type': date
+    '#title': RHDCDate
+    '#states':
+      invisible:
+        - ':input[name="phone"]':
+            empty: true
+        - or
+        - ':input[name="phone"]':
+            filled: true
+    '#default_value': '2020-05-28'
+    '#date_date_format': ''
+  full_name:
+    '#type': webform_name
+    '#title': 'Full Name'
+    '#description': 'Enter Name'
+    '#description_display': invisible
+    '#required': true
+    '#title__access': false
+    '#title__description': 'Enter your title'
+    '#first__description': 'Enter your first name'
+    '#first__required': true
+    '#middle__access': false
+    '#last__description': 'Enter your last name'
+    '#last__required': true
+    '#suffix__access': false
+    '#degree__access': false
+  phone:
+    '#type': tel
+    '#title': Phone
+    '#required': true
+  email_address:
+    '#type': email
+    '#title': 'Email Address'
+    '#description': 'Speaker email address'
+    '#help': 'This email address will be used to share confirmation, details and follow-up regarding this meeting.'
+    '#description_display': invisible
+    '#required': true
+    '#required_error': 'Required: provide a valid email address'
+  horizontal_rule:
+    '#type': webform_horizontal_rule
+  are_you_:
+    '#type': select
+    '#title': 'Are You...'
+    '#options':
+      Applicant: Applicant
+      Witness: Witness
+      Neighbor: Neighbor
+      Attorney: Attorney
+    '#select2': true
+    '#required': true
+    '#required_error': 'Please provide information on if you are: applicant, attorney, etc.'
+  hearing_description2:
+    '#type': select
+    '#title': 'Hearing Item'
+    '#description': 'Please select hearing topic'
+    '#help': 'Please select an item that you wish to speak on.'
+    '#description_display': invisible
+    '#placeholder': 'Please select hearing topic'
+    '#options':
+      COA-0067-2020: '605 E Lane Street; COA-0067-2020 '
+      COA-0080-2020: '405 E Franklin Street; COA-0080-2020'
+      'COA-0084-2020 ': '914 Dorothea Drive; COA-0084-2020'
+      COA-0085-2020: '401 E Whitaker Mill Road; COA-0085-2020'
+      COA-0073-2020: '1003 W Lenoir Street; COA-0073-2020'
+      COA-0074-2020: '807 W South Street; COA-0074-2020'
+    '#select2': true
+    '#required': true
+    '#required_error': 'Required: Please select hearing item'
+  position:
+    '#type': radios
+    '#title': Position
+    '#help': 'Are you planning on speaking in support or opposition on this matter?'
+    '#options':
+      Support: Support
+      Oppose: Oppose
+    '#options_display': buttons
+    '#required': true
+    '#required_error': 'Required: Select supportive or opposed'
+  device:
+    '#type': select
+    '#title': 'What type of device you will be using?'
+    '#description': 'Type of device you will be using'
+    '#help': 'Laptop, smartphone, etc.'
+    '#description_display': invisible
+    '#options':
+      Computer: Computer
+      'Mobile Device': 'Mobile Device (Smart Phone/Tablet)'
+      'Landline Phone': 'Landline Phone'
+    '#required': true
+    '#required_error': 'Required: Please provide information about the device you will be using to connect to this meeting'
+  presentation:
+    '#type': radios
+    '#title': 'Do you plan to submit a presentation, documents, exhibits, or any other materials at the hearing?'
+    '#description': |
+      <br />
+      All individuals participating in an evidentiary hearing must provide copies of any presentations, documents, exhibits or other materials they wish to present at the hearing, <strong>no later than&nbsp;12&nbsp;p.m. on&nbsp;Monday,&nbsp;August 24</strong>. These&nbsp;materials must be emailed to: <a href="mailto:tania.tully@raleighnc.gov?subject=COA%20Committee%20Meeting">tania.tully@raleighnc.gov</a>.&nbsp; They&nbsp;will be posted online in&nbsp;<a href="http://go.boarddocs.com/nc/raleigh/Board.nsf/goto?open&amp;id=BBJHRV49CEBD" rel="noreferrer noopener" target="_blank">BoardDocs</a>, on or before&nbsp;Tuesday, August 25.
+      
+    '#title_display': before
+    '#description_display': before
+    '#options': yes_no
+    '#options_display': buttons
+    '#required': true
+    '#required_error': 'Please indicate if you plan to submit a material at the hearind'
+css: ''
+javascript: ''
+settings:
+  ajax: false
+  ajax_scroll_top: form
+  ajax_progress_type: ''
+  ajax_effect: ''
+  ajax_speed: null
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  page_theme_name: ''
+  form_title: source_entity_webform
+  form_submit_once: false
+  form_open_message: ''
+  form_close_message: 'The sign-up period for this public hearing is closed.'
+  form_exception_message: ''
+  form_previous_submissions: true
+  form_confidential: false
+  form_confidential_message: ''
+  form_disable_remote_addr: false
+  form_convert_anonymous: false
+  form_prepopulate: false
+  form_prepopulate_source_entity: false
+  form_prepopulate_source_entity_required: false
+  form_prepopulate_source_entity_type: ''
+  form_unsaved: false
+  form_disable_back: false
+  form_submit_back: false
+  form_disable_autocomplete: false
+  form_novalidate: false
+  form_disable_inline_errors: false
+  form_required: false
+  form_autofocus: false
+  form_details_toggle: false
+  form_reset: false
+  form_access_denied: default
+  form_access_denied_title: ''
+  form_access_denied_message: ''
+  form_access_denied_attributes: {  }
+  form_file_limit: ''
+  form_attributes: {  }
+  form_method: ''
+  form_action: ''
+  share: false
+  share_node: false
+  share_theme_name: ''
+  share_title: true
+  share_page_body_attributes: {  }
+  submission_label: ''
+  submission_exception_message: ''
+  submission_locked_message: ''
+  submission_log: false
+  submission_excluded_elements: {  }
+  submission_exclude_empty: false
+  submission_exclude_empty_checkbox: false
+  submission_views: {  }
+  submission_views_replace: {  }
+  submission_user_columns: {  }
+  submission_user_duplicate: false
+  submission_access_denied: default
+  submission_access_denied_title: ''
+  submission_access_denied_message: ''
+  submission_access_denied_attributes: {  }
+  previous_submission_message: ''
+  previous_submissions_message: ''
+  autofill: false
+  autofill_message: ''
+  autofill_excluded_elements: {  }
+  wizard_progress_bar: true
+  wizard_progress_pages: false
+  wizard_progress_percentage: false
+  wizard_progress_link: false
+  wizard_progress_states: false
+  wizard_start_label: ''
+  wizard_preview_link: false
+  wizard_confirmation: true
+  wizard_confirmation_label: ''
+  wizard_auto_forward: true
+  wizard_auto_forward_hide_next_button: false
+  wizard_keyboard: true
+  wizard_track: ''
+  wizard_prev_button_label: ''
+  wizard_next_button_label: ''
+  wizard_toggle: false
+  wizard_toggle_show_label: ''
+  wizard_toggle_hide_label: ''
+  preview: 0
+  preview_label: ''
+  preview_title: ''
+  preview_message: ''
+  preview_attributes: {  }
+  preview_excluded_elements: {  }
+  preview_exclude_empty: true
+  preview_exclude_empty_checkbox: false
+  draft: none
+  draft_multiple: false
+  draft_auto_save: false
+  draft_saved_message: ''
+  draft_loaded_message: ''
+  draft_pending_single_message: ''
+  draft_pending_multiple_message: ''
+  confirmation_type: modal
+  confirmation_url: ''
+  confirmation_title: ''
+  confirmation_message: 'Your request has been submitted. A confirmation email will be sent to the email provided.'
+  confirmation_attributes: {  }
+  confirmation_back: true
+  confirmation_back_label: ''
+  confirmation_back_attributes: {  }
+  confirmation_exclude_query: false
+  confirmation_exclude_token: false
+  confirmation_update: false
+  limit_total: null
+  limit_total_interval: null
+  limit_total_message: ''
+  limit_total_unique: false
+  limit_user: null
+  limit_user_interval: null
+  limit_user_message: ''
+  limit_user_unique: false
+  entity_limit_total: null
+  entity_limit_total_interval: null
+  entity_limit_user: null
+  entity_limit_user_interval: null
+  purge: none
+  purge_days: null
+  results_disabled: false
+  results_disabled_ignore: false
+  results_customize: false
+  token_view: false
+  token_update: false
+  token_delete: false
+  serial_disabled: false
+access:
+  follow_schedule:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+  view_any:
+    roles:
+      - administrator
+      - developer
+      - content_administrator
+    users:
+      - 561
+    permissions: {  }
+  update_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  purge_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  view_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  update_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  administer:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  test:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  configuration:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+handlers:
+  email:
+    id: email
+    handler_id: email
+    label: RHDCCOAConfirmationEmail
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 0
+    settings:
+      states:
+        - completed
+      to_mail: '[webform_submission:values:email_address:raw]'
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: Tania.Tully@raleighnc.gov
+      cc_options: {  }
+      from_mail: tania.tully@raleighnc.gov
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Thanks for signing up - City of Raleigh RHDC COA Committee hearing 8/27/20'
+      body: "<p>You have signed-up to participate in the evidentiary hearing for&nbsp;<strong>[webform_submission:values:hearing_description2]</strong>&nbsp;</p>\r\n\r\n<p>The evidentiary hearing will occur during the&nbsp;<strong>August</strong><strong>&nbsp;2</strong><strong>7</strong><strong>, 2020</strong>&nbsp;RHDC COA Committee&nbsp;meeting at&nbsp;<strong>5</strong><strong>:00 p.m</strong>.&nbsp;&nbsp;</p>\r\n\r\n<p>Due to COVID-19 and the States of Emergency declared by the State of North Carolina, Wake County and City of Raleigh, this will be a remote meeting conducted by electronic means.&nbsp;&nbsp;</p>\r\n\r\n<p><strong>-- Important information about this Meeting &ndash;</strong>&nbsp;</p>\r\n\r\n<p><strong>Access to the Meeting</strong>&nbsp;</p>\r\n\r\n<p>The meeting will be conducted using Cisco Webex. As a participant, you may join the Webex event via computer, smartphone or tablet.&nbsp;<strong>All participants will receive an invitation to join the Webex event&nbsp;</strong><strong>by&nbsp;</strong><strong>Wednesday</strong><strong>,&nbsp;</strong><strong>August</strong><strong>&nbsp;2</strong><strong>6</strong><strong>.</strong>&nbsp;<strong>The meeting invitation will contain additional instructions.</strong>&nbsp;Please note that participants joining via Webex will be asked to join at&nbsp;4:30 p.m., 30 minutes prior to the start of the meeting, to make sure there are no technical issues.&nbsp;&nbsp;</p>\r\n\r\n<p><strong>All participants who have signed-up will&nbsp;</strong><strong>also&nbsp;</strong><strong>receive an invitation to an open test session of Webex&nbsp;</strong><strong>on&nbsp;</strong><strong>Tuesday</strong><strong>,&nbsp;</strong><strong>August</strong><strong>&nbsp;2</strong><strong>5&nbsp;</strong><strong>from 4-</strong><strong>4:30</strong><strong>&nbsp;p.</strong><strong>m.</strong>&nbsp;This will be an opportunity to test your connection to Webex and view the Webex platform.&nbsp;&nbsp;</p>\r\n\r\n<p>Additional Webex resources are available at the links below:&nbsp;&nbsp;</p>\r\n\r\n<ul>\r\n\t<li data-aria-level=\"1\" data-aria-posinset=\"1\" data-font=\"Symbol\" data-leveltext=\"\" data-listid=\"1\">How to <a href=\"https://help.webex.com/en-us/kwmj5eb/Join-a-Cisco-Webex-Event\">join</a> an event&nbsp;&nbsp;</li>\r\n\t<li data-aria-level=\"1\" data-aria-posinset=\"2\" data-font=\"Symbol\" data-leveltext=\"\" data-listid=\"1\"><a href=\"https://help.webex.com/video?videoId=6086070637001\">Video tutorial</a>&nbsp;&nbsp;</li>\r\n\t<li data-aria-level=\"1\" data-aria-posinset=\"3\" data-font=\"Symbol\" data-leveltext=\"\" data-listid=\"1\">Install the Webex <a href=\"https://help.webex.com/en-us/p3t8bg/Use-the-Cisco-Webex-Meetings-Mobile-App#Install-the-Cisco-Webex-Meetings-Mobile-App\">mobile</a> app for free for the best experience from a smartphone&nbsp;&nbsp;</li>\r\n</ul>\r\n\r\n<p>You may also participate via telephone. For instructions on how to listen by phone, please contact&nbsp;Collette Kinane&nbsp;at&nbsp;<a href=\"mailto:collette.kinane@raleighnc.gov\">collette.kinane@raleighnc.gov</a>&nbsp;(919) 996-2649.&nbsp;&nbsp;</p>\r\n\r\n<p>The meeting will be broadcast and available for viewing via the following methods:&nbsp;&nbsp;</p>\r\n\r\n<p>the City&rsquo;s website (<a href=\"http://www.raleighnc.gov/\">www.raleighnc.gov</a>);&nbsp;&nbsp;</p>\r\n\r\n<p>the City&rsquo;s YouTube Channel (<a href=\"https://www.youtube.com/cityofraleigh\">https://www.youtube.com/cityofraleigh</a>); or&nbsp;&nbsp;</p>\r\n\r\n<p>Channel RTN-11 (<a href=\"https://raleighnc.gov/services/communication-and-outreach/video-services\">Watch live streaming or videos on RTN 11</a>).&nbsp;</p>\r\n\r\n<p><strong>Before the Meeting</strong>&nbsp;</p>\r\n\r\n<p><strong>Oaths.</strong>&nbsp;All participants will be emailed an Oath to sign prior to the meeting.&nbsp;<strong>This form must be signed as soon as possible, but no later than&nbsp;</strong><strong>Wednesday</strong><strong>,&nbsp;</strong><strong>August</strong><strong>&nbsp;2</strong><strong>6</strong><strong>.</strong>&nbsp;Participants will also be sworn-in on the record at the start of the evidentiary hearing.&nbsp;&nbsp;</p>\r\n\r\n<p><strong>Presentations, Exhibits, Documents and Other Materials</strong>. All participants must provide copies of any presentations, documents, exhibits or other materials they wish to present at the hearing,&nbsp;<strong>no later than&nbsp;</strong><strong>12</strong><strong>&nbsp;p.m. on Monday,&nbsp;</strong><strong>August</strong><strong>&nbsp;2</strong><strong>4</strong><strong>.</strong>&nbsp;These material&nbsp;must be emailed to:&nbsp;<a href=\"mailto:tania.tully@raleighnc.gov\">tania.tully@raleighnc.gov</a>&nbsp;and will be posted online in&nbsp;BoardDocs,&nbsp;by&nbsp;Tuesday,&nbsp;August&nbsp;25.&nbsp;&nbsp;</p>\r\n\r\n<p>If you have any additional questions or require assistance, please contact either&nbsp;<a href=\"mailto:collette.kinane@raleighnc.gov\">collette.kinane@raleighnc.gov</a>&nbsp;(919) 996-2649; or&nbsp;Erin Morton&nbsp;at&nbsp;<a href=\"mailto:erin.morton@raleighnc.gov\">erin.morton@raleighnc.gov</a>&nbsp;(919) 996-2632.&nbsp;</p>"
+      excluded_elements:
+        full_name: full_name
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

@@ -1,0 +1,31 @@
+uuid: eab826ef-4266-4764-b683-9c0807fd06b3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_related_news
+    - node.type.alert
+    - node.type.news
+    - paragraphs.paragraphs_type.project_phase
+id: paragraph.project_phase.field_related_news
+field_name: field_related_news
+entity_type: paragraph
+bundle: project_phase
+label: 'Communications, Updates, and News'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      alert: alert
+      news: news
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: alert
+field_type: entity_reference

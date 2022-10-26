@@ -1,0 +1,14 @@
+uuid: 1d45ce10-ab5c-4de9-85f0-43c837b5f30b
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.developer
+  module:
+    - user
+id: user_add_role_action.developer
+label: 'Add the Developer role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: developer

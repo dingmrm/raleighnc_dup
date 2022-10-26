@@ -1,0 +1,22 @@
+uuid: f1359dc8-f7a6-492a-9c80-88801e0ebad6
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: drupal_update
+label: 'Drupal Update'
+type: 'canonical_entities:node'
+pattern: '/admin/drupal-update/[node:title]'
+selection_criteria:
+  aef24826-8483-40ca-8c95-db9d42732f49:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: aef24826-8483-40ca-8c95-db9d42732f49
+    context_mapping:
+      node: node
+    bundles:
+      internal_update: internal_update
+selection_logic: and
+weight: -5
+relationships: {  }

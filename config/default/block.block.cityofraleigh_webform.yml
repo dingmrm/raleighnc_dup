@@ -1,0 +1,43 @@
+uuid: ea0246b1-f8f0-4b4f-b4e8-c830300ec71c
+langcode: en
+status: true
+dependencies:
+  config:
+    - webform.webform.feedback
+  module:
+    - ctools
+    - webform
+  theme:
+    - cityofraleigh
+id: cityofraleigh_webform
+theme: cityofraleigh
+region: postcontent
+weight: -8
+provider: null
+plugin: webform_block
+settings:
+  id: webform_block
+  label: Feedback
+  label_display: '0'
+  provider: webform
+  webform_id: feedback
+  default_data: ''
+  redirect: false
+visibility:
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      alert: alert
+      blog_post: blog_post
+      event: event
+      event_series: event_series
+      news: news
+      organizational_unit: organizational_unit
+      page: page
+      place: place
+      project: project
+      service: service
+      service_core: service_core

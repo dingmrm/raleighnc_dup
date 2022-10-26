@@ -1,0 +1,10 @@
+uuid: f6069abb-b996-43ae-b575-4d4a1b09d6cf
+langcode: en
+status: true
+dependencies: {  }
+id: non_document_links
+label: 'Non document links'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

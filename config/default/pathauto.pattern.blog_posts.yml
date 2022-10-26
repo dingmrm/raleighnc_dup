@@ -1,0 +1,22 @@
+uuid: e9e91a69-62be-4833-9464-3883df73f79d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: blog_posts
+label: 'Blog Posts'
+type: 'canonical_entities:node'
+pattern: 'blogs/[node:field_blog_series:entity:name]/[node:title]'
+selection_criteria:
+  495ddb10-e4a0-4633-8b87-af99fb753082:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 6f4616a6-1ef4-4e4a-9fe9-917c729e5ed5
+    context_mapping:
+      node: node
+    bundles:
+      blog_post: blog_post
+selection_logic: and
+weight: -5
+relationships: {  }

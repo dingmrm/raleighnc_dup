@@ -1,0 +1,7 @@
+uuid: fcdf277e-a705-44ca-9f66-ef3076bc7dd2
+langcode: en
+status: false
+dependencies: {  }
+formId: node_service_core_form
+captchaType: default
+label: node_service_core_form

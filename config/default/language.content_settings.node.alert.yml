@@ -1,0 +1,18 @@
+uuid: b851e944-525c-41d0-ba05-14f2e7bd59fe
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.alert
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: false
+    bundle_settings:
+      untranslatable_fields_hide: '0'
+id: node.alert
+target_entity_type_id: node
+target_bundle: alert
+default_langcode: site_default
+language_alterable: false

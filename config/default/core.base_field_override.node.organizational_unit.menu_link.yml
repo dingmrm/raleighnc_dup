@@ -1,0 +1,20 @@
+uuid: 6805a619-35b5-4ad9-ba33-8e27eaebbe84
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.organizational_unit
+id: node.organizational_unit.menu_link
+field_name: menu_link
+entity_type: node
+bundle: organizational_unit
+label: 'Menu link'
+description: 'Computed menu link for the node (only available during node saving).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

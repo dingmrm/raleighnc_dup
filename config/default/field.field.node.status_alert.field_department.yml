@@ -1,0 +1,25 @@
+uuid: ec81e6ae-af10-4c25-8bee-4bdd2c8a82f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_department
+    - node.type.status_alert
+id: node.status_alert.field_department
+field_name: field_department
+entity_type: node
+bundle: status_alert
+label: Department
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: departments
+      display_name: entity_reference_1
+      arguments: {  }
+field_type: entity_reference

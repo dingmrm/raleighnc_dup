@@ -1,0 +1,65 @@
+uuid: 00f75a5b-f33a-4897-a9f2-6ff1dccaeda1
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.contact
+    - field.field.media.image.field_image_alt_text
+    - field.field.media.image.field_media_caption
+    - field.field.media.image.field_media_credit
+    - field.field.media.image.field_media_image
+    - image.style.1_1_210x210
+    - media.type.image
+  module:
+    - blazy
+_core:
+  default_config_hash: 1_UGQ-ROGj5hpu5pfc8qUqdL-tlOuinYm741KVIZN0s
+id: media.image.contact
+targetEntityType: media
+bundle: image
+mode: contact
+content:
+  field_media_image:
+    type: blazy
+    label: visually_hidden
+    settings:
+      caption:
+        title: '0'
+        alt: '0'
+      layout: ''
+      view_mode: ''
+      cache: 0
+      current_view_mode: contact
+      skin: ''
+      fx: ''
+      style: ''
+      background: false
+      box_caption: ''
+      box_caption_custom: ''
+      box_media_style: ''
+      responsive_image_style: ''
+      box_style: ''
+      image_style: 1_1_210x210
+      media_switch: ''
+      ratio: '1:1'
+      thumbnail_style: ''
+      _uri: ''
+      grid_header: ''
+      grid: '0'
+      grid_medium: '0'
+      grid_small: '0'
+      breakpoints: {  }
+      icon: ''
+      sizes: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_image_alt_text: true
+  field_media_caption: true
+  field_media_credit: true
+  langcode: true
+  name: true
+  thumbnail: true
+  uid: true

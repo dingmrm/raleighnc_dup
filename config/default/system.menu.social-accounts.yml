@@ -1,0 +1,8 @@
+uuid: 0e001c25-5d3c-4677-93f8-89b89d96d802
+langcode: en
+status: true
+dependencies: {  }
+id: social-accounts
+label: 'Social Accounts'
+description: 'List of social media accounts'
+locked: false

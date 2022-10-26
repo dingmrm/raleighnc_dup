@@ -1,0 +1,8 @@
+uuid: 8964eac2-940a-4c19-8c2d-02e84f88dcec
+langcode: en
+status: true
+dependencies: {  }
+name: 'Alert Type'
+vid: alert_type
+description: ''
+weight: 0

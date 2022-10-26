@@ -1,0 +1,10 @@
+uuid: ca549611-bb36-495c-bbcd-2dc2eb63675a
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.teaser
+label: Teaser
+targetEntityType: paragraph
+cache: true

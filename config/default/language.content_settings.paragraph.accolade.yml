@@ -1,0 +1,18 @@
+uuid: 97bf8261-9c17-45b2-9262-66a5a1ff6440
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.accolade
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: false
+    bundle_settings:
+      untranslatable_fields_hide: '0'
+id: paragraph.accolade
+target_entity_type_id: paragraph
+target_bundle: accolade
+default_langcode: site_default
+language_alterable: false

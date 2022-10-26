@@ -1,0 +1,23 @@
+uuid: 0cb72e9c-4899-4498-a8d3-347520b52a07
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_terms_serving
+    - node.type.directory_entry
+id: node.directory_entry.field_terms_serving
+field_name: field_terms_serving
+entity_type: node
+bundle: directory_entry
+label: 'Terms Serving'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

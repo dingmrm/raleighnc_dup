@@ -1,0 +1,21 @@
+uuid: 7745fe64-51b5-4488-957d-cf4be9a9877c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_aspect_ratio
+    - paragraphs.paragraphs_type.text_and_image
+  module:
+    - options
+id: paragraph.text_and_image.field_aspect_ratio
+field_name: field_aspect_ratio
+entity_type: paragraph
+bundle: text_and_image
+label: 'Aspect Ratio'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

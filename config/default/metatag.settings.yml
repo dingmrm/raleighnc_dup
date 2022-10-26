@@ -1,0 +1,49 @@
+entity_type_groups:
+  config_pages:
+    homepage:
+      basic: basic
+  node:
+    alert:
+      basic: basic
+      open_graph: open_graph
+      twitter_cards: twitter_cards
+    blog_post:
+      basic: basic
+      open_graph: open_graph
+      twitter_cards: twitter_cards
+    event:
+      basic: basic
+      open_graph: open_graph
+      twitter_cards: twitter_cards
+    event_series:
+      basic: basic
+      open_graph: open_graph
+      twitter_cards: twitter_cards
+    news:
+      basic: basic
+      open_graph: open_graph
+      twitter_cards: twitter_cards
+    organizational_unit:
+      basic: basic
+      open_graph: open_graph
+      twitter_cards: twitter_cards
+    page:
+      basic: basic
+      open_graph: open_graph
+      twitter_cards: twitter_cards
+    place:
+      basic: basic
+      open_graph: open_graph
+      twitter_cards: twitter_cards
+    project:
+      basic: basic
+      open_graph: open_graph
+      twitter_cards: twitter_cards
+    service:
+      basic: basic
+      open_graph: open_graph
+      twitter_cards: twitter_cards
+    service_core:
+      basic: basic
+      open_graph: open_graph
+      twitter_cards: twitter_cards

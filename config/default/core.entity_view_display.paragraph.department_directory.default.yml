@@ -1,0 +1,19 @@
+uuid: 7a81f1f5-4f18-4c32-bb17-9414d600ef0b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.department_directory.field_department
+    - paragraphs.paragraphs_type.department_directory
+id: paragraph.department_directory.default
+targetEntityType: paragraph
+bundle: department_directory
+mode: default
+content:
+  directory_listing:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_department: true

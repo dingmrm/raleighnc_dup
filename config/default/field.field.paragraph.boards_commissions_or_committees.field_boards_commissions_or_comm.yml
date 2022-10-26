@@ -1,0 +1,25 @@
+uuid: fe3c5628-6e1d-48d0-837d-3f2e683d37ea
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_boards_commissions_or_comm
+    - paragraphs.paragraphs_type.boards_commissions_or_committees
+id: paragraph.boards_commissions_or_committees.field_boards_commissions_or_comm
+field_name: field_boards_commissions_or_comm
+entity_type: paragraph
+bundle: boards_commissions_or_committees
+label: 'Boards, Commissions or Committees'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: boards_commissions_committee
+      display_name: boards_list
+      arguments: {  }
+field_type: entity_reference

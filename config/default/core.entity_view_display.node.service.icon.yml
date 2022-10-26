@@ -1,0 +1,59 @@
+uuid: 28e6a2ff-3e84-4bc4-9e3a-d855c389f678
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.icon
+    - field.field.node.service.field_contact
+    - field.field.node.service.field_content_primary
+    - field.field.node.service.field_core_service
+    - field.field.node.service.field_department
+    - field.field.node.service.field_featured
+    - field.field.node.service.field_icon
+    - field.field.node.service.field_image_primary
+    - field.field.node.service.field_lead_organizational_unit
+    - field.field.node.service.field_mailing_list_id
+    - field.field.node.service.field_mailing_list_name
+    - field.field.node.service.field_metatags
+    - field.field.node.service.field_organizational_unit
+    - field.field.node.service.field_subtitle
+    - field.field.node.service.field_text_intro
+    - node.type.service
+  module:
+    - user
+id: node.service.icon
+targetEntityType: node
+bundle: service
+mode: icon
+content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
+  field_icon:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_contact: true
+  field_content_primary: true
+  field_core_service: true
+  field_department: true
+  field_featured: true
+  field_image_primary: true
+  field_lead_organizational_unit: true
+  field_mailing_list_id: true
+  field_mailing_list_name: true
+  field_metatags: true
+  field_organizational_unit: true
+  field_subtitle: true
+  field_text_intro: true
+  langcode: true
+  links: true
+  share: true

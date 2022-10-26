@@ -1,0 +1,42 @@
+uuid: 0a1dbafe-438c-4e73-9aca-bf9ac30957df
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.findmyservice.field_categories
+    - field.field.paragraph.findmyservice.field_display_council
+    - field.field.paragraph.findmyservice.field_layers
+    - paragraphs.paragraphs_type.findmyservice
+  module:
+    - options
+id: paragraph.findmyservice.default
+targetEntityType: paragraph
+bundle: findmyservice
+mode: default
+content:
+  field_categories:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_display_council:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_layers:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden: {  }

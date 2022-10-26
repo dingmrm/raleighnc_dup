@@ -1,0 +1,224 @@
+uuid: 1aeba8d1-eb2a-4170-b4ca-75c31e681475
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_form_mode.node.inline
+    - field.field.node.event.field_add_to_calendar
+    - field.field.node.event.field_audience
+    - field.field.node.event.field_contact
+    - field.field.node.event.field_content_primary
+    - field.field.node.event.field_core_service
+    - field.field.node.event.field_date
+    - field.field.node.event.field_department
+    - field.field.node.event.field_division_or_service_unit
+    - field.field.node.event.field_event_mailing_list_id
+    - field.field.node.event.field_event_mailing_list_name
+    - field.field.node.event.field_event_series
+    - field.field.node.event.field_event_topic_tags
+    - field.field.node.event.field_event_type
+    - field.field.node.event.field_exclude_sitewide
+    - field.field.node.event.field_featured
+    - field.field.node.event.field_image_primary
+    - field.field.node.event.field_link_registration
+    - field.field.node.event.field_location
+    - field.field.node.event.field_metatags
+    - field.field.node.event.field_organizational_unit
+    - field.field.node.event.field_text_intro
+    - field.field.node.event.field_virtual_event
+    - node.type.event
+  module:
+    - datetime_range
+    - field_group
+    - link
+    - paragraphs
+    - text
+third_party_settings:
+  field_group:
+    group_organization:
+      children:
+        - field_department
+        - field_division_or_service_unit
+        - field_core_service
+      label: Organization
+      region: content
+      parent_name: ''
+      weight: 9
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        id: ''
+        description: ''
+        required_fields: true
+id: node.event.inline
+targetEntityType: node
+bundle: event
+mode: inline
+content:
+  field_audience:
+    type: options_select
+    weight: 14
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_content_primary:
+    type: paragraphs
+    weight: 7
+    region: content
+    settings:
+      title: content
+      title_plural: content
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: _none
+      features:
+        add_above: '0'
+        collapse_edit_all: collapse_edit_all
+        duplicate: '0'
+    third_party_settings: {  }
+  field_core_service:
+    type: entity_reference_autocomplete
+    weight: 12
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_date:
+    type: daterange_default
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_department:
+    type: options_select
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_division_or_service_unit:
+    type: options_select
+    weight: 11
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_event_series:
+    type: options_select
+    weight: 13
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_event_type:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_image_primary:
+    type: entity_reference_paragraphs
+    weight: 5
+    region: content
+    settings:
+      title: image
+      title_plural: images
+      edit_mode: open
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: _none
+    third_party_settings: {  }
+  field_link_registration:
+    type: link_default
+    weight: 15
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_location:
+    type: entity_reference_paragraphs
+    weight: 4
+    region: content
+    settings:
+      title: location
+      title_plural: locations
+      edit_mode: open
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: _none
+    third_party_settings: {  }
+  field_organizational_unit:
+    type: entity_reference_autocomplete
+    weight: 8
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_intro:
+    type: text_textarea
+    weight: 6
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  publish_state:
+    type: options_select
+    weight: 17
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 16
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  unpublish_state:
+    type: options_select
+    weight: 18
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  field_add_to_calendar: true
+  field_contact: true
+  field_event_mailing_list_id: true
+  field_event_mailing_list_name: true
+  field_event_topic_tags: true
+  field_exclude_sitewide: true
+  field_featured: true
+  field_metatags: true
+  field_virtual_event: true
+  moderation_state: true
+  path: true
+  promote: true
+  publish_on: true
+  status: true
+  sticky: true
+  uid: true
+  unpublish_on: true
+  url_redirects: true

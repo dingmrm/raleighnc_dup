@@ -1,0 +1,20 @@
+uuid: db984d87-b15e-4624-9a4d-dbd2b4f75e2a
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.icon
+id: media.icon.name
+field_name: name
+entity_type: media
+bundle: icon
+label: Name
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: ''
+default_value_callback: ''
+settings: {  }
+field_type: string

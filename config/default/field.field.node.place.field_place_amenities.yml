@@ -1,0 +1,25 @@
+uuid: b64772a9-ad69-4e98-95cb-cc8177ae6d53
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_place_amenities
+    - node.type.place
+id: node.place.field_place_amenities
+field_name: field_place_amenities
+entity_type: node
+bundle: place
+label: 'Place Amenities'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: amenities
+      display_name: entity_reference_1
+      arguments: {  }
+field_type: entity_reference

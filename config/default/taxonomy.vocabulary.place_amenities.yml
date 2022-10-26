@@ -1,0 +1,8 @@
+uuid: cc88c87d-5c80-465f-a0c9-10f669d55a2c
+langcode: en
+status: true
+dependencies: {  }
+name: 'Place Amenities'
+vid: place_amenities
+description: ''
+weight: 0

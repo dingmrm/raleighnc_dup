@@ -1,0 +1,11 @@
+uuid: 749c3d44-7cd7-4ca5-9bea-5a796ddd7292
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: WPZELSBpsvMgOqwThaCwrzh7ZQzFztwfIQnG0hVFffA
+id: stories_text
+label: Text
+icon_uuid: null
+description: null
+behavior_plugins: {  }

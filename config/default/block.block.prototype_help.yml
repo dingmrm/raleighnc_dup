@@ -1,0 +1,30 @@
+uuid: 32fe1c52-7d1a-4407-ba5c-f54c2e41dfe1
+langcode: en
+status: true
+dependencies:
+  module:
+    - ctools
+    - help
+  theme:
+    - prototype
+_core:
+  default_config_hash: MhtNdV__HKRTab0ZPjkPNfYL4Ng4UPBucDLoC7Rg5Eo
+id: prototype_help
+theme: prototype
+region: content
+weight: -5
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility:
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      place: place

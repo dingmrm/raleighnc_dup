@@ -1,0 +1,58 @@
+uuid: 07f2f5f2-f41f-40b3-8233-4ed8e4a6deda
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.slideshow
+    - field.field.media.image.field_image_alt_text
+    - field.field.media.image.field_media_caption
+    - field.field.media.image.field_media_credit
+    - field.field.media.image.field_media_image
+    - image.style.lightbox
+    - media.type.image
+  module:
+    - svg_image
+    - text
+_core:
+  default_config_hash: 1_UGQ-ROGj5hpu5pfc8qUqdL-tlOuinYm741KVIZN0s
+id: media.image.slideshow
+targetEntityType: media
+bundle: image
+mode: slideshow
+content:
+  field_media_caption:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_media_credit:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_media_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: file
+      image_style: lightbox
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_image_alt_text: true
+  langcode: true
+  name: true
+  thumbnail: true
+  uid: true

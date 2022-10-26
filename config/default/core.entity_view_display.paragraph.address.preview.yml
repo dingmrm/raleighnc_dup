@@ -1,0 +1,36 @@
+uuid: e6cfdfac-0110-4fe8-b7c7-cdb2b80231eb
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.address.field_address
+    - field.field.paragraph.address.field_address_type
+    - field.field.paragraph.address.field_display_to_public
+    - field.field.paragraph.address.field_place_special_instructions
+    - paragraphs.paragraphs_type.address
+  module:
+    - address
+    - text
+id: paragraph.address.preview
+targetEntityType: paragraph
+bundle: address
+mode: preview
+content:
+  field_address:
+    type: address_plain
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_place_special_instructions:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  field_address_type: true
+  field_display_to_public: true

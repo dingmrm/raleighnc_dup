@@ -1,0 +1,61 @@
+uuid: 9fa8e7a4-7e00-4470-a18c-bd4348486e9c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_image_primary
+    - node.type.blog_post
+    - paragraphs.paragraphs_type.stories_image
+  module:
+    - entity_reference_revisions
+id: node.blog_post.field_image_primary
+field_name: field_image_primary
+entity_type: node
+bundle: blog_post
+label: 'Primary Image'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      stories_image: stories_image
+    negate: 0
+    target_bundles_drag_drop:
+      stories_block:
+        weight: 12
+        enabled: false
+      stories_cta:
+        weight: 13
+        enabled: false
+      stories_curated_content:
+        weight: 14
+        enabled: false
+      stories_image:
+        weight: 15
+        enabled: true
+      stories_link_list:
+        weight: 16
+        enabled: false
+      stories_quote:
+        weight: 17
+        enabled: false
+      stories_slideshow:
+        weight: 18
+        enabled: false
+      stories_table:
+        weight: 19
+        enabled: false
+      stories_text:
+        weight: 20
+        enabled: false
+      stories_views:
+        weight: 21
+        enabled: false
+      stories_web_video:
+        weight: 22
+        enabled: false
+field_type: entity_reference_revisions

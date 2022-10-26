@@ -1,0 +1,29 @@
+uuid: e0936cae-8381-4227-8d39-60326e4d4413
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_core_service
+    - node.type.event
+    - node.type.service_core
+id: node.event.field_core_service
+field_name: field_core_service
+entity_type: node
+bundle: event
+label: 'Core Service(s)'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      service_core: service_core
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

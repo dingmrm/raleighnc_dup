@@ -1,0 +1,18 @@
+uuid: b3c9e403-faaf-425b-8bed-3d75d6847cf1
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.place
+id: node.place.publish_on
+field_name: publish_on
+entity_type: node
+bundle: place
+label: 'Publish on'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: timestamp

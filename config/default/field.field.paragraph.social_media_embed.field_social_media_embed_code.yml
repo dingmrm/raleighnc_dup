@@ -1,0 +1,19 @@
+uuid: 86f758e6-1e45-4837-9cfb-40ff9db955be
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_social_media_embed_code
+    - paragraphs.paragraphs_type.social_media_embed
+id: paragraph.social_media_embed.field_social_media_embed_code
+field_name: field_social_media_embed_code
+entity_type: paragraph
+bundle: social_media_embed
+label: 'Embed Code'
+description: 'This is found on most social media websites by finding the Share or Embed option on the post to embed.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

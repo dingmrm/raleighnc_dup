@@ -1,0 +1,23 @@
+uuid: a6279e9e-5344-466b-ad08-c662b44d3752
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_legend
+    - paragraphs.paragraphs_type.map
+id: paragraph.map.field_legend
+field_name: field_legend
+entity_type: paragraph
+bundle: map
+label: 'Display Legend'
+description: 'Toggle the display of the legend on the map. '
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'true'
+  off_label: 'false'
+field_type: boolean

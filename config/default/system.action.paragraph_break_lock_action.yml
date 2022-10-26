@@ -1,0 +1,11 @@
+uuid: 14895336-3e44-465f-bf3e-b82dac66b788
+langcode: en
+status: true
+dependencies:
+  module:
+    - content_lock
+id: paragraph_break_lock_action
+label: 'Break lock paragraph'
+type: paragraph
+plugin: 'entity:break_lock:paragraph'
+configuration: {  }

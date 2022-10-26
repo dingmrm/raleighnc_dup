@@ -1,0 +1,394 @@
+uuid: 032d7331-5d51-4515-9819-00eda17ccafb
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 801
+template: false
+archive: false
+id: sir_walter_raleigh_awards_entry_
+title: 'Sir Walter Raleigh Awards entry form'
+description: 'Sir Walter Raleigh Awards entry form'
+category: ''
+elements: |-
+  form_heading:
+    '#type': processed_text
+    '#display_on': both
+    '#text': |
+      <h2>Sir Walter Raleigh Awards Entry Form 2022</h2>
+    '#format': full_html
+  select_category:
+    '#type': select
+    '#title': Category
+    '#options':
+      Commercial: Commercial
+      'Community Impact': 'Community Impact'
+      Educational: Educational
+      'Landscape Design': 'Landscape Design'
+      'Public Facilities': 'Public Facilities'
+      'Public Spaces': 'Public Spaces'
+      'Rehabilitation/Historic Preservation': 'Rehabilitation/Historic Preservation'
+      Residential: Residential
+    '#empty_option': 'Select one'
+    '#required': true
+  entry:
+    '#type': webform_section
+    '#title': Nominee
+    project_name:
+      '#type': textfield
+      '#title': 'Project Name'
+      '#required': true
+    entry_address:
+      '#type': webform_address
+      '#title': 'Project Address'
+    project_website:
+      '#type': textfield
+      '#title': 'Project Website'
+  owner_section:
+    '#type': webform_section
+    '#title': Owner
+    owner_name:
+      '#type': textfield
+      '#title': 'Owner Name'
+  owner_email_address:
+    '#type': textfield
+    '#title': 'Owner Email Address'
+  owner_phone_number:
+    '#type': textfield
+    '#title': 'Owner Phone Number'
+  designer_1_section:
+    '#type': webform_section
+    '#title': 'Designer 1'
+  designer_1:
+    '#type': textfield
+    '#title': 'Designer 1 Name'
+  designer_1_email_address:
+    '#type': textfield
+    '#title': 'Designer 1 Email Address'
+  designer_1_phone_number:
+    '#type': textfield
+    '#title': 'Designer 1 Phone Number'
+  designer_2_section:
+    '#type': webform_section
+    '#title': 'Designer 2'
+  designer_2:
+    '#type': textfield
+    '#title': 'Designer 2 Name'
+  designer_2_email_address:
+    '#type': textfield
+    '#title': 'Designer 2 Email Address'
+  designer_2_phone_number:
+    '#type': textfield
+    '#title': 'Designer 2 Phone Number'
+  designer_3_section:
+    '#type': webform_section
+    '#title': 'Designer 3'
+  designer_3:
+    '#type': textfield
+    '#title': 'Designer 3 Name'
+  designer_3_email_address:
+    '#type': textfield
+    '#title': 'Designer 3 Email Address'
+  designer_3_phone_number:
+    '#type': textfield
+    '#title': 'Designer 3 Phone Number'
+  contractor_section:
+    '#type': webform_section
+    '#title': Contractor
+  contractor:
+    '#type': textfield
+    '#title': 'Contractor Name'
+  contractor_email_address:
+    '#type': textfield
+    '#title': 'Contractor Email Address'
+  contractor_phone_number:
+    '#type': textfield
+    '#title': 'Contractor Phone Number'
+  financial_partner_section:
+    '#type': webform_section
+    '#title': 'Financial Partner'
+  financial_partner:
+    '#type': textfield
+    '#title': 'Financial Partner Name'
+  financial_partner_email_address:
+    '#type': textfield
+    '#title': 'Financial Partner Email Address'
+  financial_partner_phone_number:
+    '#type': textfield
+    '#title': 'Financial Partner Phone Number'
+  project_description:
+    '#type': textarea
+    '#title': 'Project Description'
+    '#description': 'In 300 words or less, please specify how the project or individual meets the Selection Criteria.'
+    '#description_display': before
+  project_photos:
+    '#type': managed_file
+    '#title': 'Project photos'
+    '#title_display': before
+    '#description_display': tooltip
+    '#help_display': element_after
+    '#format': value
+    '#file_placeholder': 'Upload a single .zip file containing a minimum of ten (10) digital photos of the project / individual.'
+    '#file_preview': url
+    '#file_extensions': zip
+    '#file_name': 'DL_[webform_submission:values:project_name]'
+    '#sanitize': true
+    '#required': true
+  entrant:
+    '#type': webform_section
+    '#title': Nominator
+    nominator:
+      '#type': textfield
+      '#title': Nominator
+    address:
+      '#type': webform_address
+      '#title': 'Nominator Address'
+    phone:
+      '#type': textfield
+      '#title': 'Nominator Phone Number'
+      '#input_mask': 999-999-9999
+    email:
+      '#type': textfield
+      '#title': 'Nominator Email Address'
+      '#input_mask': '''alias'': ''email'''
+  having_issues:
+    '#type': webform_markup
+    '#markup': |-
+      Having issues with any of the requirements for submitting this form?<br />
+      Contact:<br />
+      <a href="mailto:kasey.evans@raleighnc.gov?subject=Sir%20Walter%20Raleigh%20Awards">Kasey Evans</a>
+      <div class="_3YYFK" role="presentation">
+      <div class="_3c-H3 _3aMY_" data-log-name="Title">
+      <div class="_39L4V" data-log-name="PrimaryContactInfo"><span class="_21sno _27y7i _3v9gP" data-log-name="JobTitle" title="Planner">Principal Planner</span><br />
+      <span class="_21sno _27y7i _3v9gP" data-log-name="Department" title="Planning and Development">Planning and Development</span></div>
+      </div>
+      </div>
+css: ''
+javascript: ''
+settings:
+  ajax: false
+  ajax_scroll_top: form
+  ajax_progress_type: ''
+  ajax_effect: ''
+  ajax_speed: null
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  page_theme_name: ''
+  form_title: source_entity_webform
+  form_submit_once: false
+  form_open_message: ''
+  form_close_message: 'The submission period for this form has closed.'
+  form_exception_message: ''
+  form_previous_submissions: true
+  form_confidential: false
+  form_confidential_message: ''
+  form_disable_remote_addr: false
+  form_convert_anonymous: false
+  form_prepopulate: false
+  form_prepopulate_source_entity: false
+  form_prepopulate_source_entity_required: false
+  form_prepopulate_source_entity_type: ''
+  form_unsaved: false
+  form_disable_back: false
+  form_submit_back: false
+  form_disable_autocomplete: false
+  form_novalidate: false
+  form_disable_inline_errors: false
+  form_required: false
+  form_autofocus: false
+  form_details_toggle: false
+  form_reset: false
+  form_access_denied: default
+  form_access_denied_title: ''
+  form_access_denied_message: ''
+  form_access_denied_attributes: {  }
+  form_file_limit: ''
+  form_attributes: {  }
+  form_method: ''
+  form_action: ''
+  share: false
+  share_node: false
+  share_theme_name: ''
+  share_title: true
+  share_page_body_attributes: {  }
+  submission_label: ''
+  submission_exception_message: ''
+  submission_locked_message: ''
+  submission_log: false
+  submission_excluded_elements: {  }
+  submission_exclude_empty: false
+  submission_exclude_empty_checkbox: false
+  submission_views: {  }
+  submission_views_replace: {  }
+  submission_user_columns: {  }
+  submission_user_duplicate: false
+  submission_access_denied: default
+  submission_access_denied_title: ''
+  submission_access_denied_message: ''
+  submission_access_denied_attributes: {  }
+  previous_submission_message: ''
+  previous_submissions_message: ''
+  autofill: false
+  autofill_message: ''
+  autofill_excluded_elements: {  }
+  wizard_progress_bar: false
+  wizard_progress_pages: false
+  wizard_progress_percentage: false
+  wizard_progress_link: false
+  wizard_progress_states: false
+  wizard_start_label: ''
+  wizard_preview_link: false
+  wizard_confirmation: true
+  wizard_confirmation_label: ''
+  wizard_auto_forward: true
+  wizard_auto_forward_hide_next_button: false
+  wizard_keyboard: true
+  wizard_track: ''
+  wizard_prev_button_label: ''
+  wizard_next_button_label: ''
+  wizard_toggle: false
+  wizard_toggle_show_label: ''
+  wizard_toggle_hide_label: ''
+  preview: 0
+  preview_label: ''
+  preview_title: ''
+  preview_message: ''
+  preview_attributes: {  }
+  preview_excluded_elements: {  }
+  preview_exclude_empty: false
+  preview_exclude_empty_checkbox: false
+  draft: none
+  draft_multiple: false
+  draft_auto_save: false
+  draft_saved_message: ''
+  draft_loaded_message: ''
+  draft_pending_single_message: ''
+  draft_pending_multiple_message: ''
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_title: ''
+  confirmation_message: ''
+  confirmation_attributes: {  }
+  confirmation_back: true
+  confirmation_back_label: ''
+  confirmation_back_attributes: {  }
+  confirmation_exclude_query: false
+  confirmation_exclude_token: false
+  confirmation_update: false
+  limit_total: null
+  limit_total_interval: null
+  limit_total_message: ''
+  limit_total_unique: false
+  limit_user: null
+  limit_user_interval: null
+  limit_user_message: ''
+  limit_user_unique: false
+  entity_limit_total: null
+  entity_limit_total_interval: null
+  entity_limit_user: null
+  entity_limit_user_interval: null
+  purge: none
+  purge_days: null
+  results_disabled: false
+  results_disabled_ignore: false
+  results_customize: false
+  token_view: false
+  token_update: false
+  token_delete: false
+  serial_disabled: false
+access:
+  follow_schedule:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+  view_any:
+    roles: {  }
+    users:
+      - 13201
+      - 13021
+      - 19497
+    permissions: {  }
+  update_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  purge_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  view_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  update_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  administer:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  test:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  configuration:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+handlers:
+  email:
+    id: email
+    handler_id: email
+    label: 'Sir Walter Raleigh Awards entry form Submission'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 0
+    settings:
+      states:
+        - completed
+      to_mail: '[webform_submission:values:email:raw]'
+      to_options: {  }
+      bcc_mail: james.alberque@raleighnc.gov
+      bcc_options: {  }
+      cc_mail: 'rotonda.young@raleighnc.gov, kasey.evans@raleighnc.gov'
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: _default
+      body: _default
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: false
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

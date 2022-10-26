@@ -1,0 +1,29 @@
+uuid: 69cb500f-d70e-4e40-8591-e0a07d575615
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_gallery_video
+    - media.type.web_video
+    - paragraphs.paragraphs_type.video_gallery
+id: paragraph.video_gallery.field_gallery_video
+field_name: field_gallery_video
+entity_type: paragraph
+bundle: video_gallery
+label: Video
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      web_video: web_video
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

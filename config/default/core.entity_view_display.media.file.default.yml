@@ -1,0 +1,38 @@
+uuid: d3d7ae65-d69a-4050-b896-e4472a9a41d4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.media.file.field_file_alt_text
+    - field.field.media.file.field_media_file
+    - media.type.file
+  module:
+    - file
+_core:
+  default_config_hash: UT7DLCZ855GoaFZGnFwtEu42SskWbmmHvYDj4uUcuYQ
+id: media.file.default
+targetEntityType: media
+bundle: file
+mode: default
+content:
+  field_file_alt_text:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_media_file:
+    type: file_default
+    label: visually_hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  langcode: true
+  name: true
+  thumbnail: true
+  uid: true

@@ -1,0 +1,72 @@
+uuid: fd142780-e1f9-464d-8517-c532e929e1f9
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.full
+    - field.field.media.image.field_image_alt_text
+    - field.field.media.image.field_media_caption
+    - field.field.media.image.field_media_credit
+    - field.field.media.image.field_media_image
+    - media.type.image
+    - responsive_image.styles.full
+  module:
+    - blazy
+    - text
+_core:
+  default_config_hash: 1_UGQ-ROGj5hpu5pfc8qUqdL-tlOuinYm741KVIZN0s
+id: media.image.full
+targetEntityType: media
+bundle: image
+mode: full
+content:
+  field_media_caption:
+    type: text_default
+    label: visually_hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_media_image:
+    type: blazy
+    label: visually_hidden
+    settings:
+      caption:
+        title: '0'
+        alt: '0'
+      layout: ''
+      view_mode: ''
+      cache: 0
+      current_view_mode: full
+      skin: ''
+      fx: ''
+      style: ''
+      background: false
+      box_caption: ''
+      box_caption_custom: ''
+      box_media_style: ''
+      responsive_image_style: full
+      box_style: ''
+      image_style: ''
+      media_switch: ''
+      ratio: ''
+      thumbnail_style: ''
+      _uri: ''
+      grid_header: ''
+      grid: '0'
+      grid_medium: '0'
+      grid_small: '0'
+      breakpoints: {  }
+      icon: ''
+      sizes: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_image_alt_text: true
+  field_media_credit: true
+  langcode: true
+  name: true
+  thumbnail: true
+  uid: true

@@ -1,0 +1,18 @@
+uuid: 96c5b7cc-ad6e-4f37-a111-430752135646
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.project
+id: node.project.metatag
+field_name: metatag
+entity_type: node
+bundle: project
+label: Metatags
+description: 'The meta tags for the entity.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: map

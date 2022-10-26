@@ -1,0 +1,29 @@
+uuid: f93e1bcd-562b-4b72-bada-e78ea506e7c9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_topic_tags
+    - node.type.event
+    - taxonomy.vocabulary.event_topic_tags
+id: node.event.field_event_topic_tags
+field_name: field_event_topic_tags
+entity_type: node
+bundle: event
+label: 'Topic Tag(s)'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      event_topic_tags: event_topic_tags
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

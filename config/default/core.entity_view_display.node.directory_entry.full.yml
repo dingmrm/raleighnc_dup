@@ -1,0 +1,96 @@
+uuid: fba5e638-b8ab-4a09-a16c-d482a7203be9
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - field.field.node.directory_entry.body
+    - field.field.node.directory_entry.field_boards_commissions_or_comm
+    - field.field.node.directory_entry.field_core_service
+    - field.field.node.directory_entry.field_current_term
+    - field.field.node.directory_entry.field_department
+    - field.field.node.directory_entry.field_directory_email
+    - field.field.node.directory_entry.field_directory_first_name
+    - field.field.node.directory_entry.field_directory_headshot
+    - field.field.node.directory_entry.field_directory_job_title
+    - field.field.node.directory_entry.field_directory_last_name
+    - field.field.node.directory_entry.field_directory_machine_imported
+    - field.field.node.directory_entry.field_directory_phone_numbers
+    - field.field.node.directory_entry.field_division_or_service_unit
+    - field.field.node.directory_entry.field_position
+    - field.field.node.directory_entry.field_terms_serving
+    - node.type.directory_entry
+  module:
+    - text
+    - user
+id: node.directory_entry.full
+targetEntityType: node
+bundle: directory_entry
+mode: full
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  department_:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_directory_email:
+    type: email_mailto
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_directory_headshot:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: contact
+      link: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_directory_job_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_directory_phone_numbers:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_boards_commissions_or_comm: true
+  field_core_service: true
+  field_current_term: true
+  field_department: true
+  field_directory_first_name: true
+  field_directory_last_name: true
+  field_directory_machine_imported: true
+  field_division_or_service_unit: true
+  field_position: true
+  field_terms_serving: true
+  langcode: true

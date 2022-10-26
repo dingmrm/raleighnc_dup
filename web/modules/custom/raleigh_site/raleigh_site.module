@@ -295,3 +295,18 @@ function raleigh_site_page_attachments_alter(array &$attachments) {
 
   return $attachments;
 }
+
+
+/**
+ * Impletements hook_swiftmailer_alter
+ */
+/*
+function raleigh_site_swiftmailer_alter( Swift_Mailer &$swiftMailer, Swift_Message &$swiftMessage, $message ) {
+  $transport = $swiftMailer->getTransport();
+  $transport->setStreamOptions([
+    'ssl' => ['allow_self_signed' => true, 'verify_peer' => false],
+  ]);
+
+  $swiftMailer = (new Swift_Mailer($transport));
+}
+*/

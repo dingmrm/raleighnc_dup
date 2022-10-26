@@ -1,0 +1,52 @@
+<?php
+
+require_once 'vendor/autoload.php';
+
+// Create the Transport
+$transport = (new Swift_SmtpTransport('raleighnc-gov.mail.protection.outlook.com', 25, 'tls'));
+
+// Create the Mailer using your created Transport
+$mailer = new Swift_Mailer($transport);
+
+// Create a message
+$message = (new Swift_Message('Wonderful !!!  Subject'))
+  ->setFrom(['noreply@raleighnc.gov' => 'No Reply'])
+  ->setTo(['nicole.benes@raleighnc.gov'])
+  ->setBody('Here is the message itself!!!')
+  ;
+
+$smimeSigner = new Swift_Signers_SMimeSigner();
+
+$smimeSigner->setEncryptCertificate('/var/www/php/mail/wildcard_raleighnc_gov.cer');
+
+// Send the message
+$result = $mailer->send($message);
+
+
+/*
+use Symfony\Component\Mime\Crypto\SMimeEncrypter;
+use Symfony\Component\Mailer\Transport;
+use Symfony\Component\Mailer\Mailer;
+use Symfony\Component\Mime\Email;
+
+require_once 'vendor/autoload.php';
+
+$transport = Transport::fromDsn('smtp://raleighnc-gov.mail.protection.outlook.com:25');
+$mailer = new Mailer($transport);
+
+$email = (new Email())
+    ->from('nicole.benes@raleighnc.gov')
+    ->to('nicole.benes@raleighnc.gov')
+    //->cc('cc@example.com')
+    //->bcc('bcc@example.com')
+    //->replyTo('fabien@example.com')
+    //->priority(Email::PRIORITY_HIGH)
+    ->subject('Time for Symfony Mailer!')
+    ->text('Sending emails is fun again!')
+    ->html('<p>See Twig integration for better HTML integration!</p>');
+
+$encrypter = new SMimeEncrypter('/var/www/php/mail/wildcard_raleighnc_gov.cer');
+$encryptedEmail = $encrypter->encrypt($email);
+
+$mailer->send($encryptedEmail);
+*/

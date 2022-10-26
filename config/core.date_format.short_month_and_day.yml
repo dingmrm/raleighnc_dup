@@ -1,8 +1,0 @@
-uuid: 866f3c25-2d2b-4f52-81b0-f127fcbd18d1
-langcode: en
-status: true
-dependencies: {  }
-id: short_month_and_day
-label: 'Short month and day'
-locked: false
-pattern: 'M j'

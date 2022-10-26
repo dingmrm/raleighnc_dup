@@ -1,7 +1,0 @@
-uuid: fee4223c-b740-43b6-8375-f96e9a07653f
-langcode: en
-status: false
-dependencies: {  }
-formId: node_alert_form
-captchaType: default
-label: node_alert_form

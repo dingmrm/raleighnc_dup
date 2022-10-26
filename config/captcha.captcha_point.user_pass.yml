@@ -1,9 +1,0 @@
-uuid: 729995ce-9424-45d9-b594-b336586ddb0e
-langcode: en
-status: false
-dependencies: {  }
-_core:
-  default_config_hash: KV2eyuDk4Ux0da6fu6QsTUf_49rPDXilNurV5nRZqJE
-formId: user_pass
-captchaType: default
-label: user_pass

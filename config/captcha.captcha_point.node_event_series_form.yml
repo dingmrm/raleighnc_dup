@@ -1,7 +1,0 @@
-uuid: 2218edc5-c53e-4780-bc5c-31c875049076
-langcode: en
-status: false
-dependencies: {  }
-formId: node_event_series_form
-captchaType: default
-label: node_event_series_form

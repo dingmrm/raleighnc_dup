@@ -1,7 +1,0 @@
-uuid: 63fad5e1-32cb-4642-8d21-748f06e19294
-langcode: en
-status: false
-dependencies: {  }
-formId: node_directory_entry_form
-captchaType: default
-label: node_directory_entry_form

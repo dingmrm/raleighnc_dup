@@ -17,7 +17,7 @@ $message = (new Swift_Message('Wonderful !!!  Subject'))
 
 $smimeSigner = new Swift_Signers_SMimeSigner();
 
-$smimeSigner->setEncryptCertificate('/var/www/php/mail/wildcard_raleighnc_gov.cer');
+$smimeSigner->setEncryptCertificate('wildcard_raleighnc_gov.cer');
 
 // Send the message
 $result = $mailer->send($message);

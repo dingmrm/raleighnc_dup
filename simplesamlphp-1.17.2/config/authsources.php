@@ -236,7 +236,7 @@ $config = [
         */
     ],
 
-    'cor-sp-raleighnc-dev' => [
+    'cor-sp-dev' => [
         'saml:SP',
 
         // You can get this from ADFS Federation file

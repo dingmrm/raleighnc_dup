@@ -1,8 +1,0 @@
-uuid: cab1bf56-3ae3-454f-b570-5de9d80fa028
-langcode: en
-status: true
-dependencies: {  }
-name: 'Place Type'
-vid: place_type
-description: ''
-weight: 0

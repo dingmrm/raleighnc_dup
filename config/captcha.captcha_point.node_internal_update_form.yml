@@ -4,4 +4,4 @@ status: false
 dependencies: {  }
 formId: node_internal_update_form
 captchaType: default
-label: null
+label: node_internal_update_form

@@ -148,7 +148,8 @@ content:
     type: multiple_options_select
     weight: 5
     region: content
-    settings: {  }
+    settings:
+      element_type: select
     third_party_settings: {  }
   field_place_type:
     type: options_select

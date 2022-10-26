@@ -10,7 +10,7 @@ type: 'canonical_entities:node'
 pattern: '[organizational_unit:path]'
 selection_criteria:
   beb01c56-d0cd-4ad8-a0d1-6c8ead4ab0fd:
-    id: node_type
+    id: 'entity_bundle:node'
     negate: false
     uuid: beb01c56-d0cd-4ad8-a0d1-6c8ead4ab0fd
     context_mapping:

@@ -10,7 +10,7 @@ type: 'canonical_entities:node'
 pattern: 'news/[node:title]'
 selection_criteria:
   274ccb99-2410-444f-ac7f-718d160a2a38:
-    id: node_type
+    id: 'entity_bundle:node'
     negate: false
     uuid: 274ccb99-2410-444f-ac7f-718d160a2a38
     context_mapping:

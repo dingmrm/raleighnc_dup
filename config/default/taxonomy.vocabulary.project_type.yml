@@ -1,8 +1,0 @@
-uuid: 39940e15-3dda-4d13-bfc7-31df890cd435
-langcode: en
-status: true
-dependencies: {  }
-name: 'Project Category'
-vid: project_type
-description: ''
-weight: 0

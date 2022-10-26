@@ -22,33 +22,6 @@ elements: |-
   comment:
     '#type': textarea
     '#title': Comment
-  checkbox:
-    '#type': checkbox
-    '#title': checkbox
-    '#description': testing
-  checkboxes:
-    '#type': checkboxes
-    '#title': checkboxes
-    '#options':
-      Campaign: Campaign
-      'Digital Request': 'Digital Request'
-      'Event Filming/Streaming': 'Event Filming/Streaming'
-  date_and_time:
-    '#type': datetime
-    '#title': 'date and time'
-    '#date_date_format': ''
-    '#date_time_format': ''
-  entity_radios:
-    '#type': webform_entity_radios
-    '#title': 'entity radios'
-    '#options_display': three_columns
-    '#target_type': node
-    '#selection_handler': views
-    '#selection_settings':
-      view:
-        view_name: departments
-        display_name: entity_reference_1
-        arguments: {  }
 css: ''
 javascript: ''
 settings:

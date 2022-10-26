@@ -1,8 +1,0 @@
-uuid: 60aa6b9f-e46b-4654-9877-23b6ddab30fa
-langcode: en
-status: true
-dependencies: {  }
-id: comments
-label: Comments
-description: ''
-locked: false

@@ -1,52 +1,7 @@
 uuid: 2ab7ac61-8cdb-4f17-964f-fe45231a4b74
 langcode: en
 status: true
-dependencies:
-  config:
-    - filter.format.basic_html
-    - filter.format.full_html
-    - filter.format.restricted_html
-    - filter.format.unrestricted_html
-    - media.type.icon
-    - media.type.image
-    - media.type.slideshow
-    - media.type.web_video
-    - node.type.alert
-    - node.type.alert_update
-    - node.type.blog_post
-    - node.type.directory_entry
-    - node.type.event
-    - node.type.event_series
-    - node.type.news
-    - node.type.organizational_unit
-    - node.type.page
-    - node.type.place
-    - node.type.project
-    - node.type.service
-    - node.type.service_core
-    - node.type.status_alert
-    - node.type.support_pages
-    - workflows.workflow.author_workflow
-    - workflows.workflow.content_moderation
-    - workflows.workflow.editor_workflow
-    - workflows.workflow.editorial_workflow
-  module:
-    - content_moderation
-    - dropzonejs
-    - entity_browser
-    - file
-    - filter
-    - media
-    - node
-    - paragraphs
-    - quick_node_clone
-    - scheduled_transitions
-    - scheduler
-    - siteimprove
-    - system
-    - tablefield
-    - total_control
-    - webform
+dependencies: {  }
 id: editor
 label: Editor
 weight: -5

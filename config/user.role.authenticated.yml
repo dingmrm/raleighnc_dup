@@ -1,44 +1,7 @@
 uuid: 4e4e0490-80fd-4304-886b-523bb7f763c9
 langcode: en
 status: true
-dependencies:
-  config:
-    - filter.format.basic_html
-    - media.type.file
-    - media.type.icon
-    - media.type.image
-    - media.type.slideshow
-    - media.type.web_video
-    - node.type.alert
-    - node.type.alert_update
-    - node.type.blog_post
-    - node.type.directory_entry
-    - node.type.event
-    - node.type.event_series
-    - node.type.news
-    - node.type.organizational_unit
-    - node.type.page
-    - node.type.place
-    - node.type.project
-    - node.type.service
-    - node.type.service_core
-    - workflows.workflow.content_moderation
-    - workflows.workflow.editorial_workflow
-  module:
-    - contact
-    - content_moderation
-    - dropzonejs
-    - entity_browser
-    - filter
-    - google_analytics
-    - media
-    - node
-    - quick_node_clone
-    - siteimprove
-    - system
-    - taxonomy
-    - toolbar
-    - webform
+dependencies: {  }
 _core:
   default_config_hash: dJ0L2DNSj5q6XVZAGsuVDpJTh5UeYkIPwKrUOOpr8YI
 id: authenticated

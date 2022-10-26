@@ -1,41 +1,7 @@
 uuid: 6ff63fc7-0ceb-415a-9f3b-58f348e37366
 langcode: en
 status: true
-dependencies:
-  config:
-    - filter.format.basic_html
-    - filter.format.full_html
-    - filter.format.restricted_html
-    - filter.format.unrestricted_html
-    - node.type.alert
-    - node.type.alert_update
-    - node.type.blog_post
-    - node.type.directory_entry
-    - node.type.event
-    - node.type.event_series
-    - node.type.news
-    - node.type.organizational_unit
-    - node.type.page
-    - node.type.place
-    - node.type.project
-    - node.type.service
-    - node.type.service_core
-    - node.type.status_alert
-    - node.type.support_pages
-    - workflows.workflow.author_workflow
-    - workflows.workflow.content_moderation
-  module:
-    - content_moderation
-    - dropzonejs
-    - entity_browser
-    - filter
-    - node
-    - paragraphs
-    - quick_node_clone
-    - scheduled_transitions
-    - system
-    - total_control
-    - webform
+dependencies: {  }
 id: author
 label: Author
 weight: -4

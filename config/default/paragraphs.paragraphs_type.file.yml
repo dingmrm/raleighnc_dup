@@ -1,9 +1,0 @@
-uuid: 465e8857-24a5-4483-abe1-0aa93b180ac8
-langcode: en
-status: true
-dependencies: {  }
-id: file
-label: File
-icon_uuid: null
-description: ''
-behavior_plugins: {  }

@@ -1,8 +1,0 @@
-uuid: 80896a41-d071-4e15-8140-b7c4ae415cbd
-langcode: en
-status: true
-dependencies: {  }
-id: alert
-label: Alert
-revision: 1
-description: 'Displays an alert node at a scheduled time.'

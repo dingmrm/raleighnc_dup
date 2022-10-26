@@ -10,7 +10,7 @@ type: 'canonical_entities:node'
 pattern: '[node:menu-link:parent:url:relative]/[node:title]'
 selection_criteria:
   6c2c3288-2430-4f7d-a93e-a937f9ed237d:
-    id: node_type
+    id: 'entity_bundle:node'
     negate: false
     uuid: 6c2c3288-2430-4f7d-a93e-a937f9ed237d
     context_mapping:

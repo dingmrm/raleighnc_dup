@@ -35,7 +35,6 @@ content:
       caption:
         title: '0'
         alt: '0'
-      icon: ''
       layout: ''
       view_mode: ''
       cache: 0
@@ -54,12 +53,13 @@ content:
       ratio: '16:9'
       thumbnail_style: ''
       _uri: ''
-      breakpoints: {  }
-      sizes: ''
       grid_header: ''
       grid: '0'
       grid_medium: '0'
       grid_small: '0'
+      breakpoints: {  }
+      icon: ''
+      sizes: ''
     third_party_settings: {  }
     weight: 0
     region: content

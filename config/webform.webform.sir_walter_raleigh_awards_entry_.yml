@@ -17,7 +17,8 @@ elements: |-
     '#type': processed_text
     '#display_on': both
     '#text': |
-      <h2>Sir Walter Raleigh Awards Entry Form 2022</h2>
+      <h2>Sir Walter Raleigh Awards Entry Form 2021</h2>
+      
     '#format': full_html
   select_category:
     '#type': select
@@ -35,89 +36,32 @@ elements: |-
     '#required': true
   entry:
     '#type': webform_section
-    '#title': Nominee
+    '#title': Entry
     project_name:
       '#type': textfield
-      '#title': 'Project Name'
+      '#title': 'Project name'
       '#required': true
     entry_address:
       '#type': webform_address
-      '#title': 'Project Address'
-    project_website:
-      '#type': textfield
-      '#title': 'Project Website'
-  owner_section:
-    '#type': webform_section
+      '#title': 'Entry Address'
+  owner:
+    '#type': textfield
     '#title': Owner
-    owner_name:
-      '#type': textfield
-      '#title': 'Owner Name'
-  owner_email_address:
-    '#type': textfield
-    '#title': 'Owner Email Address'
-  owner_phone_number:
-    '#type': textfield
-    '#title': 'Owner Phone Number'
-  designer_1_section:
-    '#type': webform_section
-    '#title': 'Designer 1'
   designer_1:
     '#type': textfield
-    '#title': 'Designer 1 Name'
-  designer_1_email_address:
-    '#type': textfield
-    '#title': 'Designer 1 Email Address'
-  designer_1_phone_number:
-    '#type': textfield
-    '#title': 'Designer 1 Phone Number'
-  designer_2_section:
-    '#type': webform_section
-    '#title': 'Designer 2'
+    '#title': 'Designer 1'
   designer_2:
     '#type': textfield
-    '#title': 'Designer 2 Name'
-  designer_2_email_address:
-    '#type': textfield
-    '#title': 'Designer 2 Email Address'
-  designer_2_phone_number:
-    '#type': textfield
-    '#title': 'Designer 2 Phone Number'
-  designer_3_section:
-    '#type': webform_section
-    '#title': 'Designer 3'
+    '#title': 'Designer 2'
   designer_3:
     '#type': textfield
-    '#title': 'Designer 3 Name'
-  designer_3_email_address:
-    '#type': textfield
-    '#title': 'Designer 3 Email Address'
-  designer_3_phone_number:
-    '#type': textfield
-    '#title': 'Designer 3 Phone Number'
-  contractor_section:
-    '#type': webform_section
-    '#title': Contractor
+    '#title': 'Designer 3'
   contractor:
     '#type': textfield
-    '#title': 'Contractor Name'
-  contractor_email_address:
-    '#type': textfield
-    '#title': 'Contractor Email Address'
-  contractor_phone_number:
-    '#type': textfield
-    '#title': 'Contractor Phone Number'
-  financial_partner_section:
-    '#type': webform_section
-    '#title': 'Financial Partner'
+    '#title': Contractor
   financial_partner:
     '#type': textfield
-    '#title': 'Financial Partner Name'
-  financial_partner_email_address:
-    '#type': textfield
-    '#title': 'Financial Partner Email Address'
-  financial_partner_phone_number:
-    '#type': textfield
-    '#title': 'Financial Partner Phone Number'
+    '#title': 'Financial Partner'
   project_description:
     '#type': textarea
     '#title': 'Project Description'
@@ -138,31 +82,50 @@ elements: |-
     '#required': true
   entrant:
     '#type': webform_section
-    '#title': Nominator
+    '#title': Entrant
     nominator:
       '#type': textfield
       '#title': Nominator
     address:
       '#type': webform_address
-      '#title': 'Nominator Address'
+      '#title': Address
     phone:
       '#type': textfield
-      '#title': 'Nominator Phone Number'
+      '#title': Phone
       '#input_mask': 999-999-9999
     email:
       '#type': textfield
-      '#title': 'Nominator Email Address'
+      '#title': Email
       '#input_mask': '''alias'': ''email'''
   having_issues:
     '#type': webform_markup
-    '#markup': |-
+    '#markup': |
       Having issues with any of the requirements for submitting this form?<br />
       Contact:<br />
-      <a href="mailto:kasey.evans@raleighnc.gov?subject=Sir%20Walter%20Raleigh%20Awards">Kasey Evans</a>
+      <a href="mailto:carter.pettibone@raleighnc.gov?subject=Sir%20Walter%20Raleigh%20Awards%20Entry%20Form%202021">Carter Pettibone</a>
       <div class="_3YYFK" role="presentation">
       <div class="_3c-H3 _3aMY_" data-log-name="Title">
-      <div class="_39L4V" data-log-name="PrimaryContactInfo"><span class="_21sno _27y7i _3v9gP" data-log-name="JobTitle" title="Planner">Principal Planner</span><br />
+      <div class="_39L4V" data-log-name="PrimaryContactInfo"><span class="_21sno _27y7i _3v9gP" data-log-name="JobTitle" title="Planner">Planner</span><br />
       <span class="_21sno _27y7i _3v9gP" data-log-name="Department" title="Planning and Development">Planning and Development</span></div>
+      </div>
+      </div>
+      
+      <div class="container-345">
+      <div class="a5nS-" id="a5nS-">
+      <section aria-label="Contact information" class="_3jaET">
+      <div class="_39L4V" data-log-name="PhoneAndTalk">
+      <div class="container-348" data-log-name="Business">
+      <div class="container-347">
+      <div class="contactInfoDetailContent-356">
+      <div class="contactInfoText-355">
+      <div class="contentLines-226" x-ms-format-detection="none"><span class="contentLine-227"><bdo dir="ltr">(p) </bdo></span>919-996-4643<br />
+      &nbsp;</div>
+      </div>
+      </div>
+      </div>
+      </div>
+      </div>
+      </section>
       </div>
       </div>
 css: ''
@@ -313,9 +276,9 @@ access:
   view_any:
     roles: {  }
     users:
+      - 446
       - 13201
       - 13021
-      - 19497
     permissions: {  }
   update_any:
     roles: {  }
@@ -367,9 +330,9 @@ handlers:
         - completed
       to_mail: '[webform_submission:values:email:raw]'
       to_options: {  }
-      bcc_mail: james.alberque@raleighnc.gov
+      bcc_mail: ''
       bcc_options: {  }
-      cc_mail: 'rotonda.young@raleighnc.gov, kasey.evans@raleighnc.gov'
+      cc_mail: 'carter.pettibone@raleighnc.gov, rotonda.young@raleighnc.gov'
       cc_options: {  }
       from_mail: _default
       from_options: {  }

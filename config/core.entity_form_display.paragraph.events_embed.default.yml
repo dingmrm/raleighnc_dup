@@ -29,13 +29,15 @@ content:
     type: multiple_options_select
     weight: 1
     region: content
-    settings: {  }
+    settings:
+      element_type: select
     third_party_settings: {  }
   field_event_types:
     type: multiple_options_select
     weight: 2
     region: content
-    settings: {  }
+    settings:
+      element_type: select
     third_party_settings: {  }
   field_heading:
     type: string_textfield

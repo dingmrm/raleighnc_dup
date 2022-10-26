@@ -1,8 +1,0 @@
-uuid: 9bedaa22-ae08-4184-b680-4072579f7348
-langcode: en
-status: true
-dependencies: {  }
-name: 'Project Phase Status'
-vid: project_phase_status
-description: ''
-weight: 0

@@ -1,8 +1,0 @@
-uuid: b29d02d9-94c6-46c2-b13d-09d0cb928c68
-langcode: en
-status: true
-dependencies: {  }
-name: 'Status Alert'
-vid: status_alert
-description: ''
-weight: 0

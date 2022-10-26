@@ -10,7 +10,7 @@ type: 'canonical_entities:node'
 pattern: 'services/[node:title]'
 selection_criteria:
   f8c79e04-d2f5-4046-8377-86c785249c13:
-    id: node_type
+    id: 'entity_bundle:node'
     negate: false
     uuid: f8c79e04-d2f5-4046-8377-86c785249c13
     context_mapping:

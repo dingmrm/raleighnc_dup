@@ -166,6 +166,9 @@ function cityofraleigh_preprocess_node(array &$variables) {
     // Set $code for scope
     $code = false;
 
+    // Set $name for scope
+    $name = '';
+
     // Check if there is a value set for the mailing list id field
     if( isset( $node->field_mailing_list_id ) ) {
 
@@ -189,17 +192,17 @@ function cityofraleigh_preprocess_node(array &$variables) {
 
       // Get the name associated with that code
       $name = _cityofraleigh_govdelivery_topic_code_lookup( $code );
-
-      // If we didn't get a name, add a view all topics per COR-1048
-      if( strlen( $name ) == 0 ) {
-
-        // Set our name for no code found
-        $name = 'View all topics';
-      }
-
-      // Pass the name to the template
-      $variables[ 'content' ][ 'mailing_list_name' ] = $name;
     }
+
+    // If we didn't get a name, add a view all topics per COR-1048
+    if( strlen( $name ) == 0 ) {
+
+      // Set our name for no code found
+      $name = 'View all topics';
+    }
+
+    // Pass the name to the template
+    $variables[ 'content' ][ 'mailing_list_name' ] = $name;  
   }
 
   switch ($node->bundle()) {

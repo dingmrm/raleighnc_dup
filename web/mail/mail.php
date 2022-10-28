@@ -8,6 +8,7 @@ require_once 'vendor/autoload.php';
 
 echo '<h1>Sending mail...</h1>';
 
+/*
 // Create the Transport
 $transport = (new Swift_SmtpTransport('raleighnc-gov.mail.protection.outlook.com', 25, 'tls'));
 
@@ -32,8 +33,8 @@ $result = $mailer->send($message,$failures);
 
 echo 'Result: ' . $result;
 echo '<pre>' . print_r( $failures, 1 ) . '</pre>';
+*/
 
-/*
 use Symfony\Component\Mime\Crypto\SMimeEncrypter;
 use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mailer\Mailer;
@@ -55,8 +56,13 @@ $email = (new Email())
     ->text('Sending emails is fun again!')
     ->html('<p>See Twig integration for better HTML integration!</p>');
 
-$encrypter = new SMimeEncrypter('/var/www/php/mail/wildcard_raleighnc_gov.cer');
-$encryptedEmail = $encrypter->encrypt($email);
+$signer = new SMimeSigner('wildcard_raleighnc_gov.cer', 'wildcard_raleighnc_gov.key');
 
-$mailer->send($encryptedEmail);
+$signedEmail = $signer->sign($email);
+
+/*
+$encrypter = new SMimeEncrypter('wildcard_raleighnc_gov.cer');
+$encryptedEmail = $encrypter->encrypt($email);
 */
+
+$mailer->send($signedEmail);

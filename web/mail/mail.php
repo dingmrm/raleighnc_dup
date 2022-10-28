@@ -61,7 +61,7 @@ $signer = new SMimeSigner('/code/assets/wildcard_raleighnc_gov.cer', '/code/asse
 
 $signedEmail = $signer->sign($email);
 
-$encrypter = new SMimeEncrypter('wildcard_raleighnc_gov.cer');
+$encrypter = new SMimeEncrypter('/code/assets/wildcard_raleighnc_gov.cer');
 $encryptedEmail = $encrypter->encrypt($signedEmail);
 
 

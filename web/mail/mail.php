@@ -57,7 +57,7 @@ $email = (new Email())
     ->text('Sending emails is fun again!')
     ->html('<p>See Twig integration for better HTML integration!</p>');
 
-$signer = new SMimeSigner('wildcard_raleighnc_gov.cer', 'wildcard_raleighnc_gov.key');
+$signer = new SMimeSigner('/code/web/mail/wildcard_raleighnc_gov.cer', '/code/web/mail/wildcard_raleighnc_gov.key');
 
 $signedEmail = $signer->sign($email);
 

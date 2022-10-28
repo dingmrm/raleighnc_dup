@@ -35,6 +35,7 @@ echo 'Result: ' . $result;
 echo '<pre>' . print_r( $failures, 1 ) . '</pre>';
 */
 
+use Symfony\Component\Mime\Crypto\SMimeSigner;
 use Symfony\Component\Mime\Crypto\SMimeEncrypter;
 use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mailer\Mailer;

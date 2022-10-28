@@ -23,7 +23,7 @@ $message = (new Swift_Message('Testing sending from Pantheon'))
 
 $smimeSigner = new Swift_Signers_SMimeSigner();
 
-$smimeSigner->setEncryptCertificate('wildcard_raleighnc_gov.cer', ['wildcard_raleighnc_gov.key', 'passphrase']);
+$smimeSigner->setSignCertificate('wildcard_raleighnc_gov.cer', ['wildcard_raleighnc_gov.key', 'passphrase']);
 
 $message->attachSigner($smimeSigner);
 

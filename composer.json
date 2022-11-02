@@ -189,7 +189,8 @@
     "league/csv": "^9.2",
     "pantheon-systems/drupal-integrations": "^9",
     "pantheon-upstreams/upstream-configuration": "self.version",
-    "simplesamlphp/composer-module-installer": "^1.1"
+    "simplesamlphp/composer-module-installer": "^1.1",
+    "simplesamlphp/simplesamlphp": "^1.19"
   },
   "require-dev": {
       "behat/behat": "3.*",

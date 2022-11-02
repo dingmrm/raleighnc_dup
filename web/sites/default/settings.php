@@ -33,7 +33,7 @@ else {
 
 // Environment specific configurations
 if( isset( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) ) {
-  switch( $_ENV[ 'PANTHEON_ENVIRONMENT' ] == 'dev' ) {
+  switch( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) {
     case 'live':
       $config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp-raleighnc';
       break;

@@ -31,9 +31,9 @@ else {
   $settings['reroute_email.settings.mapping.enable'] = FALSE;
 }
 
-if( !empty ( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) ) {
-  if( $_ENV[ 'PANTHEON_ENVIRONMENT' ] === 'dev' ) {
-    $settings[ 'simplesamlphp_auth.settings.auth_source' ] = 'cor-sp-nicole';
+if( isset( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) ) {
+  if( $_ENV[ 'PANTHEON_ENVIRONMENT' ] == 'dev' ) {
+    $config[ 'simplesamlphp_auth.settings.auth_source' ] = 'cor-sp-nicole';
   }
 }
 

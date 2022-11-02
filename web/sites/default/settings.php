@@ -31,9 +31,21 @@ else {
   $settings['reroute_email.settings.mapping.enable'] = FALSE;
 }
 
+// Environment specific configurations
 if( isset( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) ) {
-  if( $_ENV[ 'PANTHEON_ENVIRONMENT' ] == 'dev' ) {
-    $config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp-nicole';
+  switch( $_ENV[ 'PANTHEON_ENVIRONMENT' ] == 'dev' ) {
+    case 'live':
+      $config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp-raleighnc';
+      break;
+
+    case 'test':
+        $config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp-test';
+        break;
+  
+    case 'dev':
+    default:
+      $config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp';
+      break;
   }
 }
 

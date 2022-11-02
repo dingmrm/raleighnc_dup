@@ -31,6 +31,13 @@ else {
   $settings['reroute_email.settings.mapping.enable'] = FALSE;
 }
 
+if( !empty ( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) ) {
+  if( $_ENV[ 'PANTHEON_ENVIRONMENT' ] === 'dev' ) {
+    global $config[ 'simplesamlphp_auth.settings.auth_source' ] = 'cor-sp-nicole';
+  }
+}
+
+
 $redirect_targets = array(
   'parks.raleighnc.gov' => 'raleighnc.gov/parks',
   'raleighpd.org' => 'raleighnc.gov/police',

@@ -33,7 +33,7 @@ else {
 
 if( !empty ( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) ) {
   if( $_ENV[ 'PANTHEON_ENVIRONMENT' ] === 'dev' ) {
-    global $config[ 'simplesamlphp_auth.settings.auth_source' ] = 'cor-sp-nicole';
+    $config[ 'simplesamlphp_auth.settings.auth_source' ] = 'cor-sp-nicole';
   }
 }
 

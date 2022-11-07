@@ -65,4 +65,7 @@ $encrypter = new SMimeEncrypter('/code/assets/wildcard_raleighnc_gov.cer');
 $encryptedEmail = $encrypter->encrypt($signedEmail);
 
 
-$mailer->send($signedEmail);
+$result = $mailer->send($signedEmail);
+
+echo '<h3>Debug Info:</h3><hr>';
+echo $result->getDebug();

@@ -189,7 +189,8 @@
     "league/csv": "^9.2",
     "pantheon-systems/drupal-integrations": "^9",
     "pantheon-upstreams/upstream-configuration": "self.version",
-    "simplesamlphp/composer-module-installer": "^1.1"
+    "simplesamlphp/composer-module-installer": "^1.1",
+    "simplesamlphp/simplesamlphp": "^1.19"
   },
   "require-dev": {
       "behat/behat": "3.*",
@@ -301,5 +302,15 @@
           "composer/installers": true,
           "simplesamlphp/composer-module-installer": true
       }
-  }
+  },
+  "scripts": {
+    "post-update-cmd": [
+      "rm -rf vendor/simplesamlphp/simplesamlphp/config && ln -sf ../../../private/simplesamlphp/config vendor/simplesamlphp/simplesamlphp/config",
+      "rm -rf vendor/simplesamlphp/simplesamlphp/metadata && ln -sf ../../../private/simplesamlphp/config vendor/simplesamlphp/simplesamlphp/metadata"
+    ],
+    "post-install-cmd": [
+        "rm -rf vendor/simplesamlphp/simplesamlphp/config && ln -sf ../../../private/simplesamlphp/config vendor/simplesamlphp/simplesamlphp/config",
+        "rm -rf vendor/simplesamlphp/simplesamlphp/metadata && ln -sf ../../../private/simplesamlphp/config vendor/simplesamlphp/simplesamlphp/metadata"
+      ]
+ }
 }

@@ -62,10 +62,10 @@ $signer = new SMimeSigner('/code/assets/wildcard_raleighnc_gov.cer', '/code/asse
 $signedEmail = $signer->sign($email);
 
 $encrypter = new SMimeEncrypter('/code/assets/wildcard_raleighnc_gov.cer');
-$encryptedEmail = $encrypter->encrypt($signedEmail);
+$encryptedEmail = $encrypter->encrypt($email);
 
 
-$result = $mailer->send($signedEmail);
+$result = $mailer->send($encryptedEmail);
 
 echo '<h3>Debug Info:</h3><hr>';
 echo '<pre>' . print_r( $result, 1 ) . '</pre>';

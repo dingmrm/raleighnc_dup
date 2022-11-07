@@ -68,5 +68,4 @@ $encryptedEmail = $encrypter->encrypt($signedEmail);
 $result = $mailer->send($signedEmail);
 
 echo '<h3>Debug Info:</h3><hr>';
-echo '<pre>' . print_r( $result ) . '</pre>';
-echo $result->getDebug();
+echo '<pre>' . print_r( $result, 1 ) . '</pre>';

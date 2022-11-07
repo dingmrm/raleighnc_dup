@@ -43,3 +43,49 @@ $metadata['https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/'] = arr
     ),
   ),
 );
+if(isset($_ENV['PANTHEON_ENVIRONMENT']) && $_ENV['PANTHEON_ENVIRONMENT'] != "live"){    $metadata['https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/'] = array (
+    'entityid' => 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/',
+    'contacts' => 
+    array (
+    ),
+    'metadata-set' => 'saml20-idp-remote',
+    'SingleSignOnService' => 
+    array (
+      0 => 
+      array (
+        'Binding' => 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect',
+        'Location' => 'https://login.microsoftonline.com/f03ae146-d945-4924-95c0-7b661c30ddbb/saml2',
+      ),
+      1 => 
+      array (
+        'Binding' => 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST',
+        'Location' => 'https://login.microsoftonline.com/f03ae146-d945-4924-95c0-7b661c30ddbb/saml2',
+      ),
+    ),
+    'SingleLogoutService' => 
+    array (
+      0 => 
+      array (
+        'Binding' => 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect',
+        'Location' => 'https://login.microsoftonline.com/f03ae146-d945-4924-95c0-7b661c30ddbb/saml2',
+      ),
+    ),
+    'ArtifactResolutionService' => 
+    array (
+    ),
+    'NameIDFormats' => 
+    array (
+    ),
+    'keys' => 
+    array (
+      0 => 
+      array (
+        'encryption' => false,
+        'signing' => true,
+        'type' => 'X509Certificate',
+        'X509Certificate' => 'MIIC8DCCAdigAwIBAgIQOqrpbgC7JJFGnqKqXsTsyTANBgkqhkiG9w0BAQsFADA0MTIwMAYDVQQDEylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0yMDAyMTkxOTExNTdaFw0yMzAyMTkxOTExNTdaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQgU1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArW5/UtUGE1iaIpD/aJSnCHGbgJVMTIAVneybtHqF5wn3XH3pWoIjD+9s7ZRVpzgcW1YHQabmSlvcMH7kgxfZaUwhFC3g3OcKo2yLVj4udPIqjlB1y1XXwUdGpUIipsW0Fcnm3CXoWK+5v07QxqeoqfGkfkS1nAtvQIoLbXGwCgnRJ99jYayUklvwNnBTTNvMPGsCo3LOIa+TE6FU7FwDNxlltBXWHZBMabbek0JC/NIkBWcM+e23Xv5kgLQOP4qsCOlddDxGFgkAwvo+ZeK1GiUNcdjIeleYEwA8SQz13ajDwcTom06M8TFx1nGHtRL8vX4YG/JJUgnd9grrzAjw4QIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQAm2UbVm1QJIMA16+oy+IV9KRQsHPujjOqOGqwHv8eRahmpQA8eQOe/Wlrum5l+haHgcREwVfjKCMnQA3wcUwIdFNRykML//yokZfDvdBdUOXuRAbJNdHixOCusS+uz4pU7RbsdyqMHaytd8ozXS/kmNPOYMGDjG8KnnaMBu6Y9Esd78FYPjGrIP5PjD1s3nypHqp6unyGv+WdbaWpQMfJfKOFGqEjEpaikLjNRUdaszMZKrd0vv4Q36SRY4/xmXIv5Vtk29VtLvuG/QJbvNWAqDhJKo3boc+R6RB48xida//k7Dt5XGtRN/5g32zcmGQmzAfgEGQmAh/fdT8AfsKLw',
+      ),
+    ),
+  );
+
+}

@@ -135,8 +135,10 @@ $config = [
        'sign.logout'          => true,
 
 
-        'privatekey' => '/code/simplesamlphp-1.17.2/cert/saml.pem',
-        'certificate' => '/code/simplesamlphp-1.17.2/cert/saml.crt',
+       'privatekey' => 'saml.pem',
+       'certificate' => 'saml.crt',
+        //'privatekey' => '/code/simplesamlphp-1.17.2/cert/saml.pem',
+        //'certificate' => '/code/simplesamlphp-1.17.2/cert/saml.crt',
         'signature.algorithm' => 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha256',
 
         // The entity ID of this SP.

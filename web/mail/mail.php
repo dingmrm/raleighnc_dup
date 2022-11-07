@@ -57,21 +57,12 @@ $email = (new Email())
     ->text('Sending emails is fun again!')
     ->html('<p>See Twig integration for better HTML integration!</p>');
 
-
-echo '<h3>Post Send Debug Info:</h3><hr>';
-echo '<pre>' . print_r( $result, 1 ) . '</pre>';
-
 $signer = new SMimeSigner('/code/assets/wildcard_raleighnc_gov.cer', '/code/assets/wildcard_raleighnc_gov.key');
 
 $signedEmail = $signer->sign($email);
 
 $encrypter = new SMimeEncrypter('/code/assets/wildcard_raleighnc_gov.cer');
 $encryptedEmail = $encrypter->encrypt($email);
-
-echo '<h3> Mailer Debug Info:</h3><hr>';
-echo '<pre>' . print_r( $mailer, 1 ) . '</pre>';
-echo '<p></p><p></p>';
-
 
 $result = $mailer->send($email);
 

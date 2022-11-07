@@ -1183,7 +1183,7 @@ if (isset($_ENV['PANTHEON_ENVIRONMENT'])) {
   $ps = json_decode($_SERVER['PRESSFLOW_SETTINGS'], TRUE);
   $db = $ps['databases']['default']['default'];
 
-  $config['metadatadir'] = "/code/simplesamlphp-1.17.2/metadata";
+  $config['metadatadir'] = "/vendor/simplesamlphp/simplesamlphp/metadata";
 
   $config['baseurlpath'] = 'simplesaml/';
 

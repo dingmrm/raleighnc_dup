@@ -1,0 +1,14 @@
+name: raleighnc
+recipe: pantheon
+config:
+  framework: drupal8
+  site: raleighnc
+  id: 9cc139c2-b787-4c65-b5dd-35fe5d3f25c8
+  xdebug: true
+	# Disable the SOLR index
+  index: false
+  # Disable the VARNISH edge
+  edge: false
+	# Disable the REDIS cache
+  cache: false
+  composer_version: "2"

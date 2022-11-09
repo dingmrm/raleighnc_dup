@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Lando XDebug",
+      "type": "php",
+      "request": "launch",
+      "port": 9003,
+      "xdebugSettings": {
+        "max_children": 9999,
+      },
+      "log": false,
+      "pathMappings": {
+        "/app/": "${workspaceFolder}/",
+      }
+    }
+  ]
+}

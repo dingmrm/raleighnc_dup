@@ -136,11 +136,11 @@ function raleigh_views_status_alerts_title(ViewExecutable $view) {
  */
 function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &$args) {
   if ($view->id() == 'events' && $view->current_display == 'page_1') {
-    $exposed_input = $view->getExposedInput();
-    if (!isset($exposed_input['start'])) {
-      $date = new DateTime('now');
-      $view->setExposedInput(array_merge($exposed_input, ['start' => $date->format('m/d/Y')]));
-    }
+    // $exposed_input = $view->getExposedInput();
+    // if (!isset($exposed_input['start'])) {
+    //   $date = new DateTime('now');
+    //   $view->setExposedInput(array_merge($exposed_input, ['start' => $date->format('m/d/Y')]));
+    // }
   }
   if ($view->id() == 'petitionview') {
     $ip = \Drupal::request()->getClientIp();

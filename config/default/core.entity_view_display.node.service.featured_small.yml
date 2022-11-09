@@ -43,6 +43,7 @@ hidden:
   field_contact: true
   field_content_primary: true
   field_core_service: true
+  field_department: true
   field_featured: true
   field_image_primary: true
   field_lead_organizational_unit: true

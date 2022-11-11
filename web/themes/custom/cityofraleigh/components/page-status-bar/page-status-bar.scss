@@ -80,3 +80,7 @@
     }
   }
 }
+
+.page-status + .page-status {
+    top: calc(163px + 3rem);
+}

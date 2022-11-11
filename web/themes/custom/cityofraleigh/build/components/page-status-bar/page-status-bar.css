@@ -53,3 +53,6 @@
       --page-status-offset: 123px; }
     .adminimal-admin-toolbar.toolbar-tray-open .page-status {
       --page-status-offset: 163px; } }
+
+.page-status + .page-status {
+  top: calc(163px + 3rem); }

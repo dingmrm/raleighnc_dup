@@ -1,8 +1,11 @@
+:root {
+  --page-status-offset: 79px; }
+
 .page-status {
-  font-size: 2rem;
-  padding: .5rem 6.66667rem;
+  font-size: 1rem;
+  padding: .5rem 1.75rem;
   position: fixed;
-  top: 163px;
+  top: var(--page-status-offset, 79px);
   -webkit-transition: all 0.3s ease-in-out;
   -o-transition: all 0.3s ease-in-out;
   transition: all 0.3s ease-in-out;
@@ -17,6 +20,8 @@
   .page-status.page-status-past-event {
     background: #01426A;
     color: white; }
+  .adminimal-admin-toolbar .page-status {
+    --page-status-offset: 117px; }
 
 .page-status-visible {
   margin-top: 55px; }
@@ -27,4 +32,20 @@
           transform: translateX(360px); }
 
 .page-status + .page-status {
-  top: calc(163px + 3rem); }
+  top: calc(var(--page-status-offset) + 2rem); }
+
+@media (min-width: 48em) {
+  .page-status {
+    padding-left: 5.25rem; }
+  .page-status + .page-status {
+    top: calc(var(--page-status-offset) + 3rem); } }
+
+@media (min-width: 87.5em) {
+  .page-status {
+    font-size: 2rem;
+    padding: .5rem 6.66667rem;
+    --page-status-offset: 84px; }
+    .adminimal-admin-toolbar .page-status {
+      --page-status-offset: 123px; }
+    .adminimal-admin-toolbar.toolbar-tray-open .page-status {
+      --page-status-offset: 163px; } }

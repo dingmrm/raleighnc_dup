@@ -1,5 +1,5 @@
 {{ attach_library( 'cityofraleigh/page-status-bar') }}
 
-<div class="page-status page-status-{{ status }}">
+<div class="page-status page-status-{{ status|lower|replace({' ': '-'}) }}">
     {{ status|upper }}
 </div>

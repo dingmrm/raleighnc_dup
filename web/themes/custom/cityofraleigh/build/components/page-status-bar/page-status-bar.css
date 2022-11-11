@@ -14,6 +14,9 @@
   .page-status.page-status-archived {
     background: #006A3A;
     color: white; }
+  .page-status.page-status-past-event {
+    background: #01426A;
+    color: white; }
 
 .page-status-visible {
   margin-top: 55px; }
@@ -22,3 +25,6 @@
   -webkit-transform: translateX(360px);
       -ms-transform: translateX(360px);
           transform: translateX(360px); }
+
+.page-status + .page-status {
+  top: calc(163px + 3rem); }

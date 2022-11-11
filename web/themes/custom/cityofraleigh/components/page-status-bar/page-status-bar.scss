@@ -16,7 +16,12 @@
 
     &.page-status-archived {
         background: #006A3A;
-        color: white;   
+        color: white;
+    }
+
+    &.page-status-past-event {
+        background: $blue-twilight;
+        color: white;
     }
 }
 
@@ -24,9 +29,12 @@
     margin-top: 55px;
 }
 
-
 .nav-trigger.nav-opened {
     ~ .page-status {
         transform: translateX(360px);
     }
+}
+
+.page-status + .page-status {
+    top: calc(163px + 3rem);
 }

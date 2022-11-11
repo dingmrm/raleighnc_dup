@@ -26,6 +26,7 @@ dependencies:
     - workflows.workflow.content_moderation
   module:
     - content_moderation
+    - draggableviews
     - dropzonejs
     - entity_browser
     - filter
@@ -43,6 +44,7 @@ is_admin: null
 permissions:
   - 'access administration pages'
   - 'access department_entity_reference entity browser pages'
+  - 'access draggableviews'
   - 'access site in maintenance mode'
   - 'access user profiles'
   - 'add scheduled transitions node blog_post'

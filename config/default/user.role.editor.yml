@@ -32,6 +32,7 @@ dependencies:
     - workflows.workflow.editorial_workflow
   module:
     - content_moderation
+    - draggableviews
     - dropzonejs
     - entity_browser
     - file
@@ -54,6 +55,7 @@ is_admin: null
 permissions:
   - 'access administration pages'
   - 'access department_entity_reference entity browser pages'
+  - 'access draggableviews'
   - 'access files overview'
   - 'access site in maintenance mode'
   - 'access user profiles'

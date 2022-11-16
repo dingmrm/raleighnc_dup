@@ -731,7 +731,7 @@ display:
           value:
             min: ''
             max: ''
-            value: '-7 day'
+            value: '-5 day'
             type: date
           group: 3
           exposed: false

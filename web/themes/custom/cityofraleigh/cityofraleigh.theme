@@ -71,8 +71,8 @@ function cityofraleigh_theme_suggestions_page_alter(array &$suggestions, array $
   // Get the name of the current route
   $route_name = $route_match->getRouteName();
 
-  // Check if we are on a revision or preview of a node
-  if( $route_name == 'entity.node.revision' || $route_name == 'entity.node.preview' ) {
+  // Check if we are on a revision, preview, or "latest version" of a node
+  if( $route_name == 'entity.node.revision' || $route_name == 'entity.node.preview' || 'entity.node.latest_version' ) {
 
     // Attempt to load the current node
     if( $node = \Drupal::request()->attributes->get( 'node' ) ) {

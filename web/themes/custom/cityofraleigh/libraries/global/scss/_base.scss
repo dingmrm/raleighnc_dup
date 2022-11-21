@@ -93,6 +93,16 @@ a {
   }
 }
 
+a.ext {
+  svg {
+    margin-left: .25em;
+  }
+
+  path {
+    fill: currentColor;
+  }
+}
+
 strong,
 b {
   font-family: $fw-bold;

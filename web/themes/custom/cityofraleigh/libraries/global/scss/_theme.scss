@@ -56,8 +56,13 @@
   background-color: $blue-twilight;
   color: $white;
 
-  a:not([class]) {
+  a:not([class]),
+  a.ext {
     color: $blue-sky;
+
+    &:hover {
+      color: $green-light;
+    }
   }
 }
 

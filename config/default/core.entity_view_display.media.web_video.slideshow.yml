@@ -17,6 +17,14 @@ targetEntityType: media
 bundle: web_video
 mode: slideshow
 content:
+  field_media_video_embed_field:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
   field_video_local_image:
     type: string
     label: hidden
@@ -28,7 +36,6 @@ content:
 hidden:
   created: true
   field_media_caption: true
-  field_media_video_embed_field: true
   field_video_transcript: true
   field_video_web_title: true
   langcode: true

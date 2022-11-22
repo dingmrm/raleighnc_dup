@@ -2,12 +2,11 @@
   {% if content.field_video_local_image|field_value is not empty %}
     {{ drupal_image(content.field_video_local_image|field_value[0]['#context']['value'], 'slideshow') }}
     <h3 class="c-slideshow__nav__title">{{ name }}</h3>
-  {{ dd(content.field_video_local_image|field_value[0]['#context']['value']) }}
   {% elseif content.field_media_video_embed_field|field_value is not empty %}
   {% set youtube = content.field_media_video_embed_field|field_value[0]['#context']['value'] %}
   {% set my_youtube = content.field_media_video_embed_field|field_value[0]['#context']['value']|split('/')|last %}
   {% set yt_id = my_youtube|split('/[^0-9a-z_\-]/i') %}
-    {{ drupal_image(content.field_media_video_embed_field|field_value[0]['#context']['value'], 'slideshow') }}
+    {# {{ drupal_image(content.field_media_video_embed_field|field_value[0]['#context']['value'], 'slideshow') }} #}
     <img src="http://img.youtube.com/vi/{{ yt_id[0] }}/maxresdefault.jpg" />
     <h3 class="c-slideshow__nav__title">{{ name }}</h3>
   {% endif %}

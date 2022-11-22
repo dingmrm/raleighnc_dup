@@ -39,6 +39,7 @@ dependencies:
     - contact
     - content_lock
     - content_moderation
+    - draggableviews
     - entity_browser
     - entity_reference_layout
     - file
@@ -64,6 +65,7 @@ permissions:
   - 'access administration pages'
   - 'access audit files reports'
   - 'access department_entity_reference entity browser pages'
+  - 'access draggableviews'
   - 'access files overview'
   - 'access site in maintenance mode'
   - 'access user profiles'

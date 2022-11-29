@@ -3692,12 +3692,14 @@ display:
           tokenize: false
       path: admin/content/org-unit-review
       menu:
-        type: 'default tab'
+        type: none
         title: Content
         description: ''
         weight: -10
+        expanded: false
         menu_name: admin
-        context: ''
+        parent: ''
+        context: '0'
       tab_options:
         type: normal
         title: Content

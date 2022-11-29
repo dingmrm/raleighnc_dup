@@ -2852,7 +2852,7 @@ display:
         metatag_display_extender:
           metatags: {  }
           tokenize: false
-      path: admin/content/org-unit-review
+      path: admin/content/org-unit-review/download
       displays:
         org_unit_review: org_unit_review
         default: '0'

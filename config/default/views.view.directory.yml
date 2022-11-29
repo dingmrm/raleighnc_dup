@@ -8,39 +8,6 @@ dependencies:
     - field.storage.node.field_department
     - field.storage.node.field_division_or_service_unit
     - node.type.directory_entry
-  content:
-    - 'node:organizational_unit:009ae82c-74a0-4d60-9e0e-1035055b3dee'
-    - 'node:organizational_unit:08cad244-1771-40ba-8428-e4dc76cfb258'
-    - 'node:organizational_unit:0c68e139-ff4a-48ee-abba-5e55c8a6eba2'
-    - 'node:organizational_unit:1081aab1-6d24-4703-8a87-0c47b46b46bb'
-    - 'node:organizational_unit:22554d56-bc9f-4f13-8e1e-5bf0527ad38f'
-    - 'node:organizational_unit:2a407020-017a-4a4b-a30b-d2ba47a467da'
-    - 'node:organizational_unit:2f781aac-3d7a-4ef4-9ad3-e47fb76ddd58'
-    - 'node:organizational_unit:30912713-3b73-4a99-8c9d-e41d0cf84150'
-    - 'node:organizational_unit:3e0396d7-6638-4ae0-a7fa-515e258ede08'
-    - 'node:organizational_unit:4143831e-9eb0-4ff0-92b0-636914906175'
-    - 'node:organizational_unit:481427b4-1a3a-488d-a4d8-a51b49fdd626'
-    - 'node:organizational_unit:4daec793-2e01-4d6d-b58f-04451c10e1c4'
-    - 'node:organizational_unit:60055cf2-944b-4cb2-ba06-cb6cd8a14952'
-    - 'node:organizational_unit:69b2485c-8fe6-4771-80ce-7c03b4921142'
-    - 'node:organizational_unit:70e0eb99-3c4c-4576-a122-2fb3b9d6eab7'
-    - 'node:organizational_unit:80bf70f2-3627-4cc5-a5c4-ec4de6b3da6e'
-    - 'node:organizational_unit:80f2fddc-81f2-402a-8033-80e99ebe9c3b'
-    - 'node:organizational_unit:87a34624-be7a-4795-9745-81073a713c1a'
-    - 'node:organizational_unit:90537534-c8b8-4e79-9afa-15611316a994'
-    - 'node:organizational_unit:98a37766-8af2-4f19-9ddb-b581e56ad605'
-    - 'node:organizational_unit:a0fc0b68-5c4a-4a73-887b-1c9b425a0532'
-    - 'node:organizational_unit:a6e30b2a-4c3a-45f3-8915-b642add6d4d7'
-    - 'node:organizational_unit:b20c7ce2-b97d-4940-9e3d-1272c6570345'
-    - 'node:organizational_unit:b829393f-a11c-4c55-956d-1e30fe4e0bf2'
-    - 'node:organizational_unit:be3c6dc6-10e5-4b66-bb45-5e1ea891c48e'
-    - 'node:organizational_unit:c4f62d24-2ddd-48bf-b775-eeb66376d1a9'
-    - 'node:organizational_unit:caa79bcb-c2a5-486f-9f9b-8945d102cd1a'
-    - 'node:organizational_unit:d9aefaad-ee91-4a0f-b9fe-dafcceb62307'
-    - 'node:organizational_unit:f263711b-1e1b-4f2e-ab3a-81113cee4c84'
-    - 'node:organizational_unit:f293f6e7-3aa1-422c-86c5-b44d95350e28'
-    - 'node:organizational_unit:f87a694b-9774-45a6-bba4-01c1c91a62be'
-    - 'node:organizational_unit:f8f39710-3e89-45c5-826c-66020ae9c0e2'
   module:
     - draggableviews
     - node
@@ -948,6 +915,7 @@ display:
         - 'config:core.entity_view_display.node.project.teaser'
         - 'config:core.entity_view_display.node.project.teaser_small'
         - 'config:core.entity_view_display.node.service.default'
+        - 'config:core.entity_view_display.node.service.featured_small'
         - 'config:core.entity_view_display.node.service.full'
         - 'config:core.entity_view_display.node.service.icon'
         - 'config:core.entity_view_display.node.service.teaser'
@@ -1394,6 +1362,7 @@ display:
         - 'config:core.entity_view_display.node.project.teaser'
         - 'config:core.entity_view_display.node.project.teaser_small'
         - 'config:core.entity_view_display.node.service.default'
+        - 'config:core.entity_view_display.node.service.featured_small'
         - 'config:core.entity_view_display.node.service.full'
         - 'config:core.entity_view_display.node.service.icon'
         - 'config:core.entity_view_display.node.service.teaser'
@@ -1806,85 +1775,27 @@ display:
           expose:
             operator_limit_selection: false
             operator_list: {  }
-        field_department_target_id:
-          id: field_department_target_id
+        field_department_target_id_reference:
+          id: field_department_target_id_reference
           table: node__field_department
-          field: field_department_target_id
+          field: field_department_target_id_reference
           relationship: none
           group_type: group
           admin_label: ''
           plugin_id: entity_reference
           operator: or
-          value: {  }
+          value: null
           group: 1
           exposed: true
           expose:
-            operator_id: field_department_target_id_op
-            label: 'Department (field_department)'
+            operator_id: field_department_target_id_reference_op
+            label: 'Department (field_department) as a Reference filter'
             description: ''
             use_operator: false
-            operator: field_department_target_id_op
+            operator: field_department_target_id_reference_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: field_department_target_id
-            required: false
-            remember: false
-            multiple: false
-            remember_roles:
-              authenticated: authenticated
-              anonymous: '0'
-              administrator: '0'
-              developer: '0'
-              content_administrator: '0'
-              editor: '0'
-              author: '0'
-            reduce: false
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-          reduce_duplicates: true
-          handler: views
-          widget: autocomplete
-          handler_settings:
-            view:
-              view_name: departments
-              display_name: entity_reference_1
-              arguments: {  }
-          type: auto-complete
-          sort: {  }
-          value_selection_type: '1'
-          target_bundles: {  }
-          handler_view: 'departments:entity_reference_1'
-        field_boards_commissions_or_comm_target_id:
-          id: field_boards_commissions_or_comm_target_id
-          table: node__field_boards_commissions_or_comm
-          field: field_boards_commissions_or_comm_target_id
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: entity_reference
-          operator: or
-          value: {  }
-          group: 1
-          exposed: true
-          expose:
-            operator_id: field_boards_commissions_or_comm_target_id_op
-            label: 'Boards, Commissions or Committees (field_boards_commissions_or_comm)'
-            description: ''
-            use_operator: false
-            operator: field_boards_commissions_or_comm_target_id_op
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: field_boards_commissions_or_comm_target_id
+            identifier: field_department_target_id_reference
             required: false
             remember: false
             multiple: false
@@ -1911,18 +1822,67 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
-          handler: views
+          sub_handler: views
           widget: autocomplete
-          handler_settings:
+          sub_handler_settings:
+            view:
+              view_name: departments
+              display_name: entity_reference_1
+              arguments: {  }
+        field_boards_commissions_or_comm_target_id_reference:
+          id: field_boards_commissions_or_comm_target_id_reference
+          table: node__field_boards_commissions_or_comm
+          field: field_boards_commissions_or_comm_target_id_reference
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: entity_reference
+          operator: or
+          value: null
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_boards_commissions_or_comm_target_id_reference_op
+            label: 'Boards, Commissions or Committees (field_boards_commissions_or_comm) as a Reference filter'
+            description: ''
+            use_operator: false
+            operator: field_boards_commissions_or_comm_target_id_reference_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_boards_commissions_or_comm_target_id_reference
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              administrator: '0'
+              developer: '0'
+              content_administrator: '0'
+              editor: '0'
+              author: '0'
+              content_reviewer: '0'
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          sub_handler: views
+          widget: autocomplete
+          sub_handler_settings:
             view:
               view_name: boards_commissions_committee
               display_name: boards_list
               arguments: {  }
-          type: auto-complete
-          sort: {  }
-          value_selection_type: '1'
-          target_bundles: {  }
-          handler_view: 'boards_commissions_committee:boards_list'
       filter_groups:
         operator: AND
         groups:

@@ -2317,7 +2317,7 @@ display:
         metatag_display_extender:
           metatags: {  }
           tokenize: false
-      path: people-by-department/%
+      path: people-by-department
     cache_metadata:
       max-age: -1
       contexts:

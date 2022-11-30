@@ -91,25 +91,21 @@
 
 .o-layout-section {
   &:not(:first-child) {
-    //margin-top: 30px;
-    margin-top: 0;
+    margin-top: 30px;
   }
 
   &:not(:last-child) {
-    //margin-bottom: 30px;
-    margin-bottom: 0;
+    margin-bottom: 30px;
   }
 }
 
 .o-layout-subsection {
   &:not(:first-child) {
-    //margin-top: rem(60px);
-    margin-top: 0;
+    margin-top: rem(60px);
   }
 
   &:not(:last-child) {
-    //margin-bottom: rem(60px);
-    margin-bottom: 0;
+    margin-bottom: rem(60px);
   }
 }
 
@@ -287,13 +283,13 @@
 
   .o-layout-section {
     &:not(:first-child) {
-      //margin-top: rem(60px);
-      margin-top: 0;
+      margin-top: rem(60px);
+      // margin-top: 0;
     }
 
     &:not(:last-child) {
-      //margin-bottom: rem(60px);
-      margin-bottom: 0;
+      margin-bottom: rem(60px);
+      // margin-bottom: 0;
     }
   }
 
@@ -469,13 +465,13 @@
 
   .o-layout-section {
     &:not(:first-child) {
-      //margin-top: rem(120px);
-      margin-top: 0;
+      margin-top: rem(120px);
+      // margin-top: 0;
     }
 
     &:not(:last-child) {
-      //margin-bottom: rem(120px);
-      margin-bottom: 0;
+      margin-bottom: rem(120px);
+      // margin-bottom: 0;
     }
   }
 

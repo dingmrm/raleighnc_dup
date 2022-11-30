@@ -76,7 +76,7 @@ display:
         type: some
         options:
           offset: 0
-          items_per_page: 3
+          items_per_page: 4
       exposed_form:
         type: basic
         options:
@@ -96,6 +96,22 @@ display:
         options: {  }
       empty: {  }
       sorts:
+        changed:
+          id: changed
+          table: node_field_data
+          field: changed
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: changed
+          plugin_id: date
+          order: DESC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
+          granularity: second
         title:
           id: title
           table: node_field_data
@@ -147,7 +163,7 @@ display:
         type: raleigh_grid
         options:
           uses_fields: false
-          columns: '3'
+          columns: '4'
           classes: ''
       row:
         type: 'entity:node'
@@ -221,7 +237,9 @@ display:
         arguments: false
       display_description: ''
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
     cache_metadata:
       max-age: -1
       contexts:

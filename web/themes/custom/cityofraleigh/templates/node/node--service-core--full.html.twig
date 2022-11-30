@@ -67,6 +67,13 @@
           {{ content.field_place }}
         </div>
       {% endif %}
+      {% if content.field_engage_url is not empty %}
+        <div class="o-layout-inset--tight t-twilight c-page-info">
+          {% for item in node.field_engage_url %}
+            <a href="{{ item.uri }}" target="_blank">{{'@core_service Engage Portal'|t({'@core_service': node.label})}}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
       {% if content.field_lead_organizational_unit|field_value %}
         <dl class="c-term-list">
           <dt class="c-term-list__label">{{ "Lead Department:"|t }}</dt>
@@ -102,13 +109,9 @@
   <div class="o-layout--section c-homepage__services">
     {% include '@cityofraleigh-components/section-header/section-header.twig' with {
       text: 'Featured Services'|t,
-      link: node.field_engage_url.isEmpty() ? null : {
-        text: 'See @label services'|t({'@label': node.label()}),
-        url: node.field_engage_url.0.uri,
-      },
       modifiers: ['primary']
     } %}
-    <a href="#find-my-service" class="visually-hidden focusable skip-link">Skip online services</a>
+    <a href="#find-my-service" class="visually-hidden focusable skip-link">{{'Skip online services'|t}}</a>
     {{ content.field_featured_services }}
   </div>
   {% endif %}
@@ -187,11 +190,17 @@
 
   {% if projects_by_relation %}
     <div class="page-footer o-layout-section o-layout-single-column">
+      {% set purl = '/projects/core-service/' ~ node.id() %}
+      {% set plinktext = 'All ' ~ node.label|render ~ ' Projects' %}
+      {% if node.label|length > 20 %}
+        {% set short = node.label|truncate(20) ~ '...' %}
+        {% set plinktext = 'All ' ~ short|render ~ ' Projects' %}
+      {% endif %}
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {
         text: 'Related Projects'|t,
         link: {
-          text: 'All projects'|t,
-          url: '/projects',
+          text: plinktext,
+          url: purl,
         },
         modifiers: ['ruled']
       } %}

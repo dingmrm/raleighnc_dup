@@ -23,7 +23,7 @@ function _cityofraleigh_get_absolute_path(&$value, $key, $prefix) {
  * Implemenets hook_theme_preprocess_html
  */
 function cityofraleigh_preprocess_page( &$variables ) {
-  
+
   // Attempt to load the current node revision
   $node = \Drupal::request()->attributes->get( 'node_revision' );
 
@@ -46,8 +46,17 @@ function cityofraleigh_preprocess_page( &$variables ) {
       // Archived & draft pages need a variable set to display the status bar
       case 'archived':
       case 'draft':
-        $variables[ 'page_status' ] = $state[ 0 ][ 'value' ];
+        $variables[ 'page_status' ][] = $state[ 0 ][ 'value' ];
         break;
+    }
+
+    // Add "Past Event" status if applicable.
+    if ($node->getType() === 'event' && !$node->field_date->isEmpty()) {
+      // The end date is optional. Use the start date as a fallback.
+      $end_date = $node->field_date->end_value ? $node->field_date->end_value : $node->field_date->value;
+      if (strtotime($end_date) < strtotime(date('Y-m-d'))) {
+        $variables[ 'page_status' ][] = 'Past Event';
+      }
     }
   }
 }
@@ -60,7 +69,7 @@ function cityofraleigh_theme_suggestions_page_alter(array &$suggestions, array $
   $route_match = \Drupal::routeMatch();
 
   // Get the name of the current route
-  $route_name = $route_match->getRouteName();  
+  $route_name = $route_match->getRouteName();
 
   // Check if we are on a revision, preview, or "latest version" of a node
   if( $route_name == 'entity.node.revision' || $route_name == 'entity.node.preview' || 'entity.node.latest_version' ) {
@@ -71,7 +80,7 @@ function cityofraleigh_theme_suggestions_page_alter(array &$suggestions, array $
       // Add to our suggestions so our custom page--node templates are used
       $suggestions[] = 'page__' . $node->bundle();
     }
-  } 
+  }
 }
 
 
@@ -159,7 +168,7 @@ function cityofraleigh_preprocess_node(array &$variables) {
 
   // Shortcut for the current node
   $node = $variables['node'];
- 
+
   // Only run the subscription lookup for the full view mode
   if( isset( $variables[ 'view_mode' ] ) && $variables[ 'view_mode' ] == 'full' ) {
 
@@ -202,7 +211,7 @@ function cityofraleigh_preprocess_node(array &$variables) {
     }
 
     // Pass the name to the template
-    $variables[ 'content' ][ 'mailing_list_name' ] = $name;  
+    $variables[ 'content' ][ 'mailing_list_name' ] = $name;
   }
 
   switch ($node->bundle()) {
@@ -301,9 +310,9 @@ function cityofraleigh_preprocess_node(array &$variables) {
 
 /**
  * Script to take a govdelivery topic code and find the name of the topic associated with it
- * 
+ *
  * @param string $code  the code to look for in the list of topics
- * @return string 
+ * @return string
  */
 function  _cityofraleigh_govdelivery_topic_code_lookup( $code ) {
 
@@ -333,8 +342,8 @@ function  _cityofraleigh_govdelivery_topic_code_lookup( $code ) {
     curl_setopt($state_ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($state_ch, CURLOPT_HTTPHEADER, $headers);
     $state_result = curl_exec ($state_ch);
-    $state_result = json_decode($state_result); 
-    
+    $state_result = json_decode($state_result);
+
     // Loop through each of the results
     foreach( $state_result->items as $topic ) {
 
@@ -350,9 +359,9 @@ function  _cityofraleigh_govdelivery_topic_code_lookup( $code ) {
     }
 
     // Set the URL for the next page of results
-    $url = 'https://api.govdelivery.com' . $state_result->_links->next->href;     
+    $url = 'https://api.govdelivery.com' . $state_result->_links->next->href;
   }
-  
+
   // Return the name (empty string if code not found)
   return $name;
 }

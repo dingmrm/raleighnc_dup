@@ -134,3 +134,7 @@ web/sites/default/settings.local.php
 # Theme node modules #
 ######################
 web/themes/custom/cityofraleigh/node_modules
+
+# All node modules #
+######################
+node_modules

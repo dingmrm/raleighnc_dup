@@ -10,20 +10,22 @@
     {{ page.drawer }}
   </div>
   {% block header %}
-    {% 
+    {%
       include '@cityofraleigh-components/header/header.twig' with {
         header: page.header
       }
     %}
   {% endblock %}
 
-  {% if page_status == 'draft' or page_status == 'archived' %}
-    {% 
-      include '@cityofraleigh-components/page-status-bar/page-status-bar.twig' with {
-        status: page_status
-      }
-    %}    
-  {% endif %}
+  {% for status in page_status %}
+    {% if status == 'draft' or status == 'archived' or status == 'Past Event'%}
+      {%
+        include '@cityofraleigh-components/page-status-bar/page-status-bar.twig' with {
+          status: status
+        }
+      %}
+    {% endif %}
+  {% endfor %}
 
   <div class="site__content o-layout-v-inset--top o-layout-constrained">
     {% block main %}
@@ -32,7 +34,7 @@
       {{ page.breadcrumb }}
       {{ page.highlighted }}
       {% block content %}
-      {% 
+      {%
         include '@cityofraleigh-components/content/content.twig' with {
           content: page.content
         }
@@ -42,7 +44,7 @@
     {% endblock %}
   </div>
   {% block footer %}
-    {% 
+    {%
       include '@cityofraleigh-components/footer/footer.twig' with {
         footer: page.footer
       } only

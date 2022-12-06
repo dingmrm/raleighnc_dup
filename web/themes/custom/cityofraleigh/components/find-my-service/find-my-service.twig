@@ -135,21 +135,25 @@
     height: 100%;
   }
 </style>
-<script defer src="/themes/custom/cityofraleigh/js/raleigh-stencil/dist/raleigh-stencil/raleigh-stencil.esm.js?" type="module"></script><script defer
-                                                                                                                                                  src="/themes/custom/cityofraleigh/js/ raleigh-stencil/dist/raleigh-stencil/raleigh-stencil.esm" nomodule></script>
 
 <div class="find-service t-sky o-layout-v-inset--tight o-layout-h-inset">
   <span class="esri-search__label">Find Your Services by Address</span>
   <find-my-service
 
     {% if 'false' in display_council %}
-
     {% else %}
       council=""
     {% endif %}
 
-    categories="{% for key,category in categories if key|first != "#" %}{{ category|raw }},{% endfor %}"
-    layers="{{ layers }}"
+    {% if categories is empty %}
+    {% else %}
+      categories="{% for key,category in categories if key|first != "#" %}{{ category|raw }},{% endfor %}"
+    {% endif %}
+
+    {% if layers is empty %}
+    {% else %}
+      layers="{{ layers }}"
+    {% endif %}
 
   ></find-my-service>
   <br>

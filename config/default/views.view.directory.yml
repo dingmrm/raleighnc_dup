@@ -227,22 +227,22 @@ display:
     position: 2
     display_options:
       sorts:
-        created:
-          id: created
-          table: node_field_revision
-          field: created
+        weight:
+          id: weight
+          table: draggableviews_structure
+          field: weight
           relationship: none
           group_type: group
           admin_label: ''
-          entity_type: node
-          entity_field: created
-          plugin_id: date
-          order: DESC
+          plugin_id: draggable_views_sort_default
+          order: ASC
           expose:
             label: ''
-            field_identifier: created
+            field_identifier: ''
           exposed: false
-          granularity: second
+          draggable_views_reference: 'directory:page_1'
+          draggable_views_null_order: after
+          draggable_views_pass_arguments: false
       filters:
         status:
           id: status
@@ -277,9 +277,12 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: entity_reference
-          operator: or
+          operator: '='
           value:
-            - '33621'
+            min: ''
+            max: ''
+            value: '33621'
+            0: '33621'
           group: 1
           exposed: false
           expose:
@@ -297,6 +300,9 @@ display:
             remember_roles:
               authenticated: authenticated
             reduce: false
+            placeholder: ''
+            min_placeholder: ''
+            max_placeholder: ''
           is_grouped: false
           group_info:
             label: ''
@@ -1388,6 +1394,23 @@ display:
     display_plugin: embed
     position: 1
     display_options:
+      sorts:
+        weight_1:
+          id: weight_1
+          table: draggableviews_structure
+          field: weight
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: draggable_views_sort_default
+          order: ASC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
+          draggable_views_reference: 'directory:page_1'
+          draggable_views_null_order: after
+          draggable_views_pass_arguments: false
       arguments:
         nid:
           id: nid
@@ -1460,9 +1483,12 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: entity_reference
-          operator: or
+          operator: '='
           value:
-            - '33621'
+            min: ''
+            max: ''
+            value: '33621'
+            0: '33621'
           group: 1
           exposed: false
           expose:
@@ -1480,6 +1506,9 @@ display:
             remember_roles:
               authenticated: authenticated
             reduce: false
+            placeholder: ''
+            min_placeholder: ''
+            max_placeholder: ''
           is_grouped: false
           group_info:
             label: ''
@@ -1548,6 +1577,7 @@ display:
         groups:
           1: AND
       defaults:
+        sorts: false
         arguments: false
         filters: false
         filter_groups: false

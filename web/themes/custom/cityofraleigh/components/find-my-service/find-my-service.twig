@@ -1,20 +1,25 @@
 {{ attach_library('cityofraleigh/find-my-service') }}
 
-<style type="text/css">.find-service {
-  input, textarea {
-    font-size: 0.88889rem !important;
-    border: 1px solid #999 !important;
-    border-top-color: #333 !important;
-    max-width: 100% !important;
-    padding: 0.5rem 0.66667rem !important;
-    -webkit-transition: all .2s ease-out !important;
-    transition: all .2s ease-out !important;
+<style type="text/css">
+  .find-service {
+    input, textarea {
+      font-size: 0.88889rem !important;
+      border: 1px solid #999 !important;
+      border-top-color: #333 !important;
+      max-width: 100% !important;
+      padding: 0.5rem 0.66667rem !important;
+      -webkit-transition: all .2s ease-out !important;
+      transition: all .2s ease-out !important;
+    }
+
+    input:focus, textarea:focus {
+      line-height: 22px !important;
+    }
   }
 
-  input:focus, textarea:focus {
-    line-height: 22px !important;
-  }
-
+  .find-service .o-layout-v-inset--tight {
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .esri-search__description {

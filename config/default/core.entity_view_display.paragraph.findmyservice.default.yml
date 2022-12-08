@@ -4,11 +4,15 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.findmyservice.field_categories
+    - field.field.paragraph.findmyservice.field_description
     - field.field.paragraph.findmyservice.field_display_council
+    - field.field.paragraph.findmyservice.field_heading
+    - field.field.paragraph.findmyservice.field_help_text
     - field.field.paragraph.findmyservice.field_layers
     - paragraphs.paragraphs_type.findmyservice
   module:
     - options
+    - text
 id: paragraph.findmyservice.default
 targetEntityType: paragraph
 bundle: findmyservice
@@ -21,6 +25,13 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
+  field_description:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
   field_display_council:
     type: boolean
     label: above
@@ -29,7 +40,22 @@ content:
       format_custom_false: ''
       format_custom_true: ''
     third_party_settings: {  }
-    weight: 1
+    weight: 6
+    region: content
+  field_heading:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_help_text:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
     region: content
   field_layers:
     type: string

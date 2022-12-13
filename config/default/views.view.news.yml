@@ -6,6 +6,7 @@ dependencies:
     - core.entity_view_mode.node.featured_large
     - core.entity_view_mode.node.listing
     - core.entity_view_mode.node.teaser
+    - core.entity_view_mode.node.teaser_large
     - node.type.alert
     - node.type.news
     - system.menu.main
@@ -639,7 +640,7 @@ display:
         type: 'entity:node'
         options:
           relationship: none
-          view_mode: featured_large
+          view_mode: teaser_large
       defaults:
         title: false
         pager: false
@@ -653,7 +654,9 @@ display:
       relationships: {  }
       display_description: ''
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
     cache_metadata:
       max-age: -1
       contexts:
@@ -839,7 +842,7 @@ display:
         type: some
         options:
           offset: 1
-          items_per_page: 3
+          items_per_page: 4
       sorts:
         field_featured_value:
           id: field_featured_value
@@ -990,7 +993,7 @@ display:
         type: raleigh_grid
         options:
           uses_fields: false
-          columns: '4'
+          columns: '2'
           classes: ''
       row:
         type: 'entity:node'
@@ -1012,7 +1015,9 @@ display:
       css_class: o-layout-v-inset--bottom
       display_description: ''
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
     cache_metadata:
       max-age: -1
       contexts:

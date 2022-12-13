@@ -92,6 +92,12 @@
   }
 }
 
+.c-term-list--loose {
+  + .c-term-list {
+    margin-top: rem(30px);
+  }
+}
+
 .c-term-list--grid {
   @include bp(small) {
     display: grid;
@@ -169,8 +175,12 @@
   display: inline-block;
 }
 
-
 .c-list--social {
+  // This is hacky but there is not a good way target the social media links
+  // paragraph on the news page without creating a whole new view mode and template.
+  .c-term-list & .c-list__title {
+    display: none;
+  }
 
   .paragraph--type--social-media-link {
     a {
@@ -192,6 +202,7 @@
       display: block;
       height: rem(24px);
       width: rem(24px);
+      margin-bottom: 0;
     }
   }
   .icon--facebook {

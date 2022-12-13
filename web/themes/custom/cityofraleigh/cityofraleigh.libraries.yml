@@ -304,6 +304,12 @@ header:
     build/components/header/header.js: {}
     build/components/search/search.js: {}
 
+# Hero
+hero:
+  css:
+    component:
+      build/components/hero/hero.component.css: {}
+
 # Homepage
 homepage:
   css:
@@ -381,7 +387,7 @@ pager:
 page-status-bar:
   css:
     component:
-      build/components/page-status-bar/page-status-bar.css: {}  
+      build/components/page-status-bar/page-status-bar.css: {}
 
 # Parks Glossary
 parks-glossary:

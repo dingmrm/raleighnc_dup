@@ -50,20 +50,21 @@
 @include bp(medium) {
   .page-status {
     padding-left: 5.25rem;
-  }
 
-  .page-status + .page-status {
-    top: calc(var(--page-status-offset) + 3rem);
-  }
+    & + .page-status {
+      top: calc(var(--page-status-offset) + 3rem);
+    }
 
-  .adminimal-admin-toolbar {
-    --page-status-offset: 123px;
-  }
+    .adminimal-admin-toolbar {
+      --page-status-offset: 123px;
+    }
 
-  .adminimal-admin-toolbar.toolbar-tray-open {
-    --page-status-offset: 163px;
+    .adminimal-admin-toolbar.toolbar-tray-open {
+      --page-status-offset: 163px;
+    }
   }
 }
+
 
 @include bp(x-large) {
   .page-status {
@@ -82,5 +83,5 @@
 }
 
 .page-status + .page-status {
-    top: calc(163px + 3rem);
+  top: calc(163px + 3rem);
 }

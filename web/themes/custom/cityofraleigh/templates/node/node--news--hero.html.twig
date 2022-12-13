@@ -1,0 +1,9 @@
+{% include '@cityofraleigh-components/hero/hero.twig' with {
+  title: label,
+  block_url: url,
+  title_url: url,
+  subtitle: content.field_subtitle,
+  attr: attributes,
+  image: content.field_image_primary|field_value,
+  modifiers: ['news']
+} only %}

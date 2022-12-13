@@ -1,0 +1,71 @@
+uuid: 0e5ffd3a-20da-4798-9d09-3a0206bfbbf1
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.hero
+    - field.field.node.news.field_associated_events
+    - field.field.node.news.field_contact
+    - field.field.node.news.field_content_primary
+    - field.field.node.news.field_core_service
+    - field.field.node.news.field_department
+    - field.field.node.news.field_division_or_service_unit
+    - field.field.node.news.field_featured
+    - field.field.node.news.field_image_primary
+    - field.field.node.news.field_metatags
+    - field.field.node.news.field_news_document
+    - field.field.node.news.field_news_mailing_list_id
+    - field.field.node.news.field_news_mailing_list_name
+    - field.field.node.news.field_organizational_unit
+    - field.field.node.news.field_place
+    - field.field.node.news.field_related_content
+    - field.field.node.news.field_subtitle
+    - field.field.node.news.field_text_intro
+    - field.field.node.news.field_text_teaser
+    - node.type.news
+  module:
+    - entity_reference_revisions
+    - user
+id: node.news.hero
+targetEntityType: node
+bundle: news
+mode: hero
+content:
+  field_image_primary:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: featured_large
+      link: ''
+    third_party_settings: {  }
+    weight: 103
+    region: content
+  field_subtitle:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 102
+    region: content
+hidden:
+  content_moderation_control: true
+  field_associated_events: true
+  field_contact: true
+  field_content_primary: true
+  field_core_service: true
+  field_department: true
+  field_division_or_service_unit: true
+  field_featured: true
+  field_metatags: true
+  field_news_document: true
+  field_news_mailing_list_id: true
+  field_news_mailing_list_name: true
+  field_organizational_unit: true
+  field_place: true
+  field_related_content: true
+  field_text_intro: true
+  field_text_teaser: true
+  langcode: true
+  links: true
+  share: true

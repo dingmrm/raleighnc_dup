@@ -11,11 +11,14 @@ dependencies:
     - field.field.node.service_core.field_department
     - field.field.node.service_core.field_division_or_service_unit
     - field.field.node.service_core.field_engage_url
+    - field.field.node.service_core.field_featured_news
     - field.field.node.service_core.field_featured_services
     - field.field.node.service_core.field_icon
     - field.field.node.service_core.field_image_primary
     - field.field.node.service_core.field_metatags
     - field.field.node.service_core.field_social_media
+    - field.field.node.service_core.field_subbrand_logo
+    - field.field.node.service_core.field_subbrand_title
     - field.field.node.service_core.field_subtitle
     - field.field.node.service_core.field_text_intro
     - node.type.service_core
@@ -44,11 +47,14 @@ hidden:
   field_department: true
   field_division_or_service_unit: true
   field_engage_url: true
+  field_featured_news: true
   field_featured_services: true
   field_icon: true
   field_image_primary: true
   field_metatags: true
   field_social_media: true
+  field_subbrand_logo: true
+  field_subbrand_title: true
   field_subtitle: true
   field_text_intro: true
   langcode: true

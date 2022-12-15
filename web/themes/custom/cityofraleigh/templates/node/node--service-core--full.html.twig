@@ -217,7 +217,14 @@
 
   <div class="o-layout-subsection o-layout-h-bleed o-layout-v-inset t-twilight">
     <div class="o-layout-grid o-layout-grid--3">
-      <div class="o-layout-grid__item">Boards and Commisions</div>
+      {% if not node.field_department.isEmpty() and drupal_view_result('boards_and_commissions', 'by_department', node.field_department.0.target_id) %}
+      <div class="o-layout-grid__item">
+        <nav>
+          <h2>{{'@name Boards and Commisions'|t({'@name': node.label})}}</h2>
+          {{ drupal_view('boards_and_commissions', 'by_department', node.field_department.0.target_id) }}
+        </nav>
+      </div>
+      {% endif %}
       <div class="o-layout-grid__item">City Service Areas</div>
       <div class="o-layout-grid__item">Government</div>
     </div>

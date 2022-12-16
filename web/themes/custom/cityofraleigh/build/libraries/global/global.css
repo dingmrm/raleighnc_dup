@@ -262,6 +262,12 @@ a {
   a:hover {
     text-decoration: none; }
 
+a.ext svg {
+  margin-left: .25em; }
+
+a.ext path {
+  fill: currentColor; }
+
 strong,
 b {
   font-family: 700; }
@@ -1638,8 +1644,12 @@ table.ui-datepicker-calendar {
 .t-twilight {
   background-color: #01426A;
   color: #fff; }
-  .t-twilight a:not([class]) {
+  .t-twilight a:not([class]),
+  .t-twilight a.ext {
     color: #E0EFF4; }
+    .t-twilight a:not([class]):hover,
+    .t-twilight a.ext:hover {
+      color: #A9C23F; }
 
 .t-green .c-dateline,
 .t-red .c-dateline,

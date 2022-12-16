@@ -1165,7 +1165,7 @@ display:
         options:
           query_comment: ''
           disable_sql_rewrite: false
-          distinct: false
+          distinct: true
           replica: false
           query_tags: {  }
       css_class: ''
@@ -1201,7 +1201,9 @@ display:
         show_admin_links: false
       show_admin_links: false
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
       path: admin/people/list
       menu:
         type: 'default tab'

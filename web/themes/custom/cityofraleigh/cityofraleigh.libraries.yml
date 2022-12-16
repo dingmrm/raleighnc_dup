@@ -359,6 +359,12 @@ key-links:
     component:
       build/components/key-links/key-links.component.css: {}
 
+# Core Service page overrides.
+page-core-service:
+  css:
+    component:
+      build/components/page-core-service/page-core-service.component.css: {}
+
 # Page Header
 page-header:
   css:

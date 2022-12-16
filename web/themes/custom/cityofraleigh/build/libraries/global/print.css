@@ -895,6 +895,29 @@ a.skip-link.visually-hidden:active {
 .o-layout-subsection:not(:last-child) {
   margin-bottom: 3.33333rem; }
 
+[class*="o-layout-twocolumn-halves"] {
+  display: grid;
+  gap: 60px; }
+  @media (min-width: 64em) {
+    [class*="o-layout-twocolumn-halves"] {
+      grid-template-columns: 1fr 1fr; } }
+
+.o-layout-twocolumn-halves--ruled {
+  position: relative; }
+  @media (min-width: 64em) {
+    .o-layout-twocolumn-halves--ruled {
+      gap: 120px; }
+      .o-layout-twocolumn-halves--ruled:after {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        margin: 0;
+        left: 50%;
+        width: 2px;
+        background-color: #ccc; } }
+
 .o-layout-grid {
   display: -webkit-box;
   display: flex;
@@ -947,8 +970,7 @@ a.skip-link.visually-hidden:active {
 
 @media (min-width: 37.5em) {
   .o-layout-grid--4 {
-    margin: -1.66667rem;
-    margin-top: 0; } }
+    margin: -1.66667rem; } }
 
 .o-layout-grid--4 > * {
   width: 100%; }

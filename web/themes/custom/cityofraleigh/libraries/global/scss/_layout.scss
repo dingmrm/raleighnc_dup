@@ -118,6 +118,36 @@
   }
 }
 
+[class*="o-layout-twocolumn-halves"] {
+  display: grid;
+  gap: 60px;
+
+  @media (min-width: 64em) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// Adds a verticla rule between regions.
+.o-layout-twocolumn-halves--ruled {
+  position: relative;
+
+  @media (min-width: 64em) {
+    gap: 120px;
+
+    &:after {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      margin: 0;
+      left: 50%;
+      width: 2px;
+      background-color: $clr-border;
+    }
+  }
+}
+
 .o-layout-grid {
   display: flex;
   flex-wrap: wrap;
@@ -183,7 +213,6 @@
 
   @include bp(small) {
     margin: rem(-30px);
-    margin-top: 0;
   }
 
   > * {

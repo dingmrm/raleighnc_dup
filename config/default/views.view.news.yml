@@ -1012,7 +1012,7 @@ display:
         filters: false
         filter_groups: false
       relationships: {  }
-      css_class: o-layout-v-inset--bottom
+      css_class: ''
       display_description: ''
       display_extenders:
         metatag_display_extender:

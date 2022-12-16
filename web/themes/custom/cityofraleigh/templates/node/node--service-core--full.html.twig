@@ -9,6 +9,7 @@
 {% set events_by_relation = drupal_view_result('events_by_relation', 'by_core_service', node.id()) %}
 {% set projects_by_relation = drupal_view_result('projects_by_relation', 'by_core_service', node.id()) %}
 {% set places_by_relation = drupal_view_result('places_by_relation', 'by_core_service', node.id()) %}
+{% set is_subbrand = content.field_subbrand_title|field_value is not empty %}
 
 {% if node.label|length > 20 %}
   {% set short_name = node.label|truncate(20) ~ '...' %}
@@ -29,11 +30,20 @@
       </div>
     </div>
   {% endif %}
-  <div class="o-layout-sidebar-after o-layout-sidebar-after--pull-up o-layout-section o-layout-v-inset--bottom">
+  <div class="o-layout-sidebar-after {{is_subbrand ? 'o-layout-sidebar-after--pull-up'}} o-layout-section o-layout-v-inset--bottom">
     <div class="o-layout-sidebar-after__primary">
       <header class="c-page-header {{ header_image }}">
+        {% if content.field_icon|field_value and not is_subbrand %}
+        <div class="c-page-header__icon t-green">
+          {{ content.field_icon }}
+        </div>
+        {% endif %}
         <div class="o-layout-h-offset-content">
           {{ title_prefix }}
+          <h1 class="c-page-header__title">{{ label }}</h1>
+          {% if content.field_subtitle|field_value %}
+          <p class="c-page-header__subtitle">{{ content.field_subtitle|field_value }}</p>
+          {% endif %}
           {% if content.field_subbrand_title|field_value %}
             <h2 class="c-page-header__subtitle">{{"About @name"|t({"@name": content.field_subbrand_title|field_value|render})}}</h2>
           {% endif %}
@@ -49,13 +59,9 @@
       {% endif %}
     </div>
     <div class="o-layout-sidebar-after__secondary">
-      {% if content.field_subbrand_logo|field_value or content.field_subbrand_title|field_value %}
+      {% if content.field_subbrand_logo|field_value %}
       <div class="c-page-header__subbrand o-layout-inset--tight t-green">
-        {% if content.field_subbrand_logo|field_value %}
         <img class="c-page-header__subbrand-logo" src="{{ content.field_subbrand_logo|field_value }}" alt="{{"@name Logo"|t({"@name": content.field_subbrand_title|field_value|render})}}" />
-        {% else %}
-        <h1 class="c-page-header__subbrand-title">{{ content.field_subbrand_title|field_value }}</h1>
-        {% endif %}
       </div>
       {% endif %}
       <div>
@@ -104,7 +110,7 @@
         {% endif %}
       </div>
       <div class="l__secondary">
-        {% if content.field_engage_url is not empty %}
+        {% if not node.field_engage_url.isEmpty() %}
           {% include '@cityofraleigh-components/section-header/section-header.twig' with {
             text: 'Visit @core_service Engage Portal'|t({'@core_service': node.label}),
             modifiers: ['secondary', 'tight'],

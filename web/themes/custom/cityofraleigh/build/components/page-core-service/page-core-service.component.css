@@ -1,3 +1,6 @@
+.c-hero-masthead + div.o-layout-sidebar-after--pull-up {
+  margin-top: 0; }
+
 @media (max-width: 47.9375em) {
   .p-core-service__services .o-layout-grid__item:nth-child(n+7) {
     display: none; }

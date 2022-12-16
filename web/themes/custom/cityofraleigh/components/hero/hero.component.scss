@@ -1,5 +1,9 @@
 @import "_partials";
 
+.c-hero {
+  position: relative;
+}
+
 .c-hero__content {
   padding: rem(120px) rem(30px) rem(30px) 0;
   display: flex;

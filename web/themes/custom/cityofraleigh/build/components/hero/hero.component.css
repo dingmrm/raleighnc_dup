@@ -1,3 +1,6 @@
+.c-hero {
+  position: relative; }
+
 .c-hero__content {
   padding: 6.66667rem 1.66667rem 1.66667rem 0;
   display: -webkit-box;

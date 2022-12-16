@@ -179,9 +179,6 @@
   <div class="o-layout-sidebar-after o-layout-section">
     <div class="o-layout-sidebar-after__primary">
       <div class="page-content o-layout-h-offset-content">
-        {% include '@cityofraleigh-components/section-header/section-header.twig' with {
-          modifiers: ['ruled']
-        } %}
         {{ content.field_content_primary|field_value }}
         {{ drupal_region('midcontent') }}
       </div>

@@ -425,9 +425,12 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: entity_reference
-          operator: or
+          operator: '='
           value:
-            - '33886'
+            min: ''
+            max: ''
+            value: '33886'
+            0: '33886'
           group: 1
           exposed: false
           expose:
@@ -445,6 +448,9 @@ display:
             remember_roles:
               authenticated: authenticated
             reduce: false
+            placeholder: ''
+            min_placeholder: ''
+            max_placeholder: ''
           is_grouped: false
           group_info:
             label: ''
@@ -998,9 +1004,12 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: entity_reference
-          operator: or
+          operator: '='
           value:
-            - '33896'
+            min: ''
+            max: ''
+            value: '33896'
+            0: '33896'
           group: 1
           exposed: false
           expose:
@@ -1018,6 +1027,9 @@ display:
             remember_roles:
               authenticated: authenticated
             reduce: false
+            placeholder: ''
+            min_placeholder: ''
+            max_placeholder: ''
           is_grouped: false
           group_info:
             label: ''

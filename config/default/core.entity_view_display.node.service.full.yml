@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.service.field_content_primary
     - field.field.node.service.field_core_service
     - field.field.node.service.field_department
+    - field.field.node.service.field_division_or_service_unit
     - field.field.node.service.field_featured
     - field.field.node.service.field_icon
     - field.field.node.service.field_image_primary
@@ -57,6 +58,22 @@ content:
     third_party_settings: {  }
     weight: 5
     region: content
+  field_department:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_division_or_service_unit:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 9
+    region: content
   field_featured:
     type: boolean
     label: above
@@ -85,14 +102,6 @@ content:
     third_party_settings: {  }
     weight: 2
     region: content
-  field_lead_organizational_unit:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 8
-    region: content
   field_mailing_list_id:
     type: string
     label: hidden
@@ -108,14 +117,6 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 11
-    region: content
-  field_organizational_unit:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 9
     region: content
   field_subtitle:
     type: string
@@ -133,7 +134,8 @@ content:
     weight: 4
     region: content
 hidden:
-  field_department: true
+  field_lead_organizational_unit: true
   field_metatags: true
+  field_organizational_unit: true
   langcode: true
   links: true

@@ -65,8 +65,17 @@
         </div>
       {% endif %}
 
-      {% if content.field_organizational_unit %}
-        {{ content.field_organizational_unit }}
+      {% if content.field_department|field_value %}
+      <dl class="c-term-list">
+        <dt class="c-term-list__label">{{ "Department:"|t }}</dt>
+        <dd class="c-term-list__value">{{ content.field_department|field_value }}</dd>
+      </dl>
+      {% endif %}
+      {% if content.field_division_or_service_unit|field_value %}
+      <dl class="c-term-list">
+        <dt class="c-term-list__label">{{ "Service Unit:"|t }}</dt>
+        <dd class="c-term-list__value">{{ content.field_division_or_service_unit|field_value }}</dd>
+      </dl>
       {% endif %}
       {% if content.field_news_mailing_list_id|field_value %}
         <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">

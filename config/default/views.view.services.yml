@@ -235,8 +235,8 @@ display:
               2: {  }
               3: {  }
           reduce_duplicates: false
-          handler: views
           widget: select
+          handler: views
           handler_settings:
             view:
               view_name: core_services

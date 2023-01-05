@@ -82,16 +82,24 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_department:
-    type: options_select
+    type: entity_reference_autocomplete
     weight: 12
     region: content
-    settings: {  }
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_division_or_service_unit:
-    type: options_select
+    type: entity_reference_autocomplete
     weight: 13
     region: content
-    settings: {  }
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_mailing_list_id:
     type: string_textfield

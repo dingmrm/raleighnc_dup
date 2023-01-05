@@ -6,6 +6,7 @@ dependencies:
     - core.entity_form_mode.node.inline
     - field.field.node.event.field_add_to_calendar
     - field.field.node.event.field_audience
+    - field.field.node.event.field_boards_commissions_or_comm
     - field.field.node.event.field_contact
     - field.field.node.event.field_content_primary
     - field.field.node.event.field_core_service
@@ -205,6 +206,7 @@ content:
 hidden:
   created: true
   field_add_to_calendar: true
+  field_boards_commissions_or_comm: true
   field_contact: true
   field_event_mailing_list_id: true
   field_event_mailing_list_name: true

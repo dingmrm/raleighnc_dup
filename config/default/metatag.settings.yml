@@ -5,45 +5,69 @@ entity_type_groups:
   node:
     alert:
       basic: basic
+      custom_meta: custom_meta
       open_graph: open_graph
       twitter_cards: twitter_cards
     blog_post:
       basic: basic
+      custom_meta: custom_meta
       open_graph: open_graph
       twitter_cards: twitter_cards
     event:
       basic: basic
+      custom_meta: custom_meta
       open_graph: open_graph
       twitter_cards: twitter_cards
     event_series:
       basic: basic
+      custom_meta: custom_meta
       open_graph: open_graph
       twitter_cards: twitter_cards
     news:
       basic: basic
+      custom_meta: custom_meta
       open_graph: open_graph
       twitter_cards: twitter_cards
     organizational_unit:
       basic: basic
+      custom_meta: custom_meta
       open_graph: open_graph
       twitter_cards: twitter_cards
     page:
       basic: basic
+      custom_meta: custom_meta
       open_graph: open_graph
       twitter_cards: twitter_cards
     place:
       basic: basic
+      custom_meta: custom_meta
       open_graph: open_graph
       twitter_cards: twitter_cards
     project:
       basic: basic
+      custom_meta: custom_meta
       open_graph: open_graph
       twitter_cards: twitter_cards
     service:
       basic: basic
+      custom_meta: custom_meta
       open_graph: open_graph
       twitter_cards: twitter_cards
     service_core:
       basic: basic
+      custom_meta: custom_meta
       open_graph: open_graph
       twitter_cards: twitter_cards
+tag_trim_method: beforeValue
+tag_trim_maxlength:
+  metatag_maxlength_abstract: null
+  metatag_maxlength_description: null
+  metatag_maxlength_title: null
+  metatag_maxlength_og_description: null
+  metatag_maxlength_og_site_name: null
+  metatag_maxlength_og_title: null
+  metatag_maxlength_twitter_cards_description: null
+  metatag_maxlength_twitter_cards_label1: null
+  metatag_maxlength_twitter_cards_label2: null
+  metatag_maxlength_twitter_cards_title: null
+tag_scroll_max_height: ''

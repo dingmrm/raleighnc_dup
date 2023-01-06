@@ -1,0 +1,11 @@
+tag:
+  author:
+    attribute: name
+    name: author
+    label: Author
+    description: 'Original author of content.'
+  type:
+    attribute: name
+    name: type
+    label: 'Content Type'
+    description: 'Name of Content Type.'

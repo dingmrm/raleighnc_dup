@@ -140,6 +140,37 @@ function raleigh_site_entity_bundle_field_info_alter(&$fields, \Drupal\Core\Enti
   }
 }
 
+/**
+ * Implements hook_entity_field_access().
+ */
+function raleigh_site_entity_field_access($operation, \Drupal\Core\Field\FieldDefinitionInterface $field_definition, \Drupal\Core\Session\AccountInterface $account, \Drupal\Core\Field\FieldItemListInterface $items = NULL) {
+  /**
+   * COR-1124: Allow editors to edit only a subset of fields on Core Services.
+   */
+  $core_service_admin_roles = [
+    'administrator',
+    'content_administrator'
+  ];
+  $is_core_service_admin = !empty(array_intersect($account->getRoles(), $core_service_admin_roles));
+  $non_admin_fields = [
+    'field_department',
+    'field_contact',
+    "field_featured_news",
+    "field_featured_services",
+    "field_social_media",
+    'field_text_intro',
+    'revision_log',
+    'moderation_state'
+  ];
+  if ($field_definition->getTargetEntityTypeId() === 'node' && $field_definition->getTargetBundle() === 'service_core'  && $operation == 'edit') {
+    if (in_array($field_definition->getName(), $non_admin_fields)) {
+      return AccessResult::allowedIfHasPermission($account, 'edit any service_core content');
+    }
+    return AccessResult::forbiddenIf(!$is_core_service_admin);
+  }
+  return AccessResult::neutral();
+}
+
 
 /**
  * Implements hook_field_widget_WIDGET_TYPE_form_alter().
@@ -350,6 +381,6 @@ function raleigh_site_swiftmailer_alter( Swift_Mailer &$swiftMailer, Swift_Messa
 function raleigh_site_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id ) {
   if( $form_id == 'node_event_form' || $form_id == 'node_event_edit_form' ) {
     $form[ 'field_date' ][ 'widget' ][ 0 ][ 'end_value' ][ '#title' ] = 'End Date';
-    $form[ 'field_date' ][ 'widget' ][ 0 ][ 'end_value' ][ '#required' ] = TRUE; 
+    $form[ 'field_date' ][ 'widget' ][ 0 ][ 'end_value' ][ '#required' ] = TRUE;
   }
 }

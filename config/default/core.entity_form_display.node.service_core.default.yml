@@ -27,6 +27,7 @@ dependencies:
     - content_moderation
     - field_group
     - link
+    - maxlength
     - metatag
     - paragraphs
     - path
@@ -240,7 +241,11 @@ content:
     settings:
       rows: 5
       placeholder: ''
-    third_party_settings: {  }
+    third_party_settings:
+      maxlength:
+        maxlength_js: 800
+        maxlength_js_label: 'Content limited to @limit characters, remaining: <strong>@remaining</strong>'
+        maxlength_js_enforce: true
   langcode:
     type: language_select
     weight: 2

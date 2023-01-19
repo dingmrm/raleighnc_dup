@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "52ff14b174da05af27abc4ab453884a1",
+    "content-hash": "7117666fd88be65fbe7868bc73338c1d",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -4057,6 +4057,68 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/ctools",
                 "issues": "https://www.drupal.org/project/issues/ctools"
+            }
+        },
+        {
+            "name": "drupal/custom_meta",
+            "version": "2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/custom_meta.git",
+                "reference": "2.0.0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/custom_meta-2.0.0.zip",
+                "reference": "2.0.0",
+                "shasum": "e54f845bb3f3b57d582b35770724f61618331f85"
+            },
+            "require": {
+                "drupal/core": "^9.3 || ^10",
+                "drupal/metatag": "^1.21"
+            },
+            "require-dev": {
+                "drupal/metatag": "*"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "2.0.0",
+                    "datestamp": "1664477252",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "See contributors",
+                    "homepage": "https://www.drupal.org/node/1788408/committers",
+                    "role": "Developer"
+                },
+                {
+                    "name": "louisjimenez",
+                    "homepage": "https://www.drupal.org/user/2468112"
+                },
+                {
+                    "name": "naveenvalecha",
+                    "homepage": "https://www.drupal.org/user/2665733"
+                }
+            ],
+            "description": "Builds on top of Metatag to deliver extra functionality.",
+            "homepage": "https://www.drupal.org/project/custom_meta",
+            "keywords": [
+                "Drupal",
+                "SEO"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/custom_meta",
+                "issues": "https://www.drupal.org/project/issues/custom_meta"
             }
         },
         {

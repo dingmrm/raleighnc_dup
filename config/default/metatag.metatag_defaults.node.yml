@@ -7,13 +7,15 @@ _core:
 id: node
 label: Content
 tags:
-  canonical_url: '[node:url]'
-  title: '[node:title] | [site:name]'
-  keywords: '[node:content-type]'
-  description: '[node:summary]'
-  og_type: '[node:content-type]'
   article_author: '[node:author]'
-  og_updated_time: '[node:changed]'
-  article_tag: '[node:field_organizational_unit]'
   article_modified_time: '[node:changed]'
+  article_tag: '[node:field_organizational_unit]'
+  canonical_url: '[node:url]'
+  'custom_meta_tag_name:author': '[node:author]'
+  'custom_meta_tag_name:type': '[node:content-type]'
+  description: '[node:summary]'
+  keywords: '[node:content-type]'
   og_image: '[node:field_image_primary:entity:field_stories_image]'
+  og_type: '[node:content-type]'
+  og_updated_time: '[node:changed]'
+  title: '[node:title] | [site:name]'

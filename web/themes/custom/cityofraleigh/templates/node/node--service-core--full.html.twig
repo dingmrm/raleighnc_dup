@@ -80,10 +80,10 @@
           <dd class="c-term-list__value">{{ content.field_lead_organizational_unit|field_value }}</dd>
         </dl>
       {% endif %}
-      {% if content.field_organizational_unit|field_value %}
+      {% if content.field_division_or_service_unit|field_value %}
         <dl class="c-term-list">
-          <dt class="c-term-list__label">{{ "Organizational Unit:"|t }}</dt>
-          <dd class="c-term-list__value">{{ content.field_organizational_unit|field_value }}</dd>
+          <dt class="c-term-list__label">{{ "Service Unit:"|t }}</dt>
+          <dd class="c-term-list__value">{{ content.field_division_or_service_unit|field_value }}</dd>
         </dl>
       {% endif %}
       {% if content.field_core_svc_mailing_list_id|field_value %}

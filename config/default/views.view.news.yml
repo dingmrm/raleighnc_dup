@@ -1328,10 +1328,10 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-        field_organizational_unit_target_id:
-          id: field_organizational_unit_target_id
-          table: node__field_organizational_unit
-          field: field_organizational_unit_target_id
+        field_department_target_id_reference:
+          id: field_department_target_id_reference
+          table: node__field_department
+          field: field_department_target_id_reference
           relationship: none
           group_type: group
           admin_label: ''
@@ -1341,14 +1341,14 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_organizational_unit_target_id_op
+            operator_id: field_department_target_id_reference_op
             label: 'Department:'
             description: ''
             use_operator: false
-            operator: field_organizational_unit_target_id_op
+            operator: field_department_target_id_reference_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: department
+            identifier: field_department_target_id_reference
             required: false
             remember: false
             multiple: false
@@ -1375,17 +1375,17 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
+          sub_handler: views
           widget: select
-          handler: views
-          handler_settings:
+          sub_handler_settings:
             view:
               view_name: departments
               display_name: entity_reference_1
               arguments: {  }
-        field_core_service_target_id:
-          id: field_core_service_target_id
+        field_core_service_target_id_reference:
+          id: field_core_service_target_id_reference
           table: node__field_core_service
-          field: field_core_service_target_id
+          field: field_core_service_target_id_reference
           relationship: none
           group_type: group
           admin_label: ''
@@ -1395,14 +1395,14 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_core_service_target_id_op
+            operator_id: field_core_service_target_id_reference_op
             label: 'Service Category:'
             description: ''
             use_operator: false
-            operator: field_core_service_target_id_op
+            operator: field_core_service_target_id_reference_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: service
+            identifier: field_core_service_target_id_reference
             required: false
             remember: false
             multiple: false
@@ -1429,13 +1429,17 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
+          sub_handler: 'default:node'
           widget: select
-          handler: views
-          handler_settings:
-            view:
-              view_name: core_services
-              display_name: entity_reference_1
-              arguments: {  }
+          sub_handler_settings:
+            target_bundles:
+              service_core: service_core
+            sort:
+              field: _none
+              direction: ASC
+            auto_create: false
+            auto_create_bundle: ''
+            target_bundles_update: 'Update form'
         created:
           id: created
           table: node_field_data

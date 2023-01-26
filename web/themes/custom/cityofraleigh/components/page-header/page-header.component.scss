@@ -196,3 +196,39 @@
   font-family: $ff-sans;
   margin-top: rem(18px);
 }
+
+.c-page-header__status {
+  display: flex;
+  align-items: center;
+  font-family: $ff-sans;
+  padding: rem(18px) rem(30px);
+
+  p {
+    margin: 0;
+  }
+}
+
+.c-page-header__status-icon {
+  margin-right: rem(20px);
+}
+
+.c-page-header__status-text {
+  font-weight: $fw-bold;
+  font-size: rem(16px);
+  line-height: 1.1;
+}
+
+@include bp(large) {
+  .c-page-header__status {
+    padding-right: percentage(1 / 15);
+    padding-left: percentage(1 / 15);
+  }
+
+  .c-page-header__status-text {
+    font-size: rem(18px);
+  }
+
+  .c-page-header__status-icon {
+    margin-right: rem(30px);
+  }
+}

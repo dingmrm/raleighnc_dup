@@ -176,3 +176,30 @@
   @media (min-width: 37.5em) {
     .c-page-header__subtitle:not(:first-child) {
       font-size: 1.33333rem; } }
+
+.c-page-header__status {
+  display: -webkit-box;
+  display: flex;
+  -webkit-box-align: center;
+          align-items: center;
+  font-family: "Typold W05", sans-serif;
+  padding: 1rem 1.66667rem; }
+  .c-page-header__status p {
+    margin: 0; }
+
+.c-page-header__status-icon {
+  margin-right: 1.11111rem; }
+
+.c-page-header__status-text {
+  font-weight: 700;
+  font-size: 0.88889rem;
+  line-height: 1.1; }
+
+@media (min-width: 62em) {
+  .c-page-header__status {
+    padding-right: 6.66667%;
+    padding-left: 6.66667%; }
+  .c-page-header__status-text {
+    font-size: 1rem; }
+  .c-page-header__status-icon {
+    margin-right: 1.66667rem; } }

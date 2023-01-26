@@ -56,11 +56,11 @@
     top: calc(var(--page-status-offset) + 3rem);
   }
 
-  .adminimal-admin-toolbar & {
+  .adminimal-admin-toolbar {
     --page-status-offset: 123px;
   }
 
-  .adminimal-admin-toolbar.toolbar-tray-open & {
+  .adminimal-admin-toolbar.toolbar-tray-open  {
     --page-status-offset: 163px;
   }
 }
@@ -71,11 +71,11 @@
     padding: .5rem 6.66667rem;
     --page-status-offset: 84px;
 
-    .adminimal-admin-toolbar & {
+    .adminimal-admin-toolbar {
       --page-status-offset: 123px;
     }
 
-    .adminimal-admin-toolbar.toolbar-tray-open & {
+    .adminimal-admin-toolbar.toolbar-tray-open {
       --page-status-offset: 163px;
     }
   }

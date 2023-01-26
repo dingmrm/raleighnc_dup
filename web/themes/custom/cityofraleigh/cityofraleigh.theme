@@ -49,15 +49,6 @@ function cityofraleigh_preprocess_page( &$variables ) {
         $variables[ 'page_status' ][] = $state[ 0 ][ 'value' ];
         break;
     }
-
-    // Add "Past Event" status if applicable.
-    if ($node->getType() === 'event' && !$node->field_date->isEmpty()) {
-      // The end date is optional. Use the start date as a fallback.
-      $end_date = $node->field_date->end_value ? $node->field_date->end_value : $node->field_date->value;
-      if (strtotime($end_date) < strtotime(date('Y-m-d'))) {
-        $variables[ 'page_status' ][] = 'Past Event';
-      }
-    }
   }
 }
 

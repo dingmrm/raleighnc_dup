@@ -89,7 +89,7 @@ function raleigh_events_preprocess_node(array &$variables) {
         $end_date = $node->field_date->end_value ? $node->field_date->end_value : $node->field_date->value;
         if (strtotime($end_date) < strtotime(date('Y-m-d'))) {
           $variables[ 'event_status' ] = [
-            '#markup' => t('This event occured in the past'),
+            '#markup' => t('This event occurred in the past'),
           ];
         }
       }

@@ -310,3 +310,16 @@ function raleigh_site_swiftmailer_alter( Swift_Mailer &$swiftMailer, Swift_Messa
   $swiftMailer = (new Swift_Mailer($transport));
 }
 */
+
+/**
+ * Implements hook_form_alter()
+ *
+ * Since the date field has data in it, we can't change it to require the end date. This will require an
+ * end date on the form, bypassing the issue. nicole.benes@raleighnc 12/12/22
+ */
+function raleigh_site_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id ) {
+  if( $form_id == 'node_event_form' || $form_id == 'node_event_edit_form' ) {
+    $form[ 'field_date' ][ 'widget' ][ 0 ][ 'end_value' ][ '#title' ] = 'End Date';
+    $form[ 'field_date' ][ 'widget' ][ 0 ][ 'end_value' ][ '#required' ] = TRUE; 
+  }
+}

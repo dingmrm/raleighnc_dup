@@ -274,7 +274,7 @@ display:
         options:
           query_comment: ''
           disable_sql_rewrite: false
-          distinct: false
+          distinct: true
           replica: false
           query_tags: {  }
       relationships: {  }
@@ -1375,8 +1375,8 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
-          handler: views
           widget: select
+          handler: views
           handler_settings:
             view:
               view_name: departments
@@ -1429,8 +1429,8 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
-          handler: views
           widget: select
+          handler: views
           handler_settings:
             view:
               view_name: core_services
@@ -1512,7 +1512,9 @@ display:
         header: false
       header: {  }
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
       path: news
       menu:
         type: normal

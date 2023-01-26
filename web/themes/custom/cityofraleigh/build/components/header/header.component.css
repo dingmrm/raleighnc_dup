@@ -223,7 +223,10 @@ body {
   padding: 1.33333rem 0 0.66667rem; }
   @media (min-width: 62em) {
     .c-search-form__container {
-      padding: 0; } }
+      padding: 0; }
+      .c-search-form__container input, .c-search-form__container textarea {
+        font-size: 0.77778rem !important;
+        padding: 0.66667rem 1rem !important; } }
   .search-hidden .c-search-form__container {
     opacity: 0; }
     .search-hidden .c-search-form__container > * {

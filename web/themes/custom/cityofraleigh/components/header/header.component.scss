@@ -290,7 +290,12 @@ body {
 
   @include bp(large) {
     padding: 0;
-  }
+
+    input, textarea {
+        font-size: 0.77778rem !important;
+        padding: 0.66667rem 1rem !important;
+    }
+  }     
 
   .search-hidden & {
     opacity: 0;

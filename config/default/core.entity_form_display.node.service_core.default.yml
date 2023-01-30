@@ -22,9 +22,12 @@ dependencies:
     - field.field.node.service_core.field_text_intro
     - image.style.thumbnail
     - node.type.service_core
+    - workflows.workflow.editor_workflow
   module:
+    - content_moderation
     - field_group
     - link
+    - maxlength
     - metatag
     - paragraphs
     - path
@@ -239,7 +242,11 @@ content:
     settings:
       rows: 5
       placeholder: ''
-    third_party_settings: {  }
+    third_party_settings:
+      maxlength:
+        maxlength_js: 800
+        maxlength_js_label: 'Content limited to @limit characters, remaining: <strong>@remaining</strong>'
+        maxlength_js_enforce: true
   langcode:
     type: language_select
     weight: 2
@@ -247,21 +254,15 @@ content:
     settings:
       include_locked: true
     third_party_settings: {  }
+  moderation_state:
+    type: moderation_state_default
+    weight: 19
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   path:
     type: path
     weight: 12
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  publish_on:
-    type: datetime_timestamp_no_default
-    weight: 18
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  publish_state:
-    type: options_select
-    weight: 20
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -290,18 +291,6 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  unpublish_on:
-    type: datetime_timestamp_no_default
-    weight: 19
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  unpublish_state:
-    type: options_select
-    weight: 21
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   url_redirects:
     weight: 13
     region: content
@@ -309,7 +298,10 @@ content:
     third_party_settings: {  }
 hidden:
   field_core_service_mailing_list_: true
-  moderation_state: true
   promote: true
+  publish_on: true
+  publish_state: true
   scheduler_settings: true
   sticky: true
+  unpublish_on: true
+  unpublish_state: true

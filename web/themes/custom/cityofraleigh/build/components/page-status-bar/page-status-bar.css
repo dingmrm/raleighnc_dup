@@ -37,12 +37,12 @@
 @media (min-width: 48em) {
   .page-status {
     padding-left: 5.25rem; }
-  .page-status + .page-status {
-    top: calc(var(--page-status-offset) + 3rem); }
-  .adminimal-admin-toolbar {
-    --page-status-offset: 123px; }
-  .adminimal-admin-toolbar.toolbar-tray-open {
-    --page-status-offset: 163px; } }
+    .page-status + .page-status {
+      top: calc(var(--page-status-offset) + 3rem); }
+    .page-status .adminimal-admin-toolbar {
+      --page-status-offset: 123px; }
+    .page-status .adminimal-admin-toolbar.toolbar-tray-open {
+      --page-status-offset: 163px; } }
 
 @media (min-width: 87.5em) {
   .page-status {
@@ -53,3 +53,6 @@
       --page-status-offset: 123px; }
     .page-status .adminimal-admin-toolbar.toolbar-tray-open {
       --page-status-offset: 163px; } }
+
+.page-status + .page-status {
+  top: calc(163px + 3rem); }

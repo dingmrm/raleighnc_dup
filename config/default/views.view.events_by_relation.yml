@@ -288,7 +288,7 @@ display:
         type: some
         options:
           offset: 0
-          items_per_page: 4
+          items_per_page: 6
       sorts:
         field_featured_value:
           id: field_featured_value
@@ -373,7 +373,9 @@ display:
         arguments: false
       display_description: ''
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
     cache_metadata:
       max-age: -1
       contexts:

@@ -38,6 +38,8 @@
 .o-layout-h-inset,
 .o-layout-h-inset--tight,
 .o-layout-h-inset--asym {
+  --space-offset-left: #{rem(30px)};
+  --space-offset-right: #{rem(30px)};
   padding-left: rem(30px);
   padding-right: rem(30px);
 }
@@ -89,6 +91,13 @@
   }
 }
 
+.o-layout-h-bleed {
+  margin-left: calc(-1 * var(--space-offset-left));
+  margin-right: calc(-1 * var(--space-offset-right));
+  padding-left: var(--space-offset-left);
+  padding-right: var(--space-offset-right);
+}
+
 .o-layout-section {
   &:not(:first-child) {
     margin-top: 30px;
@@ -109,6 +118,36 @@
   }
 }
 
+[class*="o-layout-twocolumn-halves"] {
+  display: grid;
+  gap: 60px;
+
+  @media (min-width: 64em) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// Adds a verticla rule between regions.
+.o-layout-twocolumn-halves--ruled {
+  position: relative;
+
+  @media (min-width: 64em) {
+    gap: 120px;
+
+    &:after {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      margin: 0;
+      left: 50%;
+      width: 2px;
+      background-color: $clr-border;
+    }
+  }
+}
+
 .o-layout-grid {
   display: flex;
   flex-wrap: wrap;
@@ -118,6 +157,31 @@
 
   > * {
     display: flex;
+  }
+}
+
+.o-layout-grid--2 {
+  > * {
+    margin-top: rem(18px);
+    flex-basis: 100%;
+    flex-grow: 1;
+    display: block;
+  }
+
+  @include bp(large) {
+    margin: 0 rem(-30px);
+
+    > * {
+      flex-basis: rem(200px);
+      flex-grow: 1;
+      margin: rem(40px) rem(30px) 0;
+      max-width: rem(460px);
+      min-width: calc((100% - #{rem(60px * 2)}) / 2);
+
+      &:nth-child(-n+2) {
+        margin-top: 0;
+      }
+    }
   }
 }
 
@@ -149,7 +213,6 @@
 
   @include bp(small) {
     margin: rem(-30px);
-    margin-top: 0;
   }
 
   > * {
@@ -237,15 +300,21 @@
   }
 
   .o-layout-h-inset {
+    --space-offset-left: #{rem(48px)};
+    --space-offset-right: #{rem(48px)};
     padding-left: rem(48px);
     padding-right: rem(48px);
   }
   .o-layout-h-inset--asym {
+    --space-offset-left: #{rem(96px)};
+    --space-offset-right: #{rem(48px)};
     padding-left: rem(96px);
     padding-right: rem(48px);
   }
 
   .o-layout-h-inset--tight {
+    --space-offset-left: #{rem(24px)};
+    --space-offset-right: #{rem(24px)};
     padding-left: rem(24px);
     padding-right: rem(24px);
   }
@@ -322,6 +391,16 @@
       padding-top: percentage(2 / 22);
       width: percentage(5 / 22);
       margin-top: 0;
+    }
+
+    &--pull-up {
+      position: relative;
+      z-index: 1;
+
+      .o-layout-sidebar-after__secondary {
+        padding-top: 0;
+        margin-top: percentage(-1.5 / 22);
+      }
     }
 
     &--tight {
@@ -413,16 +492,22 @@
   }
 
   .o-layout-h-inset {
+    --space-offset-left: #{rem(60px)};
+    --space-offset-right: #{rem(60px)};
     padding-left: rem(60px);
     padding-right: rem(60px);
   }
 
   .o-layout-h-inset--asym {
+    --space-offset-left: #{rem(120px)};
+    --space-offset-right: #{rem(120px)};
     padding-left: rem(120px);
     padding-right: rem(120px);
   }
 
   .o-layout-h-inset--tight {
+    --space-offset-left: #{rem(30px)};
+    --space-offset-right: #{rem(30px)};
     padding-left: rem(30px);
     padding-right: rem(30px);
   }

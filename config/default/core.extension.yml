@@ -88,6 +88,7 @@ module:
   linkit: 0
   mailsystem: 0
   masquerade: 0
+  maxlength: 0
   media: 0
   media_entity_file_replace: 0
   media_entity_slideshow: 0

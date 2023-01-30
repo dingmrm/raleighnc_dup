@@ -89,6 +89,11 @@
   }
 }
 
+.c-page-header__subbrand-logo {
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .c-page-header__title {
   @include fs(h1);
   @include lh(-1);

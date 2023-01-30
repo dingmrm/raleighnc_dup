@@ -358,8 +358,18 @@ function  _cityofraleigh_govdelivery_topic_code_lookup( $code ) {
       };
     }
 
-    // Set the URL for the next page of results
-    $url = 'https://api.govdelivery.com' . $state_result->_links->next->href;
+	// Check if the next property exists 
+	if( property_exists( $state_result->_links, 'next' ) ) {
+
+		// Set the URL for the next page of results
+	    $url = 'https://api.govdelivery.com' . $state_result->_links->next->href;
+
+	// No next property
+	} else {
+
+		// Set the url to be nothing
+		$url = '';
+	}
   }
 
   // Return the name (empty string if code not found)

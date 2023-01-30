@@ -158,7 +158,7 @@
         text: '@name Places'|t({'@name': node.label|render}),
         link: {
           text: 'All @name Places'|t({'@name': short_name}),
-          url: '/places/core-service/' ~ node.id(),
+          url: '/places/service/' ~ node.id(),
         },
         modifiers: ['ruled']
       } %}
@@ -196,8 +196,7 @@
 
   {% if events_by_relation %}
     <div class="o-layout-subsection o-layout-single-column p-core-service__events">
-{#      {% set eurl = '/events?department=All&service=' ~ '' ~ node.id() %}#}
-      {% set eurl = '/events?field_core_service_target_id=' ~ '' ~ node.id() ~ '' ~ '&type=All&department=All' %}
+      {% set eurl = '/events?service=' ~ '' ~ node.id() ~ '' ~ '&type=All&department=All' %}
       {% set elinktext = 'All ' ~ label|render ~ ' Events' %}
       {% if node.label|length > 20 %}
         {% set short = node.label|truncate(20) ~ '...' %}

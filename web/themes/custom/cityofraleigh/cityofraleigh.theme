@@ -160,6 +160,13 @@ function cityofraleigh_preprocess_node(array &$variables) {
   // Shortcut for the current node
   $node = $variables['node'];
 
+  // The water usage calculator page needs the esri library
+  if ( $node->id() == 51981 ) {
+
+    //attach the library.
+    $variables[ '#attached' ][ 'library' ][] = 'cityofraleigh/find-my-service';   
+  }
+
   // Only run the subscription lookup for the full view mode
   if( isset( $variables[ 'view_mode' ] ) && $variables[ 'view_mode' ] == 'full' ) {
 

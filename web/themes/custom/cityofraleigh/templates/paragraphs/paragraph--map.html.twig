@@ -1,3 +1,5 @@
+{{ attach_library('cityofraleigh/find-my-service') }}
+
 {%
   set classes = [
     'paragraph',
@@ -14,6 +16,7 @@
 
       title="{{content.field_title_text.0 }}"
       map-id="{{ content.field_map_id.0 }}"
+      height="500px"
 
     {% if 'true' in content.field_map_element_search.0  %}
       search

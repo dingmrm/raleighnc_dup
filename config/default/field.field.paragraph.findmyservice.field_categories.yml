@@ -12,7 +12,7 @@ field_name: field_categories
 entity_type: paragraph
 bundle: findmyservice
 label: Categories
-description: ''
+description: 'The category(s) this widget should function on. Multiple values may be selected, if none are then the widget will use all categories.'
 required: false
 translatable: false
 default_value: {  }

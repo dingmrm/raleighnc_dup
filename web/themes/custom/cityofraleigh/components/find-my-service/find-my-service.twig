@@ -1,23 +1,41 @@
 {{ attach_library('cityofraleigh/find-my-service') }}
 
-<style type="text/css">.find-service {
-  input, textarea {
-    font-size: 0.88889rem !important;
-    border: 1px solid #999 !important;
-    border-top-color: #333 !important;
-    max-width: 100% !important;
-    padding: 0.5rem 0.66667rem !important;
-    -webkit-transition: all .2s ease-out !important;
-    transition: all .2s ease-out !important;
+<style type="text/css">
+  .find-service {
+    input, textarea {
+      font-size: 0.88889rem !important;
+      border: 1px solid #999 !important;
+      border-top-color: #333 !important;
+      max-width: 100% !important;
+      padding: 0.5rem 0.66667rem !important;
+      -webkit-transition: all .2s ease-out !important;
+      transition: all .2s ease-out !important;
+    }
+
+    input:focus, textarea:focus {
+      line-height: 22px !important;
+    }
   }
 
-  input:focus, textarea:focus {
-    line-height: 22px !important;
+  .find-service {
+    margin-top: 3.33333rem;
   }
 
+  .find-service .o-layout-v-inset--tight {
+    padding-left: 0;
+    padding-right: 0;
   }
+
+  .esri-search__description {
+    margin-top: 1rem;
+  }
+
   .esri-search__input-container {
     height: 100% !important;
+  }
+
+  .esri-search__help p {
+    font-size: 0.66667rem;
   }
 
   @media (min-width: 37.5em) {
@@ -135,25 +153,47 @@
     height: 100%;
   }
 </style>
-<script defer src="/themes/custom/cityofraleigh/js/raleigh-stencil/dist/raleigh-stencil/raleigh-stencil.esm.js?" type="module"></script><script defer
-                                                                                                                                                  src="/themes/custom/cityofraleigh/js/ raleigh-stencil/dist/raleigh-stencil/raleigh-stencil.esm" nomodule></script>
 
-<div class="find-service t-sky o-layout-v-inset--tight o-layout-h-inset">
-  <span class="esri-search__label">Find Your Services by Address</span>
+<div class="find-service t-sky o-layout-v-inset--tight o-layout-h-inset clearfix">
+  {% if heading %}
+    <span class="esri-search__label">{{ heading }}</span>
+  {% endif %}
+
+  {% if description %}
+    {% set formatted = {
+      '#type': 'processed_text',
+      '#text': description,
+      '#format': 'full_html',
+    } %}
+    <div class="esri-search__description">{{ formatted }}</div>
+  {% endif %}
+
   <find-my-service
-
-    {% if 'false' in display_council %}
-
-    {% else %}
+  
+    {% if display_council %}
       council=""
     {% endif %}
 
-    categories="{% for key,category in categories if key|first != "#" %}{{ category|raw }},{% endfor %}"
-    layers="{{ layers }}"
+    {% if categories[ 0 ] %}
+      {% set keys = categories|keys %}
+
+      categories="{% for key in keys %}{{ categories[ key ].value }},{% endfor %}"   
+    {% endif %}
+
+    {% if layers is empty %}
+    {% else %}
+      layers="{{ layers }}"
+    {% endif %}
 
   ></find-my-service>
-  <br>
-  <h5 id="description" class="description">Enter your address (in Raleigh city limits) for services information. For best results, click on your address that appears as you type.</h5>
-  <br>
-  <br>
+
+  {% if help %}
+    {% set formatted = {
+      '#type': 'processed_text',
+      '#text': help,
+      '#format': 'full_html',
+    } %}
+
+    <h5 id="description" class="esri-search__help">{{ formatted }}</h5>
+  {% endif %}  
 </div>

@@ -1,6 +1,4 @@
 jQuery(document).ready(function () {
-  console.log("ready!");
-
   //get the date info
   var today = new Date();
   var dd = String(today.getDate()).padStart(2, '0');

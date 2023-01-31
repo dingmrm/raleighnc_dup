@@ -178,55 +178,55 @@ function raleigh_site_get_division_or_service_units() {
 /**
  * Migrate Alert field_organizational_unit > field_department.
  */
-function raleigh_site_post_update_8001_migrate_alert_department(&$sandbox) {
+function raleigh_site_post_update_migrate_alert_department(&$sandbox) {
   raleigh_site_copy_org_unit_values($sandbox, 'alert', 'field_organizational_unit');
 }
 
 /**
  * Migrate Service field_lead_organizational_unit > field_department.
  */
-function raleigh_site_post_update_8002_migrate_service_department(&$sandbox) {
+function raleigh_site_post_update_migrate_service_department(&$sandbox) {
   raleigh_site_copy_field_values($sandbox, 'service', 'field_lead_organizational_unit', 'field_department');
 }
 
 /**
  * Migrate Service field_organizational_unit > field_division_or_service_unit.
  */
-function raleigh_site_post_update_8003_migrate_service_division(&$sandbox) {
+function raleigh_site_post_update_migrate_service_division(&$sandbox) {
   raleigh_site_copy_field_values($sandbox, 'service', 'field_organizational_unit', 'field_division_or_service_unit');
 }
 
 /**
  * Migrate Event field_organizational_unit > field_department.
  */
-function raleigh_site_post_update_8004_migrate_event_department(&$sandbox) {
+function raleigh_site_post_update_migrate_event_department(&$sandbox) {
   raleigh_site_copy_org_unit_values($sandbox, 'event', 'field_organizational_unit');
 }
 
 /**
  * Migrate News field_organizational_unit > field_department.
  */
-function raleigh_site_post_update_8005_migrate_news_department(&$sandbox) {
+function raleigh_site_post_update_migrate_news_department(&$sandbox) {
   raleigh_site_copy_org_unit_values($sandbox, 'news', 'field_organizational_unit');
 }
 
 /**
  * Migrate Project field_responsible_department > field_department.
  */
-function raleigh_site_post_update_8006_migrate_project_department(&$sandbox) {
+function raleigh_site_post_update_migrate_project_department(&$sandbox) {
   raleigh_site_copy_field_values($sandbox, 'project', 'field_responsible_department', 'field_department');
 }
 
 /**
  * Migrate Project field_service_unit > field_division_or_service_unit.
  */
-function raleigh_site_post_update_8007_migrate_project_division(&$sandbox) {
+function raleigh_site_post_update_migrate_project_division(&$sandbox) {
   raleigh_site_copy_field_values($sandbox, 'project', 'field_service_unit', 'field_division_or_service_unit');
 }
 
 /**
  * Migrate Status Alert field_service_unit > field_division_or_service_unit.
  */
-function raleigh_site_post_update_8008_migrate_status_alert_division(&$sandbox) {
+function raleigh_site_post_update_migrate_status_alert_division(&$sandbox) {
   raleigh_site_copy_field_values($sandbox, 'status_alert', 'field_service_unit', 'field_division_or_service_unit');
 }

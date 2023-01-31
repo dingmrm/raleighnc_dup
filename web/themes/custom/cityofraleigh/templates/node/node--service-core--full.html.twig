@@ -118,6 +118,12 @@
           {% for item in node.field_engage_url %}
             <a href="{{ item.uri }}" target="_blank">{{'Engagement opportunities for all @core_service projects and programs'|t({'@core_service': node.label})}}</a>
           {% endfor %}
+        {% else %}
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Visit Engage Portal'|t,
+            modifiers: ['secondary', 'tight'],
+          } %}
+          <a href="https://engage.raleighnc.gov/" target="_blank">{{'Engagement opportunities for all city projects and programs'|t}}</a>
         {% endif %}
       </div>
     </div>

@@ -120,16 +120,16 @@
          {{ content.field_core_service }}
         </div>
       {% endif %}
-      {% if content.field_lead_organizational_unit|field_value %}
+      {% if content.field_department|field_value %}
         <dl class="c-term-list">
           <dt class="c-term-list__label">{{ "Lead Department:"|t }}</dt>
-          <dd class="c-term-list__value">{{ content.field_lead_organizational_unit|field_value }}</dd>
+          <dd class="c-term-list__value">{{ content.field_department|field_value }}</dd>
         </dl>
       {% endif %}
-      {% if content.field_organizational_unit|field_value %}
+      {% if content.field_division_or_service_unit|field_value %}
         <dl class="c-term-list">
           <dt class="c-term-list__label">{{ "Service Categories:"|t }}</dt>
-          <dd class="c-term-list__value">{{ content.field_organizational_unit|field_value }}</dd>
+          <dd class="c-term-list__value">{{ content.field_division_or_service_unit|field_value }}</dd>
         </dl>
       {% endif %}
     </div>

@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.event.field_add_to_calendar
     - field.field.node.event.field_audience
+    - field.field.node.event.field_boards_commissions_or_comm
     - field.field.node.event.field_contact
     - field.field.node.event.field_content_primary
     - field.field.node.event.field_core_service
@@ -45,10 +46,12 @@ third_party_settings:
       children:
         - field_department
         - field_division_or_service_unit
+        - field_boards_commissions_or_comm
+        - field_core_service
       label: Organization
-      region: hidden
+      region: content
       parent_name: ''
-      weight: 30
+      weight: 8
       format_type: fieldset
       format_settings:
         classes: ''
@@ -58,18 +61,18 @@ third_party_settings:
     group_deprecated:
       children:
         - field_organizational_unit
-        - field_core_service
-      label: 'Org Unit'
+      label: 'Org Unit (Deprecated)'
       region: content
       parent_name: ''
-      weight: 8
+      weight: 9
       format_type: details
       format_settings:
         classes: ''
+        show_empty_fields: false
         id: ''
-        open: true
-        description: ''
-        required_fields: false
+        open: false
+        required_fields: true
+        effect: none
 id: node.event.default
 targetEntityType: node
 bundle: event
@@ -77,25 +80,35 @@ mode: default
 content:
   created:
     type: datetime_timestamp
-    weight: 14
+    weight: 15
     region: content
     settings: {  }
     third_party_settings: {  }
   field_add_to_calendar:
     type: add_to_calendar_widget_type
-    weight: 21
+    weight: 22
     region: content
     settings: {  }
     third_party_settings: {  }
   field_audience:
     type: options_select
-    weight: 11
+    weight: 12
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_boards_commissions_or_comm:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_contact:
     type: text_textarea
-    weight: 19
+    weight: 20
     region: content
     settings:
       rows: 5
@@ -103,7 +116,7 @@ content:
     third_party_settings: {  }
   field_content_primary:
     type: entity_reference_paragraphs
-    weight: 24
+    weight: 25
     region: content
     settings:
       title: content
@@ -115,7 +128,7 @@ content:
     third_party_settings: {  }
   field_core_service:
     type: entity_reference_autocomplete
-    weight: 9
+    weight: 3
     region: content
     settings:
       match_operator: CONTAINS
@@ -129,9 +142,29 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_department:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_division_or_service_unit:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_event_mailing_list_id:
     type: string_textfield
-    weight: 22
+    weight: 23
     region: content
     settings:
       size: 60
@@ -139,13 +172,13 @@ content:
     third_party_settings: {  }
   field_event_series:
     type: options_select
-    weight: 9
+    weight: 10
     region: content
     settings: {  }
     third_party_settings: {  }
   field_event_topic_tags:
     type: multiple_options_select
-    weight: 10
+    weight: 11
     region: content
     settings:
       element_type: select
@@ -158,14 +191,14 @@ content:
     third_party_settings: {  }
   field_exclude_sitewide:
     type: boolean_checkbox
-    weight: 23
+    weight: 24
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
   field_featured:
     type: boolean_checkbox
-    weight: 25
+    weight: 26
     region: content
     settings:
       display_label: true
@@ -184,7 +217,7 @@ content:
     third_party_settings: {  }
   field_link_registration:
     type: link_default
-    weight: 12
+    weight: 13
     region: content
     settings:
       placeholder_url: ''
@@ -204,10 +237,11 @@ content:
     third_party_settings: {  }
   field_metatags:
     type: metatag_firehose
-    weight: 17
+    weight: 18
     region: content
     settings:
       sidebar: true
+      use_details: true
     third_party_settings: {  }
   field_organizational_unit:
     type: entity_reference_autocomplete
@@ -243,31 +277,31 @@ content:
     third_party_settings: {  }
   moderation_state:
     type: moderation_state_default
-    weight: 20
+    weight: 21
     region: content
     settings: {  }
     third_party_settings: {  }
   path:
     type: path
-    weight: 15
+    weight: 16
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 26
+    weight: 27
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
     type: options_select
-    weight: 28
+    weight: 29
     region: content
     settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 18
+    weight: 19
     region: content
     settings:
       display_label: true
@@ -282,7 +316,7 @@ content:
     third_party_settings: {  }
   uid:
     type: entity_reference_autocomplete
-    weight: 13
+    weight: 14
     region: content
     settings:
       match_operator: CONTAINS
@@ -292,24 +326,22 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 27
+    weight: 28
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
     type: options_select
-    weight: 29
+    weight: 30
     region: content
     settings: {  }
     third_party_settings: {  }
   url_redirects:
-    weight: 16
+    weight: 17
     region: content
     settings: {  }
     third_party_settings: {  }
 hidden:
-  field_department: true
-  field_division_or_service_unit: true
   field_event_mailing_list_name: true
   promote: true
   scheduler_settings: true

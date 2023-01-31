@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.event.field_add_to_calendar
     - field.field.node.event.field_audience
+    - field.field.node.event.field_boards_commissions_or_comm
     - field.field.node.event.field_contact
     - field.field.node.event.field_content_primary
     - field.field.node.event.field_core_service
@@ -58,6 +59,14 @@ content:
       link: true
     third_party_settings: {  }
     weight: 3
+    region: content
+  field_boards_commissions_or_comm:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 24
     region: content
   field_contact:
     type: text_default

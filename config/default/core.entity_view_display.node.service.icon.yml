@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.service.field_content_primary
     - field.field.node.service.field_core_service
     - field.field.node.service.field_department
+    - field.field.node.service.field_division_or_service_unit
     - field.field.node.service.field_featured
     - field.field.node.service.field_icon
     - field.field.node.service.field_image_primary
@@ -45,6 +46,7 @@ hidden:
   field_content_primary: true
   field_core_service: true
   field_department: true
+  field_division_or_service_unit: true
   field_featured: true
   field_image_primary: true
   field_lead_organizational_unit: true

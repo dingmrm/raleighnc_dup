@@ -182,7 +182,7 @@ function cityofraleigh_preprocess_node(array &$variables) {
       $code = $node->field_ou_mailing_list_id->value;
     }
 
-    if( !!$code ) {
+    if( !empty($code) ) {
       // Check if our code already contains the raleigh prefix
       if( strpos( $code, 'NCRALEIGH_' ) === false ) {
 
@@ -266,7 +266,7 @@ function cityofraleigh_preprocess_node(array &$variables) {
               return;
             }
           }
-          foreach ($node->field_organizational_unit->referencedEntities() as $org_unit) {
+          foreach ($node->field_department->referencedEntities() as $org_unit) {
             if ($org_unit->field_image_primary->target_id) {
               $variables['content']['field_image_primary'] = $org_unit->get('field_image_primary')->view($field_settings);
               return;
@@ -349,7 +349,7 @@ function  _cityofraleigh_govdelivery_topic_code_lookup( $code ) {
       };
     }
 
-	// Check if the next property exists 
+	// Check if the next property exists
 	if( property_exists( $state_result->_links, 'next' ) ) {
 
 		// Set the URL for the next page of results

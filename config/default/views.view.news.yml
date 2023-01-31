@@ -1347,13 +1347,13 @@ display:
           exposed: true
           expose:
             operator_id: field_department_target_id_reference_op
-            label: Department
+            label: 'Department:'
             description: ''
             use_operator: false
             operator: field_department_target_id_reference_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: department
+            identifier: field_department_target_id_reference
             required: false
             remember: false
             multiple: false
@@ -1401,13 +1401,13 @@ display:
           exposed: true
           expose:
             operator_id: field_core_service_target_id_reference_op
-            label: 'Service Category'
+            label: 'Service Category:'
             description: ''
             use_operator: false
             operator: field_core_service_target_id_reference_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: service
+            identifier: field_core_service_target_id_reference
             required: false
             remember: false
             multiple: false

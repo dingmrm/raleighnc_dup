@@ -1353,7 +1353,7 @@ display:
             operator: field_department_target_id_reference_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: field_department_target_id_reference
+            identifier: department
             required: false
             remember: false
             multiple: false
@@ -1407,7 +1407,7 @@ display:
             operator: field_core_service_target_id_reference_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: field_core_service_target_id_reference
+            identifier: service
             required: false
             remember: false
             multiple: false

@@ -45,22 +45,10 @@ parksevents:
     libraries/parksevents/polyfills.cdb86bae5c3ba8026295.js: {}
     libraries/parksevents/polyfills-es5.54f1ac7b4ab17040cd85.js: {}
     libraries/parksevents/main.c8249f6d680c21a4a5e7.js: {}
-stencil:
-  css:
-    theme:
-      //js.arcgis.com/4.14/esri/themes/light/main.css : {type : external}
-  js:
-    js/raleigh-stencil/dist/raleigh-stencil/raleigh-stencil.esm.js: { attributes: { type: "module" }, defer: true }
-    js/raleigh-stencil/dist/raleigh-stencil/raleigh-stencil.js: { attributes: { nomodule: "" }, defer: true }
 
 tablesearch:
   js:
     js/table-filter.js: {}
-
-#maps:
-#  js:
-#    libraries/maps/stencil/raleighnc-maps/raleighnc-maps.esm.js: { attributes: { type: "module" }, defer: true }
-#    libraries/maps/stencil/raleighnc-maps/raleighnc-maps.js: { attributes: { nomodule: "" } }
 
 #
 # Vendor Libraries
@@ -270,8 +258,8 @@ find-my-service:
    theme:
      build/components/find-my-service/find-my-service.css: {}
  js:
-   build/components/find-my-service/find-my-service.js: {defer: true}
-
+  //cdn.jsdelivr.net/npm/raleigh-map-components@0.0.6/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
+  build/components/find-my-service/find-my-service.js: { defer: true }
 
 # List Link
 list-link:
@@ -303,6 +291,12 @@ header:
   js:
     build/components/header/header.js: {}
     build/components/search/search.js: {}
+
+# Hero
+hero:
+  css:
+    component:
+      build/components/hero/hero.component.css: {}
 
 # Homepage
 homepage:
@@ -353,6 +347,12 @@ key-links:
     component:
       build/components/key-links/key-links.component.css: {}
 
+# Core Service page overrides.
+page-core-service:
+  css:
+    component:
+      build/components/page-core-service/page-core-service.component.css: {}
+
 # Page Header
 page-header:
   css:
@@ -381,7 +381,7 @@ pager:
 page-status-bar:
   css:
     component:
-      build/components/page-status-bar/page-status-bar.css: {}  
+      build/components/page-status-bar/page-status-bar.css: {}
 
 # Parks Glossary
 parks-glossary:

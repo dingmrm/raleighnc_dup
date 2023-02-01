@@ -36,15 +36,33 @@ third_party_settings:
     group_alert_org_unit:
       children:
         - field_organizational_unit
+      label: 'Org Unit (Deprecated)'
+      region: content
+      parent_name: ''
+      weight: 10
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: false
+    group_organization:
+      children:
+        - field_department
+        - field_division_or_service_unit
         - field_core_service
-      label: 'Org Unit'
+      label: Organization
       region: content
       parent_name: ''
       weight: 9
-      format_type: fieldset
+      format_type: details
       format_settings:
         classes: ''
+        show_empty_fields: false
         id: ''
+        open: true
         description: ''
         required_fields: true
 id: node.alert.default
@@ -66,7 +84,7 @@ content:
     third_party_settings: {  }
   field_associated_events:
     type: entity_reference_autocomplete
-    weight: 14
+    weight: 15
     region: content
     settings:
       match_operator: CONTAINS
@@ -76,7 +94,7 @@ content:
     third_party_settings: {  }
   field_contact:
     type: text_textarea
-    weight: 13
+    weight: 14
     region: content
     settings:
       rows: 3
@@ -96,7 +114,27 @@ content:
     third_party_settings: {  }
   field_core_service:
     type: entity_reference_autocomplete
-    weight: 11
+    weight: 14
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_department:
+    type: entity_reference_autocomplete
+    weight: 12
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_division_or_service_unit:
+    type: entity_reference_autocomplete
+    weight: 13
     region: content
     settings:
       match_operator: CONTAINS
@@ -106,7 +144,7 @@ content:
     third_party_settings: {  }
   field_event_mailing_list_id:
     type: string_textfield
-    weight: 22
+    weight: 23
     region: content
     settings:
       size: 60
@@ -114,7 +152,7 @@ content:
     third_party_settings: {  }
   field_homepage_message:
     type: boolean_checkbox
-    weight: 26
+    weight: 27
     region: content
     settings:
       display_label: true
@@ -133,14 +171,15 @@ content:
     third_party_settings: {  }
   field_metatags:
     type: metatag_firehose
-    weight: 17
+    weight: 18
     region: content
     settings:
       sidebar: true
+      use_details: true
     third_party_settings: {  }
   field_multiple_alert_content:
     type: text_textarea
-    weight: 21
+    weight: 22
     region: content
     settings:
       rows: 5
@@ -158,7 +197,7 @@ content:
     third_party_settings: {  }
   field_place:
     type: entity_reference_autocomplete
-    weight: 15
+    weight: 16
     region: content
     settings:
       match_operator: CONTAINS
@@ -168,7 +207,7 @@ content:
     third_party_settings: {  }
   field_related_content:
     type: entity_reference_autocomplete
-    weight: 16
+    weight: 17
     region: content
     settings:
       match_operator: CONTAINS
@@ -209,38 +248,38 @@ content:
     third_party_settings: {  }
   moderation_state:
     type: moderation_state_default
-    weight: 25
+    weight: 26
     region: content
     settings: {  }
     third_party_settings: {  }
   path:
     type: path
-    weight: 10
+    weight: 11
     region: content
     settings: {  }
     third_party_settings: {  }
   promote:
     type: boolean_checkbox
-    weight: 12
+    weight: 13
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 19
+    weight: 20
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
     type: options_select
-    weight: 23
+    weight: 24
     region: content
     settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 18
+    weight: 19
     region: content
     settings:
       display_label: true
@@ -255,24 +294,22 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 20
+    weight: 21
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
     type: options_select
-    weight: 24
+    weight: 25
     region: content
     settings: {  }
     third_party_settings: {  }
   url_redirects:
-    weight: 11
+    weight: 12
     region: content
     settings: {  }
     third_party_settings: {  }
 hidden:
-  field_department: true
-  field_division_or_service_unit: true
   scheduler_settings: true
   sticky: true
   uid: true

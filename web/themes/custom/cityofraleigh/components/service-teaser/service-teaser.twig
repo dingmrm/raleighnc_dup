@@ -6,6 +6,12 @@
 {{ attach_library('cityofraleigh/block-link') }}
 {% endif %}
 
+{% if ('featured' in modifiers) %}
+{% set attr = attr.addClass('t-twilight') %}
+{% else %}
+{% set attr = attr.addClass('t-green') %}
+{% endif %}
+
 <article {{ component.attributes('c-service-teaser', modifiers, attr) }}>
   {% if icon %}
     <div class="c-service-teaser__icon">

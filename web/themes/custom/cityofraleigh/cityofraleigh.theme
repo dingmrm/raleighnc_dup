@@ -49,15 +49,6 @@ function cityofraleigh_preprocess_page( &$variables ) {
         $variables[ 'page_status' ][] = $state[ 0 ][ 'value' ];
         break;
     }
-
-    // Add "Past Event" status if applicable.
-    if ($node->getType() === 'event' && !$node->field_date->isEmpty()) {
-      // The end date is optional. Use the start date as a fallback.
-      $end_date = $node->field_date->end_value ? $node->field_date->end_value : $node->field_date->value;
-      if (strtotime($end_date) < strtotime(date('Y-m-d'))) {
-        $variables[ 'page_status' ][] = 'Past Event';
-      }
-    }
   }
 }
 
@@ -169,6 +160,13 @@ function cityofraleigh_preprocess_node(array &$variables) {
   // Shortcut for the current node
   $node = $variables['node'];
 
+  // The water usage calculator page needs the esri library
+  if ( $node->id() == 51981 ) {
+
+    //attach the library.
+    $variables[ '#attached' ][ 'library' ][] = 'cityofraleigh/find-my-service';   
+  }
+
   // Only run the subscription lookup for the full view mode
   if( isset( $variables[ 'view_mode' ] ) && $variables[ 'view_mode' ] == 'full' ) {
 
@@ -191,7 +189,7 @@ function cityofraleigh_preprocess_node(array &$variables) {
       $code = $node->field_ou_mailing_list_id->value;
     }
 
-    if( $code !== false ) {
+    if( !empty($code) ) {
       // Check if our code already contains the raleigh prefix
       if( strpos( $code, 'NCRALEIGH_' ) === false ) {
 
@@ -275,7 +273,7 @@ function cityofraleigh_preprocess_node(array &$variables) {
               return;
             }
           }
-          foreach ($node->field_organizational_unit->referencedEntities() as $org_unit) {
+          foreach ($node->field_department->referencedEntities() as $org_unit) {
             if ($org_unit->field_image_primary->target_id) {
               $variables['content']['field_image_primary'] = $org_unit->get('field_image_primary')->view($field_settings);
               return;
@@ -358,7 +356,7 @@ function  _cityofraleigh_govdelivery_topic_code_lookup( $code ) {
       };
     }
 
-	// Check if the next property exists 
+	// Check if the next property exists
 	if( property_exists( $state_result->_links, 'next' ) ) {
 
 		// Set the URL for the next page of results

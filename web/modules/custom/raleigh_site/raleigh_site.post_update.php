@@ -1,0 +1,232 @@
+<?php
+
+/**
+ * Copies the value from one field to another empty field.
+ *
+ * @param array $sandbox
+ *   The batch operation sandbox.
+ * @param string $bundle
+ *   The node bundle.
+ * @param string $source_field
+ *   The source field name.
+ * @param string $dest_field
+ *   The destination field.
+ * @param int $nodes_per_batch
+ *   The amount of nodes to update at a given time.
+ */
+function raleigh_site_copy_field_values(array &$sandbox, $bundle, $source_field, $dest_field, $nodes_per_batch = 20) {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+
+  // Initialize some variables during the first pass through.
+  if (!isset($sandbox['total'])) {
+    $query = $storage->getQuery()
+      ->condition('type', $bundle)
+      ->notExists($dest_field)
+      ->exists($source_field)
+      ->accessCheck(FALSE);
+    $nids = $query->execute();
+    $sandbox['total'] = count($nids);
+    $sandbox['ids'] = array_chunk($nids, $nodes_per_batch);
+    $sandbox['current'] = 0;
+  }
+
+  if ($sandbox['total'] == 0) {
+    $sandbox['#finished'] = 1;
+    return;
+  }
+
+  $nids = array_shift($sandbox['ids']);
+  $nodes = $storage->loadMultiple($nids);
+
+  /* @var $node \Drupal\node\NodeInterface $node */
+  foreach ($nodes as $node) {
+    $node->$dest_field = $node->$source_field;
+    $node->save();
+    $sandbox['current']++;
+  }
+
+  $sandbox['#finished'] = min(($sandbox['current'] / $sandbox['total']), 1);
+}
+
+
+/**
+ * Copies the value from one field to another empty field.
+ *
+ * @param array $sandbox
+ *   The batch operation sandbox.
+ * @param string $bundle
+ *   The node bundle.
+ * @param string $source_field
+ *   The source field name.
+ * @param int $nodes_per_batch
+ *   The amount of nodes to update at a given time.
+ */
+function raleigh_site_copy_org_unit_values(array &$sandbox, $bundle, $source_field, $nodes_per_batch = 20) {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+
+  // Initialize some variables during the first pass through.
+  if (!isset($sandbox['total'])) {
+    $query = $storage->getQuery()
+      ->condition('type', $bundle)
+      ->exists($source_field)
+      ->accessCheck(FALSE);
+    $nids = $query->execute();
+    $sandbox['total'] = count($nids);
+    $sandbox['ids'] = array_chunk($nids, $nodes_per_batch);
+    $sandbox['current'] = 0;
+    $sandbox['department_nids'] = raleigh_site_get_departments();
+    $sandbox['division_or_service_unit_nids'] = raleigh_site_get_division_or_service_units();
+  }
+
+  if ($sandbox['total'] == 0) {
+    $sandbox['#finished'] = 1;
+    return;
+  }
+
+  $nids = array_shift($sandbox['ids']);
+  $nodes = $storage->loadMultiple($nids);
+
+  /* @var $node \Drupal\node\NodeInterface $node */
+  foreach ($nodes as $node) {
+    $should_save = FALSE;
+    // Create buckets for each possible destination.
+    $destination = [
+      'field_department' => [],
+      'field_division_or_service_unit' => [],
+    ];
+
+    // Get an array of target_ids from the source field.
+    $source_references = array_column($node->$source_field->getValue(), 'target_id');
+
+    foreach ($source_references as $target_id) {
+      if (in_array($target_id, $sandbox['department_nids'])) {
+        $destination['field_department'][] = $target_id;
+      }
+      elseif (in_array($target_id, $sandbox['division_or_service_unit_nids'])) {
+        $destination['field_division_or_service_unit'][] = $target_id;
+      }
+    }
+
+    foreach ($destination as $dest_field => $target_ids) {
+      foreach ($target_ids as $target_id) {
+        if (!in_array($target_id, array_column($node->$dest_field->getValue(), 'target_id'))) {
+          $should_save = TRUE;
+          $node->$dest_field->appendItem(['target_id' => $target_id]);
+        }
+      }
+    }
+
+    if ($should_save) {
+      $node->save();
+    }
+    $sandbox['current']++;
+  }
+
+  $sandbox['#finished'] = min(($sandbox['current'] / $sandbox['total']), 1);
+}
+
+/**
+ * Returns a list of Organizational Units tagged as departments.
+ *
+ * @return array
+ *   Entity ids
+ */
+function raleigh_site_get_departments() {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+
+  // 66 => Department
+  // 766 => Department Unit
+  $department_org_unit_types = [
+    66,
+    766,
+  ];
+
+  $query = $storage->getQuery()
+    ->condition('type', 'organizational_unit')
+    ->condition('field_organizational_unit_type', $department_org_unit_types, 'IN')
+    ->accessCheck(FALSE);
+  $nids = $query->execute();
+
+  return $nids;
+}
+
+/**
+ * Returns a list of Organizational Units tagged as divisions or service units.
+ *
+ * @return array
+ *   Entity ids
+ */
+function raleigh_site_get_division_or_service_units() {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+
+  // 76 => Service Unit
+  // 71 -> Offices
+  $department_org_unit_types = [
+    76,
+    71,
+  ];
+
+  $query = $storage->getQuery()
+    ->condition('type', 'organizational_unit')
+    ->condition('field_organizational_unit_type', $department_org_unit_types, 'IN')
+    ->accessCheck(FALSE);
+  $nids = $query->execute();
+
+  return $nids;
+}
+
+/**
+ * Migrate Alert field_organizational_unit > field_department.
+ */
+function raleigh_site_post_update_migrate_alert_department(&$sandbox) {
+  raleigh_site_copy_org_unit_values($sandbox, 'alert', 'field_organizational_unit');
+}
+
+/**
+ * Migrate Service field_lead_organizational_unit > field_department.
+ */
+function raleigh_site_post_update_migrate_service_department(&$sandbox) {
+  raleigh_site_copy_field_values($sandbox, 'service', 'field_lead_organizational_unit', 'field_department');
+}
+
+/**
+ * Migrate Service field_organizational_unit > field_division_or_service_unit.
+ */
+function raleigh_site_post_update_migrate_service_division(&$sandbox) {
+  raleigh_site_copy_field_values($sandbox, 'service', 'field_organizational_unit', 'field_division_or_service_unit');
+}
+
+/**
+ * Migrate Event field_organizational_unit > field_department.
+ */
+function raleigh_site_post_update_migrate_event_department(&$sandbox) {
+  raleigh_site_copy_org_unit_values($sandbox, 'event', 'field_organizational_unit');
+}
+
+/**
+ * Migrate News field_organizational_unit > field_department.
+ */
+function raleigh_site_post_update_migrate_news_department(&$sandbox) {
+  raleigh_site_copy_org_unit_values($sandbox, 'news', 'field_organizational_unit');
+}
+
+/**
+ * Migrate Project field_responsible_department > field_department.
+ */
+function raleigh_site_post_update_migrate_project_department(&$sandbox) {
+  raleigh_site_copy_field_values($sandbox, 'project', 'field_responsible_department', 'field_department');
+}
+
+/**
+ * Migrate Project field_service_unit > field_division_or_service_unit.
+ */
+function raleigh_site_post_update_migrate_project_division(&$sandbox) {
+  raleigh_site_copy_field_values($sandbox, 'project', 'field_service_unit', 'field_division_or_service_unit');
+}
+
+/**
+ * Migrate Status Alert field_service_unit > field_division_or_service_unit.
+ */
+function raleigh_site_post_update_migrate_status_alert_division(&$sandbox) {
+  raleigh_site_copy_field_values($sandbox, 'status_alert', 'field_service_unit', 'field_division_or_service_unit');
+}

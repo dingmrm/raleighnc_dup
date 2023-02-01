@@ -2,6 +2,22 @@
   font-family: "Typold W05", sans-serif;
   list-style: none; }
 
+.menu__heading {
+  font-size: 1rem;
+  color: inherit;
+  text-transform: uppercase; }
+  @media (min-width: 37.5em) {
+    .menu__heading {
+      font-size: 1rem; } }
+
+.menu__list {
+  margin: 0;
+  padding: 0; }
+  .menu__list > li {
+    list-style: none; }
+  .menu__list a {
+    text-decoration: none; }
+
 .site__header .menu--main {
   display: -webkit-box;
   display: flex;

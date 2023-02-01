@@ -92,3 +92,8 @@
 
 .alert-type--emergency .c-alert-icon path {
   fill: #fff; }
+
+.alert-type--status .c-alert-icon__icon {
+  background-color: transparent; }
+  .alert-type--status .c-alert-icon__icon path {
+    fill: #fff; }

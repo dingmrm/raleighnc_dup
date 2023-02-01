@@ -19,6 +19,16 @@
           <div class="c-page-header__icon t-green">
             {{ content.field_core_service|field_value|first }}
           </div>
+          {% if event_status %}
+          <div class="c-page-header__status t-twilight">
+            <div class="c-page-header__status-icon alert-type--status">
+              {% include '@cityofraleigh-components/alert-icon/alert-icon.twig' with {
+                icon: icon.inline('alert-lg'),
+              } %}
+            </div>
+            <p class="c-page-header__status-text">{{ event_status }}</p>
+          </div>
+          {% endif %}
           {%
             include '@cityofraleigh-components/date-header/date-header.twig' with {
               starttime: node.field_date.start_date,
@@ -106,7 +116,7 @@
         <dt class="c-term-list__label">{{ "Audience:"|t }}</dt>
         <dd class="c-term-list__value">{{ content.field_audience }}</dd>
       </dl>
-      {% endif %}     
+      {% endif %}
       {% if content.field_event_mailing_list_id|field_value %}
         <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
           {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {

@@ -3,8 +3,8 @@ langcode: en
 status: true
 dependencies: {  }
 id: findmyservice
-label: 'Find my service'
+label: 'Find My Service'
 icon_uuid: null
 icon_default: null
-description: ''
+description: 'A widget to display a "Find my..." box and use an Esri search to display map items.'
 behavior_plugins: {  }

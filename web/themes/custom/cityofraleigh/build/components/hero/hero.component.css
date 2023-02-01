@@ -1,0 +1,108 @@
+.c-hero {
+  position: relative; }
+
+.c-hero__content {
+  padding: 6.66667rem 1.66667rem 1.66667rem 0;
+  display: -webkit-box;
+  display: flex;
+  position: relative;
+  z-index: 1;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+          flex-direction: column;
+  -webkit-box-pack: end;
+          justify-content: flex-end;
+  -webkit-box-align: start;
+          align-items: flex-start; }
+
+.c-hero__dateline {
+  margin-bottom: 1.66667rem;
+  padding-bottom: 1.11111rem;
+  position: relative; }
+  .c-hero__dateline:after {
+    background-color: #fff;
+    bottom: 0;
+    content: "";
+    height: 2px;
+    left: 0;
+    position: absolute;
+    width: 3.33333rem; }
+
+.c-hero__title {
+  font-size: 1.33333rem;
+  line-height: 1.1;
+  margin: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 0.5em 0.5em 0.5em 1.66667rem; }
+  @media (min-width: 37.5em) {
+    .c-hero__title {
+      font-size: 1.66667rem; } }
+  .c-hero__title a {
+    color: inherit;
+    text-decoration: none; }
+
+.c-hero__subtitle {
+  font-size: 1rem;
+  line-height: 1.1;
+  margin-top: 1em;
+  padding: 0.5em 0.5em 0.5em 1.66667rem; }
+  @media (min-width: 37.5em) {
+    .c-hero__subtitle {
+      font-size: 1rem; } }
+
+.emergency .c-hero__alert .c-alert-icon__icon {
+  background-color: #CA3604; }
+
+.emergency .c-hero__alert .t-forest .icon path {
+  fill: #fff; }
+
+.c-hero__alert {
+  padding-bottom: 1rem; }
+  .c-hero__alert .c-alert-icon__title {
+    color: #fff; }
+  .c-hero__alert .c-alert-icon__icon {
+    height: 1.33333rem;
+    width: 1.33333rem;
+    background-color: #FED141;
+    border-radius: 0.83333rem;
+    font-size: 0.72222rem; }
+  .c-hero__alert .c-alert-icon__icon .icon {
+    padding-left: 0.33333rem;
+    padding-top: 0.22222rem; }
+  .c-hero__alert .t-forest .icon path {
+    fill: #000; }
+
+.c-hero__image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%; }
+  .c-hero__image img {
+    position: absolute;
+    -o-object-fit: cover;
+       object-fit: cover;
+    -o-object-position: 50% 50%;
+       object-position: 50% 50%;
+    height: 100%;
+    width: 100%; }
+  .js--block-link:hover .c-hero__image {
+    opacity: .8; }
+
+@media (min-width: 62em) {
+  .c-hero {
+    height: 0;
+    padding-bottom: 37.8%; }
+  .c-hero__content {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    padding-right: 22.72727%; } }
+
+@media (min-width: 87.5em) {
+  .c-hero__title,
+  .c-hero__subtitle {
+    padding-left: 3.33333rem; } }

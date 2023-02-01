@@ -1,9 +1,10 @@
 {% import '@cityofraleigh-components/component.twig' as component %}
 {{ attach_library('cityofraleigh/subscription-form') }}
+{% set is_inline = 'inline' in modifiers %}
 <div {{ component.attributes('c-subscription-form', modifiers, attr) }}>
   {% include '@cityofraleigh-components/section-header/section-header.twig' with {
-    text: 'Subscribe'|t,
-    modifiers: ['secondary'],
+    text: heading|default('Subscribe'|t),
+    modifiers: ['secondary', 'tight'],
   } %}
   <form class="c-subscription-form__form" accept-charset="UTF-8" action="https://public.govdelivery.com/accounts/NCRALEIGH/subscribers/qualify" method="post">
     <input name="utf8" type="hidden" value="✓">
@@ -11,9 +12,8 @@
     {% if topicid %}
     <input id="topic_id" name="topic_id" type="hidden" value="{{ topicid }}">
     {% endif %}
-    <label id="topic_name" class="ally" for="email">{% if topicname %}{{ topicname }}{% endif %}</label>
+    <label id="topic_name" class="{{is_inline ? 'visually-hidden' : 'ally'}}" for="email">{% if topicname %}{{ topicname }}{% endif %}</label>
     <input class="full c-subscription-form__input" id="email" name="email" placeholder="email@address.com" type="email" />
     <input name="commit" id='cor-my-raleigh-subscriptions-submit' type="submit" value="Sign Up" class="c-subscription-form__button">
-    
   </form>
 </div>

@@ -278,10 +278,16 @@ function raleigh_landing_core_service_news($node) {
     ->condition('field_featured', TRUE)
     ->condition('field_core_service', $node->id())
     ->condition('status', 1)
-    ->sort('created', 'desc')
-    ->execute();
-  if(!empty($query)) {
-    return $query;
+    ->sort('created', 'desc');
+
+  if (!$node->field_featured_news->isEmpty()) {
+    $featured_nid = $node->field_featured_news[0]->target_id;
+    $query->condition('nid', $featured_nid, '<>');
+  }
+
+  $results = $query->execute();
+  if(!empty($results)) {
+    return $results;
   }
   $query = \Drupal::entityQuery('node')
     ->condition('type', 'news')
@@ -309,6 +315,7 @@ function raleigh_landing_views_pre_view(ViewExecutable $view, $display_id, &$arg
         $node = \Drupal::routeMatch()->getParameter('node');
         if ($node instanceof \Drupal\node\NodeInterface && $node->getType() === 'service_core') {
           $nids = raleigh_landing_core_service_news($node);
+
         } else {
           $nids = raleigh_landing_homepage_entities_by_type('field_news');
         }

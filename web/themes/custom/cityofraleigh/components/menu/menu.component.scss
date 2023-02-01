@@ -5,6 +5,20 @@
   list-style: none;
 }
 
+.menu__heading {
+  @include fs(body);
+  color: inherit;
+  text-transform: uppercase;
+}
+
+.menu__list {
+  @include list--no-bullets;
+
+  a {
+    text-decoration: none;
+  }
+}
+
 .site__header {
   .menu--main {
     display: flex;

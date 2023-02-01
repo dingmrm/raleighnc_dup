@@ -1,0 +1,21 @@
+uuid: 5f0d7b5c-a2e7-4654-8823-80d2152408c1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_help_text
+    - paragraphs.paragraphs_type.findmyservice
+  module:
+    - text
+id: paragraph.findmyservice.field_help_text
+field_name: field_help_text
+entity_type: paragraph
+bundle: findmyservice
+label: 'Help Text'
+description: 'Smaller text which appears underneath the search bar, generally to give help on using the search.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

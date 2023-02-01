@@ -9,7 +9,9 @@
 {% set events_by_relation = drupal_view_result('events_by_relation', 'by_core_service', node.id()) %}
 {% set projects_by_relation = drupal_view_result('projects_by_relation', 'by_core_service', node.id()) %}
 {% set places_by_relation = drupal_view_result('places_by_relation', 'by_core_service', node.id()) %}
-{% set is_subbrand = content.field_subbrand_title|field_value is not empty %}
+{% set has_subbrand = content.field_subbrand_title|field_value is not empty %}
+{% set has_featured_news = content.field_featured_news|field_value is not empty %}
+{% set has_image_primary = content.field_image_primary|field_value is not empty %}
 
 {% if node.label|length > 20 %}
   {% set short_name = node.label|truncate(20) ~ '...' %}
@@ -17,23 +19,28 @@
   {% set short_name = node.label %}
 {% endif %}
 
-{% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
-<article{{ attributes }}>
-  {% if content.field_featured_news|field_value %}
+{% set header_class = [
+    has_image_primary ? 'has-image' : 'no-image',
+    has_featured_news ? 'has-featured-news' : 'no-featured-news',
+    has_subbrand ? 'has-subbrand' : 'no-subbrand',
+  ]|join(' ')
+%}
+<article{{ attributes.addClass('core-service').addClass(header_class) }}>
+  {% if has_featured_news %}
     <div class="c-hero-masthead">
       {{ content.field_featured_news|field_value }}
     </div>
-  {% elseif content.field_image_primary|field_value %}
+  {% elseif has_image_primary %}
     <div class="c-project-masthead">
       <div class="c-project-masthead__image">
         {{ content.field_image_primary|field_value }}
       </div>
     </div>
   {% endif %}
-  <div class="o-layout-sidebar-after {{is_subbrand ? 'o-layout-sidebar-after--pull-up'}} o-layout-section o-layout-v-inset--bottom">
+  <div class="p-core-service__intro o-layout-sidebar-after {{has_subbrand ? 'o-layout-sidebar-after--pull-up'}} o-layout-section o-layout-v-inset--bottom">
     <div class="o-layout-sidebar-after__primary">
-      <header class="c-page-header {{ header_image }}">
-        {% if content.field_icon|field_value and not is_subbrand %}
+      <header class="c-page-header {{ header_class }}">
+        {% if content.field_icon|field_value and not has_subbrand %}
         <div class="c-page-header__icon t-green">
           {{ content.field_icon }}
         </div>

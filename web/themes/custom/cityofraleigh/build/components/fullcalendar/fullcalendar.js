@@ -8,6 +8,8 @@ require=(function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof requ
     var widget = '[data-atabs]';
     var els = document.querySelectorAll(widget);
 
+    console.log("what is this!!");
+
     //add attributes fro fullcalendar_view paragraph
     $(".js-drupal-fullcalendar").attr("calendar-view-index", "0");
     $(".js-drupal-fullcalendar").attr("calendar-view-name", "events_embed");

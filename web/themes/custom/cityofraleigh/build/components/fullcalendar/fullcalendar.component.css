@@ -74,11 +74,28 @@
 
 .fullcalendar .fc {
   padding-top: 1.66667rem; }
+  .fullcalendar .fc .fc-button {
+    font-size: 0.77778rem;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    background-position: calc(100% - 12px) 50%;
+    font-family: "Typold W05", sans-serif;
+    font-weight: 300;
+    margin: 1px -3px 1px 0;
+    margin: 0;
+    text-decoration: none;
+    text-transform: uppercase;
+    -webkit-transition: all .2s ease-out;
+    -o-transition: all .2s ease-out;
+    transition: all .2s ease-out; }
+    @media (min-width: 37.5em) {
+      .fullcalendar .fc .fc-button {
+        font-size: 0.77778rem; } }
   .fullcalendar .fc .fc-row table {
     margin: 0; }
   .fullcalendar .fc .fc-row td {
     border-color: #ccc; }
-  .fullcalendar .fc .fc-day-header a {
+  .fullcalendar .fc .fc-day-header a, .fullcalendar .fc .fc-day-header span {
     color: #fff; }
   .fullcalendar .fc .fc-axis {
     font-family: "Typold W05", sans-serif; }

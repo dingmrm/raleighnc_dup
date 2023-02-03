@@ -74,6 +74,9 @@
           {{ drupal_view('events_by_relation', 'by_project', node.id()) }}
         </div>
         {% endif %}
+        <div>
+            {% if content.field_climate_action_plan|field_value %}
+        </div>
       </div>
     </div>
     <div class="o-layout-sidebar-after__secondary">

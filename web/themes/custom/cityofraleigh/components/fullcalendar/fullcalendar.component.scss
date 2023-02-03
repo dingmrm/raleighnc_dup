@@ -1,5 +1,10 @@
 @import "_partials";
 
+
+.fc-scroller {
+  display: contents;
+}
+
 .fullcalendar {
   &__tabs {
     position: relative;

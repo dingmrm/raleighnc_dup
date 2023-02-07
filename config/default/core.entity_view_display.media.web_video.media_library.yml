@@ -1,0 +1,45 @@
+uuid: 67e5b187-6fb8-4daf-bb73-3391b2232055
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.media_library
+    - field.field.media.web_video.field_media_caption
+    - field.field.media.web_video.field_media_video_embed_field
+    - field.field.media.web_video.field_video_local_image
+    - field.field.media.web_video.field_video_transcript
+    - field.field.media.web_video.field_video_web_title
+    - image.style.medium
+    - media.type.web_video
+  module:
+    - svg_image
+id: media.web_video.media_library
+targetEntityType: media
+bundle: web_video
+mode: media_library
+content:
+  thumbnail:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: medium
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_media_caption: true
+  field_media_video_embed_field: true
+  field_video_local_image: true
+  field_video_transcript: true
+  field_video_web_title: true
+  langcode: true
+  name: true
+  uid: true

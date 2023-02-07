@@ -17,6 +17,7 @@ dependencies:
     - field.field.node.service_core.field_metatags
     - field.field.node.service_core.field_social_media
     - field.field.node.service_core.field_subbrand_logo
+    - field.field.node.service_core.field_subbrand_logo_media
     - field.field.node.service_core.field_subbrand_title
     - field.field.node.service_core.field_subtitle
     - field.field.node.service_core.field_text_intro
@@ -154,6 +155,15 @@ content:
         attribute: lazy
     third_party_settings: {  }
     weight: 15
+    region: content
+  field_subbrand_logo_media:
+    type: entity_reference_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 17
     region: content
   field_subbrand_title:
     type: string

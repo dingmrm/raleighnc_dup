@@ -17,10 +17,10 @@ dependencies:
     - field.field.node.service_core.field_metatags
     - field.field.node.service_core.field_social_media
     - field.field.node.service_core.field_subbrand_logo
+    - field.field.node.service_core.field_subbrand_logo_media
     - field.field.node.service_core.field_subbrand_title
     - field.field.node.service_core.field_subtitle
     - field.field.node.service_core.field_text_intro
-    - image.style.thumbnail
     - node.type.service_core
     - workflows.workflow.editor_workflow
   module:
@@ -28,11 +28,10 @@ dependencies:
     - field_group
     - link
     - maxlength
+    - media_library
     - metatag
     - paragraphs
     - path
-    - scheduler
-    - svg_image
     - text
 third_party_settings:
   field_group:
@@ -43,7 +42,7 @@ third_party_settings:
       label: Organization
       region: content
       parent_name: ''
-      weight: 22
+      weight: 19
       format_type: fieldset
       format_settings:
         classes: ''
@@ -75,7 +74,7 @@ third_party_settings:
     group_subbrand:
       children:
         - field_subbrand_title
-        - field_subbrand_logo
+        - field_subbrand_logo_media
       label: Sub-brand
       region: content
       parent_name: ''
@@ -219,13 +218,12 @@ content:
       form_display_mode: default
       default_paragraph_type: _none
     third_party_settings: {  }
-  field_subbrand_logo:
-    type: image_image
+  field_subbrand_logo_media:
+    type: media_library_widget
     weight: 31
     region: content
     settings:
-      progress_indicator: throbber
-      preview_image_style: thumbnail
+      media_types: {  }
     third_party_settings: {  }
   field_subbrand_title:
     type: string_textfield
@@ -264,7 +262,7 @@ content:
     third_party_settings: {  }
   moderation_state:
     type: moderation_state_default
-    weight: 19
+    weight: 18
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -306,6 +304,7 @@ content:
     third_party_settings: {  }
 hidden:
   field_core_service_mailing_list_: true
+  field_subbrand_logo: true
   promote: true
   publish_on: true
   publish_state: true

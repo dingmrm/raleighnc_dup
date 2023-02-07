@@ -7,6 +7,11 @@ erl_widget:
   css:
     theme:
       css/erl-widget.css: { preprocess: true }
+media_library:
+  version: VERSION
+  css:
+    theme:
+      css/media-library.css: {}
 non_production:
   css:
     theme:

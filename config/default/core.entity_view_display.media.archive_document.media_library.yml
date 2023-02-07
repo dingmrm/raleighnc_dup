@@ -1,0 +1,39 @@
+uuid: cc9daa50-88fd-437d-9abf-2b07329ab7db
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.media_library
+    - field.field.media.archive_document.field_media_file_1
+    - field.field.media.archive_document.field_organizational_unit
+    - image.style.medium
+    - media.type.archive_document
+  module:
+    - svg_image
+id: media.archive_document.media_library
+targetEntityType: media
+bundle: archive_document
+mode: media_library
+content:
+  thumbnail:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: medium
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_media_file_1: true
+  field_organizational_unit: true
+  langcode: true
+  name: true
+  uid: true

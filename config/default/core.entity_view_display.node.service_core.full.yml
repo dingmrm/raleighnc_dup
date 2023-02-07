@@ -18,16 +18,17 @@ dependencies:
     - field.field.node.service_core.field_metatags
     - field.field.node.service_core.field_social_media
     - field.field.node.service_core.field_subbrand_logo
+    - field.field.node.service_core.field_subbrand_logo_media
     - field.field.node.service_core.field_subbrand_title
     - field.field.node.service_core.field_subtitle
     - field.field.node.service_core.field_text_intro
-    - image.style.max_372x372
+    - image.style.max_650x650
     - node.type.service_core
   module:
     - entity_reference_revisions
     - link
+    - media
     - raleigh_site
-    - svg_image
     - text
     - user
 id: node.service_core.full
@@ -137,13 +138,16 @@ content:
     third_party_settings: {  }
     weight: 3
     region: content
-  field_subbrand_logo:
-    type: image_url
+  field_subbrand_logo_media:
+    type: media_thumbnail
     label: hidden
     settings:
-      image_style: max_372x372
+      image_link: ''
+      image_style: max_650x650
+      image_loading:
+        attribute: lazy
     third_party_settings: {  }
-    weight: 13
+    weight: 14
     region: content
   field_subbrand_title:
     type: string
@@ -151,7 +155,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 14
+    weight: 13
     region: content
   field_subtitle:
     type: string
@@ -176,5 +180,6 @@ content:
 hidden:
   field_division_or_service_unit: true
   field_metatags: true
+  field_subbrand_logo: true
   langcode: true
   links: true

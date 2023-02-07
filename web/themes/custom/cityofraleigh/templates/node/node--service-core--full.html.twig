@@ -66,9 +66,9 @@
       {% endif %}
     </div>
     <div class="o-layout-sidebar-after__secondary">
-      {% if content.field_subbrand_logo|field_value %}
+      {% if content.field_subbrand_logo_media|field_value %}
       <div class="c-page-header__subbrand">
-        <img class="c-page-header__subbrand-logo" src="{{ content.field_subbrand_logo|field_value }}" alt="{{"@name Logo"|t({"@name": content.field_subbrand_title|field_value|render})}}" />
+        {{ content.field_subbrand_logo_media|field_value }}
       </div>
       {% endif %}
       <div>

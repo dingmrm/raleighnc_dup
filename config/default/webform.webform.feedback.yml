@@ -24,27 +24,64 @@ elements: |-
     '#type': webform_buttons
     '#title': 'Was this page helpful?'
     '#options': yes_no
+  select_issue_you_are_experiencing:
+    '#type': select
+    '#title': 'Please choose the type of issue you are experiencing with the page from the dropdown.'
+    '#options':
+      accessibility_issue: 'Accessibility Issue'
+      missing_information: 'Missing information'
+      wrong_information: 'Wrong information'
+      design_issue: 'Design issue'
+      something_not_working: 'Something isn’t working as expected'
+      misc_issue: 'Customer Service issue (Examples: trouble with paying utility bill, missed garbage collection, permit issues, etc.)'
+    '#states':
+      invisible:
+        ':input[name="helpful"]':
+          value: 'Yes'
+      visible:
+        - ':input[name="helpful"]':
+            value: 'No'
+        - or
+        - ':input[name="select_issue_you_are_experiencing"]':
+            value: accessibility_issue
   email:
     '#type': email
     '#title': Email
-    '#states':
-      visible:
-        - ':input[name="helpful"]':
-            value: 'Yes'
-        - or
-        - ':input[name="helpful"]':
-            value: 'No'
     '#required': true
+    '#states':
+      invisible:
+        ':input[name="helpful"]':
+          value: 'No'
+      visible:
+        ':input[name="helpful"]':
+          value: 'Yes'
   comments:
     '#type': textarea
     '#title': Comments
     '#states':
+      invisible:
+        ':input[name="helpful"]':
+          value: 'No'
+        ':input[name="select_issue_you_are_experiencing"]':
+          value: misc_issue
       visible:
         - ':input[name="helpful"]':
             value: 'Yes'
-        - or
-        - ':input[name="helpful"]':
-            value: 'No'
+        - xor
+        - ':input[name="select_issue_you_are_experiencing"]':
+            value: accessibility_issue
+        - xor
+        - ':input[name="select_issue_you_are_experiencing"]':
+            value: missing_information
+        - xor
+        - ':input[name="select_issue_you_are_experiencing"]':
+            value: wrong_information
+        - xor
+        - ':input[name="select_issue_you_are_experiencing"]':
+            value: design_issue
+        - xor
+        - ':input[name="select_issue_you_are_experiencing"]':
+            value: something_not_working
   feedback_notify:
     '#type': checkbox
     '#title': 'Would you like to be notified by the City about your feedback?'
@@ -55,9 +92,16 @@ elements: |-
         - or
         - ':input[name="email"]':
             empty: true
+  error_feedback_message:
+    '#type': webform_markup
+    '#states':
+      visible:
+        ':input[name="select_issue_you_are_experiencing"]':
+          value: misc_issue
+    '#markup': '<span>This feedback widget is not intended for customer service issues.</span>'
   disclaimer:
     '#type': webform_markup
-    '#markup': 'This feedback is reviewed <strong>monthly</strong> to help us improve our site. For immediate customer service please refer to our <a href="https://raleighnc.gov/directory">staff directory</a>.'
+    '#markup': '<span>This feedback is reviewed <strong>monthly</strong> to help us improve our site. For <strong>immediate customer service</strong> please refer to our <a href="/directory">staff directory</a>.</span>'
   actions:
     '#type': webform_actions
     '#title': 'Submit button(s)'
@@ -277,9 +321,9 @@ handlers:
     conditions: {  }
     weight: 0
     settings:
-      recaptcha_type: v2
-      v3_score: ''
-      v3_error_message: ''
+      recaptcha_type: v3
+      v3_score: '80'
+      v3_error_message: 'Form submission error.'
   email:
     id: email
     handler_id: email

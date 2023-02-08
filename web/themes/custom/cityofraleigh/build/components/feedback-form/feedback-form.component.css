@@ -21,6 +21,9 @@
           flex-direction: row;
   flex-wrap: wrap; }
 
+.c-feedback-form select {
+  width: 100%; }
+
 .c-feedback-form legend {
   color: #01426A;
   font-size: 1.11111rem;

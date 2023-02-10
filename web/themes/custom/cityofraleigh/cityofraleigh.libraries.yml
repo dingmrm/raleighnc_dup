@@ -24,6 +24,13 @@ youtube-title-injector:
   js:
     js/youtube_title_injector.js: {}
 
+googlePhoneWrap:
+  js:
+    js/googlePhoneWrap.js: { preprocess: true }
+  dependencies:
+    - core/drupal
+    - core/jquery
+
 datepickerFix:
   js:
     build/libraries/datepickerFix/datepickerFix.js: { preprocess: true }

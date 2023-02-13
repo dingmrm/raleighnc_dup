@@ -1401,7 +1401,7 @@ display:
           exposed: true
           expose:
             operator_id: field_core_service_target_id_reference_op
-            label: 'Service Category:'
+            label: 'Core Service:'
             description: ''
             use_operator: false
             operator: field_core_service_target_id_reference_op

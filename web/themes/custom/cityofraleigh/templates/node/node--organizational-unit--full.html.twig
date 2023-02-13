@@ -2,9 +2,9 @@
 {{ attach_library('cityofraleigh/page-info') }}
 {{ attach_library('cityofraleigh/more-link') }}
 {% import '@cityofraleigh-components/icons/icon.twig' as icon %}
-{% set events_by_relation = drupal_view_result('events_by_relation', 'by_department', node.id()) %}
-{% set news_by_relation = drupal_view_result('news_by_relation', 'by_department', node.id()) %}
-{% set projects_by_relation = drupal_view_result('projects_by_relation', 'by_department', node.id() ) %}
+{% set events_by_relation = drupal_view_result('events_by_relation', 'by_org_unit', node.id(), node.id()) %}
+{% set news_by_relation = drupal_view_result('news_by_relation', 'by_org_unit', node.id(), node.id()) %}
+{% set projects_by_relation = drupal_view_result('projects_by_relation', 'by_org_unit', node.id(), node.id ) %}
 
 {% set department_label = department.label|length > 20 ? department.label|truncate(20) ~ '...' : department.label %}
 {% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
@@ -126,7 +126,7 @@
         },
         modifiers: ['ruled']
       } %}
-      {{ drupal_view('events_by_relation', 'by_department', node.id()) }}
+      {{ drupal_view('events_by_relation', 'by_org_unit', node.id(), node.id()) }}
     </div>
   {% endif %}
 
@@ -140,7 +140,7 @@
         },
         modifiers: ['ruled']
       } %}
-      {{ drupal_view('news_by_relation', 'by_department', node.id()) }}
+      {{ drupal_view('news_by_relation', 'by_org_unit', node.id(), node.id()) }}
     </div>
   {% endif %}
   {% if projects_by_relation %}
@@ -153,7 +153,7 @@
       },
       modifiers: ['ruled']
     } %}
-    {{ drupal_view('projects_by_relation', 'by_department', node.id() ) }}
+    {{ drupal_view('projects_by_relation', 'by_org_unit', node.id(), node.id ) }}
   </div>
 {% endif %}
 

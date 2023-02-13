@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e95acdd163605f5077f5cd5616bc324d",
+    "content-hash": "55d66bcc9c8069eda79dd7108ebc5e5a",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -8162,26 +8162,30 @@
         },
         {
             "name": "drupal/prototype",
-            "version": "2.0.0",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/prototype.git",
-                "reference": "8.x-2.0"
+                "reference": "8.x-2.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/prototype-8.x-2.0.zip",
-                "reference": "8.x-2.0",
-                "shasum": "9d609a9d4bbca84a5034d5caee8091f49903331d"
+                "url": "https://ftp.drupal.org/files/projects/prototype-8.x-2.1.zip",
+                "reference": "8.x-2.1",
+                "shasum": "a824fa395957df2b9a162804260d4e96f17b340a"
             },
             "require": {
+                "drupal/components": "*",
                 "drupal/core": "^8 || ^9"
+            },
+            "require-dev": {
+                "drupal/components": "*"
             },
             "type": "drupal-theme",
             "extra": {
                 "drupal": {
-                    "version": "8.x-2.0",
-                    "datestamp": "1667417578",
+                    "version": "8.x-2.1",
+                    "datestamp": "1668789258",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Project has not opted into security advisory coverage!"
@@ -8215,8 +8219,7 @@
             "description": "Aten Prototype Theme",
             "homepage": "https://www.drupal.org/project/prototype",
             "support": {
-                "source": "https://git.drupalcode.org/project/prototype",
-                "error": "Invalid dependency: \"drupal/components\" is an unknown drupal 8 package name"
+                "source": "https://git.drupalcode.org/project/prototype"
             }
         },
         {

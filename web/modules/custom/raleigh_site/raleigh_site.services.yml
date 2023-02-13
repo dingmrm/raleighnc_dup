@@ -3,3 +3,6 @@ services:
     class: Drupal\raleigh_site\RaleighDateStyle
     tags:
       - { name: twig.extension }
+  raleigh_site.departments:
+    class: Drupal\raleigh_site\RaleighDepartments
+    arguments: ['@entity_type.manager']

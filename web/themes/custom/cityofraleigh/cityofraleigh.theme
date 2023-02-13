@@ -164,7 +164,7 @@ function cityofraleigh_preprocess_node(array &$variables) {
   if ( $node->id() == 51981 ) {
 
     //attach the library.
-    $variables[ '#attached' ][ 'library' ][] = 'cityofraleigh/find-my-service';   
+    $variables[ '#attached' ][ 'library' ][] = 'cityofraleigh/find-my-service';
   }
 
   // Only run the subscription lookup for the full view mode
@@ -286,6 +286,17 @@ function cityofraleigh_preprocess_node(array &$variables) {
     case 'directory_entry':
       if (!empty($variables['content']['field_terms_serving'][0]['#markup'])) {
         $variables['content']['field_terms_serving'][0]['#markup'] = _cityofraleigh_add_ordinal_number_suffix($node->field_terms_serving->value);
+      }
+      break;
+
+    case 'organizational_unit':
+      if ($variables['view_mode'] == 'full') {
+        $departments = \Drupal::service('raleigh_site.departments');
+        $department = $departments->findDepartment($node);
+
+        if ($department) {
+          $variables['department'] = $department;
+        }
       }
       break;
 

@@ -56,6 +56,19 @@
 }
 
 
+.p-core-service__news {
+  align-items: stretch;
+
+  .primary-feature-news {
+    height: auto;
+  }
+
+  .views-element-container, 
+  .c-hero {
+    height: 100%;
+  }
+}
+
 @include bp(none medium) {
   .p-core-service__services {
     .o-layout-grid__item:nth-child(n+7) {

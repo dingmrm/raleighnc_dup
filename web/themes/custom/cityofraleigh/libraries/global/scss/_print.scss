@@ -3,6 +3,8 @@
 
 @import '_partials';
 
+
+
 @media print and (color) {
   * {
     -webkit-print-color-adjust: exact !important;
@@ -87,6 +89,12 @@
       height: auto;
   }
 
+ol.linked > li a {
+background:none;
+}
+
+
+
   //prevent headings from being printed at the bottom of the page
   h1, h2, h3, h4, h5, h6, p, ul {
       page-break-after: avoid;
@@ -102,12 +110,15 @@
       margin: 0;
   }
 
+
+
   html, body, h1, h2, h3, ol, ul, div, article { 
       border: 0; 
       padding: 0;
       width: auto;
       height: auto;
       float: none; 
+      font-weight: bold;
       position: static; 
       overflow: visible;
   }

@@ -122,3 +122,54 @@
     padding-left: rem(60px);
   }
 }
+
+.c-hero--compact {
+  height: auto;
+  padding-bottom: 0;
+
+  .media--image {
+    position: static;
+    height: 100%;
+  }
+
+  img {
+    height: 100%;
+  }
+
+  .c-hero__content {
+    position: relative;
+    height: 100%;
+    padding-right: percentage(2 / 22);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .c-hero__subtitle {
+    @include fs(h5);
+    font-family: $ff-sans;
+    margin-top: 0;
+    font-weight: $fw-bold;
+  }
+
+  .c-hero__dateline {
+    @include fs(h5);
+    font-family: $ff-sans;
+    font-weight: $fw-bold;
+    margin-bottom: 0;
+    @include lh(-1);
+    margin-top: 1em;
+    padding: .5em .5em .5em rem(30px);
+
+
+    &:after {
+      content: none;
+    }
+
+    .c-dateline {
+      text-transform: unset;
+      padding-left: rem(30px);
+    }
+  }
+
+}

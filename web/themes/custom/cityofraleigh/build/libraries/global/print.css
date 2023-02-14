@@ -1847,6 +1847,8 @@ table.ui-datepicker-calendar {
     top: 0 !important;
     margin-top: 0 !important;
     height: auto; }
+  ol.linked > li a {
+    background: none; }
   h1, h2, h3, h4, h5, h6, p, ul {
     page-break-after: avoid;
     -webkit-column-break-after: avoid;
@@ -1865,6 +1867,7 @@ table.ui-datepicker-calendar {
     width: auto;
     height: auto;
     float: none;
+    font-weight: bold;
     position: static;
     overflow: visible; }
   .c-page-header__image {

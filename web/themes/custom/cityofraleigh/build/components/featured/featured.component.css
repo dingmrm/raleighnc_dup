@@ -59,8 +59,10 @@
     .c-featured__description {
       font-size: 0.77778rem; } }
 
-.c-featured__image .media__image img {
-  width: 100%; }
+.c-featured__image {
+  position: relative; }
+  .c-featured__image .media__image img {
+    width: 100%; }
 
 @media (min-width: 62em) {
   .c-featured {

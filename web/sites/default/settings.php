@@ -3,7 +3,7 @@
 if (isset($_SERVER['PANTHEON_ENVIRONMENT']) &&
   $_SERVER['PANTHEON_ENVIRONMENT'] !== 'test' && $_SERVER['PANTHEON_ENVIRONMENT'] !== 'live') {
   if ($_SERVER['HTTP_HOST'] == 'dev-raleighnc.pantheonsite.io' ) {
-    header('HTTP/1.0 307 Temporary Redirect');
+    hheader('HTTP/1.0 301 Moved Permanently');
     header('Location: https://beta-dev.raleighnc.gov '. $_SERVER['REQUEST_URI']);
     exit();
   }

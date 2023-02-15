@@ -71,9 +71,12 @@ set classes = [
     } %}
     <h4 class="byline">From paying a bill to finding a job – most used services are below, or click "All Services" to browse the full list.</h4>
     <a href="#find-my-service" class="visually-hidden focusable skip-link">Skip popular services</a>
-    {{ drupal_view('services', 'homepage') }}
+	{{ drupal_view('services', 'homepage') }}
     <div id="find-my-service" class="o-layout--section">
-      {% include '@cityofraleigh-components/find-my-service/find-my-service.twig' %}
+      {% include '@cityofraleigh-components/find-my-service/find-my-service.twig' with {
+			display_council: 1
+	    }
+	  %}
     </div>
   </div>
   {% endif %}

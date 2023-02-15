@@ -78,6 +78,17 @@ if ( (isset($redirect_targets[ $_SERVER['HTTP_HOST'] ] ) ) && (php_sapi_name() !
   exit();
 }
 
+
+if (isset($_SERVER['PANTHEON_ENVIRONMENT']) &&
+  $_SERVER['PANTHEON_ENVIRONMENT'] === 'dev') {
+  if ($_SERVER['HTTP_HOST'] == 'dev-raleighnc.pantheonsite.io' ) {
+    header('HTTP/1.0 302 Moved Permanently');
+    header('Location: https://beta-dev.raleighnc.gov '. $_SERVER['REQUEST_URI']);
+    exit();
+  }
+}
+
+
 /**
  * If there is a Pantheon site settings file, then include it
  *

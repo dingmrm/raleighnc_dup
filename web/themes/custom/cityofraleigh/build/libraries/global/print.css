@@ -1827,7 +1827,11 @@ table.ui-datepicker-calendar {
   .page-title__footer,
   .view-form,
   .view-pager,
-  .view-separator {
+  .view-separator,
+  hr,
+  .c-header__logo,
+  .rc-anchor-pt,
+  .si-toggle-container {
     display: none !important; }
   .site__header {
     display: block;
@@ -1903,7 +1907,11 @@ table.ui-datepicker-calendar {
     width: 100%;
     margin: 0;
     padding: 0;
-    font-size: 13pt; }
+    font-size: 16pt;
+    background-color: transparent !important;
+    border-color: #000; }
+    body a {
+      color: revert !important; }
   html {
     font-size: 100%; }
   a:after {
@@ -1936,8 +1944,34 @@ table.ui-datepicker-calendar {
     font-size: 13px; }
   figure,
   img,
-  iframe {
-    max-width: 50% !important; }
+  iframe,
+  svg,
+  :after,
+  :before {
+    max-width: 50% !important;
+    /* IE4-8 and 9 (deprecated). */
+    -webkit-filter: Gray();
+            filter: Gray();
+    /* SVG version for IE10, Chrome 17, FF3.5, 
+      Safari 5.2 and Opera 11.6 */
+    filter: url("#grayscale");
+    /* CSS3 filter, at the moment Webkit only. Prefix it for
+      future implementations */
+    -webkit-filter: grayscale(100%);
+    filter: grayscale(100%);
+    /* future-proof */ }
+  .c-page-header {
+    /* IE4-8 and 9 (deprecated). */
+    -webkit-filter: Gray();
+            filter: Gray();
+    /* SVG version for IE10, Chrome 17, FF3.5, 
+      Safari 5.2 and Opera 11.6 */
+    filter: url("#grayscale");
+    /* CSS3 filter, at the moment Webkit only. Prefix it for
+      future implementations */
+    -webkit-filter: grayscale(100%);
+    filter: grayscale(100%);
+    /* future-proof */ }
   div[data-align="start"] figure,
   div[data-align="end"] figure,
   figure img {
@@ -2011,6 +2045,9 @@ table.ui-datepicker-calendar {
       blockquote cite:before,
       .o-layout-h-offset-content blockquote cite:before {
         content: none; }
+  .logo__image {
+    width: 100px;
+    height: auto; }
   .c-homepage__banner .banner__image {
     overflow: hidden;
     max-height: 3in; }
@@ -2140,4 +2177,26 @@ table.ui-datepicker-calendar {
   #block-prototype-d8-branding {
     width: 200px; }
   .paragraph--type--map {
-    height: 500px; } }
+    height: 500px; }
+  .c-page-header__title {
+    font-size: 40px;
+    font-weight: bold; }
+  .c-page-header__image .media__image,
+  .c-project-masthead .media__image {
+    background: transparent;
+    height: auto;
+    padding-bottom: 0; }
+    .c-page-header__image .media__image a,
+    .c-project-masthead .media__image a {
+      display: block;
+      position: static; }
+    .c-page-header__image .media__image img,
+    .c-project-masthead .media__image img {
+      -o-object-fit: unset;
+         object-fit: unset;
+      height: auto !important;
+      width: 100% !important; }
+  .c-page-header__image figure,
+  .c-project-masthead figure {
+    max-width: 100% !important;
+    width: 100% !important; } }

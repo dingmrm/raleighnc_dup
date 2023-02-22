@@ -1,5 +1,17 @@
 <?php
 
+if (isset($_SERVER['PANTHEON_ENVIRONMENT']) &&
+  $_SERVER['PANTHEON_ENVIRONMENT'] !== 'test' && $_SERVER['PANTHEON_ENVIRONMENT'] !== 'live') {
+  if ($_SERVER['HTTP_HOST'] == 'dev-raleighnc.pantheonsite.io' ) {
+//    header('HTTP/1.0 301 Moved Permanently');
+//    header('Location: https://beta-dev.raleighnc.gov '. $_SERVER['REQUEST_URI']);
+	header('Location: https://beta-dev.raleighnc.gov' . $_SERVER['REQUEST_URI'], true, 307);
+
+	exit();
+  }
+}
+
+
 /**
  * Load services definition file.
  */

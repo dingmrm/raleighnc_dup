@@ -9,6 +9,7 @@ use Drupal\block\Entity\Block;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\raleigh_site\Plugin\Field\FieldFormatter\ActiveReferenceFieldFormatter;
+use Drupal\node\NodeInterface;
 
 
 
@@ -159,6 +160,19 @@ function cityofraleigh_preprocess_node(array &$variables) {
 
   // Shortcut for the current node
   $node = $variables['node'];
+
+
+
+  if ($node instanceof NodeInterface) {
+
+    $type = $node->getType();
+  
+    // attach GA phone tracker
+    $variables[ '#attached' ][ 'library' ][] = 'cityofraleigh/googlePhoneWrap';
+        
+  }
+
+
 
   // The water usage calculator page needs the esri library
   if ( $node->id() == 51981 ) {

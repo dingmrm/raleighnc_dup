@@ -138,3 +138,8 @@ web/themes/custom/cityofraleigh/node_modules
 # All node modules #
 ######################
 node_modules
+
+# Pantheon says these need to be ignored #
+#########################################
+web/.ht.router.php
+﻿web/web.config

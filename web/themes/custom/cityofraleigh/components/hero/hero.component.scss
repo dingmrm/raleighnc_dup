@@ -5,7 +5,8 @@
 }
 
 .c-hero__content {
-  padding: rem(120px) rem(30px) rem(30px) 0;
+  padding: 30px;
+  background-color: $black-midnight;
   display: flex;
   position: relative;
   z-index: 1;
@@ -15,19 +16,8 @@
 }
 
 .c-hero__dateline {
-  margin-bottom: rem(30px);
-  padding-bottom: rem(20px);
-  position: relative;
-
-  &:after {
-    background-color: $white;
-    bottom: 0;
-    content: "";
-    height: 2px;
-    left: 0;
-    position: absolute;
-    width: rem(60px);
-  }
+  padding: rem(4px) rem(16px);
+  margin-bottom: rem(16px);
 }
 
 .c-hero__title {
@@ -36,7 +26,6 @@
   margin: 0;
   background-color: rgba($black-midnight, .8);
   color: $white;
-  padding: .5em .5em .5em rem(30px);
 
   a {
     color: inherit;
@@ -48,7 +37,7 @@
   @include fs(body);
   @include lh(-1);
   margin-top: 1em;
-  padding: .5em .5em .5em rem(30px);
+  padding: rem(8px) rem(16px);
 }
 
 .emergency .c-hero__alert .c-alert-icon__icon {
@@ -81,20 +70,6 @@
 }
 
 .c-hero__image {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  width: 100%;
-
-  img {
-    position: absolute;
-    object-fit: cover;
-    object-position: 50% 50%;
-    height: 100%;
-    width: 100%;
-  }
-
   .js--block-link:hover & {
     opacity: .8;
   }
@@ -107,18 +82,46 @@
   }
 
   .c-hero__content {
+    background-color: transparent;
     position: absolute;
     height: 100%;
     width: 100%;
     top: 0;
     left: 0;
-    padding-right: percentage(5 / 22);
+    padding: rem(120px) percentage(5.5 / 22) rem(30px) 0;
+  }
+
+  .c-hero__dateline {
+    margin-bottom: 0;
+    padding-left: rem(30px);
+  }
+
+  .c-hero__title,
+  .c-hero__subtitle {
+    padding: .5em rem(30px) .5em rem(30px);
+  }
+
+  .c-hero__image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+
+    img {
+      position: absolute;
+      object-fit: cover;
+      object-position: 50% 50%;
+      height: 100%;
+      width: 100%;
+    }
   }
 }
 
 @include bp(x-large) {
   .c-hero__title,
-  .c-hero__subtitle {
+  .c-hero__subtitle,
+  .c-hero__dateline {
     padding-left: rem(60px);
   }
 }
@@ -155,7 +158,7 @@
       color: inherit;
       text-decoration: none;
     }
-    
+
   }
 
   .c-hero__dateline {
@@ -167,14 +170,8 @@
     margin-top: 1em;
     padding: .5em .5em .5em rem(30px);
 
-
     &:after {
       content: none;
-    }
-
-    .c-dateline {
-      text-transform: unset;
-      padding-left: rem(30px);
     }
   }
 

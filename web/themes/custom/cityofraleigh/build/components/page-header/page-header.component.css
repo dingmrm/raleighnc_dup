@@ -211,3 +211,6 @@ input.button {
     font-size: 1rem; }
   .c-page-header__status-icon {
     margin-right: 1.66667rem; } }
+
+.c-page-header__subbrand-logo {
+  width: 100%; }

@@ -1295,6 +1295,9 @@ a.skip-link.visually-hidden:active {
       font-size: 0.83333rem; } }
   .c-term-list + .c-term-list {
     margin-top: -1rem; }
+  @media (min-width: 37.5em) and (max-width: 61.9375em) {
+    .c-term-list {
+      font-size: 1rem; } }
 
 .c-term-list--loose + .c-term-list {
   margin-top: 1.66667rem; }

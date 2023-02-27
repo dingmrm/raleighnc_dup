@@ -34,12 +34,14 @@
   }
 }
 
-input {
+input,
+select  {
   font-size: 0.88889rem !important;
 }
 
 @media (min-width: 37.5em) {
-  input {
+  input,
+  select {
     font-size: 0.77778rem !important;
   }
 }

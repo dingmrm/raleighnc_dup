@@ -78,6 +78,7 @@
 .o-layout-sidebar-after {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
 
   .o-layout-sidebar-after__primary {
     flex: none;

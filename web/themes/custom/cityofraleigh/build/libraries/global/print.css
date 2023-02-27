@@ -869,7 +869,9 @@ a.skip-link.visually-hidden:active {
 .o-layout-sidebar-after {
   display: -webkit-box;
   display: flex;
-  flex-wrap: wrap; }
+  flex-wrap: wrap;
+  -webkit-box-pack: justify;
+          justify-content: space-between; }
   .o-layout-sidebar-after .o-layout-sidebar-after__primary {
     -webkit-box-flex: 0;
             flex: none;

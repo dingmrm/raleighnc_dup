@@ -1,8 +1,9 @@
 {% include '@cityofraleigh-components/hero/hero.twig' with {
   title: label,
   block_url: url,
+  dateline: node.getCreatedTime()|date('M j, Y'),
   title_url: url,
-  subtitle: content.field_subtitle|field_value,
+  subtitle: node.field_subtitle is not empty ? content.field_subtitle|field_value : 'Learn more'|t,
   attr: attributes,
   image: content.field_image_primary|field_value,
   modifiers: ['news']

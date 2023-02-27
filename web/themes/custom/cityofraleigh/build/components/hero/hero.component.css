@@ -2,7 +2,8 @@
   position: relative; }
 
 .c-hero__content {
-  padding: 6.66667rem 1.66667rem 1.66667rem 0;
+  padding: 30px;
+  background-color: #000;
   display: -webkit-box;
   display: flex;
   position: relative;
@@ -16,25 +17,15 @@
           align-items: flex-start; }
 
 .c-hero__dateline {
-  margin-bottom: 1.66667rem;
-  padding-bottom: 1.11111rem;
-  position: relative; }
-  .c-hero__dateline:after {
-    background-color: #fff;
-    bottom: 0;
-    content: "";
-    height: 2px;
-    left: 0;
-    position: absolute;
-    width: 3.33333rem; }
+  padding: 0.22222rem 0.88889rem;
+  margin-bottom: 0.88889rem; }
 
 .c-hero__title {
   font-size: 1.33333rem;
   line-height: 1.1;
   margin: 0;
   background-color: rgba(0, 0, 0, 0.8);
-  color: #fff;
-  padding: 0.5em 0.5em 0.5em 1.66667rem; }
+  color: #fff; }
   @media (min-width: 37.5em) {
     .c-hero__title {
       font-size: 1.66667rem; } }
@@ -46,7 +37,7 @@
   font-size: 1rem;
   line-height: 1.1;
   margin-top: 1em;
-  padding: 0.5em 0.5em 0.5em 1.66667rem; }
+  padding: 0.44444rem 0.88889rem; }
   @media (min-width: 37.5em) {
     .c-hero__subtitle {
       font-size: 1rem; } }
@@ -73,36 +64,44 @@
   .c-hero__alert .t-forest .icon path {
     fill: #000; }
 
-.c-hero__image {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  width: 100%; }
-  .c-hero__image img {
-    position: absolute;
-    -o-object-fit: cover;
-       object-fit: cover;
-    -o-object-position: 50% 50%;
-       object-position: 50% 50%;
-    height: 100%;
-    width: 100%; }
-  .js--block-link:hover .c-hero__image {
-    opacity: .8; }
+.js--block-link:hover .c-hero__image {
+  opacity: .8; }
 
 @media (min-width: 62em) {
   .c-hero {
     height: 0;
     padding-bottom: 37.8%; }
   .c-hero__content {
+    background-color: transparent;
     position: absolute;
     height: 100%;
     width: 100%;
     top: 0;
     left: 0;
-    padding-right: 22.72727%; } }
+    padding: 6.66667rem 25% 1.66667rem 0; }
+  .c-hero__dateline {
+    margin-bottom: 0;
+    padding-left: 1.66667rem; }
+  .c-hero__title,
+  .c-hero__subtitle {
+    padding: 0.5em 1.66667rem 0.5em 1.66667rem; }
+  .c-hero__image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%; }
+    .c-hero__image img {
+      position: absolute;
+      -o-object-fit: cover;
+         object-fit: cover;
+      -o-object-position: 50% 50%;
+         object-position: 50% 50%;
+      height: 100%;
+      width: 100%; } }
 
 @media (min-width: 87.5em) {
   .c-hero__title,
-  .c-hero__subtitle {
+  .c-hero__subtitle,
+  .c-hero__dateline {
     padding-left: 3.33333rem; } }

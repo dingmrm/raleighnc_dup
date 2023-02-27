@@ -90,6 +90,11 @@
   + .c-term-list {
     margin-top: -(rem(18px));
   }
+
+  // COR-1146: Increase the font size of contact info on tablets.
+  @include bp(small large) {
+    font-size: 1rem;
+  }
 }
 
 .c-term-list--loose {

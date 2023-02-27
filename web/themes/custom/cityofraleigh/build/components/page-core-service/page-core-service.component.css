@@ -25,11 +25,6 @@
     .core-service.no-subbrand.has-featured-news .p-core-service__intro .c-page-header__icon {
       margin-top: -3.33333rem; } }
 
-@media (min-width: 37.5em) and (max-width: 61.9375em) {
-  .core-service.has-subbrand .p-core-service__intro .o-layout-sidebar-after__secondary {
-    display: -webkit-box;
-    display: flex; } }
-
 @media (max-width: 47.9375em) {
   .p-core-service__services .o-layout-grid__item:nth-child(n+7) {
     display: none; }

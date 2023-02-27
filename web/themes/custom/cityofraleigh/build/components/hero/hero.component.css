@@ -128,7 +128,8 @@
     .c-hero--compact .c-hero__dateline:after {
       content: none; }
   @media (min-width: 62em) and (max-width: 70.9375em) {
-    .c-hero--compact .c-hero__image {
+    .c-hero--compact .c-hero__image,
+    .c-hero--compact img {
       position: static; }
     .c-hero--compact .c-hero__title {
       padding-left: 0;

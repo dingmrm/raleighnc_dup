@@ -165,7 +165,8 @@
   }
 
   @include bp(large larger) {
-    .c-hero__image {
+    .c-hero__image,
+    img {
       position: static;
     }
 

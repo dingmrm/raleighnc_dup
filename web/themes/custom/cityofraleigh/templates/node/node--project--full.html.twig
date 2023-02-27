@@ -18,9 +18,11 @@
   <div class="o-layout-sidebar-after o-layout-section">
     <div class="o-layout-sidebar-after__primary">
       <header class="c-page-header {{ header_image }}">
+        {% if content.field_core_service['#items'] is not empty %}
         <div class="c-page-header__icon">
-          {{ content.field_core_service|field_value }}
+          {{ content.field_core_service|field_value|first }}
         </div>
+        {% endif %}
         <div class="o-layout-h-offset-content">
           {{ title_prefix }}
           <h1 class="c-page-header__title">{{ label }}</h1>
@@ -151,6 +153,6 @@
     </div>
   {% endif %}
   <div class="o-layout-sidebar-after o-layout-v-inset--top">
- 
+
   </div>
 </article>

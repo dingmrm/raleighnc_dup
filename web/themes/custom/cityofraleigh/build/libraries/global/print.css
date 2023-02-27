@@ -493,6 +493,9 @@ input[type="radio"] + label {
   display: inline-block;
   margin-left: 2.5em; }
 
+input::-webkit-datetime-edit {
+  height: 1.285714286em; }
+
 input[type="submit"],
 button {
   background-color: #4C8C2B;

@@ -1,258 +1,55 @@
 @import '_partials';
 
-h5 {
-  @include fs(tiny);
-  color: $blue-twilight;
-  font-family: $ff-serif;
-  font-style: italic;
-  font-weight: $fw-medium;
-}
-@include bp(small) {
-  h5 {
-    @include fs(tiny);
-   
-  }
-}
-@include bp(medium) {
-  h5 {
-    @include fs(tiny);
-    
-  }
-}
+// Reset form styles to match the rest of the site
+// All the !important decleartions in this file
+// are needed for now to override
+// styles injected by the ESRI widget.
+.find-service {
+  margin-top: 3.33333rem;
 
-@include bp(large) {
-  h5 {
-    @include fs(tiny);
-   
-  }
-}
-
-@include bp(x-large) {
-  h5 {
-    @include fs(tiny);
-    float:right;
-    width:64%;
-    
-  }
-}
-@include bp(xx-large) {
-  h5 {
-    @include fs(tiny);
-    float:right;
-    width:64%;
-  }
-}
-
-
-.esri-search__label {
-  @include fs(h4);
-  @include lh(0);
-  color: $blue-twilight;
-  font-family: $ff-heading;
-  font-weight: $fw-medium;
-  margin: 1em 0;
-  border: none !important;
-  padding-right: rem(35px);
-  text-transform: none;
-  width: 100%;
-
-  @include bp(x-large) {
-    width: 30%;
+  input, textarea {
+    font-size: 0.88889rem !important;
+    border: 1px solid #999 !important;
+    border-top-color: #333 !important;
+    max-width: 100% !important;
+    padding: 0.5rem 0.66667rem !important;
+    -webkit-transition: all .2s ease-out !important;
+    transition: all .2s ease-out !important;
   }
 
-}
+  input:focus, textarea:focus {
+    line-height: 22px !important;
+  }
 
- 
-.esri-search__label {
-  font-size: 1rem;
-  line-height: 1.333;
-  color: #01426A;
-  font-family: "Typold W05", sans-serif;
-  font-weight: 500;
-  margin: 1em 0;
-  padding-right: 1.94444rem;
-  text-transform: none;
-  width: 100%; }
   @media (min-width: 37.5em) {
-    .esri-search__label {
-      font-size: 1.16667rem; } }
-  @media (min-width: 87.5em) {
-    .esri-search__label {
-      width: 40%; } }
-
-  find-my-service > div .esri-search__form {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-wrap: wrap;
-        flex-wrap: wrap; }
-    @media (min-width: 87.5em) {
-      find-my-service > div .esri-search__form {
-        -ms-flex-wrap: nowrap;
-            flex-wrap: nowrap; } }
-    find-my-service > div .esri-search__form .esri-search__input {
-      -webkit-box-flex: 1;
-          -ms-flex-positive: 1;
-              flex-grow: 1;
-      position: relative; }
-
-    
-    find-my-service #councilDiv {
-      border-top: 1px solid #ccc;    
+    input, textarea {
+      font-size: 0.77778rem !important;
     }
-
-    find-my-service {
-    .esri-search__form {
-      display: flex;
-      flex-wrap: wrap;
-      @include bp(x-large) {
-        flex-wrap: nowrap;
-      }
-    }
-      .esri-search__input {
-        flex-grow: 1;
-        position: relative;
-      }      
-    }
-    @media (min-width: 87.5em) {
-      find-my-service input  {
-          width: 60% !important;
   }
+
+  @media (min-width: 37.5em) {
+    input, textarea {
+      padding: 0.66667rem 1rem !important;
+    }
   }
-  
+}
 
-// find-my-service {
-//   > div {
-//     width: 100%;
-    
-//     .o-layout-grid__item {
-//       padding-top:1.5rem;
-//       margin-bottom: -1rem;
-//     }
+input {
+  font-size: 0.88889rem !important;
+}
 
-//     h3 {
-//       font-weight: 500;
-//       letter-spacing: 0.11111em;
-//       padding-top: 1rem;
-//       text-transform: uppercase;
-//       font-size: 1.1111rem;
-//     }
+@media (min-width: 37.5em) {
+  input {
+    font-size: 0.77778rem !important;
+  }
+}
 
-//     h4 {
-//       margin: 0;
-//     }
-
-//     h5 {
-//       @include fs(body);
-//       float:none;
-//       width:100%;
-//     }
-//     .esri-feature__text {
-//       @include fs(label);
-//       padding-top:10px;
-//     }
-
-//     div.esri-search__submit-button,
-//     .esri-search__warning-menu {
-//       display: none;
-//     }
-
-//     .esri-search__suggestions-menu {
-//       position: relative;
-
-//       @include bp(none x-large) {
-//         margin-left: 0 !important;
-//       }
-//     }
-
-//     .esri-menu__list {
-//       border: 1px solid $black-midnight-40;
-//       display: none;
-//       @include fs(small);
-//       list-style-type: none;
-//       left: 0;
-//       margin: 0;
-//       margin-top: -1px;
-//       padding: 0;
-//       position: absolute;
-//       width: 100%;
-//       z-index: 1;
-
-//       &-item {
-//         background-color: $white;
-//         padding: rem(20px);
-//         cursor: pointer;
-
-//         &:not(:first-child) {
-//           border-top: 1px solid $black-midnight-10;
-//         }
-
-//         &:focus,
-//         &:hover {
-//           background-color: $blue-sky;
-//         }
-//       }
-//     }
-
-//     .esri-search--show-suggestions .esri-menu__list {
-//       display: block;
-//     }
-
-//     .esri-search__form {
-//       display: flex;
-//       flex-wrap: wrap;
-//       @include bp(x-large) {
-//         flex-wrap: nowrap;
-//       }
-
-//       .esri-search__input {
-//         flex-grow: 1;
-//         position: relative;
-//       }
-//     }
-//   }
-// }
-
-// .esri-search + div {
-//   > div {
-//     border-top: 1px solid $clr-border;
-//     margin-top: rem(30px);
-//     padding-top: rem(30px);
-    
-//     @include bp(x-large) {
-//       display: flex;
-//     }
-
-//     h3 {
-//       margin-top: 1rem;
-//       margin-bottom: rem(30px);
-//       width: 30%;
-//     }
-
-//     h4 {
-//       margin-bottom: rem(12px);
-//       &:first-child {
-//         margin-top: 0;
-//       }
-//     }
-
-//     b {
-//       display: inline;
-//     }
-
-//     br:last-child {
-//       // display: none;
-//       // visibility: hidden;
-//       display: inline-block;
-//       font-size: 0;
-//       height: 0px;
-//       line-height: 0px;
-//     }
-
-//     .esri-feature__size-container {
-//       &:not(:first-child) {
-//         margin-top: rem(30px);
-//       }
-//     }
-//   }
-// }
+input[type="submit"],
+button {
+  font-family: $ff-sans !important;
+  color: #fff !important;
+  font-weight: 500 !important;
+  letter-spacing: .1em;
+  line-height: 1rem !important;
+  font-size: 0.83333rem !important;
+}

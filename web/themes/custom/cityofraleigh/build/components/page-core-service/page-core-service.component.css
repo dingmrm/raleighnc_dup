@@ -25,14 +25,15 @@
     .core-service.no-subbrand.has-featured-news .p-core-service__intro .c-page-header__icon {
       margin-top: -3.33333rem; } }
 
-.p-core-service__news {
-  -webkit-box-align: stretch;
-          align-items: stretch; }
-  .p-core-service__news .primary-feature-news {
-    height: auto; }
-  .p-core-service__news .views-element-container,
-  .p-core-service__news .c-hero {
-    height: 100%; }
+@media (min-width: 71em) {
+  .p-core-service__news {
+    -webkit-box-align: stretch;
+            align-items: stretch; }
+    .p-core-service__news .primary-feature-news {
+      height: auto; }
+    .p-core-service__news .views-element-container,
+    .p-core-service__news .c-hero {
+      height: 100%; } }
 
 @media (max-width: 47.9375em) {
   .p-core-service__services .o-layout-grid__item:nth-child(n+7) {

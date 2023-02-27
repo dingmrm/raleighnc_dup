@@ -17,7 +17,7 @@
 
 .c-hero__dateline {
   padding: rem(4px) rem(16px);
-  margin-bottom: rem(16px);
+  margin-bottom: 2px;
 }
 
 .c-hero__title {
@@ -26,6 +26,10 @@
   margin: 0;
   background-color: rgba($black-midnight, .8);
   color: $white;
+
+  &:not(:first-child) {
+    margin-top: rem(16px);
+  }
 
   a {
     color: inherit;
@@ -36,8 +40,12 @@
 .c-hero__subtitle {
   @include fs(body);
   @include lh(-1);
-  margin-top: 1em;
+  margin-top: 2px;
   padding: rem(8px) rem(16px);
+
+  &:not(:first-child) {
+    margin-top: rem(16px);
+  }
 }
 
 .emergency .c-hero__alert .c-alert-icon__icon {
@@ -92,13 +100,16 @@
   }
 
   .c-hero__dateline {
-    margin-bottom: 0;
     padding-left: rem(30px);
   }
 
   .c-hero__title,
   .c-hero__subtitle {
     padding: .5em rem(30px) .5em rem(30px);
+
+    &:not(:first-child) {
+      margin-top: 2px;
+    }
   }
 
   .c-hero__image {
@@ -130,28 +141,9 @@
   height: auto;
   padding-bottom: 0;
 
-  .media--image {
-    position: static;
-    height: 100%;
-  }
-
-  img {
-    height: 100%;
-  }
-
-  .c-hero__content {
-    position: relative;
-    height: 100%;
-    padding-right: percentage(2 / 22);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
-
   .c-hero__subtitle {
     @include fs(h5);
     font-family: $ff-sans;
-    margin-top: 0;
     font-weight: $fw-bold;
 
     a {
@@ -163,15 +155,49 @@
 
   .c-hero__dateline {
     @include fs(h5);
+    @include lh(-1);
     font-family: $ff-sans;
     font-weight: $fw-bold;
-    margin-bottom: 0;
-    @include lh(-1);
-    margin-top: 1em;
-    padding: .5em .5em .5em rem(30px);
 
     &:after {
       content: none;
+    }
+  }
+
+  @include bp(large larger) {
+    .c-hero__image {
+      position: static;
+    }
+
+    .c-hero__title {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .c-hero__content {
+      position: static;
+      padding: 30px;
+      background-color: $black-midnight;
+    }
+  }
+
+  @include bp(larger) {
+    .media--image {
+      position: static;
+      height: 100%;
+    }
+
+    img {
+      height: 100%;
+    }
+
+    .c-hero__content {
+      position: relative;
+      height: 100%;
+      padding-right: percentage(2 / 22);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
     }
   }
 

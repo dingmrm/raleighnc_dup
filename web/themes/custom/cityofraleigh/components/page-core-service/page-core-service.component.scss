@@ -49,15 +49,18 @@
 }
 
 .p-core-service__news {
-  align-items: stretch;
+  @include bp(larger) {
 
-  .primary-feature-news {
-    height: auto;
-  }
+    align-items: stretch;
 
-  .views-element-container,
-  .c-hero {
-    height: 100%;
+    .primary-feature-news {
+      height: auto;
+    }
+
+    .views-element-container,
+    .c-hero {
+      height: 100%;
+    }
   }
 }
 

@@ -13,7 +13,7 @@ web/sites/development.services.yml
 web/sites/example.settings.local.php
 web/.htaccess
 web/.ht.router.php
-﻿web/web.config
+web/web.config
 
 # Pantheon commits a settings.php for environment-specific settings.
 # Place local settings in settings.local.php

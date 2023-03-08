@@ -123,6 +123,8 @@
     "drupal/filehash": "^1.4",
     "drupal/focal_point": "^1.0",
     "drupal/fullcalendar_view": "^2.5",
+    "drupal/gin": "^3.0@RC",
+    "drupal/gin_toolbar": "^1.0@RC",
     "drupal/google_analytics": "^3.0",
     "drupal/google_tag": "^1.4",
     "drupal/honeypot": "^2",

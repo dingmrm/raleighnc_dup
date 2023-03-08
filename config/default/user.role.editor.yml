@@ -120,6 +120,7 @@ permissions:
   - 'edit any place content'
   - 'edit any project content'
   - 'edit any service content'
+  - 'edit any service_core content'
   - 'edit any slideshow media'
   - 'edit any status_alert content'
   - 'edit any support_pages content'

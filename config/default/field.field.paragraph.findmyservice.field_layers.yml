@@ -10,7 +10,7 @@ field_name: field_layers
 entity_type: paragraph
 bundle: findmyservice
 label: Layers
-description: ''
+description: 'The layer(s) this widget should function on. Multiple layers should be separated by a comma. If this field as left blank, all layers within a given category will be used.'
 required: false
 translatable: false
 default_value: {  }

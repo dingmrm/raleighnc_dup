@@ -6,6 +6,7 @@ dependencies:
     - core.entity_view_mode.node.full
     - field.field.node.event.field_add_to_calendar
     - field.field.node.event.field_audience
+    - field.field.node.event.field_boards_commissions_or_comm
     - field.field.node.event.field_contact
     - field.field.node.event.field_content_primary
     - field.field.node.event.field_core_service
@@ -177,10 +178,9 @@ content:
     weight: 3
     region: content
 hidden:
+  field_boards_commissions_or_comm: true
   field_department: true
   field_division_or_service_unit: true
-  field_event_mailing_list_id: true
-  field_event_mailing_list_name: true
   field_event_topic_tags: true
   field_exclude_sitewide: true
   field_featured: true

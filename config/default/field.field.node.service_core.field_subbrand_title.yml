@@ -1,0 +1,19 @@
+uuid: 166f6cf2-d463-4354-b6d1-5af104865941
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_subbrand_title
+    - node.type.service_core
+id: node.service_core.field_subbrand_title
+field_name: field_subbrand_title
+entity_type: node
+bundle: service_core
+label: 'Sub-brand Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

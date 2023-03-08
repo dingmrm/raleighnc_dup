@@ -102,28 +102,43 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_department:
-    type: options_select
+    type: entity_reference_autocomplete
     weight: 5
     region: content
-    settings: {  }
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_division_or_service_unit:
-    type: options_select
+    type: entity_reference_autocomplete
     weight: 6
     region: content
-    settings: {  }
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_image_primary:
-    type: entity_reference_paragraphs
+    type: paragraphs
     weight: 3
     region: content
     settings:
       title: Paragraph
       title_plural: Paragraphs
       edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
       add_mode: dropdown
-      form_display_mode: default
-      default_paragraph_type: ''
+      form_display_mode: fixed_position
+      default_paragraph_type: stories_image
+      features:
+        add_above: '0'
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
     third_party_settings: {  }
   field_metatags:
     type: metatag_firehose
@@ -131,6 +146,7 @@ content:
     region: content
     settings:
       sidebar: true
+      use_details: true
     third_party_settings: {  }
   field_subtitle:
     type: string_textfield

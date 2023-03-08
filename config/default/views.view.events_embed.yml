@@ -553,25 +553,24 @@ display:
           start: field_date
           end: field_date
           title: title
-          des:
-            field_text_intro: field_text_intro
-          use_entity_fields: 0
-          right_buttons:
-            agendaWeek: agendaWeek
-            agendaDay: agendaDay
-            listYear: 0
-          default_view: month
+          left_buttons: 'prev,next today'
+          right_buttons: 'dayGridMonth,timeGridWeek,timeGridDay,listYear'
+          default_view: dayGridMonth
           firstDay: '0'
+          minTime: '00:00:00'
+          maxTime: '23:59:59'
           nav_links: 1
           timeFormat: 'h(:mm)a'
-          alloweventOverlap: 1
+          allowEventOverlap: 1
           updateAllowed: 0
           updateConfirm: 0
           defaultLanguage: en
           languageSelector: 0
           dialogWindow: 0
-          createEventLink: 0
           openEntityInNewTab: 1
+          createEventLink: 0
+          eventLimit: '2'
+          slotDuration: '00:30:00'
           tax_field: ''
           vocabularies: ''
           color_bundle:
@@ -581,6 +580,7 @@ display:
             directory_entry: '#3a87ad'
             event: '#72a301'
             event_series: '#4d8c2b'
+            internal_update: '#3a87ad'
             news: '#3a87ad'
             organizational_unit: '#3a87ad'
             page: '#3a87ad'
@@ -590,6 +590,8 @@ display:
             service_core: '#3a87ad'
             status_alert: '#3a87ad'
             support_pages: '#3a87ad'
+          rrule: ''
+          duration: ''
           bundle_type: event
           classes: ''
       row:
@@ -604,7 +606,9 @@ display:
         fields: false
       display_description: ''
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
     cache_metadata:
       max-age: -1
       contexts:

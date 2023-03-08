@@ -41,29 +41,32 @@ third_party_settings:
       children:
         - field_department
         - field_division_or_service_unit
-      label: Organization
-      region: hidden
-      parent_name: ''
-      weight: 31
-      format_type: fieldset
-      format_settings:
-        classes: ''
-        id: ''
-        description: ''
-        required_fields: true
-    group_deprecated:
-      children:
-        - field_organizational_unit
         - field_core_service
-      label: 'Org Unit'
+      label: Organization
       region: content
       parent_name: ''
       weight: 11
       format_type: details
       format_settings:
         classes: ''
+        show_empty_fields: false
         id: ''
         open: true
+        description: ''
+        required_fields: true
+    group_deprecated:
+      children:
+        - field_organizational_unit
+      label: 'Org Unit (Deprecated)'
+      region: content
+      parent_name: ''
+      weight: 12
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: false
         description: ''
         required_fields: false
 id: node.news.default
@@ -118,7 +121,27 @@ content:
     third_party_settings: {  }
   field_core_service:
     type: entity_reference_autocomplete
-    weight: 12
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_department:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_division_or_service_unit:
+    type: entity_reference_autocomplete
+    weight: 1
     region: content
     settings:
       match_operator: CONTAINS
@@ -151,6 +174,7 @@ content:
     region: content
     settings:
       sidebar: true
+      use_details: true
     third_party_settings: {  }
   field_news_document:
     type: AddressDefaultWidget
@@ -178,7 +202,7 @@ content:
     third_party_settings: {  }
   field_place:
     type: entity_reference_autocomplete
-    weight: 12
+    weight: 13
     region: content
     settings:
       match_operator: CONTAINS
@@ -301,8 +325,6 @@ content:
     settings: {  }
     third_party_settings: {  }
 hidden:
-  field_department: true
-  field_division_or_service_unit: true
   field_news_mailing_list_name: true
   scheduler_settings: true
   sticky: true

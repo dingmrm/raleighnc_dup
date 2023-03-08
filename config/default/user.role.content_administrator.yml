@@ -41,7 +41,6 @@ dependencies:
     - content_moderation
     - draggableviews
     - entity_browser
-    - entity_reference_layout
     - file
     - file_delete
     - filter
@@ -209,7 +208,6 @@ permissions:
   - 'export tablefield'
   - 'have total control'
   - 'import tablefield'
-  - 'manage entity reference layout sections'
   - 'rebuild tablefield'
   - 'replace files'
   - 'reschedule scheduled transitions node alert'

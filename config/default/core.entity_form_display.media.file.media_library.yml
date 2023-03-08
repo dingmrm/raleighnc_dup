@@ -1,0 +1,31 @@
+uuid: 616c349c-94c6-4568-993c-fc710db01809
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_form_mode.media.media_library
+    - field.field.media.file.field_file_alt_text
+    - field.field.media.file.field_media_file
+    - media.type.file
+id: media.file.media_library
+targetEntityType: media
+bundle: file
+mode: media_library
+content:
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  field_file_alt_text: true
+  field_media_file: true
+  langcode: true
+  path: true
+  replace_file: true
+  status: true
+  uid: true

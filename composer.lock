@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d1e5b156fe9411158aa801e19e6f608b",
+    "content-hash": "c8ad7467eb5483b4a2821c15e7c506bb",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -5947,20 +5947,20 @@
         },
         {
             "name": "drupal/google_analytics",
-            "version": "3.1.0",
+            "version": "4.0.2",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/google_analytics.git",
-                "reference": "8.x-3.1"
+                "reference": "4.0.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/google_analytics-8.x-3.1.zip",
-                "reference": "8.x-3.1",
-                "shasum": "171dcac5a67cde66201754baaa52711f45e47a3b"
+                "url": "https://ftp.drupal.org/files/projects/google_analytics-4.0.2.zip",
+                "reference": "4.0.2",
+                "shasum": "6deec511373e4659e42ff494c8729434728e37d7"
             },
             "require": {
-                "drupal/core": "^8.8.6|^9.0"
+                "drupal/core": "^9.3 || ^10"
             },
             "require-dev": {
                 "drupal/token": "^1.7"
@@ -5968,15 +5968,15 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-3.1",
-                    "datestamp": "1591298584",
+                    "version": "4.0.2",
+                    "datestamp": "1662768595",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
                     }
                 },
                 "branch-alias": {
-                    "dev-8.x-2.x": "2.x-dev"
+                    "dev-4.x": "4.x-dev"
                 }
             },
             "notification-url": "https://packages.drupal.org/8/downloads",
@@ -6012,7 +6012,7 @@
             "description": "Allows your site to be tracked by Google Analytics by adding a Javascript tracking code to every page.",
             "homepage": "https://www.drupal.org/project/google_analytics",
             "support": {
-                "source": "https://git.drupal.org/project/google_analytics.git",
+                "source": "https://git.drupalcode.org/project/google_analytics",
                 "issues": "https://www.drupal.org/project/issues/google_analytics"
             }
         },
@@ -7301,17 +7301,22 @@
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/mercury_editor.git",
-                "reference": "4edb6863739f42b63fc0ee0c4046e96943e5c5f6"
+                "reference": "80fdce6a6128f797b8962b76f43a5defdf446b62"
             },
             "require": {
-                "drupal/core": "^8 || ^9",
+                "drupal/core": "^9 || ^10",
                 "drupal/layout_paragraphs": "^2",
                 "drupal/style_options": "^1"
             },
             "require-dev": {
                 "drupal/layout_paragraphs": "*",
+                "drupal/mercury_editor_components": "*",
                 "drupal/mercury_editor_dialog": "*",
+                "drupal/mercury_editor_edit_tray": "*",
                 "drupal/mercury_editor_iframe": "*",
+                "drupal/mercury_editor_layouts": "*",
+                "drupal/mercury_editor_style_options": "*",
+                "drupal/mercury_editor_tabs": "*",
                 "drupal/paragraphs": "*",
                 "drupal/style_options": "*"
             },
@@ -7322,10 +7327,10 @@
                 },
                 "drupal": {
                     "version": "2.0.x-dev",
-                    "datestamp": "1673363987",
+                    "datestamp": "1676328924",
                     "security-coverage": {
                         "status": "not-covered",
-                        "message": "Project has not opted into security advisory coverage!"
+                        "message": "Dev releases are not covered by Drupal security advisories."
                     }
                 }
             },
@@ -7337,6 +7342,10 @@
                 {
                     "name": "justin2pin",
                     "homepage": "https://www.drupal.org/user/278450"
+                },
+                {
+                    "name": "pixelwhip",
+                    "homepage": "https://www.drupal.org/user/275292"
                 }
             ],
             "description": "Mercury Editor",
@@ -8285,26 +8294,30 @@
         },
         {
             "name": "drupal/prototype",
-            "version": "2.0.0",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/prototype.git",
-                "reference": "8.x-2.0"
+                "reference": "8.x-2.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/prototype-8.x-2.0.zip",
-                "reference": "8.x-2.0",
-                "shasum": "9d609a9d4bbca84a5034d5caee8091f49903331d"
+                "url": "https://ftp.drupal.org/files/projects/prototype-8.x-2.1.zip",
+                "reference": "8.x-2.1",
+                "shasum": "a824fa395957df2b9a162804260d4e96f17b340a"
             },
             "require": {
+                "drupal/components": "*",
                 "drupal/core": "^8 || ^9"
+            },
+            "require-dev": {
+                "drupal/components": "*"
             },
             "type": "drupal-theme",
             "extra": {
                 "drupal": {
-                    "version": "8.x-2.0",
-                    "datestamp": "1667417578",
+                    "version": "8.x-2.1",
+                    "datestamp": "1668789258",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Project has not opted into security advisory coverage!"
@@ -8338,8 +8351,7 @@
             "description": "Aten Prototype Theme",
             "homepage": "https://www.drupal.org/project/prototype",
             "support": {
-                "source": "https://git.drupalcode.org/project/prototype",
-                "error": "Invalid dependency: \"drupal/components\" is an unknown drupal 8 package name"
+                "source": "https://git.drupalcode.org/project/prototype"
             }
         },
         {
@@ -22835,13 +22847,13 @@
         "drupal/entity_reference_layout": 15,
         "drupal/entity_usage": 10,
         "drupal/gin": 5,
+        "drupal/gin_toolbar": 5,
         "drupal/inline_entity_form": 5,
         "drupal/linkchecker": 10,
         "drupal/media_bulk_upload": 15,
         "drupal/mercury_editor": 20,
         "drupal/node_revision_delete": 10,
         "drupal/optional_end_date": 10,
-        "drupal/prototype": 15,
         "drupal/resave_all_nodes": 15,
         "drupal/rules": 15,
         "drupal/scanner": 5,

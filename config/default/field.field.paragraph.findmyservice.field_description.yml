@@ -1,0 +1,21 @@
+uuid: dee51fbb-3f06-4cba-894f-1cfc09338c57
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_description
+    - paragraphs.paragraphs_type.findmyservice
+  module:
+    - text
+id: paragraph.findmyservice.field_description
+field_name: field_description
+entity_type: paragraph
+bundle: findmyservice
+label: Description
+description: 'Descriptive text to go above the find search bar.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

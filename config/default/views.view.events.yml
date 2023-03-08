@@ -1313,6 +1313,60 @@ display:
           expose:
             operator_limit_selection: false
             operator_list: {  }
+        field_department_target_id_reference:
+          id: field_department_target_id_reference
+          table: node__field_department
+          field: field_department_target_id_reference
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: entity_reference
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_department_target_id_reference_op
+            label: 'Department:'
+            description: ''
+            use_operator: false
+            operator: field_department_target_id_reference_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: department
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              administrator: '0'
+              developer: '0'
+              content_administrator: '0'
+              editor: '0'
+              author: '0'
+              content_reviewer: '0'
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          sub_handler: views
+          widget: select
+          sub_handler_settings:
+            view:
+              view_name: departments
+              display_name: entity_reference_1
+              arguments: {  }
         field_core_service_target_id_reference:
           id: field_core_service_target_id_reference
           table: node__field_core_service
@@ -1333,7 +1387,7 @@ display:
             operator: field_core_service_target_id_reference_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: field_core_service_target_id_reference
+            identifier: service
             required: false
             remember: false
             multiple: false

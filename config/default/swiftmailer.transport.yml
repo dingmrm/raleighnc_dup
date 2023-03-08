@@ -10,5 +10,5 @@ smtp_credential_provider: swiftmailer
 smtp_credentials:
   swiftmailer:
     username: apikey
-    password: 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
+    password: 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
 spool_directory: ''

@@ -26,3 +26,5 @@ libraries-extend:
     - cityofraleigh_admin/entity_list
   entity_reference_layout/erl_widget:
     - cityofraleigh_admin/erl_widget
+  toolbar/toolbar:
+    - cityofraleigh_admin/toolbar

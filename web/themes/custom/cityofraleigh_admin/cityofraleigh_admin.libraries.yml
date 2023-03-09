@@ -15,3 +15,7 @@ node_form:
   css:
     theme:
       css/node-form.css: {preprocess: true}
+toolbar:
+  css:
+    theme:
+      css/toolbar.css: {preprocess: true}

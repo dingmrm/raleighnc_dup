@@ -29,6 +29,8 @@ libraries:
 libraries-extend:
   jquery_ui_datepicker/datepicker:
     - cityofraleigh/datepickerFix
+  toolbar/toolbar:
+    - cityofraleigh_admin/toolbar
 
 components:
   namespaces:

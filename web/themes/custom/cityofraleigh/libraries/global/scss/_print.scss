@@ -3,6 +3,8 @@
 
 @import '_partials';
 
+
+
 @media print and (color) {
   * {
     -webkit-print-color-adjust: exact !important;
@@ -24,6 +26,8 @@
     font-family: $ff-sans;
     margin-bottom: 30px;
   }
+
+
 
   /* hide sitewide elements that are not necessary for printing */
   .nav-trigger,
@@ -60,7 +64,11 @@
   .page-title__footer,
   .view-form,
   .view-pager,
-  .view-separator
+  .view-separator,
+  hr,
+  .c-header__logo,
+  .rc-anchor-pt,
+  .si-toggle-container
   { display: none !important;}
 
   .site__header {
@@ -87,6 +95,12 @@
       height: auto;
   }
 
+ol.linked > li a {
+background:none;
+}
+
+
+
   //prevent headings from being printed at the bottom of the page
   h1, h2, h3, h4, h5, h6, p, ul {
       page-break-after: avoid;
@@ -102,19 +116,26 @@
       margin: 0;
   }
 
-  html, body, h1, h2, h3, ol, ul, div, article { 
+
+
+  html, body, h1, h2, h3, ol, ul, div, article{ 
       border: 0; 
       padding: 0;
       width: auto;
       height: auto;
       float: none; 
+      font-weight: bold;
       position: static; 
       overflow: visible;
   }
 
+
+
   .c-page-header__image {
     margin-bottom: .5in !important;
   }
+
+
 
   ul:not([class]), 
   ol:not([class]) {
@@ -169,7 +190,13 @@
       width: 100%;
       margin: 0;
       padding: 0;
-      font-size: 13pt;
+      font-size: 16pt;
+      background-color:transparent !important;
+      border-color: #000;
+
+      a {
+        color: revert !important;
+      }
   }
 
   html {
@@ -220,10 +247,34 @@
   //prevent images from bleeding over the edge of the printed page:
   figure,
   img,
-  iframe {
+  iframe, 
+  svg,
+  :after,
+  :before {
     max-width: 50% !important;
+    /* IE4-8 and 9 (deprecated). */
+    filter: Gray();
+    /* SVG version for IE10, Chrome 17, FF3.5, 
+      Safari 5.2 and Opera 11.6 */
+    filter: url('#grayscale'); 
+    /* CSS3 filter, at the moment Webkit only. Prefix it for
+      future implementations */
+    -webkit-filter: grayscale(100%); 
+    filter: grayscale(100%); /* future-proof */
   }
   
+  //prevent images from bleeding over the edge of the printed page:
+ .c-page-header {
+    /* IE4-8 and 9 (deprecated). */
+    filter: Gray();
+    /* SVG version for IE10, Chrome 17, FF3.5, 
+      Safari 5.2 and Opera 11.6 */
+    filter: url('#grayscale'); 
+    /* CSS3 filter, at the moment Webkit only. Prefix it for
+      future implementations */
+    -webkit-filter: grayscale(100%); 
+    filter: grayscale(100%); /* future-proof */
+  }
   div[data-align="start"] figure,
   div[data-align="end"] figure,
   figure img {
@@ -329,6 +380,11 @@
     }
   }
 
+  .logo__image {
+    width: 100px;
+    height: auto;
+  }
+
   //  Home Page Banner
   .c-homepage__banner {
     .banner__image {
@@ -364,7 +420,6 @@
   }
 
   // Fix Teasers
-
   .c-teaser__info * {
     font-size: 10px !important;
   }
@@ -538,5 +593,35 @@
 
   .paragraph--type--map {
     height: 500px;
+  }
+
+  .c-page-header__title {
+    font-size: 40px;
+    font-weight: bold;
+  }
+  // Make primary image full width
+  .c-page-header__image, 
+  .c-project-masthead {
+    .media__image {
+      background: transparent;
+      height: auto;
+      padding-bottom: 0;
+
+      a {
+        display: block;
+        position: static;
+      }
+
+      img  {
+        object-fit: unset;
+        height: auto !important;
+        width: 100% !important;
+      }
+    }
+
+    figure {
+      max-width: 100% !important;
+      width: 100% !important;
+    }
   }
 }

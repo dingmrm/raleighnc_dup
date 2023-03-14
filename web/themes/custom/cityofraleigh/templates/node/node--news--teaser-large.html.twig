@@ -1,13 +1,12 @@
 {% set fallback = '/themes/custom/cityofraleigh/images/fallback-skyline.jpg' %}
 
-{% include '@cityofraleigh-components/teaser/teaser.twig' with {
+{% include '@cityofraleigh-components/hero/hero.twig' with {
   title: label,
-  title_url: url,
   block_url: url,
+  title_url: url,
+  subtitle: content.field_subtitle|field_value,
   attr: attributes,
   dateline: node.getCreatedTime()|date('M j, Y'),
   image: content.field_image_primary|field_value,
-  description: content.field_text_teaser|field_value,
-  fallback: fallback,
-  modifiers: ['news']
+  modifiers: ['news', 'compact']
 } only %}

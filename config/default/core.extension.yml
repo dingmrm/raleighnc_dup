@@ -92,6 +92,7 @@ module:
   media: 0
   media_entity_file_replace: 0
   media_entity_slideshow: 0
+  media_library: 0
   mediumfield: 0
   menu_ui: 0
   metatag: 0

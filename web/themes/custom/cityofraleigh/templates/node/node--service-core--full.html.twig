@@ -66,9 +66,9 @@
       {% endif %}
     </div>
     <div class="o-layout-sidebar-after__secondary">
-      {% if content.field_subbrand_logo|field_value %}
+      {% if content.field_subbrand_logo_media|field_value %}
       <div class="c-page-header__subbrand">
-        <img class="c-page-header__subbrand-logo" src="{{ content.field_subbrand_logo|field_value }}" alt="{{"@name Logo"|t({"@name": content.field_subbrand_title|field_value|render})}}" />
+        {{ content.field_subbrand_logo_media|field_value }}
       </div>
       {% endif %}
       <div>
@@ -198,10 +198,10 @@
       } %}
       <div class="news-wrapper o-layout-grid o-layout-grid--2 p-core-service__news">
         <div class="primary-feature-news">
-          {{ drupal_view('news', 'featured_primary_by_core_service') }}
+          {{ drupal_view('news', 'featured_primary_by_core_service', node.id()) }}
         </div>
         <div class="secondary-feature-news">
-          {{ drupal_view('news', 'featured_secondary_by_core_service') }}
+          {{ drupal_view('news', 'featured_secondary_by_core_service', node.id()) }}
         </div>
       </div>
     </div>

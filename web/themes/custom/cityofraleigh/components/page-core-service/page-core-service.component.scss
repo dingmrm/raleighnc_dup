@@ -49,11 +49,25 @@
 }
 
 .core-service.has-subbrand .p-core-service__intro .o-layout-sidebar-after__secondary {
+
   @include bp(small large) {
     display: flex;
   }
 }
 
+
+.p-core-service__news {
+  align-items: stretch;
+
+  .primary-feature-news {
+    height: auto;
+  }
+
+  .views-element-container, 
+  .c-hero {
+    height: 100%;
+  }
+}
 
 @include bp(none medium) {
   .p-core-service__services {

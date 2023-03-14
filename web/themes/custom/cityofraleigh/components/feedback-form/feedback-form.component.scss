@@ -22,6 +22,10 @@
     flex-direction: row;
     flex-wrap: wrap;
   }
+
+  select {
+    width: 100%;
+  }
 }
 
 .c-feedback-form legend {

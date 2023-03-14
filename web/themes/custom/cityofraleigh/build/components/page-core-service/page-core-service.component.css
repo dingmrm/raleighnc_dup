@@ -30,6 +30,15 @@
     display: -webkit-box;
     display: flex; } }
 
+.p-core-service__news {
+  -webkit-box-align: stretch;
+          align-items: stretch; }
+  .p-core-service__news .primary-feature-news {
+    height: auto; }
+  .p-core-service__news .views-element-container,
+  .p-core-service__news .c-hero {
+    height: 100%; }
+
 @media (max-width: 47.9375em) {
   .p-core-service__services .o-layout-grid__item:nth-child(n+7) {
     display: none; }

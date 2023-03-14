@@ -31,6 +31,7 @@
   @include fs(h2);
   @include lh(-1);
   margin: 0 0 rem(18px);
+
 }
 
 .emergency .c-featured__alert .c-alert-icon__icon {
@@ -70,6 +71,8 @@
 }
 
 .c-featured__image {
+
+  position: relative;
   .media__image img {
     width: 100%;
   }

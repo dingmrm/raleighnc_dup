@@ -1,0 +1,37 @@
+uuid: c11ac5c2-4e74-42f6-9cf8-cf1a6db4b2e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.media_library
+    - field.field.media.slideshow.field_media_slideshow
+    - image.style.medium
+    - media.type.slideshow
+  module:
+    - svg_image
+id: media.slideshow.media_library
+targetEntityType: media
+bundle: slideshow
+mode: media_library
+content:
+  thumbnail:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: medium
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_media_slideshow: true
+  langcode: true
+  name: true
+  uid: true

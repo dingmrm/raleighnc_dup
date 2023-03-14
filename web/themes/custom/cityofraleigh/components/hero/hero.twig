@@ -28,7 +28,7 @@
       </div>
     {% endif %}
     {% if dateline %}
-      <div class="c-hero__dateline">
+      <div class="c-hero__dateline t-forest">
         {%
           include '@cityofraleigh-components/dateline/dateline.twig' with {
             text: dateline,
@@ -45,6 +45,8 @@
     </h3>
     {% if subtitle %}
     <div class="c-hero__subtitle t-forest">{{ subtitle }}</div>
+    {% else %}
+    <div class="c-hero__subtitle t-forest"><a href="{{ title_url }}">Read More...</a></div>
     {% endif %}
   </div>
 </article>

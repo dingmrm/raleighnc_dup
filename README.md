@@ -100,7 +100,7 @@ npm install
 
 You _must_ configure the environment variables to match the environment in which you are running tests. Copy `cypress.env.example.json` to `cypress.env.json` update the baseUrl, drushCommand and user password values based on your environment.
 
-1. **baseUrl** - Default `https://raleighnc.lndo.site`
+1. **baseUrl** - Default `https://staging-raleighnc.pantheonsite.io`
     The `baseUrl` is the domain for the site you want to run tests on.
 1. **drushCommand** - Default `drush` | `lando drush` | `terminus PANTHEON_SITE.PANTHEON_ENV drush`
     There are some custom cypress commands that utilize drush. Such as creating and cancelling users. The `drushCommand` is the path to the executable for running Drush in your environment. The `setupNodeEvents` option in `cypress.config.js` will automatically set this value depending on the baseUrl. If testing on a Pantheon environment, you must have (termnius)[https://pantheon.io/docs/terminus/] installed and configured.

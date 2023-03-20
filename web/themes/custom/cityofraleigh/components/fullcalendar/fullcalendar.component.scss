@@ -218,6 +218,7 @@
 
     .fc-event {
       border: 0;
+	  color: white;
     }
 
     .fc-time-grid-event {
@@ -236,6 +237,12 @@
       @include fs(h3);
       @include lh(-2);
     }
+  }
+
+  .fc-list-table {
+	.fc-widget-content {
+		border: 0;
+	}
   }
 
   tr:nth-of-type(odd),

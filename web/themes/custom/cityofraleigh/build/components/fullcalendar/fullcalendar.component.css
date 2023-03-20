@@ -165,7 +165,8 @@
   .fullcalendar .fc .fc-day-number {
     color: #4C8C2B; }
   .fullcalendar .fc .fc-event {
-    border: 0; }
+    border: 0;
+    color: white; }
   .fullcalendar .fc .fc-time-grid-event .fc-title a {
     display: block; }
   .fullcalendar .fc .fc-prev-button,
@@ -178,6 +179,9 @@
     @media (min-width: 37.5em) {
       .fullcalendar .fc .fc-toolbar h2 {
         font-size: 1.33333rem; } }
+
+.fullcalendar .fc-list-table .fc-widget-content {
+  border: 0; }
 
 .fullcalendar tr:nth-of-type(odd),
 .fullcalendar tr:nth-of-type(even) {

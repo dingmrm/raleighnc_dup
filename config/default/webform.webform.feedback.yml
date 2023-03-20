@@ -24,6 +24,18 @@ elements: |-
     '#type': webform_buttons
     '#title': 'Was this page helpful?'
     '#options': yes_no
+    '#required': true
+  email:
+    '#type': email
+    '#title': Email
+    '#required': true
+    '#states':
+      invisible:
+        ':input[name="helpful"]':
+          unchecked: true
+      visible:
+        ':input[name="helpful"]':
+          checked: true
   select_issue_you_are_experiencing:
     '#type': select
     '#title': 'Please choose the type of issue you are experiencing with the page from the dropdown.'
@@ -44,17 +56,7 @@ elements: |-
         - or
         - ':input[name="select_issue_you_are_experiencing"]':
             value: accessibility_issue
-  email:
-    '#type': email
-    '#title': Email
     '#required': true
-    '#states':
-      invisible:
-        ':input[name="helpful"]':
-          value: 'No'
-      visible:
-        ':input[name="helpful"]':
-          value: 'Yes'
   comments:
     '#type': textarea
     '#title': Comments
@@ -82,6 +84,7 @@ elements: |-
         - xor
         - ':input[name="select_issue_you_are_experiencing"]':
             value: something_not_working
+    '#required': true
   feedback_notify:
     '#type': checkbox
     '#title': 'Would you like to be notified by the City about your feedback?'
@@ -324,6 +327,7 @@ handlers:
       recaptcha_type: v3
       v3_score: '80'
       v3_error_message: 'Form submission error.'
+      hide_badge_v3: false
   email:
     id: email
     handler_id: email

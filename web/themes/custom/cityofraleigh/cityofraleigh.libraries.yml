@@ -14,6 +14,7 @@ global:
     js/events-default-date.js: {}
   dependencies:
     - core/jquery
+    - cityofraleigh/googlePhoneWrap
 
 a11yDialog:
   version: 7.0.x
@@ -23,6 +24,13 @@ a11yDialog:
 youtube-title-injector:
   js:
     js/youtube_title_injector.js: {}
+
+googlePhoneWrap:
+  js:
+    js/googlePhoneWrap.js: { preprocess: true }
+  dependencies:
+    - core/drupal
+    - core/jquery
 
 datepickerFix:
   js:

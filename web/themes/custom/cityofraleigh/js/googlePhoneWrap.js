@@ -18,7 +18,7 @@
     
         text = text.replace(regex_phone, "<a href=\"tel:$&\">$&</a>");
     
-        var regex = /<a href=\"tel:919-?996-?\d{4}\">(.*)<\/a>/g;
+        var regex = /<a href=\"tel:(919-?996-?\d{4})\">(.*)<\/a>/g;
     
         let match_phones = text.match(regex);
     

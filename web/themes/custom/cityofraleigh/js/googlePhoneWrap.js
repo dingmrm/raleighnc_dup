@@ -14,7 +14,7 @@
 
         var text = $(".layout-content").html();
     
-        var regex_phone = /((919-?))?996-?\d{4}(?!([^<]*>)|(((?!<a).)*<\/a>))/g; 
+        var regex_phone = /919-?996-?\d{4}(?!([^<]*>)|(((?!<a).)*<\/a>))/g; 
     
         text = text.replace(regex_phone, "<a href=\"tel:$&\">$&</a>");
     

@@ -161,19 +161,6 @@ function cityofraleigh_preprocess_node(array &$variables) {
   // Shortcut for the current node
   $node = $variables['node'];
 
-
-
-  if ($node instanceof NodeInterface) {
-
-    $type = $node->getType();
-  
-    // attach GA phone tracker
-    $variables[ '#attached' ][ 'library' ][] = 'cityofraleigh/googlePhoneWrap';
-        
-  }
-
-
-
   // The water usage calculator page needs the esri library
   if ( $node->id() == 51981 ) {
 

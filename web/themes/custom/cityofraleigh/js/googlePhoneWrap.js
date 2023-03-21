@@ -26,7 +26,7 @@
 
         console.log("what is " + phone_numbers);
     
-        text = text.replace(regex, "<p class='call-button'><a href=\"tel:$1\" onclick=\"ga('send', 'event', { eventCategory: 'Contact', eventAction: 'Call', eventLabel: 'Mobile Button'});\">$1</a></p>");
+        text = text.replace(regex, "<p class='call-button'><a href=\"tel:$1\" onclick=\"ga('send', 'event', { eventCategory: 'Contact', eventAction: 'Call', eventLabel: 'Mobile Button'});\">$2</a></p>");
     
         $(".layout-content").html(text);
   

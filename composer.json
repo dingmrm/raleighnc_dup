@@ -94,6 +94,7 @@
     "drupal/core-composer-scaffold": "^9",
     "drupal/core-recommended": "^9.3",
     "drupal/critical_css": "^1.17",
+    "drupal/csp": "^1.17",
     "drupal/ctools": "^3.2",
     "drupal/custom_meta": "^2.0",
     "drupal/datalayer": "^1.0@beta",

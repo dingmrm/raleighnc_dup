@@ -22,11 +22,7 @@ elements: |-
     '#title_display': invisible
     '#description_display': before
     '#disabled': true
-    '#states':
-      visible:
-        ':input[name="councilmeetingdate"]':
-          filled: true
-    '#default_value': '2022-10-04'
+    '#default_value': '2023-04-04'
     '#date_date_format': ''
   full_name:
     '#type': webform_name
@@ -43,8 +39,6 @@ elements: |-
     '#last__required': true
     '#suffix__access': false
     '#degree__access': false
-  horizontal_rule:
-    '#type': webform_horizontal_rule
   address:
     '#type': webform_address
     '#title': Address
@@ -65,6 +59,8 @@ elements: |-
     '#description_display': invisible
     '#required': true
     '#required_error': 'Required: provide a valid email address'
+  horizontal_rule:
+    '#type': webform_horizontal_rule
   hearing_description2:
     '#type': select
     '#title': 'Hearing Item'
@@ -72,20 +68,18 @@ elements: |-
     '#help': 'Please select an item that you wish to speak on.'
     '#description_display': invisible
     '#options':
-      'Comprehensive Plan Amendment CP-6-22 – Camelot Village Avenue Extension (District C) (Held open from September 20 meeting)': 'Comprehensive Plan Amendment CP-6-22 – Camelot Village Avenue Extension (District C) (Held open from September 20 meeting)'
-      'Rezoning Z-12-22 – Dawson and Martin (District D)': 'Rezoning Z-12-22 – Dawson and Martin (District D)'
-      'Rezoning Z-15-22 – Washington Street (District D)': 'Rezoning Z-15-22 – Washington Street (District D)'
-      'Rezoning Z-16-22 – Boylan and Hillsborough (District D)': 'Rezoning Z-16-22 – Boylan and Hillsborough (District D)'
-      'Rezoning Z-17-22 – Hillsborough and S. West Street (District D)': 'Rezoning Z-17-22 – Hillsborough and S. West Street (District D)'
-      'Rezoning Z-20-22 – Pleasant Valley Road (District E)': 'Rezoning Z-20-22 – Pleasant Valley Road (District E)'
-      'Rezoning Z-31-22 – Harrington Street (District D)': 'Rezoning Z-31-22 – Harrington Street (District D)'
-      'Rezoning Z-35-22 – Crest Road, Varsity Drive, Collegeview Avenue (District D)': 'Rezoning Z-35-22 – Crest Road, Varsity Drive, Collegeview Avenue (District D)'
-      'Rezoning Z-36-22 – 1801 Lynn Rd (District A)': 'Rezoning Z-36-22 – 1801 Lynn Rd (District A)'
-      'Rezoning Z-62-21 – 1325, 1335, 1341 Chester Road (District D)': 'Rezoning Z-62-21 – 1325, 1335, 1341 Chester Road (District D)'
-      'Rezoning Z-81-21 – Rock Quarry Road and Wall Store Road (District C) (Held open from September 20 meeting)': 'Rezoning Z-81-21 – Rock Quarry Road and Wall Store Road (District C) (Held open from September 20 meeting)'
-      'Street Closing STC-03-2022 – Portion of South Bloodworth Street': 'Street Closing STC-03-2022 – Portion of South Bloodworth Street'
-      'Street Closing STC-04-2022 – Flint Place Right-of-Way': 'Street Closing STC-04-2022 – Flint Place Right-of-Way'
-      'Street Closing STC-06-2022 – Portion of Peach Road': 'Street Closing STC-06-2022 – Portion of Peach Road'
+      'Dix Edge Area Study Final Report and Comprehensive Plan Amendment': 'Dix Edge Area Study Final Report and Comprehensive Plan Amendment'
+      'Rezoning Z-43-22 — 405 Clover Ln (District C) (Held open from March 21 meeting)': 'Rezoning Z-43-22 — 405 Clover Ln (District C) (Held open from March 21 meeting)'
+      'Rezoning Z-53-22B — S Wilmington St, and Water Works St (District D)': 'Rezoning Z-53-22B — S Wilmington St, and Water Works St (District D)'
+      'Rezoning Z-55-22 — Johnson Street (District D)': 'Rezoning Z-55-22 — Johnson Street (District D)'
+      'Rezoning Z-75-22 — Edwards Mill Road (District E)': 'Rezoning Z-75-22 — Edwards Mill Road (District E)'
+      'Application for Historic Landmark Designation**': 'Application for Historic Landmark Designation**'
+      'Southeast Special Area Study Final Report and Comprehensive Plan Amendments (CP-12-21)': 'Southeast Special Area Study Final Report and Comprehensive Plan Amendments (CP-12-21)'
+      'Rezoning Z-59-22 — Shaw University (Districts C & D)': 'Rezoning Z-59-22 — Shaw University (Districts C & D)'
+      'Rezoning Z-67-22 — 7910 Skyland Ridge Parkway (District E)': 'Rezoning Z-67-22 — 7910 Skyland Ridge Parkway (District E)'
+      'Rezoning Z-72-21 — Lake Wheeler Road, Mercury Street, Maywood Avenue (District D)': 'Rezoning Z-72-21 — Lake Wheeler Road, Mercury Street, Maywood Avenue (District D)'
+      'Rezoning Z-79-22 — 6119 Corporate Ridge Rd, 0 Hillsborough St (District D)': 'Rezoning Z-79-22 — 6119 Corporate Ridge Rd, 0 Hillsborough St (District D)'
+      'Rezoning Z-87-22 — Four properties - bounded by W Davie St, S Salisbury St, W Cabarrus St, and S McDowell St. (District D)': 'Rezoning Z-87-22 — Four properties - bounded by W Davie St, S Salisbury St, W Cabarrus St, and S McDowell St. (District D)'
     '#select2': true
     '#required': true
     '#required_error': 'Required: Please select hearing item'
@@ -238,6 +232,8 @@ settings:
   wizard_toggle: true
   wizard_toggle_show_label: ''
   wizard_toggle_hide_label: ''
+  wizard_page_type: container
+  wizard_page_title_tag: h2
   preview: 0
   preview_label: ''
   preview_title: ''
@@ -406,9 +402,10 @@ handlers:
     conditions: {  }
     weight: 0
     settings:
-      recaptcha_type: v2
-      v3_score: ''
+      recaptcha_type: v3
+      v3_score: '80'
       v3_error_message: ''
+      hide_badge_v3: false
   publichearingconfirmationemail:
     id: email
     handler_id: publichearingconfirmationemail
@@ -434,7 +431,7 @@ handlers:
       sender_mail: ''
       sender_name: ''
       subject: 'Thanks for signing up - City of Raleigh Public Hearing'
-      body: "Thank you for submitting a request to speak at the public hearing portion of Raleigh City Council meeting.&nbsp;<br />\r\n<br />\r\nThe City has received this request on <strong>[webform_submission:completed:date_long_year]</strong> to speak at the <strong>[webform_submission:values:position]</strong> portion of the public hearing for <strong>[webform_submission:values:hearing_description2]</strong> on <strong>October&nbsp;</strong><strong>4, 2022. For time and location information, please refer to <a href=\"https://raleighnc.gov/public-hearings-city-council#paragraph--353376\">Public Hearing Schedule</a>.<br />\r\n<br />\r\nWill you need a translator:&nbsp;[webform_submission:values:will_you_need_a_translator_]<br />\r\nWill you need a translator provided by the city:&nbsp;[webform_submission:values:will_you_need_a_translator_provided_by_the_city_],&nbsp;[webform_submission:values:what_language_]</strong><br />\r\n<br />\r\n<strong>Note: </strong>FOR REZONING PUBLIC HEARINGS REGISTERING TO SPEAK DOES NOT GUARANTEE THE OPPORTUNITY TO DO SO.<br />\r\n<br />\r\nIf you have requested to speak at a rezoning public hearing, the UDO provides that at the public hearing, those in favor of the rezoning will be allowed a total of 8 minutes to explain their support and those opposed to the rezoning will be allowed a total of 8 minutes to explain their opposition. Under the temporary electronic format, the amount of time allotted to each speaker will be determined based upon the number of persons who are signed up to speak. Therefore, registering to speak does not guarantee the opportunity to speak, due to these limitations. If you want to make sure that your position is communicated to the City Council, proponents and opponents are encouraged to choose one or two spokespersons and/or present their concerns in writing prior to the hearing.<br />\r\n<br />\r\nIf you would like to show a presentation while you speak, please send the file to <a href=\"mailto:CouncilPresentation@raleighnc.gov?subject=Public%20Hearing%20Presentation\" rel=\"noreferrer noopener\" target=\"_blank\">CouncilPresentation@raleighnc.gov</a> by 5 p.m. the Friday prior to the Council meeting.<br />\r\n<br />\r\nFind additional <a href=\"http://raleighnc.gov/services/government/public-hearings-city-council\">information about the public hearing process here</a> . If you require additional assistance, please reach out to the City Clerk&#39;s office at <a href=\"mailto:cityclerkpetition@raleighnc.gov?subject=Public%20Hearing%20Additional%20Information\">cityclerkpetition@raleighnc.gov</a> or <a href=\"tel:919-996-3040\">919-996-3040</a><br />\r\n&nbsp;"
+      body: "Thank you for submitting a request to speak at the public hearing portion of Raleigh City Council meeting.&nbsp;<br />\r\n<br />\r\nThe City has received this request on <strong>[webform_submission:completed:date_long_year]</strong> to speak at the <strong>[webform_submission:values:position]</strong> portion of the public hearing for <strong>[webform_submission:values:hearing_description2] on April 4, 2023</strong>. <strong>Please see Hearing Item Description. For time and location information, please refer to <a href=\"https://raleighnc.gov/public-hearings-city-council#paragraph--353376\">Public Hearing Schedule</a>.<br />\r\n<br />\r\nWill you need a translator:&nbsp;[webform_submission:values:will_you_need_a_translator_]<br />\r\nWill you need a translator provided by the city:&nbsp;[webform_submission:values:will_you_need_a_translator_provided_by_the_city_],&nbsp;[webform_submission:values:what_language_]</strong><br />\r\n<br />\r\n<strong>Note: </strong>FOR REZONING PUBLIC HEARINGS REGISTERING TO SPEAK DOES NOT GUARANTEE THE OPPORTUNITY TO DO SO.<br />\r\n<br />\r\nIf you have requested to speak at a rezoning public hearing, the UDO provides that at the public hearing, those in favor of the rezoning will be allowed a total of 8 minutes to explain their support and those opposed to the rezoning will be allowed a total of 8 minutes to explain their opposition. Under the temporary electronic format, the amount of time allotted to each speaker will be determined based upon the number of persons who are signed up to speak. Therefore, registering to speak does not guarantee the opportunity to speak, due to these limitations. If you want to make sure that your position is communicated to the City Council, proponents and opponents are encouraged to choose one or two spokespersons and/or present their concerns in writing prior to the hearing.<br />\r\n<br />\r\nIf you would like to show a presentation while you speak, please send the file to <a href=\"mailto:CouncilPresentation@raleighnc.gov?subject=Public%20Hearing%20Presentation\" rel=\"noreferrer noopener\" target=\"_blank\">CouncilPresentation@raleighnc.gov</a> by 5 p.m. the Friday prior to the Council meeting.<br />\r\n<br />\r\nFind additional <a href=\"http://raleighnc.gov/services/government/public-hearings-city-council\">information about the public hearing process here</a> . If you require additional assistance, please reach out to the City Clerk&#39;s office at <a href=\"mailto:cityclerkpetition@raleighnc.gov?subject=Public%20Hearing%20Additional%20Information\">cityclerkpetition@raleighnc.gov</a> or <a href=\"tel:919-996-3040\">919-996-3040</a><br />\r\n&nbsp;"
       excluded_elements:
         full_name: full_name
       ignore_access: false

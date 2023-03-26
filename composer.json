@@ -163,6 +163,7 @@
     "drupal/simple_recaptcha": "^1.0@alpha",
     "drupal/simplesamlphp_auth": "^3.2",
     "drupal/siteimprove": "^1.10",
+    "drupal/smsframework": "^2.1",
     "drupal/stage_file_proxy": "^1.0@beta",
     "drupal/stories": "^2.0@alpha",
     "drupal/svg_image": "^1.9",
@@ -196,7 +197,7 @@
     "pantheon-systems/drupal-integrations": "^9",
     "pantheon-upstreams/upstream-configuration": "self.version",
     "simplesamlphp/composer-module-installer": "^1.1",
-    "simplesamlphp/simplesamlphp": "^1.19"
+    "simplesamlphp/simplesamlphp": "^1.19.7"
   },
   "require-dev": {
       "behat/behat": "3.*",

@@ -291,8 +291,10 @@ function raleigh_site_tokens($type, $tokens, array $data, array $options, Bubble
       if (!empty($node->field_organizational_unit->entity)) {
         $department = _raleigh_site_url_cleanup($node->field_organizational_unit->entity->label());
       }
-      $unit_type_tid = $node->field_organizational_unit_type->target_id;
-      $unit_type = _raleigh_site_url_cleanup($node->field_organizational_unit_type->entity->label());
+      if (!empty($node->field_organizational_unit_type->entity)) {
+        $unit_type_tid = $node->field_organizational_unit_type->target_id;
+        $unit_type = _raleigh_site_url_cleanup($node->field_organizational_unit_type->entity->label());
+      }
       $title = _raleigh_site_url_cleanup($node->title->value);
       if (!empty($department) && !empty($unit_type_tid)) {
         switch ($unit_type_tid) {

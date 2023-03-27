@@ -43,10 +43,11 @@ third_party_settings:
       region: content
       parent_name: ''
       weight: 19
-      format_type: fieldset
+      format_type: details
       format_settings:
         classes: ''
         id: ''
+        open: false
         description: ''
         required_fields: true
     group_featured:

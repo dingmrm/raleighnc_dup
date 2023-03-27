@@ -43,10 +43,11 @@ third_party_settings:
       region: content
       parent_name: ''
       weight: 10
-      format_type: fieldset
+      format_type: details
       format_settings:
         classes: ''
         id: ''
+        open: false
         description: "For Department Directory Select Department and Service Unit\r\nFor Boards, Commissions and Committee Directory Select Department and Boards, Commissions and Committee but DON'T SELECT SERVICE UNIT"
         required_fields: true
     group_boards_commissions:
@@ -154,6 +155,7 @@ content:
       collapsible: false
       collapsed: false
       revision: false
+      removed_reference: optional
     third_party_settings:
       entity_browser_entity_form:
         entity_browser_id: stories_image_uploader

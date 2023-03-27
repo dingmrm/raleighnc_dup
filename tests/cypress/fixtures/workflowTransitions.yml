@@ -1,0 +1,40 @@
+create_new_draft:
+  from:
+    - draft
+    - needs_approval
+    - needs_review
+    - rejected
+    - published
+    - archived
+  to: draft
+submit_for_review:
+  from:
+    - draft
+    - needs_approval
+    - rejected
+  to: needs_review
+submit_for_approval:
+  from:
+    - draft
+    - needs_approval
+    - needs_review
+  to: needs_approval
+reject:
+  from:
+    - needs_approval
+    - needs_review
+  to: rejected
+publish:
+  from:
+    - draft
+    - needs_approval
+    - needs_review
+  to: published
+archive:
+  from:
+    - draft
+    - needs_approval
+    - needs_review
+    - rejected
+    - published
+  to: archived

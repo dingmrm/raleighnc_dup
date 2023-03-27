@@ -1,0 +1,15 @@
+{
+  "name": "raleighnc_backstop",
+  "version": "1.0.0",
+  "description": "Visual regression testing for raleighnc.gov",
+  "scripts": {
+    "approve": "backstop approve --config='backstop.config.js'",
+    "reference": "backstop reference --config='backstop.config.js'",
+    "test": "backstop test --config='backstop.config.js'"
+  },
+  "author": "John Ferris <john@atendesigngroup.com",
+  "license": "ISC",
+  "dependencies": {
+    "backstopjs": "^5.3.2"
+  }
+}

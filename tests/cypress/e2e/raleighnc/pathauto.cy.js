@@ -479,66 +479,67 @@ describe('Pathauto', () => {
 
   });
 
-  // //
-  // it('Has the correct path alias for Organization Unit nodes', function() {
-  //   // Provide
-  //   cy.wrap([
-  //     {
-  //       unit:  'City Clerk',
-  //       unitType: 'Department',
-  //       alias: '/departments/city-clerk'
-  //     },
-  //     {
-  //       unit: 'City Clerk',
-  //       unitType: 'Board or Commission',
-  //       alias: '/city-clerk/example-cypress-organization-board-commission'
-  //     },
-  //     {
-  //       unit:  'City Clerk',
-  //       unitType: 'Department Unit',
-  //       alias: '/city-clerk/example-cypress-organization-department-unit'
-  //     },
-  //     {
-  //       unit:  'City Clerk',
-  //       unitType: 'Council Committee',
-  //       alias: '/city-clerk/example-cypress-organization-council-committee'
-  //     },
-  //     {
-  //       unit:  'City Clerk',
-  //       unitType: 'Office',
-  //       alias: '/city-clerk/example-cypress-organization-office'
-  //     },
-  //     {
-  //       unit: 'City Clerk',
-  //       unitType: 'Service Unit',
-  //       alias: '/city-clerk/service-unit/example-cypress-organization-service-unit'
-  //     }
-  //   ]).as('orgUnits');
-    //   // Create pathAutoAdmin
-  //   cy.createUserWithRole('pathAutoAdmin', 'pathAutoAdminPass', ['administrator'])
-  //     .as('pathAutoAdmin');
+  //
+  it('Has the correct path alias for Organization Unit nodes', function() {
+    // Provide
+    cy.wrap([
+      {
+        unit:  'City Clerk (33886)',
+        unitType: 'Department',
+        alias: '/departments/city-clerk'
+      },
+      {
+        unit: 'City Clerk (33886)',
+        unitType: 'Board or Commission',
+        alias: '/city-clerk/example-cypress-organization-board-or-commission'
+      },
+      {
+        unit:  'City Clerk (33886)',
+        unitType: 'Department Unit',
+        alias: '/city-clerk/example-cypress-organization-department-unit'
+      },
+      {
+        unit:  'City Clerk (33886)',
+        unitType: 'Council Committee',
+        alias: '/city-clerk/example-cypress-organization-council-committee'
+      },
+      {
+        unit:  'City Clerk (33886)',
+        unitType: 'Office',
+        alias: '/city-clerk/example-cypress-organization-office'
+      },
+      {
+        unit: 'City Clerk (33886)',
+        unitType: 'Service Unit',
+        alias: '/city-clerk/service-unit/example-cypress-organization-service-unit'
+      }
+    ]).as('orgUnits');
+    
+    // Create pathAutoAdmin
+    cy.createUserWithRole('pathAutoAdmin', 'pathAutoAdminPass', ['administrator'])
+      .as('pathAutoAdmin');
 
-  //   // Login as pathAutoAdmin
-  //   cy.get('@pathAutoAdmin').then(user => cy.loginAs(user));
+    // Login as pathAutoAdmin
+    cy.get('@pathAutoAdmin').then(user => cy.loginAs(user));
 
-  //   // Loop over the orgUnits, making edits, saving and visiting the page to verify it redirects to the correct alias
-  //   cy.get('@orgUnits').each((orgUnit) => {
-  //     cy.visit('/node/add/organizational_unit');
-  //     cy.get('#edit-title-0-value')
-  //       .type(`Example Cypress Organization ${orgUnit.unitType}`);
-  //     cy.get('#edit-field-organizational-unit')
-  //       .select(orgUnit.unit);
-  //     cy.get('#edit-field-organizational-unit-type')
-  //       .select(orgUnit.unitType);
-  //     cy.get('#edit-moderation-state-0-state')
-  //       .select('Draft');
-  //     cy.get('#edit-revision-log-0-value')
-  //       .type('test');
-  //     cy.get('#edit-submit').click();
-  //     cy.location().should((location) => {
-  //       expect(location.pathname).to.eq(orgUnit.alias);
-  //     });
-  //   });
-  // });
+    // Loop over the orgUnits, making edits, saving and visiting the page to verify it redirects to the correct alias
+    cy.get('@orgUnits').each((orgUnit) => {
+      cy.visit('/node/add/organizational_unit');
+      cy.get('#edit-title-0-value')
+        .type(`Example Cypress Organization ${orgUnit.unitType}`);
+      cy.get('#edit-field-organizational-unit-0-target-id')
+        .type(orgUnit.unit);
+      cy.get('#edit-field-organizational-unit-type')
+        .select(orgUnit.unitType);
+      cy.get('#edit-moderation-state-0-state')
+        .select('Draft');
+      cy.get('#edit-revision-log-0-value')
+        .type('test');
+      cy.get('#edit-submit').click();
+      cy.location().should((location) => {
+        expect(location.pathname).to.eq(orgUnit.alias);
+      });
+    });
+  });
 });
 

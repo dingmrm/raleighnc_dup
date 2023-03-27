@@ -274,7 +274,7 @@ function raleigh_site_token_info() {
   ];
   $info['tokens']['organizational_unit']['path'] = [
     'name' => t('Path'),
-    'description' => t('The path to the organizational unit.'),
+    'description' => t('The dynamic path to the organizational unit.'),
   ];
   return $info;
 }

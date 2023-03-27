@@ -7,12 +7,12 @@ dependencies:
 id: basic_pages
 label: 'Basic Pages'
 type: 'canonical_entities:node'
-pattern: '[node:menu-link:parent:url:relative]/[node:title]'
+pattern: '[node:field_core_service:0:entity:title]/[node:title]'
 selection_criteria:
-  6c2c3288-2430-4f7d-a93e-a937f9ed237d:
+  d1726db7-017d-492d-a140-015cab326773:
     id: 'entity_bundle:node'
     negate: false
-    uuid: 6c2c3288-2430-4f7d-a93e-a937f9ed237d
+    uuid: d1726db7-017d-492d-a140-015cab326773
     context_mapping:
       node: node
     bundles:

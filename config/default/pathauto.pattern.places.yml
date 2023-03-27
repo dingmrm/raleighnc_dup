@@ -7,12 +7,12 @@ dependencies:
 id: places
 label: Places
 type: 'canonical_entities:node'
-pattern: '[node:field_core_service:0:entity:title]/[node:title]'
+pattern: '[node:field_core_service:0:entity:title]/places/[node:title]'
 selection_criteria:
-  d5e1318d-bbfe-46b8-80a3-66d0cdf3b5e3:
+  0ab32120-85be-4f4a-923a-f18cd5ec6a0a:
     id: 'entity_bundle:node'
     negate: false
-    uuid: c4b7fadb-0963-4d54-85db-bb1d325455fb
+    uuid: 0ab32120-85be-4f4a-923a-f18cd5ec6a0a
     context_mapping:
       node: node
     bundles:

@@ -7,7 +7,6 @@
 
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Config\FileStorage;
-use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\BubbleableMetadata;
@@ -273,7 +272,10 @@ function raleigh_site_token_info() {
     'name' => t('Organizational Unit'),
     'description' => t('Tokens related to organizational unit.')
   ];
-  $info['tokens']['organizational_unit']['path'][] = 'A token to extract desired characters from Node body to be used in meta descriptions';
+  $info['tokens']['organizational_unit']['path'] = [
+    'name' => t('Path'),
+    'description' => t('The path to the organizational unit.'),
+  ];
   return $info;
 }
 

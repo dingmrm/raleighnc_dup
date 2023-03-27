@@ -38,10 +38,11 @@ third_party_settings:
       region: content
       parent_name: ''
       weight: 4
-      format_type: fieldset
+      format_type: details
       format_settings:
         classes: ''
         id: ''
+        open: false
         description: ''
         required_fields: true
 id: node.support_pages.default

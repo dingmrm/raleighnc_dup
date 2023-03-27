@@ -37,12 +37,14 @@ third_party_settings:
       region: content
       parent_name: ''
       weight: 21
-      format_type: fieldset
+      format_type: details
       format_settings:
         classes: ''
+        show_empty_fields: false
         id: ''
+        open: false
         description: ''
-        required_fields: true
+        required_fields: false
 id: node.blog_post.default
 targetEntityType: node
 bundle: blog_post
@@ -91,16 +93,24 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_department:
-    type: options_select
+    type: entity_reference_autocomplete
     weight: 22
     region: content
-    settings: {  }
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_division_or_service_unit:
-    type: options_select
+    type: entity_reference_autocomplete
     weight: 23
     region: content
-    settings: {  }
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_image_primary:
     type: entity_reference_paragraphs
@@ -130,6 +140,7 @@ content:
     region: content
     settings:
       sidebar: true
+      use_details: true
     third_party_settings: {  }
   field_subtitle:
     type: string_textfield

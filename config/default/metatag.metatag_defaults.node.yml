@@ -12,6 +12,7 @@ tags:
   article_tag: '[node:field_organizational_unit]'
   canonical_url: '[node:url]'
   'custom_meta_tag_name:author': '[node:author]'
+  'custom_meta_tag_name:department': '[node:field_department]'
   'custom_meta_tag_name:type': '[node:content-type]'
   description: '[node:summary]'
   keywords: '[node:content-type]'

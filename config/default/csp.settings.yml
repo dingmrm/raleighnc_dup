@@ -1,0 +1,39 @@
+_core:
+  default_config_hash: yOPH6uEZYRHbg2OFP-bze0jGr06fI-Gr_66W-vA8Faw
+report-only:
+  enable: false
+  reporting:
+    plugin: none
+enforce:
+  enable: true
+  directives:
+    default-src:
+      base: self
+    font-src:
+      base: any
+    img-src:
+      base: self
+    script-src:
+      base: self
+      flags:
+        - unsafe-inline
+        - unsafe-eval
+    script-src-elem:
+      base: self
+    style-src:
+      base: self
+      flags:
+        - unsafe-inline
+        - unsafe-eval
+    style-src-attr:
+      base: self
+      flags:
+        - unsafe-inline
+        - unsafe-hashes
+    style-src-elem:
+      base: self
+      flags:
+        - unsafe-inline
+        - report-sample
+  reporting:
+    plugin: sitelog

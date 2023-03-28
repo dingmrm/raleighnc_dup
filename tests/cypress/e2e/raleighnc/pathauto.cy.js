@@ -39,6 +39,8 @@ describe('Pathauto', () => {
         .select('Emergency');
       cy.get('#edit-field-department-0-target-id')
         .type('Planning and Development (51761)');
+      cy.get('#edit-field-core-service-0-target-id')
+        .type('Parks (41)');
       cy.get('[data-drupal-selector="edit-revision-log-0-value"]')
         .type('Cypress Path Alias Test')
         .should('have.value', 'Cypress Path Alias Test');
@@ -66,6 +68,8 @@ describe('Pathauto', () => {
       .type('Example Cypress Blog Teaser');
     cy.get('#edit-field-blog-series')
       .select('City Planning');
+    cy.get('#edit-field-core-service-0-target-id')
+      .type('Parks (41)');
     cy.get('[data-drupal-selector="edit-revision-log-0-value"]')
       .type('Cypress Path Alias Test')
       .should('have.value', 'Cypress Path Alias Test');

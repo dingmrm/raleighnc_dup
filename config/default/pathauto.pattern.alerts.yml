@@ -7,12 +7,12 @@ dependencies:
 id: alerts
 label: Alerts
 type: 'canonical_entities:node'
-pattern: 'news/[node:title]'
+pattern: 'alerts/[node:title]'
 selection_criteria:
-  274ccb99-2410-444f-ac7f-718d160a2a38:
+  2703162a-a0aa-4b3f-b057-74ae6396af99:
     id: 'entity_bundle:node'
     negate: false
-    uuid: 274ccb99-2410-444f-ac7f-718d160a2a38
+    uuid: 2703162a-a0aa-4b3f-b057-74ae6396af99
     context_mapping:
       node: node
     bundles:

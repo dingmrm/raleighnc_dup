@@ -7,17 +7,17 @@ dependencies:
 id: events
 label: Events
 type: 'canonical_entities:node'
-pattern: 'events/[node:title]'
+pattern: '[node:field_core_service:0:entity:title]/events/[node:title]'
 selection_criteria:
-  09e525da-4faf-444d-a869-3d4e60d6714d:
+  6a8fece0-6531-415d-91a0-5cce38dd4ea9:
     id: 'entity_bundle:node'
     negate: false
-    uuid: 09e525da-4faf-444d-a869-3d4e60d6714d
+    uuid: 6a8fece0-6531-415d-91a0-5cce38dd4ea9
     context_mapping:
       node: node
     bundles:
-      event_series: event_series
       event: event
+      event_series: event_series
 selection_logic: and
 weight: -5
 relationships: {  }

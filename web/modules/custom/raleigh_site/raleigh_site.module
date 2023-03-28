@@ -7,7 +7,6 @@
 
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Config\FileStorage;
-use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\BubbleableMetadata;
@@ -275,7 +274,10 @@ function raleigh_site_token_info() {
     'name' => t('Organizational Unit'),
     'description' => t('Tokens related to organizational unit.')
   ];
-  $info['tokens']['organizational_unit']['path'][] = 'A token to extract desired characters from Node body to be used in meta descriptions';
+  $info['tokens']['organizational_unit']['path'] = [
+    'name' => t('Path'),
+    'description' => t('The dynamic path to the organizational unit.'),
+  ];
   return $info;
 }
 
@@ -291,8 +293,10 @@ function raleigh_site_tokens($type, $tokens, array $data, array $options, Bubble
       if (!empty($node->field_organizational_unit->entity)) {
         $department = _raleigh_site_url_cleanup($node->field_organizational_unit->entity->label());
       }
-      $unit_type_tid = $node->field_organizational_unit_type->target_id;
-      $unit_type = _raleigh_site_url_cleanup($node->field_organizational_unit_type->entity->label());
+      if (!empty($node->field_organizational_unit_type->entity)) {
+        $unit_type_tid = $node->field_organizational_unit_type->target_id;
+        $unit_type = _raleigh_site_url_cleanup($node->field_organizational_unit_type->entity->label());
+      }
       $title = _raleigh_site_url_cleanup($node->title->value);
       if (!empty($department) && !empty($unit_type_tid)) {
         switch ($unit_type_tid) {

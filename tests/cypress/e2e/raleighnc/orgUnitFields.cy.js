@@ -13,54 +13,67 @@ describe('Organizational Unit Fields', () => {
       {
         machineName: 'alert',
         requiredDepartment: true,
+        requiredCoreService: true,
       },
       {
         machineName: 'alert_update',
         requiredDepartment: true,
+        requiredCoreService: true,
       },
       {
         machineName: 'blog_post',
         requiredDepartment: false,
+        requiredCoreService: true,
       },
       {
         machineName: 'directory_entry',
         requiredDepartment: true,
+        requiredCoreService: true,
       },
       {
         machineName: 'event',
         requiredDepartment: true,
+        requiredCoreService: true,
       },
       {
         machineName: 'event_series',
         requiredDepartment: true,
+        requiredCoreService: true,
       },
       {
         machineName: 'news',
         requiredDepartment: true,
+        requiredCoreService: true,
       },
       {
         machineName: 'page',
         requiredDepartment: false,
+        requiredCoreService: true,
       },
       {
         machineName: 'place',
         requiredDepartment: true,
+        requiredCoreService: true,
       },
       {
         machineName: 'project',
         requiredDepartment: true,
+        requiredCoreService: true,
       },
       {
         machineName: 'service',
         requiredDepartment: true,
+        requiredCoreService: true,
       },
       {
         machineName: 'support_pages',
         requiredDepartment: true,
+        requiredCoreService: true,
       },
       {
         machineName: 'status_alert',
         requiredDepartment: true,
+        requiredCoreService: true,
       }
     ]).as('bundles');
 
@@ -91,7 +104,13 @@ describe('Organizational Unit Fields', () => {
 
       // Core Service
       cy.get('#field-core-service-values.field-multiple-table').should('exist');
-      cy.get('#edit-field-core-service-0-target-id.form-autocomplete').should('exist');
+      if (bundle.requiredCoreService) {
+        cy.get('#edit-field-core-service-0-target-id.form-autocomplete')
+          .should('have.attr', 'required');
+      } else {
+        cy.get('#edit-field-core-service-0-target-id.form-autocomplete')
+          .should('exist');
+      }
       cy.get('#field-core-service-values > thead > tr > .field-label > .label')
         .contains('Core Service');
     });

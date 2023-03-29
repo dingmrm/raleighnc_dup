@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.node.service.field_climate_action_plan
     - field.field.node.service.field_contact
     - field.field.node.service.field_content_primary
     - field.field.node.service.field_core_service
@@ -22,6 +23,7 @@ dependencies:
     - workflows.workflow.author_workflow
   module:
     - content_moderation
+    - dynamic_entity_reference
     - field_group
     - metatag
     - paragraphs
@@ -35,6 +37,7 @@ third_party_settings:
         - field_department
         - field_division_or_service_unit
         - field_core_service
+        - field_climate_action_plan
       label: Organization
       region: content
       parent_name: ''
@@ -73,6 +76,16 @@ content:
     weight: 11
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_climate_action_plan:
+    type: dynamic_entity_reference_default
+    weight: 31
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 5
+      size: 40
+      placeholder: 'Type and select: Raleigh''s Climate Plan in Action'
     third_party_settings: {  }
   field_contact:
     type: text_textarea

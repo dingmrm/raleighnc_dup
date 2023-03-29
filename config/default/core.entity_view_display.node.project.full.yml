@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.full
     - field.field.node.project.field_associated_events
+    - field.field.node.project.field_climate_action_plan
     - field.field.node.project.field_contact
     - field.field.node.project.field_content_primary
     - field.field.node.project.field_core_service
@@ -34,6 +35,7 @@ dependencies:
     - node.type.project
   module:
     - datetime
+    - dynamic_entity_reference
     - entity_reference_revisions
     - raleigh_site
     - text
@@ -47,6 +49,14 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 2
+    region: content
+  field_climate_action_plan:
+    type: dynamic_entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 24
     region: content
   field_contact:
     type: text_default

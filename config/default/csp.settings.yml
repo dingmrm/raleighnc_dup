@@ -10,8 +10,6 @@ enforce:
     default-src:
       base: self
       sources:
-        - 'https://js.arcgis.com/4.26/@arcgis/core/assets/esri/widgets/Search/t9n/Search_en.json'
-        - 'https://js.arcgis.com/4.26/@arcgis/core/assets/esri/t9n/common_en.json'
         - 'https://www.arcgis.com/sharing/rest/community/groups'
         - 'https://www.google-analytics.com/g/collect'
         - 'https://www.google-analytics.com/j/collect'
@@ -25,14 +23,18 @@ enforce:
         - 'https://basemaps.arcgis.com/arcgis/rest/services/'
         - 'https://maps.raleighnc.gov/arcgis/rest/services/'
         - 'https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/'
-        - 'https://js.arcgis.com/4.26/@arcgis/core/assets/esri/widgets/'
+        - 'https://js.arcgis.com/'
         - 'https://maps.wakegov.com/arcgis/rest/services/'
-        - 'https://js.arcgis.com/4.26/'
+        - 'https://js.arcgis.com/'
         - 'https://static.arcgis.com/attribution/'
         - 'https://static.arcgis.com/attribution/'
         - 'https://static.arcgis.com/fonts/'
     font-src:
-      base: any
+      base: self
+      sources:
+        - 'https://fonts.gstatic.com/s/'
+        - 'https://themes.googleusercontent.com/static/fonts/'
+        - 'https://js.arcgis.com/'
     frame-src:
       base: self
       sources:

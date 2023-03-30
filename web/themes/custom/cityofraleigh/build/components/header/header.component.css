@@ -1,7 +1,7 @@
 :root {
   --size-header-height: 78px;
   --size-header-border: 2px;
-  --size-toolbar-height:84px; }
+  --size-toolbar-height: 0px; }
   @media (min-width: 48em) {
     :root {
       --size-header-height: 80px;
@@ -31,7 +31,7 @@
   --size-toolbar-height: 79px; }
 
 body {
-  padding-top: var(--size-toolbar-height, 0) !important; }
+  padding-top: 84px !important; }
   body.adminimal-admin-toolbar {
     margin-top: var(--size-toolbar-height, 0); }
   body.no-transition {

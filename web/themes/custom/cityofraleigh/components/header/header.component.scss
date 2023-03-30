@@ -27,7 +27,7 @@ $toolbar-h--vertical: 39px;
 :root {
   --size-header-height: 78px;
   --size-header-border: 2px;
-  --size-toolbar-height: 0px;
+  --size-toolbar-height:84px;
 
   @include bp(medium) {
     --size-header-height: 80px;

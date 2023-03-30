@@ -1,7 +1,7 @@
 :root {
   --size-header-height: 78px;
   --size-header-border: 2px;
-  --size-toolbar-height: 0px; }
+  --size-toolbar-height:84px; }
   @media (min-width: 48em) {
     :root {
       --size-header-height: 80px;

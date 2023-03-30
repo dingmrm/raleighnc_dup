@@ -10,25 +10,17 @@ enforce:
     default-src:
       base: self
       sources:
-        - 'https://www.arcgis.com/sharing/rest/community/groups'
-        - 'https://www.google-analytics.com/g/collect'
-        - 'https://www.google-analytics.com/j/collect'
-        - 'https://bam.nr-data.net/resources/1/NRJS-a80a01f16a3fced7282'
-        - 'https://bam.nr-data.net/events/1/NRJS-a80a01f16a3fced7282'
-        - 'https://bam.nr-data.net/jserrors/1/NRJS-a80a01f16a3fced7282'
-        - 'https://www.arcgis.com/sharing/rest/portals/self'
-        - 'https://www.arcgis.com/sharing/'
-        - 'https://services.arcgisonline.com/arcgis/rest/services/'
-        - 'https://cdn.arcgis.com/sharing/rest/content/items/'
-        - 'https://basemaps.arcgis.com/arcgis/rest/services/'
-        - 'https://maps.raleighnc.gov/arcgis/rest/services/'
-        - 'https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/'
+        - 'https://www.arcgis.com/'
+        - 'https://www.google-analytics.com/'
+        - 'https://bam.nr-data.net/'
+        - 'https://services.arcgisonline.com/'
+        - 'https://cdn.arcgis.com/'
+        - 'https://basemaps.arcgis.com/'
+        - 'https://maps.raleighnc.gov/'
+        - 'https://services.arcgis.com/'
         - 'https://js.arcgis.com/'
-        - 'https://maps.wakegov.com/arcgis/rest/services/'
-        - 'https://js.arcgis.com/'
-        - 'https://static.arcgis.com/attribution/'
-        - 'https://static.arcgis.com/attribution/'
-        - 'https://static.arcgis.com/fonts/'
+        - 'https://maps.wakegov.com/arcgis/'
+        - 'https://static.arcgis.com/'
     font-src:
       base: self
       sources:
@@ -45,18 +37,17 @@ enforce:
     img-src:
       base: self
       sources:
-        - 'https://googleads.g.doubleclick.net/pagead/viewthroughconversion/677248634/'
-        - 'https://www.arcgis.com/sharing/rest/search'
-        - 'https://www.google-analytics.com/collect'
+        - 'https://googleads.g.doubleclick.net/'
+        - 'https://www.arcgis.com/'
+        - 'https://www.google-analytics.com'
         - 'https://15202832.global.siteimproveanalytics.io/image.aspx'
         - 'http://img.youtube.com'
         - 'data:'
-        - 'https://cdn.arcgis.com/sharing/rest/content/items/'
+        - 'https://cdn.arcgis.com/'
     script-src:
       base: self
       flags:
         - unsafe-inline
-        - unsafe-eval
       sources:
         - 'blob:'
     script-src-elem:
@@ -64,29 +55,23 @@ enforce:
       flags:
         - unsafe-inline
       sources:
-        - www.googletagmanager.com/gtag/js
-        - 'https://www.googletagmanager.com/gtm.js'
-        - 'https://siteimproveanalytics.com/js/siteanalyze_15202832.js'
-        - 'https://bam.nr-data.net/1/NRJS-a80a01f16a3fced7282'
-        - 'https://www.google-analytics.com/analytics.js'
-        - 'https://js-agent.newrelic.com/async-api.61caf4d9-1228.min.js'
+        - www.googletagmanager.com/
+        - 'https://siteimproveanalytics.com/'
+        - 'https://bam.nr-data.net'
+        - 'https://www.google-analytics.com/'
         - 'https://js-agent.newrelic.com/'
-        - 'https://js.arcgis.com/4.26/@arcgis/core/assets/'
+        - 'https://js-agent.newrelic.com/'
+        - 'https://js.arcgis.com/'
+        - 'https://www.gstatic.com/'
     style-src:
       base: self
       flags:
         - unsafe-inline
-        - unsafe-eval
-    style-src-attr:
-      base: self
-      flags:
-        - unsafe-inline
-        - unsafe-hashes
     style-src-elem:
       base: self
       flags:
         - unsafe-inline
       sources:
-        - 'https://js.arcgis.com/4.25/@arcgis/core/assets/esri/themes/light/main.css'
+        - 'https://js.arcgis.com/'
   reporting:
     plugin: sitelog

@@ -14,7 +14,7 @@
 
       if (!replaced) {
 
-        let text = $(".site__main").html();
+        let text = $(".layout-content").html();
 
         if(text) {
           let regex_phone = /919-?996-?\d{4}(?!([^<]*>)|(((?!<a).)*<\/a>))/g; 
@@ -34,9 +34,6 @@
           replaced = true;
 
         }
-    
-  
-        
         
       }
     }

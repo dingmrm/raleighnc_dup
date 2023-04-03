@@ -90,6 +90,17 @@
   + .c-term-list {
     margin-top: -(rem(18px));
   }
+
+  // COR-1146: Increase the font size of contact info on tablets.
+  @include bp(small large) {
+    font-size: 1rem;
+  }
+}
+
+.c-term-list--loose {
+  + .c-term-list {
+    margin-top: rem(30px);
+  }
 }
 
 .c-term-list--grid {
@@ -169,8 +180,12 @@
   display: inline-block;
 }
 
-
 .c-list--social {
+  // This is hacky but there is not a good way target the social media links
+  // paragraph on the news page without creating a whole new view mode and template.
+  .c-term-list & .c-list__title {
+    display: none;
+  }
 
   .paragraph--type--social-media-link {
     a {
@@ -192,6 +207,7 @@
       display: block;
       height: rem(24px);
       width: rem(24px);
+      margin-bottom: 0;
     }
   }
   .icon--facebook {

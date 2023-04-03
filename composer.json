@@ -72,14 +72,14 @@
     "bevacqua/dragula": "^3.7",
     "bower-asset/dragula": "^3.7",
     "composer/installers": "^1.9",
-    "cweagans/composer-patches": "^1.7",
+    "cweagans/composer-patches": "^1.7.3",
     "desandro/imagesloaded": "^3.2",
     "desandro/masonry": "^3.3",
     "dinbror/blazy": "^1.8",
     "drupal/acquia_purge": "^1.1",
     "drupal/address": "^1.7",
-    "drupal/addtocalendar": "^3.1",
-    "drupal/admin_toolbar": "^2.0",
+    "drupal/addtocalendar": "^3.2",
+    "drupal/admin_toolbar": "^3.3",
     "drupal/adminimal_admin_toolbar": "^1.0",
     "drupal/adminimal_theme": "^1.5",
     "drupal/advagg": "^4.1",
@@ -93,13 +93,14 @@
     "drupal/change_author_action": "^1.0@alpha",
     "drupal/components": "2.4.0",
     "drupal/config_direct_save": "^2.1",
-    "drupal/config_ignore": "^2.1",
+    "drupal/config_ignore": "^2.3",
     "drupal/config_pages": "^2.2",
     "drupal/content_lock": "^2.0",
     "drupal/content_moderation_notifications": "^3.2",
     "drupal/core-composer-scaffold": "^9",
     "drupal/core-recommended": "^9.3",
     "drupal/critical_css": "^1.17",
+    "drupal/csp": "^1.17",
     "drupal/ctools": "^3.2",
     "drupal/custom_meta": "^2.0",
     "drupal/datalayer": "^1.0@beta",
@@ -122,8 +123,8 @@
     "drupal/file_delete": "^1.0",
     "drupal/filehash": "^1.4",
     "drupal/focal_point": "^1.0",
-    "drupal/fullcalendar_view": "^2.5",
-    "drupal/gin": "^3.0@RC",
+    "drupal/fullcalendar_view": "^5.1",
+    "drupal/gin": "*",
     "drupal/gin_toolbar": "^1.0@RC",
     "drupal/google_analytics": "^4.0",
     "drupal/google_tag": "^1.4",
@@ -135,6 +136,7 @@
     "drupal/linkchecker": "^1.0@beta",
     "drupal/linkit": "6.0.0-beta3",
     "drupal/masquerade": "^2.0",
+    "drupal/maxlength": "^2.0",
     "drupal/media_bulk_upload": "^1.0@alpha",
     "drupal/media_entity_file_replace": "^1.0",
     "drupal/memcache": "^2.1",
@@ -171,6 +173,7 @@
     "drupal/simple_recaptcha": "^1.0@alpha",
     "drupal/simplesamlphp_auth": "^3.2",
     "drupal/siteimprove": "^1.10",
+    "drupal/smsframework": "^2.1",
     "drupal/stage_file_proxy": "^1.0@beta",
     "drupal/stories": "^2.0@alpha",
     "drupal/svg_image": "^1.9",
@@ -200,10 +203,11 @@
     "geerlingguy/drupal-vm": "^6.0",
     "kint-php/kint": "^4.2",
     "league/csv": "^9.2",
+    "microsoft/microsoft-graph": "^1.86",
     "pantheon-systems/drupal-integrations": "^9",
     "pantheon-upstreams/upstream-configuration": "self.version",
     "simplesamlphp/composer-module-installer": "^1.1",
-    "simplesamlphp/simplesamlphp": "^1.19"
+    "simplesamlphp/simplesamlphp": "^1.19.7"
   },
   "require-dev": {
       "behat/behat": "3.*",
@@ -280,16 +284,10 @@
           "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2022-02-22/2977362-36.patch",
           "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch",
-          "Issue #3007424: Multiple usages of FieldPluginBase::getEntity do not check for NULL, leading to WSOD": "https://www.drupal.org/files/issues/2020-09-03/3007424-108.patch"
-        },
-        "drupal/entity_reference_layout": {
-          "Issue #3165916: Type Error on EntityReferenceLayoutFormatter": "https://www.drupal.org/files/issues/2020-08-18/changed_config_to_equal_empty_array_0.patch"
-        },
-        "drupal/entity_usage": {
-          "Issue #2955078: Track file/image fields": "https://www.drupal.org/files/issues/2018-04-06/2955078-5.patch"
+          "Issue #3007424: Multiple usages of FieldPluginBase::getEntity do not check for NULL, leading to WSOD": "https://www.drupal.org/files/issues/2023-01-05/3007424-146-9.5.x.patch"
         },
         "drupal/linkit": {
-          "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2021-10-14/2877535-30.linkit.Link-shown-after-the-autocomplete-selection-is-the-bare-nodexxx-link-not-the-alias.patch"
+          "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2022-08-16/linkit-2877535-link-shown-after-autocomplete-is-bare-41.patch"
         },
         "drupal/honeypot": {
           "Issue #2943526: Honey Pot missing Primary Key": "https://www.drupal.org/files/issues/2018-07-31/honeypot-fix_missing_primary_key-8.x-2943526-6.patch",
@@ -313,7 +311,8 @@
       },
       "composer-exit-on-patch-failure": true,
       "patchLevel": {
-          "drupal/core": "-p2"
+          "drupal/core": "-p2",
+          "drupal/mercury_editor": "-p4"
       }
   },
   "config": {

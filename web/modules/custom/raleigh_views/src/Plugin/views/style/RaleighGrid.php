@@ -40,6 +40,7 @@ class RaleighGrid extends StylePluginBase {
 
     // The number of columns to display.
     $options = [
+      '2' => '2',
       '3' => '3',
       '4' => '4',
       '6' => '6',

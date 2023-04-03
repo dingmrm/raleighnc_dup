@@ -51,11 +51,13 @@ third_party_settings:
       label: Organization
       region: content
       parent_name: ''
-      weight: 8
-      format_type: fieldset
+      weight: 9
+      format_type: details
       format_settings:
         classes: ''
+        show_empty_fields: false
         id: ''
+        open: true
         description: ''
         required_fields: true
     group_deprecated:

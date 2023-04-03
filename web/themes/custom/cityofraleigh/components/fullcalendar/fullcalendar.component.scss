@@ -1,5 +1,10 @@
 @import "_partials";
 
+
+.fc-scroller {
+  display: contents;
+}
+
 .fullcalendar {
   &__tabs {
     position: relative;
@@ -96,6 +101,21 @@
   .fc {
     padding-top: rem(30px);
 
+    .fc-button {
+      @include fs(small);
+      border: 2px solid $white;
+      border-radius: 10px;
+      background-position: calc(100% - 12px) 50%;
+      font-family: $ff-sans;
+      font-weight: $fw-light;
+      margin: 1px -3px 1px 0;
+      margin: 0;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all .2s ease-out;
+    
+    }
+
     .fc-row table {
       margin: 0;
     }
@@ -104,7 +124,7 @@
       border-color: $clr-border;
     }
 
-    .fc-day-header a {
+    .fc-day-header a, .fc-day-header span {
       color: $white;
     }
 
@@ -198,6 +218,7 @@
 
     .fc-event {
       border: 0;
+	  color: white;
     }
 
     .fc-time-grid-event {
@@ -216,6 +237,12 @@
       @include fs(h3);
       @include lh(-2);
     }
+  }
+
+  .fc-list-table {
+	.fc-widget-content {
+		border: 0;
+	}
   }
 
   tr:nth-of-type(odd),

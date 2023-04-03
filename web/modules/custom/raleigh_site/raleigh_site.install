@@ -245,3 +245,24 @@ function raleigh_site_update_9001() {
   \Drupal::logger('raleigh_site')->notice(t('Done migrating field.'));
 
 }
+
+/**
+ * COR-1147: Fix long lost modules are missing from the filesystem.
+ *
+ * See: https://www.drupal.org/node/3137656
+ */
+function raleigh_site_update_9002() {
+  $modules = [
+    'acquia_purge',
+    'raleigh_migrate',
+    'rules',
+    'scanner',
+    'standard',
+    'typed_data',
+    'views_arg_order_sort',
+  ];
+  \Drupal::database()->delete('key_value')
+    ->condition('collection', 'system.schema')
+    ->condition('name', $modules, 'IN')
+    ->execute();
+}

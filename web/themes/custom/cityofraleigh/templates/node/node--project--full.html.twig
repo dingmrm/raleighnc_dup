@@ -3,6 +3,7 @@
 {{ attach_library('cityofraleigh/project-masthead') }}
 {{ attach_library('cityofraleigh/status-alert') }}
 {{ attach_library('cityofraleigh/details') }}
+{{ attach_library('cityofraleigh/climate-plan') }}
 {% import '@cityofraleigh-components/icons/icon.twig' as icon %}
 
 {% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
@@ -18,9 +19,11 @@
   <div class="o-layout-sidebar-after o-layout-section">
     <div class="o-layout-sidebar-after__primary">
       <header class="c-page-header {{ header_image }}">
+        {% if content.field_core_service['#items'] is not empty %}
         <div class="c-page-header__icon">
-          {{ content.field_core_service|field_value }}
+          {{ content.field_core_service|field_value|first }}
         </div>
+        {% endif %}
         <div class="o-layout-h-offset-content">
           {{ title_prefix }}
           <h1 class="c-page-header__title">{{ label }}</h1>
@@ -90,10 +93,10 @@
         {{ icon.inline('information') }}
         {{ content.field_contact|field_value }}
       </div>
-      {% if content.field_responsible_department|field_value %}
+      {% if content.field_department|field_value %}
       <dl class="c-term-list">
         <dt class="c-term-list__label">{{ "Lead Department:"|t }}</dt>
-        <dd class="c-term-list__value">{{ content.field_responsible_department|field_value }}</dd>
+        <dd class="c-term-list__value">{{ content.field_department|field_value }}</dd>
       </dl>
       {% endif %}
       {% if content.field_participating_departments|field_value %}
@@ -102,10 +105,10 @@
         <dd class="c-term-list__value">{{ content.field_participating_departments|field_value }}</dd>
       </dl>
       {% endif %}
-      {% if content.field_service_unit|field_value %}
+      {% if content.field_division_or_service_unit|field_value %}
       <dl class="c-term-list">
         <dt class="c-term-list__label">{{ "Service Unit:"|t }}</dt>
-        <dd class="c-term-list__value">{{ content.field_service_unit|field_value }}</dd>
+        <dd class="c-term-list__value">{{ content.field_division_or_service_unit|field_value }}</dd>
       </dl>
       {% endif %}
       {% if content.field_project_mailing_list_id|field_value %}
@@ -120,8 +123,15 @@
         <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
           {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
             topicname: content.mailing_list_name,
-          } 
+          }
           %}
+        </div>
+      {% endif %}
+      {% if content.field_climate_action_plan|field_value %}
+        <div class="c-climate-plan">
+          <h4 class="climate-plan-h4">This project supports</h4>
+          <img src="/sites/default/files/2023-03/ccap-web.png" />
+          {{ content.field_climate_action_plan|field_value }}
         </div>
       {% endif %}
     </div>
@@ -151,8 +161,6 @@
     </div>
   {% endif %}
   <div class="o-layout-sidebar-after o-layout-v-inset--top">
-    <div class="o-layout-sidebar-after__primary">
-      {{ drupal_region('postcontent') }}
-    </div>
+
   </div>
 </article>

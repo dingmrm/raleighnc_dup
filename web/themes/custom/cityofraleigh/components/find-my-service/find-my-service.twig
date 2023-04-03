@@ -1,159 +1,45 @@
 {{ attach_library('cityofraleigh/find-my-service') }}
 
-<style type="text/css">.find-service {
-  input, textarea {
-    font-size: 0.88889rem !important;
-    border: 1px solid #999 !important;
-    border-top-color: #333 !important;
-    max-width: 100% !important;
-    padding: 0.5rem 0.66667rem !important;
-    -webkit-transition: all .2s ease-out !important;
-    transition: all .2s ease-out !important;
-  }
+<div class="find-service t-sky o-layout-v-inset--tight o-layout-h-inset clearfix">
+  {% if heading %}
+    <span class="esri-search__label">{{ heading }}</span>
+  {% endif %}
 
-  input:focus, textarea:focus {
-    line-height: 22px !important;
-  }
+  {% if description %}
+    {% set formatted = {
+      '#type': 'processed_text',
+      '#text': description,
+      '#format': 'full_html',
+    } %}
+    <div class="esri-search__description">{{ formatted }}</div>
+  {% endif %}
 
-  }
-  .esri-search__input-container {
-    height: 100% !important;
-  }
-
-  @media (min-width: 37.5em) {
-    input, textarea {
-      font-size: 0.77778rem !important;
-    }
-  }
-
-  @media (min-width: 37.5em) {
-    input, textarea {
-      padding: 0.66667rem 1rem !important;
-    }
-  }
-
-  button.findservice, input.findservice, optgroup.findservice, select.findservice, textarea.findservice {
-    color: inherit !important;
-    font: inherit !important;
-    margin: 0 !important;
-    font-size: 1rem !important;
-    color: #333 !important;
-    font-family: "Merriweather", serif !important;
-    width: 100%;
-  }
-
-  .esri-search {
-    width: 100% !important;
-    flex-flow: row nowrap !important;
-    justify-content: center !important;
-    align-items: center !important;
-    overflow: visible !important;
-    line-height: 22px !important;
-    -webkit-transition: none !important;
-    transition: none !important;
-  }
-
-  .esri-search__submit-button  {
-    background-color: #4C8C2B !important;
-    border: 1px solid #4C8C2B !important;
-    color: #fff !important;
-    font-size: 0.83333rem !important;
-    font-family: "Typold W05", sans-serif !important;
-    font-weight: 500 !important;
-    letter-spacing: .1em !important;
-    line-height: 1rem !important;
-    padding: 0.5rem 0.66667rem !important;
-    text-transform: uppercase !important;
-    height: 50px !important;
-    width: 120px !important;
-  }
-
-  .esri-input[type="text"] {
-    border: none !important;
-    flex-flow: row nowrap !important;
-    justify-content: center !important;
-    align-items: center !important;
-    overflow: visible !important;
-    padding: 12px 18px !important;
-
-    -webkit-transition: none !important;
-    transition: none !important;
-    height: 48px !important;
-  }
-
-  .esri-input[type="text"]:focus-within {
-    -webkit-box-shadow: none !important;
-    box-shadow: none !important;
-    outline: none;
-  }
-
-  .esri-search__input-container{
-    border-top-color: #333 !important;
-    border: 1px solid #999 !important;
-  }
-
-  .esri-search__input-container:focus-within{
-    border-color: #01426A !important;
-    -webkit-box-shadow: 0 1px 5px 2px rgba(1, 66, 106, 0.25) !important;
-    box-shadow: 0 1px 5px 2px rgba(1, 66, 106, 0.25) !important;
-    outline: none !important;
-  }
-
-  .esri-menu__list-item {
-    color: #333;
-    font-family: "Merriweather", serif !important;
-  }
-
-  .esri-icon-search:before  {
-    content: 'SEARCH' !important;
-    background-color: #4C8C2B;
-    border: 1px solid #4C8C2B;
-    color: #fff;
-    font-size: 0.83333rem;
-    font-family: "Typold W05", sans-serif;
-    font-weight: 500;
-    letter-spacing: .1em;
-    line-height: 1rem;
-    padding: 0.5rem 0.66667rem;
-    text-transform: uppercase;
-  }
-
-  .esri-feature {
-    background: none !important;
-    font-family: "Merriweather", serif !important;
-  }
-
-  @media (min-width: 37.5em) {
-    body {
-      font-size: 1rem !important;
-    }
-  }
-  .esri-search__clear-button:hover  {
-    background: none !important;
-  }
-  .esri-icon-close {
-    height: 100%;
-  }
-</style>
-<script defer src="/themes/custom/cityofraleigh/js/raleigh-stencil/dist/raleigh-stencil/raleigh-stencil.esm.js?" type="module"></script><script defer
-                                                                                                                                                  src="/themes/custom/cityofraleigh/js/ raleigh-stencil/dist/raleigh-stencil/raleigh-stencil.esm" nomodule></script>
-
-<div class="find-service t-sky o-layout-v-inset--tight o-layout-h-inset">
-  <span class="esri-search__label">Find Your Services by Address</span>
   <find-my-service
 
-    {% if 'false' in display_council %}
-
-    {% else %}
+    {% if display_council %}
       council=""
     {% endif %}
 
-    categories="{% for key,category in categories if key|first != "#" %}{{ category|raw }},{% endfor %}"
-    layers="{{ layers }}"
+    {% if categories[ 0 ] %}
+      {% set keys = categories|keys %}
+
+      categories="{% for key in keys %}{{ categories[ key ].value }},{% endfor %}"
+    {% endif %}
+
+    {% if layers is empty %}
+    {% else %}
+      layers="{{ layers }}"
+    {% endif %}
 
   ></find-my-service>
-  <br>
-  <h5 id="description" class="description">Enter your address (in Raleigh city limits) for services information. For best results, click on your address that appears as you type.</h5>
-  <br>
-  <br>
+
+  {% if help %}
+    {% set formatted = {
+      '#type': 'processed_text',
+      '#text': help,
+      '#format': 'full_html',
+    } %}
+
+    <h5 id="description" class="esri-search__help">{{ formatted }}</h5>
+  {% endif %}
 </div>

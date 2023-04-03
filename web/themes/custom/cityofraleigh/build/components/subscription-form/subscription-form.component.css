@@ -8,9 +8,6 @@
     .c-subscription-form__heading {
       margin-bottom: 0.83333rem; } }
 
-.c-subscription-form .c-section-header--secondary {
-  margin-bottom: 1rem; }
-
 .c-subscription-form .ally {
   font-family: "Merriweather", serif;
   text-transform: none;
@@ -22,3 +19,19 @@
 .c-subscription-form__button {
   margin-top: 0.66667rem;
   width: 100%; }
+
+.c-subscription-form--inline .c-subscription-form__form {
+  display: -webkit-box;
+  display: flex;
+  -webkit-box-align: stretch;
+          align-items: stretch; }
+
+.c-subscription-form--inline .c-subscription-form__input {
+  -webkit-box-flex: 1;
+          flex: auto; }
+
+.c-subscription-form--inline .c-subscription-form__button {
+  -webkit-box-flex: 0;
+          flex: none;
+  margin: 0;
+  width: auto; }

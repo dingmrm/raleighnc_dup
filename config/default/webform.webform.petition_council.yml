@@ -3,12 +3,7 @@ langcode: en
 status: open
 dependencies:
   module:
-    - honeypot
     - simple_recaptcha_webform
-third_party_settings:
-  honeypot:
-    honeypot: true
-    time_restriction: true
 weight: 0
 open: null
 close: null
@@ -32,7 +27,7 @@ elements: |-
         ':input[name="councilmeetingdate"]':
           filled: true
     '#states_clear': false
-    '#default_value': '2022-10-04'
+    '#default_value': '2023-04-04'
     '#date_date_format': ''
   firstname:
     '#type': textfield
@@ -128,13 +123,16 @@ elements: |-
       visible:
         ':input[name="will_you_need_a_translator_provided_by_the_city_"]':
           value: 'Yes'
+  actions:
+    '#type': webform_actions
+    '#title': 'Submit button(s)'
 css: ''
 javascript: ''
 settings:
-  ajax: false
+  ajax: true
   ajax_scroll_top: form
   ajax_progress_type: ''
-  ajax_effect: ''
+  ajax_effect: none
   ajax_speed: null
   page: true
   page_submit_path: ''
@@ -180,7 +178,7 @@ settings:
   submission_label: ''
   submission_exception_message: ''
   submission_locked_message: ''
-  submission_log: false
+  submission_log: true
   submission_excluded_elements: {  }
   submission_exclude_empty: false
   submission_exclude_empty_checkbox: false
@@ -215,6 +213,8 @@ settings:
   wizard_toggle: true
   wizard_toggle_show_label: ''
   wizard_toggle_hide_label: ''
+  wizard_page_type: container
+  wizard_page_title_tag: h2
   preview: 0
   preview_label: ''
   preview_title: ''
@@ -381,9 +381,10 @@ handlers:
     conditions: {  }
     weight: 0
     settings:
-      recaptcha_type: v2
-      v3_score: ''
+      recaptcha_type: v3
+      v3_score: '80'
       v3_error_message: ''
+      hide_badge_v3: false
   petitionconfirmationemail:
     id: email
     handler_id: petitionconfirmationemail
@@ -409,7 +410,7 @@ handlers:
       sender_mail: ''
       sender_name: ''
       subject: 'Request to Speak at Council Received'
-      body: "Thank you for submitting a request to speak at the public comment portion of Raleigh City Council meeting.<br />\r\n<br />\r\nThe City has received this request on <strong>[webform_submission:completed:date_long_year]</strong> to speak on <strong>October 4, 2022.&nbsp;For time and location information, please refer to <a href=\"https://raleighnc.gov/petition-address-city-council#paragraph--353366\">Public Comment Schedule</a>.<br />\r\n<br />\r\nFirst Name:&nbsp;[webform_submission:values:firstname]</strong><br />\r\n<strong>Last Name:&nbsp;[webform_submission:values:lastname]<br />\r\nPhysical Address:&nbsp;[webform_submission:values:physical_add]<br />\r\nPhone:&nbsp;[webform_submission:values:phone]<br />\r\nEmail:&nbsp;[webform_submission:values:email]<br />\r\nPurpose:&nbsp;[webform_submission:values:description]<br />\r\n<br />\r\nWill you need a translator:&nbsp;[webform_submission:values:will_you_need_a_translator_]<br />\r\nWill you need a translator provided by the city:&nbsp;[webform_submission:values:will_you_need_a_translator_provided_by_the_city_],&nbsp;[webform_submission:values:what_language_]</strong><br />\r\n<br />\r\n<br />\r\nIf you intend to show a presentation while you speak, please email the file to <a href=\"mailto:CouncilPresentation@raleighnc.gov?subject=Public%20Hearing%20Presentation\" target=\"_blank\">CouncilPresentation@raleighnc.gov</a> by 5 p.m. the Friday prior to the Council meeting.<br />\r\n<br />\r\nIf you require additional assistance, please reach out to the City Clerk&#39;s office at <a href=\"mailto:cityclerkpetition@raleighnc.gov?subject=Public%20Hearing%20Additional%20Information\">cityclerkpetition@raleighnc.gov</a> or <a href=\"tel:919-996-3040\">919-996-3040</a><br />\r\n&nbsp;"
+      body: "Thank you for submitting a request to speak at the public comment portion of Raleigh City Council meeting.<br />\r\n<br />\r\nThe City has received this request on <strong>[webform_submission:completed:date_long_year]</strong> to speak on <strong>April 4, 2023.&nbsp;For time and location information, please refer to <a href=\"https://raleighnc.gov/petition-address-city-council#paragraph--353366\">Public Comment Schedule</a>.<br />\r\n<br />\r\nFirst Name:&nbsp;[webform_submission:values:firstname]</strong><br />\r\n<strong>Last Name:&nbsp;[webform_submission:values:lastname]<br />\r\nPhysical Address:&nbsp;[webform_submission:values:physical_add]<br />\r\nPhone:&nbsp;[webform_submission:values:phone]<br />\r\nEmail:&nbsp;[webform_submission:values:email]<br />\r\nPurpose:&nbsp;[webform_submission:values:description]<br />\r\n<br />\r\nWill you need a translator:&nbsp;[webform_submission:values:will_you_need_a_translator_]<br />\r\nWill you need a translator provided by the city:&nbsp;[webform_submission:values:will_you_need_a_translator_provided_by_the_city_],&nbsp;[webform_submission:values:what_language_]</strong><br />\r\n<br />\r\n<br />\r\nIf you intend to show a presentation while you speak, please email the file to <a href=\"mailto:CouncilPresentation@raleighnc.gov?subject=Public%20Hearing%20Presentation\" target=\"_blank\">CouncilPresentation@raleighnc.gov</a> by 5 p.m. the Friday prior to the Council meeting.<br />\r\n<br />\r\nIf you require additional assistance, please reach out to the City Clerk&#39;s office at <a href=\"mailto:cityclerkpetition@raleighnc.gov?subject=Public%20Hearing%20Additional%20Information\">cityclerkpetition@raleighnc.gov</a> or <a href=\"tel:919-996-3040\">919-996-3040</a><br />\r\n&nbsp;"
       excluded_elements: {  }
       ignore_access: false
       exclude_empty: true

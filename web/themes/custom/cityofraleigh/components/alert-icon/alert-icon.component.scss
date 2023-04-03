@@ -123,3 +123,11 @@
 .alert-type--emergency .c-alert-icon path {
   fill: $white;
 }
+
+.alert-type--status .c-alert-icon__icon {
+  background-color: transparent;
+
+  path {
+    fill: $white;
+  }
+}

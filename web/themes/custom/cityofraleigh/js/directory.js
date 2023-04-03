@@ -107,34 +107,37 @@ document.addEventListener("DOMContentLoaded", function(){
 
 	}
 
-    document.querySelector("#staff-search-submit").onclick = function(){
-        console.log('dir search...');
+    if( document.querySelector("#staff-search-submit") !== null ) {
+        document.querySelector("#staff-search-submit").onclick = function(){
+            console.log('dir search...');
 
-        var firstName = document.querySelector("#staff-first-name-input").value;
-        var lastName = document.querySelector("#staff-last-name-input").value;
-        var department = document.querySelector("#staff-department-input").value;
+            var firstName = document.querySelector("#staff-first-name-input").value;
+            var lastName = document.querySelector("#staff-last-name-input").value;
+            var department = document.querySelector("#staff-department-input").value;
 
-        var sendString =  "?action=search";
-        if(firstName){
-            sendString = sendString + "&firstName=" + firstName;
+            var sendString =  "?action=search";
+            if(firstName){
+                sendString = sendString + "&firstName=" + firstName;
+            }
+            if(lastName){
+                sendString = sendString + "&lastName=" + lastName;
+            }
+            if(department){
+                sendString = sendString + "&department=" + department;
+            }
+
+            window.history.pushState({},document.title,"/directory" + sendString);
+
+            // document.location.search += sendString;
+
+
+            directorySearch(firstName,lastName,department);
+
         }
-        if(lastName){
-            sendString = sendString + "&lastName=" + lastName;
-        }
-        if(department){
-            sendString = sendString + "&department=" + department;
-        }
-
-        window.history.pushState({},document.title,"/directory" + sendString);
-
-        // document.location.search += sendString;
-
-
-        directorySearch(firstName,lastName,department);
-
     }
+    
     // Handler when the DOM is fully loaded
-    console.log('loaded');
+    // console.log('loaded');
     // fetch('http://mgadevappwv1:8000/api/search/external?firstName=Rickey')
     //     .then(function(response){
     //         return response.json();

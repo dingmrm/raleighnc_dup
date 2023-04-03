@@ -12,10 +12,6 @@
 
 }
 .c-subscription-form {
-    .c-section-header--secondary {
-          margin-bottom: 1rem;
-        
-    }
     .ally {
       font-family: $ff-serif;
       text-transform: none;
@@ -29,4 +25,22 @@
 .c-subscription-form__button {
   margin-top: rem(12px);
   width: 100%;
+}
+
+.c-subscription-form--inline {
+  .c-subscription-form__form {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .c-subscription-form__input {
+    flex: auto;
+  }
+
+  .c-subscription-form__button {
+    flex: none;
+    margin: 0;
+    width: auto;
+  }
+
 }

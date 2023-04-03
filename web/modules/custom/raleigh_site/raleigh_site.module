@@ -7,7 +7,6 @@
 
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Config\FileStorage;
-use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\BubbleableMetadata;
@@ -16,6 +15,10 @@ use Drupal\Core\Session\AccountInterface;
 use Drupal\node\NodeInterface;
 use Drupal\user\Entity\User;
 use Drupal\Core\Database\Database;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Menu\MenuTreeParameters;
+
+use Drupal\node\Entity\Node;
 
 /**
  * Implements hook_help().
@@ -138,6 +141,37 @@ function raleigh_site_entity_bundle_field_info_alter(&$fields, \Drupal\Core\Enti
   }
 }
 
+/**
+ * Implements hook_entity_field_access().
+ */
+function raleigh_site_entity_field_access($operation, \Drupal\Core\Field\FieldDefinitionInterface $field_definition, \Drupal\Core\Session\AccountInterface $account, \Drupal\Core\Field\FieldItemListInterface $items = NULL) {
+  /**
+   * COR-1124: Allow editors to edit only a subset of fields on Core Services.
+   */
+  $core_service_admin_roles = [
+    'administrator',
+    'content_administrator'
+  ];
+  $is_core_service_admin = !empty(array_intersect($account->getRoles(), $core_service_admin_roles));
+  $non_admin_fields = [
+    'field_department',
+    'field_contact',
+    "field_featured_news",
+    "field_featured_services",
+    "field_social_media",
+    'field_text_intro',
+    'revision_log',
+    'moderation_state'
+  ];
+  if ($field_definition->getTargetEntityTypeId() === 'node' && $field_definition->getTargetBundle() === 'service_core'  && $operation == 'edit') {
+    if (in_array($field_definition->getName(), $non_admin_fields)) {
+      return AccessResult::allowedIfHasPermission($account, 'edit any service_core content');
+    }
+    return AccessResult::forbiddenIf(!$is_core_service_admin);
+  }
+  return AccessResult::neutral();
+}
+
 
 /**
  * Implements hook_field_widget_WIDGET_TYPE_form_alter().
@@ -182,6 +216,34 @@ function raleigh_site_node_insert(EntityInterface $node) {
   }
 }
 
+
+/**
+ * Implements hook_ENTITY_TYPE_view_alter().
+ */
+function raleigh_site_node_view_alter(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display) {
+  // Exit if not a Core Service.
+  switch ($display->id()) {
+    case 'node.service_core.full':
+      // We need to manually create a menu to avoid using the default menu template which has extensive
+      // stying specific to the home page.
+      $menu_id = 'city-council';
+      $params = new MenuTreeParameters();
+      $tree = \Drupal::service('menu.link_tree')->load($menu_id, $params);
+      $build['city_council_menu'] = [];
+      foreach ($tree as $key => $item) {
+        $build['city_council_menu'][] = [
+          'title' => $item->link->getTitle(),
+          'url' => $item->link->getUrlObject(),
+        ];
+      }
+      break;
+
+    default:
+      break;
+  }
+
+}
+
 function raleigh_site_update_8001(){
   $schema = Database::getConnection()->query("UPDATE `content_moderation_state_field_data` SET workflow='author_workflow' WHERE workflow='content_moderation'");
   $schema = Database::getConnection()->query("UPDATE `content_moderation_state_field_revision` SET workflow='author_workflow' WHERE workflow='content_moderation'");
@@ -212,7 +274,10 @@ function raleigh_site_token_info() {
     'name' => t('Organizational Unit'),
     'description' => t('Tokens related to organizational unit.')
   ];
-  $info['tokens']['organizational_unit']['path'][] = 'A token to extract desired characters from Node body to be used in meta descriptions';
+  $info['tokens']['organizational_unit']['path'] = [
+    'name' => t('Path'),
+    'description' => t('The dynamic path to the organizational unit.'),
+  ];
   return $info;
 }
 
@@ -228,8 +293,10 @@ function raleigh_site_tokens($type, $tokens, array $data, array $options, Bubble
       if (!empty($node->field_organizational_unit->entity)) {
         $department = _raleigh_site_url_cleanup($node->field_organizational_unit->entity->label());
       }
-      $unit_type_tid = $node->field_organizational_unit_type->target_id;
-      $unit_type = _raleigh_site_url_cleanup($node->field_organizational_unit_type->entity->label());
+      if (!empty($node->field_organizational_unit_type->entity)) {
+        $unit_type_tid = $node->field_organizational_unit_type->target_id;
+        $unit_type = _raleigh_site_url_cleanup($node->field_organizational_unit_type->entity->label());
+      }
       $title = _raleigh_site_url_cleanup($node->title->value);
       if (!empty($department) && !empty($unit_type_tid)) {
         switch ($unit_type_tid) {
@@ -296,6 +363,94 @@ function raleigh_site_page_attachments_alter(array &$attachments) {
   return $attachments;
 }
 
+function raleigh_site_page_attachments(array &$page) {
+
+  $node = \Drupal::routeMatch()->getParameter('node');
+
+  // If page is node add meta tags.
+  if ($node instanceof \Drupal\node\NodeInterface) {
+
+    // Nodes with field_core_service field.
+    if($node->hasField('field_core_service')) { 
+
+      // add core services meta tags.
+      foreach($node->get('field_core_service') as $core_service) {
+
+        $node_id = $core_service->target_id;
+        
+        $core_service_node = Node::load($node_id);
+
+        $ralieghnc_meta = [
+          '#tag' => 'meta',
+          '#attributes' => [
+            'name' => 'core service',
+            'content' => $core_service_node->get('title')->value,
+          ],
+        ];
+
+        $page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_meta_service' . $node_id];
+
+      }
+
+    }
+
+    // Nodes with field_department or field_division_or_service_unit field.
+    if($node->hasField('field_department')) {
+
+      // add department meta tags.
+      $departments = $node->get('field_department')->getValue();
+
+      foreach($departments as $department) {
+
+        $node_id = $department['target_id'];
+
+        $department_node = Node::load($node_id);
+
+        $ralieghnc_meta = [
+          '#tag' => 'meta',
+          '#attributes' => [
+            'name' => 'department',
+            'content' => $department_node->get('title')->value,
+          ],
+        ];
+
+        $page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_department' . $node_id];
+
+      }
+
+    }
+
+    // Nodes with field_department or field_division_or_service_unit field.
+    if($node->hasField('field_division_or_service_unit')) {
+
+      $division_or_service_unit = $node->get('field_division_or_service_unit')->getValue();
+
+      // add divistion or unit meta tags.
+      foreach($division_or_service_unit as $unit) {
+
+        $node_id = $unit['target_id'];
+
+        $department_node = Node::load($node_id);
+
+        $ralieghnc_meta = [
+        '#tag' => 'meta',
+        '#attributes' => [
+          'name' => 'division',
+          'content' => $department_node->get('title')->value,
+        ],
+        ];
+
+        $page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_service_unit' . $node_id];
+
+      }
+          
+  }
+
+}
+
+
+
+}
 
 /**
  * Impletements hook_swiftmailer_alter
@@ -320,6 +475,6 @@ function raleigh_site_swiftmailer_alter( Swift_Mailer &$swiftMailer, Swift_Messa
 function raleigh_site_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id ) {
   if( $form_id == 'node_event_form' || $form_id == 'node_event_edit_form' ) {
     $form[ 'field_date' ][ 'widget' ][ 0 ][ 'end_value' ][ '#title' ] = 'End Date';
-    $form[ 'field_date' ][ 'widget' ][ 0 ][ 'end_value' ][ '#required' ] = TRUE; 
+    $form[ 'field_date' ][ 'widget' ][ 0 ][ 'end_value' ][ '#required' ] = TRUE;
   }
 }

@@ -28,3 +28,5 @@ libraries-extend:
     - cityofraleigh_admin/erl_widget
   toolbar/toolbar:
     - cityofraleigh_admin/toolbar
+  media_library/widget:
+    - cityofraleigh_admin/media_library

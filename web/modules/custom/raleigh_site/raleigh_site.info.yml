@@ -1,4 +1,4 @@
-name: City of Raleigh - Site
+name: City of Raleigh - Site Modules
 type: module
 description: 'General site wide customizations and functionality'
 core: 8.x

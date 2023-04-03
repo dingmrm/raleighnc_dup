@@ -1,0 +1,52 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+
+{{ attach_library('cityofraleigh/hero') }}
+{{ attach_library('cityofraleigh/block-link') }}
+{% if (block_url) %}
+{% set attr = attr.addClass('js--block-link').setAttribute('data-href', block_url) %}
+{% endif %}
+{% set modifiers = modifiers|default([])|merge([image ? 'has-image' : 'no-image']) %}
+{% set attr = attr.addClass(alert) %}
+
+<article {{ component.attributes('c-hero', modifiers, attr) }}>
+  {% if image %}
+  <div class="c-hero__image">
+    {{ image }}
+  </div>
+  {% endif %}
+  <div class="c-hero__content">
+    {% if alert %}
+      <div class="c-hero__alert">
+        <div{{ attributes.addClass(classes) }}>
+          {% include '@cityofraleigh-components/alert-icon/alert-icon.twig' with {
+            icon: icon.inline('alert-sm'),
+            title: 'Alert',
+            modifiers: ['small'],
+          } %}
+        </div>
+      </div>
+    {% endif %}
+    {% if dateline %}
+      <div class="c-hero__dateline t-twilight">
+        {%
+          include '@cityofraleigh-components/dateline/dateline.twig' with {
+            text: dateline,
+          } only
+        %}
+      </div>
+    {% endif %}
+    <h3 class="c-hero__title">
+      {% if title_url %}
+        <a href="{{ title_url }}" class="c-hero__title-link">{{ title }}</a>
+      {% else %}
+      {{ title }}
+      {% endif %}
+    </h3>
+    {% if subtitle %}
+    <div class="c-hero__subtitle t-forest">{{ subtitle }}</div>
+    {% else %}
+    <div class="c-hero__subtitle t-forest"><a href="{{ title_url }}">Read More...</a></div>
+    {% endif %}
+  </div>
+</article>

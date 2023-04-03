@@ -1,0 +1,15 @@
+alert: content_administrator_workflow
+alert_update: editor_workflow
+blog_post: author_workflow
+directory_entry: author_workflow
+event: author_workflow
+event_series: author_workflow
+news: author_workflow
+organizational_unit: author_workflow
+page: content_administrator_workflow
+place: author_workflow
+project: author_workflow
+service: author_workflow
+service_core: editor_workflow
+support_pages: author_workflow
+status_alert: author_workflow

@@ -12,7 +12,7 @@ entity_type: node
 bundle: alert
 label: 'Core Service(s)'
 description: 'Core Services are categories grouped by topic to help you find the service you need more easily.'
-required: false
+required: true
 translatable: false
 default_value: {  }
 default_value_callback: ''

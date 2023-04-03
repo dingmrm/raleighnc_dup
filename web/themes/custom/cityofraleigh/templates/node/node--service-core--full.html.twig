@@ -1,3 +1,4 @@
+{{ attach_library('cityofraleigh/page-core-service') }}
 {{ attach_library('cityofraleigh/page-header') }}
 {{ attach_library('cityofraleigh/page-info') }}
 {{ attach_library('cityofraleigh/project-masthead') }}
@@ -7,20 +8,39 @@
 {% set featured_secondary = drupal_view_result('news', 'featured_secondary_by_core_service', node.id()) %}
 {% set events_by_relation = drupal_view_result('events_by_relation', 'by_core_service', node.id()) %}
 {% set projects_by_relation = drupal_view_result('projects_by_relation', 'by_core_service', node.id()) %}
+{% set places_by_relation = drupal_view_result('places_by_relation', 'by_core_service', node.id()) %}
+{% set has_subbrand = content.field_subbrand_title|field_value is not empty %}
+{% set has_featured_news = content.field_featured_news|field_value is not empty %}
+{% set has_image_primary = content.field_image_primary|field_value is not empty %}
 
-{% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
-<article{{ attributes }}>
-  {% if content.field_image_primary|field_value %}
+{% if node.label|length > 20 %}
+  {% set short_name = node.label|truncate(20) ~ '...' %}
+{% else %}
+  {% set short_name = node.label %}
+{% endif %}
+
+{% set header_class = [
+    has_image_primary ? 'has-image' : 'no-image',
+    has_featured_news ? 'has-featured-news' : 'no-featured-news',
+    has_subbrand ? 'has-subbrand' : 'no-subbrand',
+  ]|join(' ')
+%}
+<article{{ attributes.addClass('core-service').addClass(header_class) }}>
+  {% if has_featured_news %}
+    <div class="c-hero-masthead">
+      {{ content.field_featured_news|field_value }}
+    </div>
+  {% elseif has_image_primary %}
     <div class="c-project-masthead">
       <div class="c-project-masthead__image">
         {{ content.field_image_primary|field_value }}
       </div>
     </div>
   {% endif %}
-  <div class="o-layout-sidebar-after o-layout-section">
+  <div class="p-core-service__intro o-layout-sidebar-after {{has_subbrand ? 'o-layout-sidebar-after--pull-up'}} o-layout-section o-layout-v-inset--bottom">
     <div class="o-layout-sidebar-after__primary">
-      <header class="c-page-header {{ header_image }}">
-        {% if content.field_icon|field_value %}
+      <header class="c-page-header {{ header_class }}">
+        {% if content.field_icon|field_value and not has_subbrand %}
         <div class="c-page-header__icon t-green">
           {{ content.field_icon }}
         </div>
@@ -31,6 +51,9 @@
           {% if content.field_subtitle|field_value %}
           <p class="c-page-header__subtitle">{{ content.field_subtitle|field_value }}</p>
           {% endif %}
+          {% if content.field_subbrand_title|field_value %}
+            <h2 class="c-page-header__subtitle">{{"About @name"|t({"@name": content.field_subbrand_title|field_value|render})}}</h2>
+          {% endif %}
           {{ title_suffix }}
         </div>
       </header>
@@ -39,95 +62,126 @@
         {% if content.field_text_intro|field_value %}
         {{ content.field_text_intro }}
         {% endif %}
-        {% if content.field_social_media|field_value %}
-          {{ content.field_social_media }}
-        {% endif %}
       </div>
       {% endif %}
     </div>
     <div class="o-layout-sidebar-after__secondary">
-      {% if content.field_associated_events|field_value is not empty %}
-        <div class="o-layout-inset--tight t-forest c-page-info c-page-info--event">
-          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
-            text: 'Associated Event'|t,
-            modifiers: ['secondary']
-          } %}
-          {{ icon.inline('calendar-lg') }}
-          {{ content.field_associated_events }}
-        </div>
+      {% if content.field_subbrand_logo_media|field_value %}
+      <div class="c-page-header__subbrand">
+        {{ content.field_subbrand_logo_media|field_value }}
+      </div>
       {% endif %}
+      <div>
       {% if content.field_contact|field_value is not empty or content.field_place|field_value is not empty %}
         <div class="o-layout-inset--tight t-sky c-page-info">
-          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
-            text: 'Contact'|t,
-            modifiers: ['secondary']
-          } %}
-          {{ icon.inline('information') }}
-          {{ content.field_contact|field_value }}
-          {{ content.field_place }}
+          {% if content.field_contact|field_value %}
+            <dl class="c-term-list c-term-list--loose">
+              <dt class="c-term-list__label u-tt-none">{{'Office Location'|t}}</dt>
+              <dd class="c-term-list__value">{{ content.field_contact|field_value }}</dd>
+            </dl>
+          {% endif %}
+          {% if content.field_social_media|field_value %}
+            <dl class="c-term-list c-term-list--loose">
+              <dt class="c-term-list__label u-tt-none">{{'Follow us'|t}}</dt>
+              <dd class="c-term-list__value">{{ content.field_social_media|field_value }}</dd>
+            </dl>
+          {% endif %}
+          {% if content.field_department|field_value %}
+            <dl class="c-term-list c-term-list--loose">
+              <dt class="c-term-list__label u-tt-none">{{'Services provided by'|t}}</dt>
+              <dd class="c-term-list__value">{{ content.field_department|field_value }}</dd>
+            </dl>
+          {% endif %}
         </div>
       {% endif %}
-      {% if content.field_engage_url is not empty %}
-        <div class="o-layout-inset--tight t-twilight c-page-info">
-          {% for item in node.field_engage_url %}
-            <a href="{{ item.uri }}" target="_blank">{{'@core_service Engage Portal'|t({'@core_service': node.label})}}</a>
-          {% endfor %}
-        </div>
-      {% endif %}
-      {% if content.field_lead_organizational_unit|field_value %}
-        <dl class="c-term-list">
-          <dt class="c-term-list__label">{{ "Lead Department:"|t }}</dt>
-          <dd class="c-term-list__value">{{ content.field_lead_organizational_unit|field_value }}</dd>
-        </dl>
-      {% endif %}
-      {% if content.field_organizational_unit|field_value %}
-        <dl class="c-term-list">
-          <dt class="c-term-list__label">{{ "Organizational Unit:"|t }}</dt>
-          <dd class="c-term-list__value">{{ content.field_organizational_unit|field_value }}</dd>
-        </dl>
-      {% endif %}
-      {% if content.field_core_svc_mailing_list_id|field_value %}
-        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
-          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
-            topicid: content.field_core_svc_mailing_list_id|field_value,
-            topicname: content.mailing_list_name,
-          }
-          %}
-        </div>
-      {% else %}
-        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
-          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
-            topicname: content.mailing_list_name,
-          }
-          %}
-        </div>
-      {% endif %}
+      </div>
     </div>
   </div>
 
-  {% if not node.field_featured_services.isEmpty() %}
-  <div class="o-layout--section c-homepage__services">
-    {% include '@cityofraleigh-components/section-header/section-header.twig' with {
-      text: 'Featured Services'|t,
-      modifiers: ['primary']
-    } %}
-    <a href="#find-my-service" class="visually-hidden focusable skip-link">{{'Skip online services'|t}}</a>
-    {{ content.field_featured_services }}
-  </div>
-  {% endif %}
+  <div class="o-layout--section o-layout-v-inset o-layout-h-bleed t-sky">
+    <div class="o-layout-twocolumn-halves--ruled">
+      <div class="l__primary">
+        {% if content.field_core_svc_mailing_list_id|field_value %}
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicid: content.field_core_svc_mailing_list_id|field_value,
+            topicname: 'Email'|t,
+            heading: 'Subscribe to @core_service'|t({'@core_service': node.label}),
+            modifiers: ['inline']
+          } %}
+        {% else %}
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicname: 'Email'|t,
+            heading: 'Subscribe to @core_service'|t({'@core_service': node.label}),
+            modifiers: ['inline']
+          } %}
+        {% endif %}
+      </div>
+      <div class="l__secondary">
+        {% if not node.field_engage_url.isEmpty() %}
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Visit @core_service Engage Portal'|t({'@core_service': node.label}),
+            modifiers: ['secondary', 'tight'],
+          } %}
+          {% for item in node.field_engage_url %}
+            <a href="{{ item.uri }}" target="_blank">{{'Engagement opportunities for all @core_service projects and programs'|t({'@core_service': node.label})}}</a>
+          {% endfor %}
+        {% else %}
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Visit Engage Portal'|t,
+            modifiers: ['secondary', 'tight'],
+          } %}
+          <a href="https://engage.raleighnc.gov/" target="_blank">{{'Engagement opportunities for all city projects and programs'|t}}</a>
+        {% endif %}
+      </div>
+    </div>
 
-  {% if drupal_view_result('services_by_relation', 'by_core_service', node.id()) %}
-    <div class="o-layout-subsection">
+    {% if not node.field_featured_services.isEmpty() %}
+      <div class="o-layout-subsection">
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: 'Featured Services'|t,
+        link: {
+          text: 'All @name Services'|t({'@name': short_name}),
+          url: '/core-service/' ~ node.id() ~ '/services/',
+        },
+        modifiers: ['ruled']
+      } %}
+      <a href="#find-my-service" class="visually-hidden focusable skip-link">{{'Skip online services'|t}}</a>
+      {{ content.field_featured_services }}
+      </div>
+    {% endif %}
+
+    {% if drupal_view_result('services_by_relation', 'by_core_service', node.id()) %}
+    <div class="o-layout-subsection p-core-service__services">
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {
         text: 'Services'|t,
+        link: {
+          text: 'All @name Services'|t({'@name': short_name}),
+          url: '/core-service/' ~ node.id() ~ '/services/',
+        },
         modifiers: ['ruled']
       } %}
       {{ drupal_view('services_by_relation', 'by_core_service', node.id()) }}
+     </div>
+    {% endif %}
+  </div>
+
+  {% if places_by_relation %}
+    <div class="o-layout-subsection o-layout-single-column p-core-service__places">
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: '@name Places'|t({'@name': node.label|render}),
+        link: {
+          text: 'All @name Places'|t({'@name': short_name}),
+          url: '/places/service/' ~ node.id(),
+        },
+        modifiers: ['ruled']
+      } %}
+      {{ drupal_view('places_by_relation', 'by_core_service', node.id()) }}
     </div>
   {% endif %}
 
+
   {% if featured_primary %}
-    <div class="page-footer o-layout-section o-layout-single-column">
+    <div class="page-footer o-layout-subsection o-layout-single-column">
       {% set url = '/news?department=All&service=' ~ '' ~ node.id() %}
       {% set linktext = 'All ' ~ label|render ~ ' News' %}
       {% if node.label|length > 20 %}
@@ -142,21 +196,20 @@
         },
         modifiers: ['ruled']
       } %}
-      <div class="news-wrapper">
+      <div class="news-wrapper o-layout-grid o-layout-grid--2 p-core-service__news">
         <div class="primary-feature-news">
-          {{ drupal_view('news', 'featured_primary_by_core_service') }}
+          {{ drupal_view('news', 'featured_primary_by_core_service', node.id()) }}
         </div>
         <div class="secondary-feature-news">
-          {{ drupal_view('news', 'featured_secondary_by_core_service') }}
+          {{ drupal_view('news', 'featured_secondary_by_core_service', node.id()) }}
         </div>
       </div>
     </div>
   {% endif %}
 
   {% if events_by_relation %}
-    <div class="page-footer o-layout-section o-layout-single-column">
-{#      {% set eurl = '/events?department=All&service=' ~ '' ~ node.id() %}#}
-      {% set eurl = '/events?field_core_service_target_id=' ~ '' ~ node.id() ~ '' ~ '&type=All&department=All' %}
+    <div class="o-layout-subsection o-layout-single-column p-core-service__events">
+      {% set eurl = '/events?service=' ~ '' ~ node.id() ~ '' ~ '&type=All&department=All' %}
       {% set elinktext = 'All ' ~ label|render ~ ' Events' %}
       {% if node.label|length > 20 %}
         {% set short = node.label|truncate(20) ~ '...' %}
@@ -176,17 +229,8 @@
     </div>
   {% endif %}
 
-  <div class="o-layout-sidebar-after o-layout-section">
-    <div class="o-layout-sidebar-after__primary">
-      <div class="page-content o-layout-h-offset-content">
-        {{ content.field_content_primary|field_value }}
-        {{ drupal_region('midcontent') }}
-      </div>
-    </div>
-  </div>
-
   {% if projects_by_relation %}
-    <div class="page-footer o-layout-section o-layout-single-column">
+    <div class="o-layout-subsection o-layout-single-column p-core-service__projects">
       {% set purl = '/projects/core-service/' ~ node.id() %}
       {% set plinktext = 'All ' ~ node.label|render ~ ' Projects' %}
       {% if node.label|length > 20 %}
@@ -205,13 +249,40 @@
     </div>
   {% endif %}
 
-  <div class="o-layout-sidebar-after o-layout-section">
-    <div class="o-layout-sidebar-after__primary">
-    {% if news_by_relation or events_by_relation or projects_by_relation %}
-      <div>
-    {% else %}
+  <div class="o-layout-section">
+    <div class="o-layout-h-bleed o-layout-v-inset t-twilight">
+      <div class="o-layout-grid o-layout-grid--3">
+        {% if not node.field_department.isEmpty() and drupal_view_result('boards_and_commissions', 'by_department', node.field_department.0.target_id) %}
+        <div class="o-layout-grid__item">
+          <nav>
+            <h2 class="menu__heading">{{'@name Boards and Commissions'|t({'@name': node.label})}}</h2>
+            {{ drupal_view('boards_and_commissions', 'by_department', node.field_department.0.target_id) }}
+          </nav>
+        </div>
+        {% endif %}
+        <div class="o-layout-grid__item">
+          <nav>
+            <h2 class="menu__heading">{{'City Service Areas'}}</h2>
+            {{ drupal_view('core_services', 'with_subbrand') }}
+          </nav>
+        </div>
+        <div class="o-layout-grid__item">
+          <nav>
+            <h2 class="menu__heading">{{'Government'|t}}</h2>
+            <div class="menu">
+              <ul class="menu__list">
+              {% for item in content.city_council_menu %}
+                <li class="menu__item"><a href="{{item.url}}">{{item.title}}</a></li>
+              {% endfor %}
+              </ul>
+            </div>
+          </nav>
+          </div>
+      </div>
+    </div>
+
+    <div class="o-layout-h-bleed o-layout-v-inset t-sky">
       <div class="o-layout-h-offset-content">
-    {% endif %}
         {{ drupal_region('postcontent') }}
       </div>
     </div>

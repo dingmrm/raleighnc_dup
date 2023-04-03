@@ -14,9 +14,15 @@ html {
   font-size: cp($base-font-size, 16px);
 }
 
+:root {
+  --color-text: #{$clr-text};
+  --link-color-text: #{$clr-link};
+  --link-color-text-hover: #{$clr-link};
+}
+
 body {
   @include fs(body);
-  color: $clr-text;
+  color: var(--color-text);
   font-family: $ff-body;
 }
 
@@ -85,11 +91,20 @@ hr {
 // Links
 //
 a {
-  color: $clr-link;
+  color: var(--link-color-text);
   transition: all .2s ease-out;
 
   &:hover {
     text-decoration: none;
+  }
+}
+
+a:not([class]),
+a.ext {
+  color: var(--link-color-text);
+
+  &:hover {
+    color: var(--link-color-text-hover);
   }
 }
 
@@ -396,6 +411,11 @@ input[type="checkbox"] + label,
 input[type="radio"] + label {
   display: inline-block;
   margin-left: 2.5em;
+}
+
+// Match height to other inputs.
+input::-webkit-datetime-edit {
+  height: 1.285714286em; // (18/14)px
 }
 
 input[type="submit"],

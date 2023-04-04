@@ -427,18 +427,19 @@ function raleigh_site_page_attachments(array &$page) {
 
       // add divistion or unit meta tags.
       foreach($division_or_service_unit as $unit) {
-
         $node_id = $unit['target_id'];
-
         $department_node = Node::load($node_id);
 
-        $ralieghnc_meta = [
-        '#tag' => 'meta',
-        '#attributes' => [
-          'name' => 'division',
-          'content' => $department_node->get('title')->value,
-        ],
-        ];
+		// Ensure that we actually loaded a node
+		if( $department_node !== null ) {
+			$ralieghnc_meta = [
+				'#tag' => 'meta',
+				'#attributes' => [
+				'name' => 'division',
+					'content' => $department_node->get('title')->value,
+				],
+        	];
+		}	
 
         $page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_service_unit' . $node_id];
 

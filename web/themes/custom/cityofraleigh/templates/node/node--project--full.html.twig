@@ -3,6 +3,7 @@
 {{ attach_library('cityofraleigh/project-masthead') }}
 {{ attach_library('cityofraleigh/status-alert') }}
 {{ attach_library('cityofraleigh/details') }}
+{{ attach_library('cityofraleigh/climate-plan') }}
 {% import '@cityofraleigh-components/icons/icon.twig' as icon %}
 
 {% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
@@ -124,6 +125,13 @@
             topicname: content.mailing_list_name,
           }
           %}
+        </div>
+      {% endif %}
+      {% if content.field_climate_action_plan|field_value %}
+        <div class="c-climate-plan">
+          <h4 class="climate-plan-h4">This project supports</h4>
+          <img src="/sites/default/files/2023-03/ccap-web.png" />
+          {{ content.field_climate_action_plan|field_value }}
         </div>
       {% endif %}
     </div>

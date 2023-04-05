@@ -1,0 +1,22 @@
+@import '_partials';
+
+.c-climate-plan {
+  margin-top: 2rem;
+  align-self: stretch;
+  background: $blue-sky;
+  display: flex;
+  flex-direction: column;
+  padding: rem(36px);
+  width: 100%;
+  margin-bottom: 3rem;
+
+  h4.climate-plan-h4 {
+  margin-bottom: 2rem;
+  }
+
+  a {
+  margin-top: 2rem;
+  }
+  
+}
+

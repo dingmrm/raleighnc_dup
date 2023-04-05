@@ -160,6 +160,12 @@ card:
     component:
       build/components/card/card.component.css: {}
 
+ # Climate Plan
+climate-plan:
+  css:
+    component:
+      build/components/climate-plan/climate-plan.component.css: {}     
+
 # Code Legend
 code-legend:
   css:

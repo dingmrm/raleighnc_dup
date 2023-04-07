@@ -21,6 +21,7 @@ enforce:
         - 'https://js.arcgis.com/'
         - 'https://maps.wakegov.com/arcgis/'
         - 'https://static.arcgis.com/'
+        - 'https://my2.siteimprove.com/'
     font-src:
       base: self
       sources:
@@ -44,10 +45,12 @@ enforce:
         - 'http://img.youtube.com'
         - 'data:'
         - 'https://cdn.arcgis.com/'
+        - 'https://js.arcgis.com/'
     script-src:
       base: self
       flags:
         - unsafe-inline
+        - unsafe-eval
       sources:
         - 'blob:'
     script-src-elem:
@@ -63,6 +66,7 @@ enforce:
         - 'https://js-agent.newrelic.com/'
         - 'https://js.arcgis.com/'
         - 'https://www.gstatic.com/'
+        - 'blob:'
     style-src:
       base: self
       flags:

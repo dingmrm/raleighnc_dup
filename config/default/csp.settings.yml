@@ -22,6 +22,7 @@ enforce:
         - 'https://maps.wakegov.com/arcgis/'
         - 'https://static.arcgis.com/'
         - 'https://my2.siteimprove.com/'
+        - 'https://cdn.jsdelivr.net/'
     font-src:
       base: self
       sources:
@@ -46,6 +47,7 @@ enforce:
         - 'data:'
         - 'https://cdn.arcgis.com/'
         - 'https://js.arcgis.com/'
+        - 'https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/'
     script-src:
       base: self
       flags:

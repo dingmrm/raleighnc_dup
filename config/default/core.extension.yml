@@ -35,6 +35,7 @@ module:
   cor_search_directory: 0
   critical_css: 0
   crop: 0
+  csp: 0
   csv_serialization: 0
   ctools: 0
   custom_meta: 0
@@ -150,7 +151,6 @@ module:
   simple_recaptcha_webform: 0
   simplesamlphp_auth: 0
   siteimprove: 0
-  stories: 0
   stories_media: 0
   svg_image: 0
   swiftmailer: 0

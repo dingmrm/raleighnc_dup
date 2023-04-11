@@ -280,12 +280,6 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  field_responsible_department:
-    type: options_select
-    weight: 4
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   field_subtitle:
     type: string_textfield
     weight: 1

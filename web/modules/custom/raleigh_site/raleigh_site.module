@@ -380,16 +380,18 @@ function raleigh_site_page_attachments(array &$page) {
         
         $core_service_node = Node::load($node_id);
 
-        $ralieghnc_meta = [
-          '#tag' => 'meta',
-          '#attributes' => [
-            'name' => 'core service',
-            'content' => $core_service_node->get('title')->value,
-          ],
-        ];
+		if( $core_service_node != null ) {
 
-        $page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_meta_service' . $node_id];
+			$ralieghnc_meta = [
+			'#tag' => 'meta',
+			'#attributes' => [
+				'name' => 'core service',
+				'content' => $core_service_node->get('title')->value,
+			],
+			];
 
+			$page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_meta_service' . $node_id];
+		}
       }
 
     }
@@ -406,16 +408,19 @@ function raleigh_site_page_attachments(array &$page) {
 
         $department_node = Node::load($node_id);
 
-        $ralieghnc_meta = [
-          '#tag' => 'meta',
-          '#attributes' => [
-            'name' => 'department',
-            'content' => $department_node->get('title')->value,
-          ],
-        ];
+		if( $department_node != null ) {
 
-        $page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_department' . $node_id];
+			$ralieghnc_meta = [
+			'#tag' => 'meta',
+			'#attributes' => [
+				'name' => 'department',
+				'content' => $department_node->get('title')->value,
+			],
+			];
 
+			$page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_department' . $node_id];
+
+		}
       }
 
     }

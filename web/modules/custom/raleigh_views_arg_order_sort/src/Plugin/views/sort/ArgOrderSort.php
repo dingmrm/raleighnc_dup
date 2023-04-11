@@ -41,13 +41,15 @@ class ArgOrderSort extends SortPluginBase {
 
     foreach ($base_tables as $table => $values) {
       $data = $table_data[$table];
-      $group = (string) render($data['table']['group']);
+      $group = (string) \Drupal::service('renderer')->render($data['table']['group']);
       foreach ($data as $field => $f) {
         if (isset($f['entity field'])) {
-          $options[$group][$table . '::' . $field] = render($f['title']);
+          $f_title = \Drupal::service('renderer')->render($f['title']);
+          $options[$group][$table . '::' . $field] = $f_title;
         }
       }
     }
+
 
     $form['argument_number'] = array(
       '#title' => t('Argument'),

@@ -35,6 +35,7 @@ function raleigh_alerts_get_alert() {
       ->condition('field_alert_date.value', $now->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT), '<=')
       ->condition('field_alert_date.end_value', $now->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT), '>=')
       ->sort('field_alert_date.end_value', 'DESC')
+      ->accessCheck(FALSE)
       ->execute();
   }
 

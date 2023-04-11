@@ -61,6 +61,7 @@ function raleigh_views_preprocess_views_view_directory_list(&$variables) {
 function raleigh_views_preprocess_views_view_status_alerts_places($node) {
   $nid = $node->id();
   $query = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'status_alert')
     ->condition('field_place_affected', $nid)
     ->condition('status', 1)
@@ -74,6 +75,7 @@ function raleigh_views_preprocess_views_view_status_alerts_places($node) {
 function raleigh_views_preprocess_views_view_status_alerts_projects($node) {
   $nid = $node->id();
   $query = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'status_alert')
     ->condition('field_project_affected', $nid)
     ->condition('status', 1)
@@ -85,6 +87,7 @@ function raleigh_views_preprocess_views_view_status_alerts_projects($node) {
 function raleigh_views_preprocess_views_view_status_alerts_events($node) {
   $nid = $node->id();
   $query = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'status_alert')
     ->condition('field_event_affected', $nid)
     ->condition('status', 1)
@@ -97,6 +100,7 @@ function raleigh_views_preprocess_views_view_status_alerts_events($node) {
 function raleigh_views_preprocess_views_view_status_alerts_services($node) {
   $nid = $node->id();
   $query = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'status_alert')
     ->condition('field_service_affected', $nid)
     ->condition('status', 1)
@@ -311,6 +315,7 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
  */
 function raleigh_views_org_unit_children_services(array $org_ids = []) {
   $query = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'service');
   $orCondition = $query->orConditionGroup();
   $orCondition->condition('field_lead_organizational_unit.target_id', $org_ids, 'IN');
@@ -333,6 +338,7 @@ function raleigh_views_org_unit_children_services(array $org_ids = []) {
 function raleigh_views_org_unit_children($parent_id) {
   $unit_ids = [$parent_id];
   $org_children_ids = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'organizational_unit')
     ->condition('field_organizational_unit.target_id', $parent_id, 'IN')
     ->execute();

@@ -60,6 +60,10 @@
         }
       },
       {
+        "type": "vcs",
+        "url": "https://git.drupal.org/project/mercury_editor.git"
+      },
+      {
           "type": "composer",
           "url": "https://packages.drupal.org/8"
       },
@@ -140,7 +144,7 @@
     "drupal/media_bulk_upload": "^1.0@alpha",
     "drupal/media_entity_file_replace": "^1.0",
     "drupal/memcache": "^2.1",
-    "drupal/mercury_editor": "2.0.x-dev@dev",
+    "drupal/mercury_editor": "2.0.x-dev#e977478b23be4805ab115edbc9ee253be320f8ce",
     "drupal/metatag": "^1.11",
     "drupal/moderated_content_bulk_publish": "^2.0",
     "drupal/module_filter": "^3.1",
@@ -293,9 +297,6 @@
           "Issue #2943526: Honey Pot missing Primary Key": "https://www.drupal.org/files/issues/2018-07-31/honeypot-fix_missing_primary_key-8.x-2943526-6.patch",
           "Issue Drupal Core (8.8.4) Update Forces Honeypot to Recall Hook_Update_N": "https://www.drupal.org/files/issues/2020-04-01/update_hook-3121331-4.patch"
         },
-        "drupal/mercury_editor": {
-          "Iframe Experimental Branch": "https://git.drupalcode.org/project/mercury_editor/-/merge_requests/1.patch"
-        },
         "drupal/node_revisions_autoclean": {
           "Drupal 9 Readiness": "./patches/node_revisions_autoclean_d9.patch"
         },
@@ -311,8 +312,7 @@
       },
       "composer-exit-on-patch-failure": true,
       "patchLevel": {
-          "drupal/core": "-p2",
-          "drupal/mercury_editor": "-p4"
+          "drupal/core": "-p2"
       }
   },
   "config": {

@@ -51,7 +51,7 @@ third_party_settings:
       label: Organization
       region: content
       parent_name: ''
-      weight: 9
+      weight: 8
       format_type: details
       format_settings:
         classes: ''

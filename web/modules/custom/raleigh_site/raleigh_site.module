@@ -371,91 +371,58 @@ function raleigh_site_page_attachments(array &$page) {
   if ($node instanceof \Drupal\node\NodeInterface) {
 
     // Nodes with field_core_service field.
-    if($node->hasField('field_core_service')) { 
-
+    if($node->hasField('field_core_service')) {
       // add core services meta tags.
-      foreach($node->get('field_core_service') as $core_service) {
+      foreach($node->field_core_service->referencedEntities() as $core_service) {
+        if ($core_service != null) {
+          $ralieghnc_meta = [
+            '#tag' => 'meta',
+            '#attributes' => [
+              'name' => 'core service',
+              'content' => $core_service->title->value,
+            ],
+          ];
 
-        $node_id = $core_service->target_id;
-        
-        $core_service_node = Node::load($node_id);
-
-		if( $core_service_node != null ) {
-
-			$ralieghnc_meta = [
-			'#tag' => 'meta',
-			'#attributes' => [
-				'name' => 'core service',
-				'content' => $core_service_node->get('title')->value,
-			],
-			];
-
-			$page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_meta_service' . $node_id];
-		}
+          $page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_meta_service' . $core_service->id()];
+        }
       }
-
     }
 
-    // Nodes with field_department or field_division_or_service_unit field.
+    // Nodes with field_department field.
     if($node->hasField('field_department')) {
-
       // add department meta tags.
-      $departments = $node->get('field_department')->getValue();
-
-      foreach($departments as $department) {
-
-        $node_id = $department['target_id'];
-
-        $department_node = Node::load($node_id);
-
-		if( $department_node != null ) {
-
-			$ralieghnc_meta = [
-			'#tag' => 'meta',
-			'#attributes' => [
-				'name' => 'department',
-				'content' => $department_node->get('title')->value,
-			],
-			];
-
-			$page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_department' . $node_id];
-
-		}
+      foreach($node->field_department->referencedEntities() as $department) {
+        if ($department != null) {
+          $ralieghnc_meta = [
+            '#tag' => 'meta',
+            '#attributes' => [
+              'name' => 'department',
+              'content' => $department->title->value,
+            ],
+          ];
+          $page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_department' . $department->id()];
+        }
       }
-
     }
 
-    // Nodes with field_department or field_division_or_service_unit field.
+    // Nodes with field_division_or_service_unit field.
     if($node->hasField('field_division_or_service_unit')) {
-
-      $division_or_service_unit = $node->get('field_division_or_service_unit')->getValue();
-
       // add divistion or unit meta tags.
-      foreach($division_or_service_unit as $unit) {
-        $node_id = $unit['target_id'];
-        $department_node = Node::load($node_id);
-
-		// Ensure that we actually loaded a node
-		if( $department_node !== null ) {
-			$ralieghnc_meta = [
-				'#tag' => 'meta',
-				'#attributes' => [
-				'name' => 'division',
-					'content' => $department_node->get('title')->value,
-				],
-        	];
-		}	
-
-        $page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_service_unit' . $node_id];
-
+      foreach($node->field_division_or_service_unit->referencedEntities() as $unit) {
+        // Ensure that we actually loaded a node
+        if ($unit !== null ) {
+          $ralieghnc_meta = [
+            '#tag' => 'meta',
+            '#attributes' => [
+            'name' => 'division',
+              'content' => $unit->title->value,
+            ],
+          ];
+          $page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_service_unit' . $unit->id];
+        }
       }
-          
+    }
   }
-
-}
-
-
-
 }
 
 /**

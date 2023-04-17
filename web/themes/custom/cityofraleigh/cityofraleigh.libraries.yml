@@ -163,7 +163,7 @@ card:
 climate-plan:
   css:
     component:
-      build/components/climate-plan/climate-plan.component.css: {}     
+      build/components/climate-plan/climate-plan.component.css: {}
 
 # Code Legend
 code-legend:
@@ -497,6 +497,7 @@ slideshow:
   js:
     build/components/slideshow/slideshow.js: {}
   dependencies:
+    - core/drupal
     - core/jquery
     - cityofraleigh/slick
 

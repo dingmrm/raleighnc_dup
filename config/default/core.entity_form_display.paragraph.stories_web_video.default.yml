@@ -3,12 +3,11 @@ langcode: en
 status: true
 dependencies:
   config:
-    - entity_browser.browser.stories_web_video
     - field.field.paragraph.stories_web_video.field_stories_alignment
     - field.field.paragraph.stories_web_video.field_stories_web_video
     - paragraphs.paragraphs_type.stories_web_video
   module:
-    - entity_browser
+    - media_library
 _core:
   default_config_hash: cQlbccyGpo9f-7d-t2MqwqN0xWoN88kA3Ghj1ISsjZU
 id: paragraph.stories_web_video.default
@@ -17,19 +16,11 @@ bundle: stories_web_video
 mode: default
 content:
   field_stories_web_video:
-    type: entity_browser_entity_reference
+    type: media_library_widget
     weight: 0
     region: content
     settings:
-      entity_browser: stories_web_video
-      field_widget_display: rendered_entity
-      field_widget_edit: true
-      field_widget_remove: true
-      field_widget_replace: false
-      open: false
-      field_widget_display_settings:
-        view_mode: default
-      selection_mode: selection_append
+      media_types: {  }
     third_party_settings: {  }
 hidden:
   created: true

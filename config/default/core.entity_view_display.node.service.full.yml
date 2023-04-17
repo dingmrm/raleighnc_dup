@@ -18,6 +18,7 @@ dependencies:
     - field.field.node.service.field_mailing_list_name
     - field.field.node.service.field_metatags
     - field.field.node.service.field_organizational_unit
+    - field.field.node.service.field_service_type
     - field.field.node.service.field_subtitle
     - field.field.node.service.field_text_intro
     - node.type.service
@@ -147,5 +148,6 @@ hidden:
   field_lead_organizational_unit: true
   field_metatags: true
   field_organizational_unit: true
+  field_service_type: true
   langcode: true
   links: true

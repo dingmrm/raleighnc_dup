@@ -1,0 +1,8 @@
+uuid: 00ea2b77-c9b0-495e-9dd5-a4ac64830c31
+langcode: en
+status: true
+dependencies: {  }
+name: 'Support Type'
+vid: support_type
+description: ''
+weight: 0

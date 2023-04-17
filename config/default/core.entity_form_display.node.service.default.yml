@@ -17,6 +17,7 @@ dependencies:
     - field.field.node.service.field_mailing_list_name
     - field.field.node.service.field_metatags
     - field.field.node.service.field_organizational_unit
+    - field.field.node.service.field_service_type
     - field.field.node.service.field_subtitle
     - field.field.node.service.field_text_intro
     - node.type.service
@@ -41,7 +42,7 @@ third_party_settings:
       label: Organization
       region: content
       parent_name: ''
-      weight: 4
+      weight: 5
       format_type: details
       format_settings:
         classes: ''
@@ -57,7 +58,7 @@ third_party_settings:
       label: 'Org Unit (Deprecated)'
       region: content
       parent_name: ''
-      weight: 5
+      weight: 6
       format_type: details
       format_settings:
         classes: ''
@@ -146,7 +147,7 @@ content:
     third_party_settings: {  }
   field_icon:
     type: options_select
-    weight: 3
+    weight: 4
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -205,6 +206,12 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_service_type:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_subtitle:
     type: string_textfield
     weight: 1
@@ -223,7 +230,7 @@ content:
     third_party_settings: {  }
   langcode:
     type: language_select
-    weight: 2
+    weight: 3
     region: content
     settings:
       include_locked: true

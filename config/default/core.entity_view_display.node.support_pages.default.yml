@@ -15,6 +15,7 @@ dependencies:
     - field.field.node.support_pages.field_subtitle
     - field.field.node.support_pages.field_support_mailing_list_id
     - field.field.node.support_pages.field_support_mailing_list_name
+    - field.field.node.support_pages.field_support_type
     - field.field.node.support_pages.field_supported_services
     - node.type.support_pages
   module:
@@ -141,4 +142,5 @@ content:
     weight: 9
     region: content
 hidden:
+  field_support_type: true
   langcode: true

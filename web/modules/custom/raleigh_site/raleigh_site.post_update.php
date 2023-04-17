@@ -1,5 +1,8 @@
 <?php
 
+use Drupal\taxonomy\Entity\Term;
+use Drupal\taxonomy\Entity\Vocabulary;
+
 /**
  * Copies the value from one field to another empty field.
  *
@@ -229,4 +232,64 @@ function raleigh_site_post_update_migrate_project_division(&$sandbox) {
  */
 function raleigh_site_post_update_migrate_status_alert_division(&$sandbox) {
   raleigh_site_copy_field_values($sandbox, 'status_alert', 'field_service_unit', 'field_division_or_service_unit');
+}
+
+/**
+ * Create default service type taxonomy terms.
+ */
+function raleigh_site_post_update_populate_service_type_vocabulary() {
+  $terms = [
+    'Service',
+    'Program',
+    'Initiative',
+    'Grant',
+    'Plan',
+    'Education',
+    'Permits',
+  ];
+
+  // Loop through the terms and create them.
+  foreach ($terms as $name) {
+    $term = Term::create([
+      'name' => $name,
+      'vid' => 'service_type',
+      'description' => [
+        'value' => '',
+        'format' => 'basic_html',
+      ],
+    ]);
+    $term->save();
+  }
+
+  // Clear the cache for the taxonomy terms.
+  \Drupal::entityTypeManager()->getStorage('taxonomy_term')->resetCache();
+}
+
+/**
+ * Create default support type taxonomy terms.
+ */
+function raleigh_site_post_update_populate_support_type_vocabulary() {
+  $terms = [
+    'FAQ',
+    'Process',
+    'How to',
+    'Resources',
+    'Related',
+  ];
+
+  // Loop through the terms and create them.
+  foreach ($terms as $name) {
+    $term = Term::create([
+      'name' => $name,
+      'vid' => 'support_type',
+      'description' => [
+        'value' => '',
+        'format' => 'basic_html',
+      ],
+    ]);
+    $term->save();
+  }
+
+  // Clear the cache for the taxonomy terms.
+  \Drupal::entityTypeManager()->getStorage('taxonomy_term')->resetCache();
 }

@@ -1,4 +1,4 @@
-{% 
+{%
   set classes = [
     'paragraph',
     'paragraph--type--' ~ paragraph.bundle|clean_class,
@@ -9,7 +9,7 @@
 %}
 {% if content is not empty %}
 {% block paragraph %}
-  <div{{ attributes.addClass(classes).setAttribute('id', 'paragraph--' ~ paragraph.id()) }}>
+  <div{{ attributes.addClass(classes) }}>
     {% block content %}
     <div class="accolade__content">
       <span class="accolade__source">{{ content.field_accolade_source }}</span> <span class="accolade__text">{{ content.field_accolade_accolade }} </span>

@@ -9,7 +9,7 @@
   ]
 %}
 {% block paragraph %}
-  <div{{ attributes.addClass(classes).setAttribute('id', 'paragraph--' ~ paragraph.id()) }}>
+  <div{{ attributes.addClass(classes) }}>
     {% if content.field_stories_heading %}
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {
         text: content.field_stories_heading|field_value,

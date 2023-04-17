@@ -1,0 +1,11 @@
+uuid: 9be3582a-c28f-452a-bf82-d14558b84f76
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.service_type
+id: taxonomy_term.service_type
+target_entity_type_id: taxonomy_term
+target_bundle: service_type
+default_langcode: site_default
+language_alterable: false

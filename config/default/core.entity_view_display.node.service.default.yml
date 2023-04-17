@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.node.service.field_climate_action_plan
     - field.field.node.service.field_contact
     - field.field.node.service.field_content_primary
     - field.field.node.service.field_core_service
@@ -16,6 +17,7 @@ dependencies:
     - field.field.node.service.field_mailing_list_name
     - field.field.node.service.field_metatags
     - field.field.node.service.field_organizational_unit
+    - field.field.node.service.field_service_type
     - field.field.node.service.field_subtitle
     - field.field.node.service.field_text_intro
     - node.type.service
@@ -39,7 +41,7 @@ content:
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 9
+    weight: 7
     region: content
   field_core_service:
     type: entity_reference_label
@@ -47,7 +49,7 @@ content:
     settings:
       link: false
     third_party_settings: {  }
-    weight: 4
+    weight: 2
     region: content
   field_department:
     type: entity_reference_label
@@ -55,7 +57,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 11
+    weight: 9
     region: content
   field_division_or_service_unit:
     type: entity_reference_label
@@ -63,7 +65,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 12
+    weight: 10
     region: content
   field_featured:
     type: boolean
@@ -73,7 +75,7 @@ content:
       format_custom_false: ''
       format_custom_true: ''
     third_party_settings: {  }
-    weight: 10
+    weight: 8
     region: content
   field_icon:
     type: entity_reference_entity_view
@@ -91,7 +93,7 @@ content:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 6
+    weight: 4
     region: content
   field_mailing_list_id:
     type: string
@@ -99,7 +101,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 7
+    weight: 5
     region: content
   field_mailing_list_name:
     type: string
@@ -107,19 +109,21 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 8
+    weight: 6
     region: content
   field_metatags:
     type: metatag_empty_formatter
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 3
     region: content
 hidden:
+  field_climate_action_plan: true
   field_content_primary: true
   field_lead_organizational_unit: true
   field_organizational_unit: true
+  field_service_type: true
   field_subtitle: true
   field_text_intro: true
   langcode: true

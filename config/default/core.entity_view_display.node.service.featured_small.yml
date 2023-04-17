@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.featured_small
+    - field.field.node.service.field_climate_action_plan
     - field.field.node.service.field_contact
     - field.field.node.service.field_content_primary
     - field.field.node.service.field_core_service
@@ -17,6 +18,7 @@ dependencies:
     - field.field.node.service.field_mailing_list_name
     - field.field.node.service.field_metatags
     - field.field.node.service.field_organizational_unit
+    - field.field.node.service.field_service_type
     - field.field.node.service.field_subtitle
     - field.field.node.service.field_text_intro
     - node.type.service
@@ -42,6 +44,7 @@ content:
     weight: 1
     region: content
 hidden:
+  field_climate_action_plan: true
   field_contact: true
   field_content_primary: true
   field_core_service: true
@@ -54,6 +57,7 @@ hidden:
   field_mailing_list_name: true
   field_metatags: true
   field_organizational_unit: true
+  field_service_type: true
   field_subtitle: true
   field_text_intro: true
   langcode: true

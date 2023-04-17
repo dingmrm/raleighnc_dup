@@ -1,0 +1,29 @@
+uuid: f18e7d8f-f569-49d4-b69d-e2fd5c3d7751
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_support_type
+    - node.type.support_pages
+    - taxonomy.vocabulary.support_type
+id: node.support_pages.field_support_type
+field_name: field_support_type
+entity_type: node
+bundle: support_pages
+label: 'Support Type'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      support_type: support_type
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

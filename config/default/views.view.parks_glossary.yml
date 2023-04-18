@@ -713,20 +713,7 @@ display:
       use_ajax: true
       link_display: '0'
       link_url: /parks-glossary/all
-      header:
-        area:
-          id: area
-          table: views
-          field: area
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: text
-          empty: true
-          content:
-            value: ''
-            format: unrestricted_html
-          tokenize: false
+      header: {  }
       display_extenders:
         metatag_display_extender: {  }
       displays:
@@ -1006,20 +993,7 @@ display:
         header: false
       css_class: ''
       display_description: ''
-      header:
-        area:
-          id: area
-          table: views
-          field: area
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: text
-          empty: false
-          content:
-            value: ''
-            format: unrestricted_html
-          tokenize: false
+      header: {  }
       exposed_block: false
       display_extenders:
         metatag_display_extender: {  }

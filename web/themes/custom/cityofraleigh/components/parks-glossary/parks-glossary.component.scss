@@ -1,85 +1,85 @@
 @import '_partials';
 
 .c-parks-glossary {
-  header {
-    display: inline-flex;
-    margin-bottom: 15px;
+  display: flex;
+  flex-wrap: wrap;
 
-    .glossary-header-inner-wrapper {
-      p {
-        margin:0;
-      }
+  .glossary-header-inner-wrapper {
+    p {
+      margin: 0 0 .5em;
     }
+  }
 
-    a.parks-locator-link {
-      background: #046a38; font-weight:bold; color:#ffffff; font-family: typold; padding: 5px 10px;
+  a.parks-locator-link {
+    background: #046a38;
+    font-weight:bold;
+    color:#ffffff;
+    font-family: typold;
+    padding: 5px 10px;
+
+    &:hover {
+      background: $green-dark;
     }
   }
 }
 
-  .c-parks-glossary__attachment {
-    p.locator { margin-bottom: 20px;}
-    .c-parks-glossary__letters {
-      display: flex;
-    .views-element-container {
-      display: flex;
+.c-parks-glossary__letters {
+  --space-x: 5px;
+  --space-y: 5px;
+  font-size: rem(16px);
+  line-height: 1.2;
 
-      span {
-      margin: 0 5px;
-      display: contents;
+  display: flex;
+  flex-wrap: wrap;
+  margin: calc(-1 * var(--space-y)) calc(-1 * var(--space-x));
 
-          a { font-family:typold; background:#046A38; color:#ffffff; padding:8px; text-decoration:none; padding: 5px 10px;
-            }
-            a.is-active {background: #01426A;}
+  // Actual Letters
+  .views-element-container {
+    display: flex;
+    flex-wrap: wrap;
+
+    span {
+      margin: var(--space-y) var(--space-x);
+      display: block;
+
+      a {
+        display: block;
+        font-family: $ff-sans;
+        background:#046A38;
+        color:#ffffff;
+        padding:8px;
+        text-decoration:none;
+        padding: 5px 0;
+        text-align: center;
+        width: 1.875em;
+
+        &:hover {
+          background: $green-dark;
+        }
+      }
+
+      a.is-active {
+        background: #01426A;
       }
     }
   }
+
 }
+
+.c-parks-glossary__attachment {
+  margin-bottom: rem(60px);
+}
+
 .c-parks-glossary__all {
   background: #01426A;
-    color: #ffffff;
-    padding: 6px 30px;
-    margin-left: 5px;
-    text-transform: uppercase;
-    text-decoration: none;
-    font-family: typold medium;
-    margin-top: -7px;
-    margin-left: 5px;
-}
+  color: #ffffff;
+  padding: 5px 30px;
+  margin: var(--space-y) var(--space-x);
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: $ff-sans;
 
-@media screen and (max-width: 1480px) {
-  .c-parks-glossary__attachment .c-parks-glossary__letters {
-    display: -webkit-box;
-    display: block;
-}
-
-.c-parks-glossary__attachment .c-parks-glossary__letters .views-element-container span {
-    margin: 0 5px;
-    display: inline-block;
-    float: left;
-    margin-top: 10px;
-}
-
-.c-parks-glossary__attachment .c-parks-glossary__letters .views-element-container span a {
-    font-family: typold;
-    background: #046A38;
-    color: #ffffff;
-    padding: 8px;
-    text-decoration: none;
-    padding: 5px 10px;
-    width: 30px;
-    display: block;
-}
-.c-parks-glossary__all {
-    background: #01426A;
-    color: #ffffff;
-    padding: 6px 30px;
-    margin-left: 5px;
-    text-transform: uppercase;
-    text-decoration: none;
-    font-family: typold medium;
-    margin-top: 15px;
-    margin-left: 5px;
-    display: inline-block;
-}
+  &:hover {
+    background: $black-midnight;
+  }
 }

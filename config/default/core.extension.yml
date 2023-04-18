@@ -56,7 +56,6 @@ module:
   entity_extra_field: 0
   entity_extra_field_ui: 0
   entity_reference_revisions: 0
-  erl_layouts: 0
   field: 0
   field_group: 0
   field_ui: 0
@@ -151,7 +150,6 @@ module:
   simple_recaptcha_webform: 0
   simplesamlphp_auth: 0
   siteimprove: 0
-  stories_media: 0
   svg_image: 0
   swiftmailer: 0
   system: 0

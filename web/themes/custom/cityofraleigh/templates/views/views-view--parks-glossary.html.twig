@@ -61,9 +61,7 @@
     <header>
       {{ header }}
     </header>
-
   {% endif %}
-
 
   {% if exposed %}
     <div class="o-layout-subsection view-form c-parks-glossary__filters">
@@ -71,17 +69,15 @@
     </div>
   {% endif %}
   {% if attachment_before -%}
-<div class="c-parks-glossary__attachment">
+    <div class="c-parks-glossary__attachment">
       <div class="glossary-header-inner-wrapper">
-        <p>Browse all Raleigh parks using this A-Z directory by clicking below on the
-          first letter of the park name.</p>
+        <p>{{'Browse all Raleigh parks using this A-Z directory by clicking below on the first letter of the park name.'|t}}</p>
       </div>
-      </p>
-  <div class="c-parks-glossary__letters">
-  {{ attachment_before }}
-  <a class="c-parks-glossary__all " align="center" href="/parks-directory/all">Clear All</a>
-  </div>
-  </div>
+      <div class="c-parks-glossary__letters">
+        {{ attachment_before }}
+        <a class="c-parks-glossary__all " align="center" href="/parks-directory/all">{{'Show All'|t}}</a>
+      </div>
+    </div>
   {% endif %}
 
   {% if rows -%}

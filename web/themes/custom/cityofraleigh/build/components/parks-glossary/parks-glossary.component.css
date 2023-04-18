@@ -1,75 +1,59 @@
-.c-parks-glossary header {
-  display: -webkit-inline-box;
-  display: inline-flex;
-  margin-bottom: 15px; }
-  .c-parks-glossary header .glossary-header-inner-wrapper p {
-    margin: 0; }
-  .c-parks-glossary header a.parks-locator-link {
+.c-parks-glossary {
+  display: -webkit-box;
+  display: flex;
+  flex-wrap: wrap; }
+  .c-parks-glossary .glossary-header-inner-wrapper p {
+    margin: 0 0 .5em; }
+  .c-parks-glossary a.parks-locator-link {
     background: #046a38;
     font-weight: bold;
     color: #ffffff;
     font-family: typold;
     padding: 5px 10px; }
+    .c-parks-glossary a.parks-locator-link:hover {
+      background: #4C8C2B; }
 
-.c-parks-glossary__attachment p.locator {
-  margin-bottom: 20px; }
-
-.c-parks-glossary__attachment .c-parks-glossary__letters {
+.c-parks-glossary__letters {
+  --space-x: 5px;
+  --space-y: 5px;
+  font-size: 0.88889rem;
+  line-height: 1.2;
   display: -webkit-box;
-  display: flex; }
-  .c-parks-glossary__attachment .c-parks-glossary__letters .views-element-container {
+  display: flex;
+  flex-wrap: wrap;
+  margin: calc(-1 * var(--space-y)) calc(-1 * var(--space-x)); }
+  .c-parks-glossary__letters .views-element-container {
     display: -webkit-box;
-    display: flex; }
-    .c-parks-glossary__attachment .c-parks-glossary__letters .views-element-container span {
-      margin: 0 5px;
-      display: contents; }
-      .c-parks-glossary__attachment .c-parks-glossary__letters .views-element-container span a {
-        font-family: typold;
+    display: flex;
+    flex-wrap: wrap; }
+    .c-parks-glossary__letters .views-element-container span {
+      margin: var(--space-y) var(--space-x);
+      display: block; }
+      .c-parks-glossary__letters .views-element-container span a {
+        display: block;
+        font-family: "Typold W05", sans-serif;
         background: #046A38;
         color: #ffffff;
         padding: 8px;
         text-decoration: none;
-        padding: 5px 10px; }
-      .c-parks-glossary__attachment .c-parks-glossary__letters .views-element-container span a.is-active {
+        padding: 5px 0;
+        text-align: center;
+        width: 1.875em; }
+        .c-parks-glossary__letters .views-element-container span a:hover {
+          background: #4C8C2B; }
+      .c-parks-glossary__letters .views-element-container span a.is-active {
         background: #01426A; }
+
+.c-parks-glossary__attachment {
+  margin-bottom: 3.33333rem; }
 
 .c-parks-glossary__all {
   background: #01426A;
   color: #ffffff;
-  padding: 6px 30px;
-  margin-left: 5px;
+  padding: 5px 30px;
+  margin: var(--space-y) var(--space-x);
   text-transform: uppercase;
   text-decoration: none;
-  font-family: typold medium;
-  margin-top: -7px;
-  margin-left: 5px; }
-
-@media screen and (max-width: 1480px) {
-  .c-parks-glossary__attachment .c-parks-glossary__letters {
-    display: -webkit-box;
-    display: block; }
-  .c-parks-glossary__attachment .c-parks-glossary__letters .views-element-container span {
-    margin: 0 5px;
-    display: inline-block;
-    float: left;
-    margin-top: 10px; }
-  .c-parks-glossary__attachment .c-parks-glossary__letters .views-element-container span a {
-    font-family: typold;
-    background: #046A38;
-    color: #ffffff;
-    padding: 8px;
-    text-decoration: none;
-    padding: 5px 10px;
-    width: 30px;
-    display: block; }
-  .c-parks-glossary__all {
-    background: #01426A;
-    color: #ffffff;
-    padding: 6px 30px;
-    margin-left: 5px;
-    text-transform: uppercase;
-    text-decoration: none;
-    font-family: typold medium;
-    margin-top: 15px;
-    margin-left: 5px;
-    display: inline-block; } }
+  font-family: "Typold W05", sans-serif; }
+  .c-parks-glossary__all:hover {
+    background: #000; }

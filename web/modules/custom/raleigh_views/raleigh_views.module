@@ -171,11 +171,12 @@ function raleigh_views_status_alerts_title(ViewExecutable $view) {
 }
 // }//closing the null check function RESJ 20201205
 
-
+/*
 function raleigh_views_views_pre_build(ViewExecutable $view) {
   if ($view->id() == 'services_by_relation' && $display == 'by_department' ) {
   }
 }
+*/
 
 /**
  * Implements hook_views_pre_view().

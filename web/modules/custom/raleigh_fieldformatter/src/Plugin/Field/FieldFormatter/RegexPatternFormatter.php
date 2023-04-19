@@ -114,19 +114,28 @@ class RegexPatternFormatter extends FormatterBase implements ContainerFactoryPlu
 
         if($field_type === "text_long") {
 
-          $field_value = $item->getValue()['value'];
+          $field_value = $item->getValue();
 
-          $regex_field_formatted = preg_replace("/(919-?996-?\d{4})(?!([^<]*>)|(((?!<a).)*<\/a>))/", "<a href=\"tel:$1\">$1</a>", $field_value);
+          if($field_value['value']) {
 
-          $regex_field_formatted_twice = preg_replace(
-            "/<a href=\"tel:(919-?996-?\d{4})\">(919-?996-?\d{4})<\/a>/", 
-            "<p class='call-button'><a href=\"tel:$1\" onclick=\"ga('send', 'event', { eventCategory: 'Contact', eventAction: 'Call', eventLabel: 'Mobile Button'});\">$2</a></p>",  
-            $regex_field_formatted 
-          );
+            $field_text = $field_value['value'];
 
-          $element[] = [
-                '#markup' =>  \Drupal\Core\Render\Markup::create($regex_field_formatted_twice),
-            ];
+            $regex_field_formatted = preg_replace(
+              "/(919-?996-?\d{4})(?!([^<]*>)|(((?!<a).)*<\/a>))/", 
+              "<a href=\"tel:$1\">$1</a>", 
+              $field_text
+            );
+
+            $regex_field_formatted_twice = preg_replace(
+              "/<a href=\"tel:(919-?996-?\d{4})\">(919-?996-?\d{4})<\/a>/", 
+              "<a href=\"tel:$1\" onclick=\"ga('send', 'event', { eventCategory: 'Contact', eventAction: 'Call', eventLabel: 'Mobile Button'});\">$2</a>",  
+              $regex_field_formatted 
+            );
+
+            $element[] = [
+                  '#markup' =>  \Drupal\Core\Render\Markup::create($regex_field_formatted_twice),
+              ];
+          }
 
         }
       }

@@ -1,0 +1,90 @@
+_core:
+  default_config_hash: yOPH6uEZYRHbg2OFP-bze0jGr06fI-Gr_66W-vA8Faw
+report-only:
+  enable: false
+  reporting:
+    plugin: none
+enforce:
+  enable: true
+  directives:
+    default-src:
+      base: self
+      sources:
+        - 'https://js.arcgis.com/4.26/@arcgis/core/assets/esri/widgets/Search/t9n/Search_en.json'
+        - 'https://js.arcgis.com/4.26/@arcgis/core/assets/esri/t9n/common_en.json'
+        - 'https://www.arcgis.com/sharing/rest/community/groups'
+        - 'https://www.google-analytics.com/g/collect'
+        - 'https://www.google-analytics.com/j/collect'
+        - 'https://bam.nr-data.net/resources/1/NRJS-a80a01f16a3fced7282'
+        - 'https://bam.nr-data.net/events/1/NRJS-a80a01f16a3fced7282'
+        - 'https://bam.nr-data.net/jserrors/1/NRJS-a80a01f16a3fced7282'
+        - 'https://www.arcgis.com/sharing/rest/portals/self'
+        - 'https://www.arcgis.com/sharing/'
+        - 'https://services.arcgisonline.com/arcgis/rest/services/'
+        - 'https://cdn.arcgis.com/sharing/rest/content/items/'
+        - 'https://basemaps.arcgis.com/arcgis/rest/services/'
+        - 'https://maps.raleighnc.gov/arcgis/rest/services/'
+        - 'https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/'
+        - 'https://js.arcgis.com/4.26/@arcgis/core/assets/esri/widgets/'
+        - 'https://maps.wakegov.com/arcgis/rest/services/'
+        - 'https://js.arcgis.com/4.26/'
+        - 'https://static.arcgis.com/attribution/'
+        - 'https://static.arcgis.com/attribution/'
+        - 'https://static.arcgis.com/fonts/'
+    font-src:
+      base: any
+    frame-src:
+      base: self
+      sources:
+        - www.youtube.com
+        - youtube.com
+        - app.powerbigov.us/view
+        - 'https://seeclickfix.com/'
+    img-src:
+      base: self
+      sources:
+        - 'https://googleads.g.doubleclick.net/pagead/viewthroughconversion/677248634/'
+        - 'https://www.arcgis.com/sharing/rest/search'
+        - 'https://www.google-analytics.com/collect'
+        - 'https://15202832.global.siteimproveanalytics.io/image.aspx'
+        - 'http://img.youtube.com'
+        - 'data:'
+        - 'https://cdn.arcgis.com/sharing/rest/content/items/'
+    script-src:
+      base: self
+      flags:
+        - unsafe-inline
+        - unsafe-eval
+      sources:
+        - 'blob:'
+    script-src-elem:
+      base: self
+      flags:
+        - unsafe-inline
+      sources:
+        - www.googletagmanager.com/gtag/js
+        - 'https://www.googletagmanager.com/gtm.js'
+        - 'https://siteimproveanalytics.com/js/siteanalyze_15202832.js'
+        - 'https://bam.nr-data.net/1/NRJS-a80a01f16a3fced7282'
+        - 'https://www.google-analytics.com/analytics.js'
+        - 'https://js-agent.newrelic.com/async-api.61caf4d9-1228.min.js'
+        - 'https://js-agent.newrelic.com/'
+        - 'https://js.arcgis.com/4.26/@arcgis/core/assets/'
+    style-src:
+      base: self
+      flags:
+        - unsafe-inline
+        - unsafe-eval
+    style-src-attr:
+      base: self
+      flags:
+        - unsafe-inline
+        - unsafe-hashes
+    style-src-elem:
+      base: self
+      flags:
+        - unsafe-inline
+      sources:
+        - 'https://js.arcgis.com/4.25/@arcgis/core/assets/esri/themes/light/main.css'
+  reporting:
+    plugin: sitelog

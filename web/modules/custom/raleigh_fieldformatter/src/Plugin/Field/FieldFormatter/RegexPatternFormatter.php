@@ -120,7 +120,7 @@ class RegexPatternFormatter extends FormatterBase implements ContainerFactoryPlu
 
           $regex_field_formatted_twice = preg_replace(
             "/<a href=\"tel:(919-?996-?\d{4})\">(919-?996-?\d{4})<\/a>/", 
-            "<p class='call-button'><a href=\"tel:$1\" onclick=\"ga('send', 'event', { eventCategory: 'Contact', eventAction: 'Call', eventLabel: 'Mobile Button'});\">$2</a></p>",  
+            "<a href=\"tel:$1\" onclick=\"ga('send', 'event', { eventCategory: 'Contact', eventAction: 'Call', eventLabel: 'Mobile Button'});\">$2</a>",  
             $regex_field_formatted 
           );
 

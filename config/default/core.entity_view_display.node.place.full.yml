@@ -24,6 +24,7 @@ dependencies:
   module:
     - entity_reference_revisions
     - metatag
+    - raleigh_fieldformatter
     - text
     - user
 id: node.place.full
@@ -46,9 +47,11 @@ content:
     weight: 9
     region: content
   field_contact:
-    type: text_default
+    type: regex_pattern_field
     label: hidden
-    settings: {  }
+    settings:
+      regex_pattern_text: ''
+      regex_replacement_text: ''
     third_party_settings: {  }
     weight: 6
     region: content

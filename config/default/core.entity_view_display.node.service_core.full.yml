@@ -28,6 +28,7 @@ dependencies:
     - entity_reference_revisions
     - link
     - media
+    - raleigh_fieldformatter
     - raleigh_site
     - text
     - user
@@ -42,9 +43,11 @@ content:
     weight: 0
     region: content
   field_contact:
-    type: text_default
+    type: regex_pattern_field
     label: above
-    settings: {  }
+    settings:
+      regex_pattern_text: ''
+      regex_replacement_text: ''
     third_party_settings: {  }
     weight: 10
     region: content

@@ -7,7 +7,7 @@ dependencies:
     - field.field.paragraph.stories_text.field_stories_text_formatted
     - paragraphs.paragraphs_type.stories_text
   module:
-    - text
+    - raleigh_fieldformatter
 _core:
   default_config_hash: GrsybZcgu7YvkS7r3dZAE_z-IJhpK8gt-WCKB_VtiiE
 id: paragraph.stories_text.default
@@ -24,9 +24,11 @@ content:
     weight: 0
     region: content
   field_stories_text_formatted:
-    type: text_default
+    type: regex_pattern_field
     label: hidden
-    settings: {  }
+    settings:
+      regex_pattern_text: ''
+      regex_replacement_text: ''
     third_party_settings: {  }
     weight: 1
     region: content

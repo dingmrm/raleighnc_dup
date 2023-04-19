@@ -277,6 +277,15 @@ content:
   field_project_type:
     type: options_select
     weight: 17
+<<<<<<< HEAD
+=======
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_responsible_department:
+    type: options_select
+    weight: 4
+>>>>>>> 86e3072ad (rebase staging with master)
     region: content
     settings: {  }
     third_party_settings: {  }

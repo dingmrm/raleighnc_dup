@@ -1,0 +1,6 @@
+name: RaleighNC Custom Module
+type: module
+description: RaleighNC Custom module for field formatters..
+core_version_requirement: ^8.8.0 || ^9.0
+version: '1.0'
+package: 'RaleighNC'

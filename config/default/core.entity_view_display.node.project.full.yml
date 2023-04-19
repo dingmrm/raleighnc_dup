@@ -37,6 +37,7 @@ dependencies:
     - datetime
     - dynamic_entity_reference
     - entity_reference_revisions
+    - raleigh_fieldformatter
     - raleigh_site
     - text
     - user
@@ -59,9 +60,11 @@ content:
     weight: 24
     region: content
   field_contact:
-    type: text_default
+    type: regex_pattern_field
     label: hidden
-    settings: {  }
+    settings:
+      regex_pattern_text: ''
+      regex_replacement_text: ''
     third_party_settings: {  }
     weight: 14
     region: content

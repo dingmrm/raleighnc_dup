@@ -33,6 +33,7 @@ dependencies:
     - datetime_range
     - entity_reference_revisions
     - link
+    - raleigh_fieldformatter
     - text
     - user
 id: node.event.full
@@ -61,9 +62,11 @@ content:
     weight: 7
     region: content
   field_contact:
-    type: text_default
+    type: regex_pattern_field
     label: hidden
-    settings: {  }
+    settings:
+      regex_pattern_text: ''
+      regex_replacement_text: ''
     third_party_settings: {  }
     weight: 13
     region: content

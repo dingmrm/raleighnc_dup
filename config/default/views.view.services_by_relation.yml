@@ -410,10 +410,10 @@ display:
     position: 4
     display_options:
       arguments:
-        field_organizational_unit_target_id:
-          id: field_organizational_unit_target_id
-          table: node__field_organizational_unit
-          field: field_organizational_unit_target_id
+        field_division_or_service_unit_target_id:
+          id: field_division_or_service_unit_target_id
+          table: node__field_division_or_service_unit
+          field: field_division_or_service_unit_target_id
           relationship: none
           group_type: group
           admin_label: ''

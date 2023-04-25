@@ -33,6 +33,7 @@ function raleigh_stale_content_cron() {
       'support_pages',
     ];
     $query = \Drupal::entityQuery('node')
+      ->accessCheck(FALSE)
       ->condition('status', 1)
       ->condition('type', $bundles, 'IN')
       ->condition('changed', strtotime('-6 months'), '<=')

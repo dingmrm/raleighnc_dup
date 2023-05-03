@@ -271,7 +271,8 @@ find-my-service:
    theme:
      build/components/find-my-service/find-my-service.css: {}
  js:
-  //cdn.jsdelivr.net/npm/raleigh-map-components/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
+#  //cdn.jsdelivr.net/npm/raleigh-map-components/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
+  //cdn.jsdelivr.net/npm/raleigh-map-components-dev/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
   build/components/find-my-service/find-my-service.js: { defer: true }
 
 # List Link

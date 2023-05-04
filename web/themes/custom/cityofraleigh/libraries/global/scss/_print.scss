@@ -1,4 +1,4 @@
-/* print stylesheet */ 
+/* print stylesheet */
 /* for users who are looking to print any content pages */
 
 @import '_partials';
@@ -15,7 +15,58 @@
 
 @media print {
   @page {
-      margin: .5in;
+    margin: .5in;
+  }
+
+  :root {
+    --content-width: 80ch;
+    --print-color: #000;
+    --print-background-color: #fff;
+  }
+
+  //DEFAULT STYLING
+  html,
+  body,
+  body.is-scrolled {
+    padding-top: 0 !important;
+    top: 0 !important;
+    margin-top: 0 !important;
+    height: auto;
+  }
+
+  html {
+    font-size: 9pt;
+  }
+
+  body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 9pt;
+    background-color:transparent !important;
+    border-color: #000;
+  }
+
+  a {
+    color: revert !important;
+  }
+
+  //prevent images from bleeding over the edge of the printed page:
+  figure,
+  img,
+  iframe,
+  svg,
+  :after,
+  :before {
+    /* IE4-8 and 9 (deprecated). */
+    filter: Gray();
+    /* SVG version for IE10, Chrome 17, FF3.5,
+      Safari 5.2 and Opera 11.6 */
+    filter: url('#grayscale');
+    /* CSS3 filter, at the moment Webkit only. Prefix it for
+      future implementations */
+    -webkit-filter: grayscale(100%);
+    filter: grayscale(100%); /* future-proof */
   }
 
   .print-only {
@@ -24,10 +75,49 @@
 
   .print-timestamp {
     font-family: $ff-sans;
-    margin-bottom: 30px;
+    margin-bottom: 2rem;
+    text-align: right;
+    font-size: .75rem;
+    line-height: 1.2;
+
+    img {
+      float: left;
+      margin: 0 1rem 1rem 0;
+      width: 6rem;
+    }
+
+    br:first-of-type {
+      display: none;
+    }
   }
 
+  .site__content {
+    clear: both;
+  }
 
+  .page-content {
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto;
+
+    .c-intro img,
+    .paragraph--type--stories-image:not(:last-child) {
+      width: 50%;
+      float: right;
+      margin: 3.33333rem -4ch 2rem 4ch;
+
+      .media {
+        width: 100% !important;
+        max-width: none !important;
+      }
+    }
+  }
+
+  .o-layout--section {
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
 
   /* hide sitewide elements that are not necessary for printing */
   .nav-trigger,
@@ -54,7 +144,7 @@
   .c-subscription-form-container,
   #scroll-to-top,
   .c-section-header--secondary .c-section-header__heading:after,
-  ul:not([class]) li::before, 
+  ul:not([class]) li::before,
   ol:not([class]) li::before,
   .site_footer,
   .region--postcontent,
@@ -68,11 +158,13 @@
   hr,
   .c-header__logo,
   .rc-anchor-pt,
-  .si-toggle-container
+  .si-toggle-container,
+  .tablesaw-bar,
+  .addtocalendar
   { display: none !important;}
 
   .site__header {
-    display:block;
+    display: none;
     margin: 0 !important;
     border: 0;
     box-shadow: none;
@@ -85,59 +177,45 @@
     }
   }
 
-  //DEFAULT STYLING
-  html,
-  body,
-  body.is-scrolled {
-      padding-top: 0 !important;
-      top: 0 !important;
-      margin-top: 0 !important;
-      height: auto;
+
+  ol.linked > li a {
+    background:none;
   }
 
-ol.linked > li a {
-background:none;
-}
-
-
-
   //prevent headings from being printed at the bottom of the page
-  h1, h2, h3, h4, h5, h6, p, ul {
-      page-break-after: avoid;
-      break-after: avoid;
+  h1, h2, h3, h4, h5, h6, p {
+      // page-break-after: avoid;
+      // break-after: avoid;
       page-break-inside: avoid;
       break-inside: avoid;
   }
 
-  .page-content .paragraph--type--stories-image .media, 
-  .page-content .paragraph > .c-video, 
-  .page-content .paragraph > .c-slideshow-video, 
+  .page-content .paragraph--type--stories-image .media,
+  .page-content .paragraph > .c-video,
+  .page-content .paragraph > .c-slideshow-video,
   .page-content .paragraph > .c-slideshow {
       margin: 0;
   }
 
-
-
-  html, body, h1, h2, h3, ol, ul, div, article{ 
-      border: 0; 
+  html, body, h1, h2, h3, ol, ul, div, article{
+      border: 0;
       padding: 0;
       width: auto;
       height: auto;
-      float: none; 
-      font-weight: bold;
-      position: static; 
+      float: none;
+      position: static;
       overflow: visible;
   }
 
-
+  h1, h2, h3 {
+    font-weight: bold;
+  }
 
   .c-page-header__image {
     margin-bottom: .5in !important;
   }
 
-
-
-  ul:not([class]), 
+  ul:not([class]),
   ol:not([class]) {
       margin-left: .5in;
   }
@@ -152,7 +230,7 @@ background:none;
   .media__image img {
       margin: 0;
   }
-  
+
   .media__caption {
       background-color: transparent;
       font-style: italic;
@@ -162,7 +240,7 @@ background:none;
   //Remove flexbox
   .site,
   .o-layout-sidebar-after {
-      display: block !important;
+    display: block !important;
   }
 
   .o-layout-section {
@@ -170,11 +248,12 @@ background:none;
   }
 
   .o-layout-sidebar-after {
-      .o-layout-sidebar-after__primary, 
+      .o-layout-sidebar-after__primary,
       .o-layout-sidebar-after__secondary {
           width: 100% !important;
-          margin: 0 !important;
+          margin: 0 auto !important;
           padding: 0 !important;
+          max-width: var(--content-width);
       }
 
       .o-layout-sidebar-after__secondary {
@@ -183,96 +262,83 @@ background:none;
   }
 
   .o-layout-h-offset-content {
-      margin: 0;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  body { 
-      width: 100%;
+  // Stack grids
+  .o-layout-grid {
+    display: block !important;
+
+    > * {
+      max-width: none;
       margin: 0;
       padding: 0;
-      font-size: 16pt;
-      background-color:transparent !important;
-      border-color: #000;
+    }
 
-      a {
-        color: revert !important;
-      }
-  }
-
-  html {
-      font-size: 100%;
+    > * + * {
+      margin-top: 2rem !important;
+    }
   }
 
   //include the url after link elements
-  a:after {
-      content: " (" attr(href) ")";
-      font-family: $ff-sans;
-      font-size: 80%;
-      font-size: 10px !important;
-      font-style: italic;
-      display: block;
-      word-break: break-all;
+  a:not(.c-jump-link__target):after {
+    content: " (" attr(href) ")";
+    font-family: $ff-sans;
+    font-size: 8pt;
+    font-style: italic;
+    display: block;
+    word-break: break-all;
+    max-width: none !important;
+    background: none;
+    text-transform: none;
+    width: auto;
+    height: auto;
+    list-style: inherit;
+    position: static;
+  }
+
+  h1, h2, h3, h4, p {
+    a:after {
+      display: inline-block;
+      margin-left: .125em;
+      margin-right: .125em;
+    }
   }
 
   .c-slideshow-video:after,
   .c-video:after {
-      content: "Video has been removed for printing";
-      font-size: 80%;
-      font-style: italic;
-  }
-
-  .page-content .paragraph.paragraph[data-align="end"].paragraph--type--stories-web-video, .page-content .paragraph.paragraph[data-align="start"].paragraph--type--stories-web-video, .page-content .paragraph [data-align="end"].paragraph--type--stories-web-video,
-  .page-content .paragraph [data-align="start"].paragraph--type--stories-web-video {
-    float: none;
-    margin-right: 0;
-    margin-left: 0;
+    content: "[ Video has been removed for printing ]";
+    font-size: 8pt;
+    font-style: italic;
   }
 
   p {
-    font-size: 13px;
+    font-size: inherit;
     orphans: 2;
     widows: 2;
   }
 
   .c-intro p:not([class]) {
-    font-size: 14px;
+    font-size: inherit;
   }
 
   ul:not([class]),
   ol:not([class]),
   dl:not([class]) {
-    font-size: 13px;
+    font-size: inherit;
   }
 
-  //prevent images from bleeding over the edge of the printed page:
-  figure,
-  img,
-  iframe, 
-  svg,
-  :after,
-  :before {
-    max-width: 50% !important;
-    /* IE4-8 and 9 (deprecated). */
-    filter: Gray();
-    /* SVG version for IE10, Chrome 17, FF3.5, 
-      Safari 5.2 and Opera 11.6 */
-    filter: url('#grayscale'); 
-    /* CSS3 filter, at the moment Webkit only. Prefix it for
-      future implementations */
-    -webkit-filter: grayscale(100%); 
-    filter: grayscale(100%); /* future-proof */
-  }
-  
   //prevent images from bleeding over the edge of the printed page:
  .c-page-header {
     /* IE4-8 and 9 (deprecated). */
     filter: Gray();
-    /* SVG version for IE10, Chrome 17, FF3.5, 
+    /* SVG version for IE10, Chrome 17, FF3.5,
       Safari 5.2 and Opera 11.6 */
-    filter: url('#grayscale'); 
+    filter: url('#grayscale');
     /* CSS3 filter, at the moment Webkit only. Prefix it for
       future implementations */
-    -webkit-filter: grayscale(100%); 
+    -webkit-filter: grayscale(100%);
     filter: grayscale(100%); /* future-proof */
   }
   div[data-align="start"] figure,
@@ -296,7 +362,7 @@ background:none;
   }
 
   //prevent large elements from being split across multiple pages.
-  ul, img, video, table, figure, .media__image, .table, .c-page-info, blockquote {
+  img, video, table, figure, .media__image, .table, .c-page-info, blockquote {
       page-break-inside: avoid;
       break-inside: avoid;
     }
@@ -329,6 +395,12 @@ background:none;
     }
   }
 
+  .page-content .paragraph.paragraph[data-align="end"].paragraph--type--stories-web-video, .page-content .paragraph.paragraph[data-align="start"].paragraph--type--stories-web-video, .page-content .paragraph [data-align="end"].paragraph--type--stories-web-video,
+  .page-content .paragraph [data-align="start"].paragraph--type--stories-web-video {
+    float: none;
+    margin-right: 0;
+    margin-left: 0;
+  }
 
   table,
   table tr td,
@@ -343,15 +415,14 @@ background:none;
   .t-twilight,
   .t-sky,
   .c-homepage__accolade .accolade {
-      background-color: transparent;
-      border: 2px solid #ccc;
+    background-color: transparent;
   }
 
   blockquote,
   .o-layout-h-offset-content blockquote {
     background-color: transparent;
     border: 2px solid #ccc;
-    font-size: 13px;
+    font-size: inherit;
     padding: .25in;
 
     &:before {
@@ -414,23 +485,155 @@ background:none;
     }
   }
 
+  //
+  // Section Header
+  //
+  .c-section-header {
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+
   .c-section-header--primary {
     padding-bottom: .25in;
     padding-top: .5in;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    display: flex !important;
+    align-items: flex-end;
   }
 
-  // Fix Teasers
+  .c-section-header__heading {
+    line-height: 1.1;
+    margin-right: 2ch;
+    margin-bottom: 0;
+  }
+
+  .c-section-header__separator {
+    display: none !important;
+  }
+
+  .c-section-header__link {
+    display: block;
+    text-align: right;
+    width: auto;
+    margin-left: auto;
+  }
+
+  //
+  // Teasers
+  //
+
+  .c-teaser {
+    background: transparent !important;
+    min-height: auto;
+    padding: 0;
+    border: 0 !important;
+    display: flex;
+    justify-content: space-between;
+
+    .c-teaser__content {
+      padding: 0;
+      flex: 1;
+    }
+
+    .c-teaser__image {
+      align-self: flex-start;
+      flex: none;
+      margin-right: 2ch;
+      width: percentage(1/3);
+    }
+  }
+
   .c-teaser__info * {
-    font-size: 10px !important;
+    font-size: .825em !important;
+  }
+
+  .home-council-menu ~ .views-element-container {
+    margin-top: 4rem;
+  }
+
+  .c-directory--featured {
+    width: 100%;
+
+    &::after {
+      content: "";
+      clear: both;
+    }
+
+    .c-directory__headshot {
+      float: left;
+      margin-right: 24px;
+      width: 80px;
+    }
+
+    .c-directory__title,
+    .c-directory__job-title {
+      margin-left: 104px;
+      margin-top: 0;
+    }
   }
 
   .c-service-teaser {
     background: transparent !important;
-    border-color: #000;
     min-height: auto;
+    padding: 0;
+    border: 0;
 
     svg {
       fill: #000;
+    }
+  }
+
+  .c-project-teaser {
+    background: transparent !important;
+    min-height: auto;
+    padding: 0;
+    border: 0 !important;
+    display: flex;
+    justify-content: space-between;
+
+    &:after {
+      content: none;
+    }
+
+    .c-project-teaser__title {
+      padding: 0;
+      flex: 1;
+    }
+
+    .c-project-teaser__thumbnail {
+      align-self: flex-start;
+      flex: none;
+      margin-right: 2ch;
+      width: percentage(1/3);
+    }
+
+    .c-project-teaser__service-icon {
+      display: none;
+    }
+  }
+
+  //
+  // Jump Links
+  //
+  .c-jump-link {
+    display: block;
+    border: 0 !important;
+    padding: 0;
+    text-transform: none;
+    font-family: inherit;
+    text-decoration: underline;
+    letter-spacing: normal;
+    font-size: inherit;
+
+    &:after {
+      content: none !important;
+    }
+
+    & + .c-jump-link {
+      margin-top: .5em;
     }
   }
 
@@ -441,33 +644,34 @@ background:none;
     break-after: avoid;
     page-break-inside: avoid;
     break-inside: avoid;
+
     .media {
       max-width: 100% !important;
       width: 100% !important;
     }
   }
 
-  .c-project-teaser {
-    .c-project-teaser__service-icon {
-      svg {
-        fill: #000;
-      }
-    //   display: none;
-    //   visibility: hidden;
-    }
-  }
-
   .c-featured--has-image {
+    display: flex;
 
     .c-featured__image,
     .c-featured__content {
-      padding: .25in;
+      padding: 0;
+    }
+
+    .c-featured__image {
+      margin-right: 2ch;
+      width: 50%;
     }
 
     .c-featured__dateline {
       margin-bottom: 0;
       padding-bottom: 0;
     }
+  }
+
+  .c-featured__title {
+    line-height: 1.2 !important;
   }
 
   .c-homepage__directory {
@@ -480,6 +684,11 @@ background:none;
         width: 25%;
       }
     }
+  }
+
+  .accolade__cta:after {
+    content: none !important;
+
   }
 
   .o-layout-grid--4 {
@@ -517,17 +726,13 @@ background:none;
 
   //  Find My Service
   #find-my-service {
-    input {
-      border-color: #000;
-    }
-    button {
-      display: none;
-      visibility: hidden;
-    }
+    display: none !important;
   }
 
   .c-page-info {
-    // margin-bottom: 20px;
+    > * {
+      max-width: none;
+    }
   }
 
   .site__content.o-layout-v-inset--top,
@@ -595,12 +800,22 @@ background:none;
     height: 500px;
   }
 
+  .c-page-header {
+    padding-top: 0 !important;
+    margin-top: 0;
+  }
+
   .c-page-header__title {
-    font-size: 40px;
+    font-size: 2rem;
     font-weight: bold;
   }
+
+  .c-project-masthead {
+    margin-bottom: 2rem;
+  }
+
   // Make primary image full width
-  .c-page-header__image, 
+  .c-page-header__image,
   .c-project-masthead {
     .media__image {
       background: transparent;
@@ -622,6 +837,122 @@ background:none;
     figure {
       max-width: 100% !important;
       width: 100% !important;
+    }
+  }
+
+  .c-term-list--grid {
+    grid-row-gap: .5rem;
+    grid-template-columns: min-content auto;
+  }
+
+  .o-layout-inset--tight {
+    padding: 0;
+  }
+
+  .c-page-info {
+    .icon {
+      display: none;
+    }
+
+    p:not([class]) {
+      margin-top: .25em;
+    }
+  }
+
+  //
+  // Homepage message
+  //
+  .c-homepage__messages-outer {
+    max-width: var(--content-width);
+    margin: 2rem auto 0;
+  }
+
+  .c-homepage__messages-inner {
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: transparent !important;
+
+    > * {
+      position: static !important;
+    }
+  }
+
+  .c-homepage .byline {
+    margin-top: 0;
+  }
+
+  //
+  // Project Tabs
+  //
+  .atabs__list {
+    display: none;
+  }
+
+  .c-project-tabs__panel {
+    display: block !important;
+  }
+
+  * + .c-project-tabs__panel {
+    margin-top: 6rem;
+  }
+
+  // Overriding specific inline styles. See https://raleighnc.gov/bus-rapid-transit
+  ol.o-layout-grid {
+    margin-left: 0;
+    margin-right: 0;
+
+    > * {
+      width: auto;
+    }
+  }
+
+  ol.o-layout-grid.o-layout-grid--3.linked {
+    display: block;
+
+    > li {
+      display: block;
+      margin: 0;
+      min-width: 0;
+      min-height: 0;
+      padding: 0;
+    }
+
+    a {
+      background-color: transparent;
+      border: 0;
+      padding: 0;
+      font-size: inherit;
+    }
+  }
+
+  .c-council-home-menu.c-council-home-menu {
+    display: block;
+
+    > li {
+      border: 0;
+      display: block;
+      margin: 0;
+      min-width: 0;
+      min-height: 0;
+      padding: 0;
+      background: none !important;
+      width: 100% !important;
+      min-height: none !important;
+
+      & + li {
+        margin-top: .5em;
+      }
+
+      &:after {
+        content: none !important;
+      }
+    }
+
+    a {
+      background-color: transparent;
+      border: 0;
+      padding: 0;
+      font-size: inherit;
     }
   }
 }

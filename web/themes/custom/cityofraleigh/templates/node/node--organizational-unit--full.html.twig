@@ -98,14 +98,6 @@
       } %}
       {{ drupal_view('services_by_relation', 'by_department', node.id()) }}
     </div>
-  {% elseif drupal_view_result('services_by_relation', 'by_division', node.id()) %}
-    <div class="o-layout-subsection">
-      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
-        text: 'Services'|t,
-        modifiers: ['ruled']
-      } %}
-      {{ drupal_view('services_by_relation', 'by_division', node.id()) }}
-    </div>
   {% endif %}
 
   <div class="o-layout-sidebar-after o-layout-section">

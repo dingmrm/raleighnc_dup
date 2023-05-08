@@ -126,26 +126,6 @@ function raleigh_views_views_query_alter(ViewExecutable $view, Sql $query) {
     return;
   }
 
-  if ($id == 'services_by_relation' && $display == 'by_department' ) {
-//	$node = \Drupal::routeMatch()->getParameter( 'node' );
-// dpm( $node );
-//	$departments = $node->get( 'field_organizational_unit' )->getValue();
-
-//	$view->setArguments( [ $departments ] );
-//dpm( $departments );
-	//	$query->setWhereGroup('OR', 0);
-//	kint( $query->where );
-//	$orgFilter = $view->getDisplay()->getOption('arguments')[ 'field_organizational_unit_target_id' ];
-//dpm( $view->args[0] );
-//	kint( $orgFilter );
-//	$query->where[ 0 ][ 'conditions' ][ 1 ][ 'value' ][ ':node__field_organizational_unit_field_organizational_unit_target_id1 '] = $view->args[ 0 ];
-//	$query->setWhereGroup('OR', 0 );
-//	kint( $query->where );
-//	dbq($query );
-	return;
-  }
-
-
   // Filter news with org units tagged by field_department OR field_division_or_service_unit.
   if ($id == 'news_by_relation' && $display == 'by_org_unit') {
     $query->setWhereGroup('OR', 0);
@@ -174,13 +154,6 @@ function raleigh_views_status_alerts_title(ViewExecutable $view) {
   return 'All';
 }
 // }//closing the null check function RESJ 20201205
-
-/*
-function raleigh_views_views_pre_build(ViewExecutable $view) {
-  if ($view->id() == 'services_by_relation' && $display == 'by_department' ) {
-  }
-}
-*/
 
 /**
  * Implements hook_views_pre_view().

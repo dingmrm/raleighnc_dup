@@ -351,7 +351,15 @@ function  _cityofraleigh_govdelivery_topic_code_lookup( $code ) {
     curl_setopt( $state_ch, CURLOPT_URL, $url );
     curl_setopt($state_ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($state_ch, CURLOPT_HTTPHEADER, $headers);
-    $state_result = curl_exec ($state_ch);
+    $state_result = curl_exec($state_ch);
+
+    // api.govdelivery.com is geofenced and will fail if you're not in the US
+    // causing the page to fail to load. This will allow it to fail gracefully.
+    if ($state_result === false) {
+      $url = '';
+      continue;
+    }
+
     $state_result = json_decode($state_result);
 
     // Loop through each of the results

@@ -107,6 +107,7 @@
     "drupal/editor_file": "^1.4",
     "drupal/entity_browser": "^2.5",
     "drupal/entity_extra_field": "^2.0@alpha",
+    "drupal/entity_reference_layout": "^1.0@alpha",
     "drupal/entity_reference_revisions": "^1.8",
     "drupal/entity_usage": "^2.0@beta",
     "drupal/entityqueue": "^1.0",

@@ -54,8 +54,11 @@ parksevents:
     libraries/parksevents/main.c8249f6d680c21a4a5e7.js: {}
 
 tablesearch:
+  css:
+    component:
+      libraries/tablesearch/tablesearch.css: {}
   js:
-    js/table-filter.js: {}
+    libraries/tablesearch/tablesearch.js: {}
 
 #
 # Vendor Libraries
@@ -101,7 +104,7 @@ tablesaw:
     vendor/tablesaw/dist/tablesaw.jquery.js: {}
     vendor/tablesaw/dist/tablesaw-init.js: {}
   dependencies:
-      - core/jquery
+    - core/jquery
 
 #
 # Component Library
@@ -163,7 +166,7 @@ card:
 climate-plan:
   css:
     component:
-      build/components/climate-plan/climate-plan.component.css: {}     
+      build/components/climate-plan/climate-plan.component.css: {}
 
 # Code Legend
 code-legend:

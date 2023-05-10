@@ -11,10 +11,17 @@ raleigh_directory.settings:
           label: 'Display Namne'
         email:
           type: string
-          label: 'Email'
+          label: 'E-mail'
         phone:
           type: string
           label: 'Phone'
         department:
           type: string
           label: 'Department'
+    hidden_users:
+      type: mapping
+      label: 'Hidden Users'
+      mapping:
+        email:
+          type: string
+          label: 'E-mail'

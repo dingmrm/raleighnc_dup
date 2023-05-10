@@ -43,6 +43,12 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Load the config for the module
 		$config = $this->config (static::SETTINGS );
 
+		/*
+		 * ---------------------------------------------------------
+		 * CUSTOM / OVERRIDEN USERS
+		 * ---------------------------------------------------------
+		 */
+
 		// Get the value of injection_count, if it is set
 		$injection_count = $form_state->get( 'injection_count' );
 
@@ -65,9 +71,9 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Display our user injection form
 		$form[ 'injections' ] = [
 			'#type' => 'fieldset',
-			'#title' => $this->t( 'Custom Entries' ),
+			'#title' => $this->t( 'Custom Entries and Individual Overrides' ),
 			'#prefix' => '<div id="'. $wrapper_id .'">',
-			'#description' => $this->t( 'Users who do not exist in AD but should be in the directory can be added here manually.' ),
+			'#description' => $this->t( 'Users who do not exist in AD but should be in the directory can be added here manually. You can also override an existing users data by adding them to this form. Users will match on either display name or email, and if a match is found the values here will be used over those in Active Directory.' ),
 			'#suffix' => '</div>',
 		];
 
@@ -145,6 +151,93 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			],
 		];
 
+		/*
+		 * ---------------------------------------------------------
+		 * HIDDEN USERS
+		 * ---------------------------------------------------------
+		 */
+
+		// Get the value of hidden_count, if it is set
+		$hidden_count = $form_state->get( 'hidden_count' );
+
+		// If hidden_count is null, we are loading the page for the first time
+		if( $hidden_count === null ) {
+
+			// Load the config for users to be hidden
+			$hidden = json_decode( $config->get( 'hidden' ) );
+			
+			// If there were no users set, set the value to 1 to show the empty row
+			$hidden_count = empty( $hidden ) ? 1 : count( $hidden );
+
+			// Update the form state
+			$form_state->set( 'hidden_count', $hidden_count );
+		}
+
+		// Get the html ID of the "edit-users" element
+		$wrapper_id = Html::getUniqueId( 'edit-hidden' );		
+
+		// Display the hide user form
+		$form[ 'hide_users' ] = [
+			'#type' => 'fieldset',
+			'#title' => $this->t( 'Hide Users' ),
+			'#prefix' => '<div id="'. $wrapper_id .'">',
+			'#description' => $this->t( 'Email addresses of users who should not be in the directory.' ),
+			'#suffix' => '</div>',
+		];
+
+		// Set up the injected user table
+		$form[ 'hide_users' ][ 'hidden' ] = [
+			'#type' => 'table',
+			'#tree' => TRUE,
+			'#header' => array(
+				$this->t( 'E-Mail' ),
+				$this->t( '' ),
+			),
+		];
+
+		// Loop through all of the injected users
+		for ($i = 0; $i < $hidden_count; $i++) {
+
+			// Ensure removed rows don't display
+			if( $i === $form_state->get( 'remove_hidden_ids' ) ) {
+				continue;
+			}
+
+			$form[ 'hide_users' ][ 'hidden' ][ $i ][ 'email' ] = [
+				'#default_value' => ( $hidden[ $i ]->email ?? '' ),
+				'#size' => 50,
+				'#type' => 'email',
+			];
+			
+			// If there are more than one row, we need to show the remove button
+			if( $injection_count > 1 ) {
+				$form[ 'hide_users' ][ 'hidden' ][ $i ][ 'remove' ] = [
+					'#type' => 'submit',
+					'#name' => 'remove_hidden_ids_'.$i,
+					'#value' => $this->t( 'Remove' ),
+					'#submit' => ['::removeHiddenCallback'],
+					'#limit_validation_errors' => [],
+					'#ajax' => [
+						'callback' => '::hiddenFieldCallback',
+						'wrapper' => $wrapper_id,
+					],
+				];			
+			}
+		}
+
+		// Add the add user button to our form
+		$form[ 'hide_users' ][ 'add_hidden' ] = [
+			'#type' => 'submit',
+			'#value' => $this->t('Hide another user'),
+			'#name' => '_add_hidden',
+			'#submit' => [ '::addOneHidden' ],
+			'#ajax' => [
+				'callback' => '::hiddenFieldCallback',
+				'wrapper' => $wrapper_id,
+				'effect' => 'fade',
+			],
+		];			
+
 		// Return our form
 		return parent::buildForm($form, $form_state);
 	}
@@ -156,12 +249,13 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		
 		// Turn the injection information into a string for storage
 		$injections = $this->parseInjections( $form_state->getValue( 'users' ) );
-
+		$hidden = $this->parseHidden( $form_state->getValue( 'hidden' ) );
 
 		// Retrieve the configuration.
 		$this->config(static::SETTINGS)
 			// Set the submitted configuration setting.
 			->set( 'injections', $injections )
+			->set( 'hidden', $hidden )
 			->save();
 
 		parent::submitForm($form, $form_state);
@@ -174,6 +268,15 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 	 */
 	public function injectionsFieldCallback(array &$form, FormStateInterface $form_state) {
 		return $form[ 'injections' ];
+	}
+
+	/**
+	 * Callback for both ajax account buttons.
+	 *
+	 * Selects and returns the fieldset with the names in it.
+	 */
+	public function hiddenFieldCallback(array &$form, FormStateInterface $form_state) {
+		return $form[ 'hide_users' ];
 	}
 
   	/**
@@ -190,7 +293,22 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// don't do this, the form builder will not call buildForm().
 		$form_state->setRebuild();
 	}
-
+	
+  	/**
+  	 * Submit handler for the "add hidden" button.
+   	 *
+   	 * Increments the max counter and causes a rebuild.
+   	 */
+	public function addOneHidden(array &$form, FormStateInterface $form_state) {
+		$id_field = $form_state->get('hidden_count');
+		$add_button = $id_field + 1;
+		$form_state->set( 'hidden_count', $add_button );
+		// Since our buildForm() method relies on the value of 'num_names' to
+		// generate 'gtag_id' form elements, we have to tell the form to rebuild. If we
+		// don't do this, the form builder will not call buildForm().
+		$form_state->setRebuild();
+	}
+	
 	/**
 	 * Submit handler for the "remove injection" button.
 	 *
@@ -200,6 +318,22 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		$removed_trigger = $form_state->getTriggeringElement();
 		$injection_id = (int)substr($removed_trigger['#name'], strlen('remove_injection_ids_'));
 		$form_state->set('remove_injection_ids', $injection_id);
+
+		// Since our buildForm() method relies on the value of 'num_names' to
+		// generate 'name' form elements, we have to tell the form to rebuild. If we
+		// don't do this, the form builder will not call buildForm().
+		$form_state->setRebuild();
+	}
+
+	/**
+	 * Submit handler for the "remove hidden" button.
+	 *
+	 * Decrements the max counter and causes a form rebuild.
+	 */
+	public function removeHiddenCallback(array &$form, FormStateInterface $form_state) {
+		$removed_trigger = $form_state->getTriggeringElement();
+		$injection_id = (int)substr($removed_trigger['#name'], strlen('remove_hidden_ids_'));
+		$form_state->set('remove_hidden_ids', $injection_id);
 
 		// Since our buildForm() method relies on the value of 'num_names' to
 		// generate 'name' form elements, we have to tell the form to rebuild. If we
@@ -228,6 +362,31 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 					'email' => $value[ 'email' ],
 					'phone' => $value[ 'phone' ],
 					'department' => $value[ 'department' ],
+				];
+			}
+		}
+
+		// Return a JSON encoded version of the data
+		return json_encode( $users );
+	}
+
+	/**
+	 * Parse the hidden users into json so we can easily store it
+	 */
+	private function parseHidden( $hidden ) {
+
+		// Set up an empty array to hold our users
+		$users = [];
+
+		// Loop through each of the users to inject
+		foreach( $hidden as $key => $value ) {
+
+			// We only care if it has an integer key
+			if( is_int( $key ) ) {
+
+				// Push the data for the injected user onto the user array
+				$users[] = [
+					'email' => $value[ 'email' ],
 				];
 			}
 		}

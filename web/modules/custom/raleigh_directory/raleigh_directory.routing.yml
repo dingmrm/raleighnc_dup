@@ -1,0 +1,7 @@
+raleigh_directory.settings:
+  path: '/admin/config/raleigh_directory/settings'
+  defaults:
+    _form: '\Drupal\raleigh_directory\Form\RaleighDirectoryAdminSettingsForm'
+    _title: 'Raleigh Employee Directory Settings'
+  requirements:
+    _permission: 'administer site configuration'

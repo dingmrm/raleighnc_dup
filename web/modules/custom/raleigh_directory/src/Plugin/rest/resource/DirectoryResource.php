@@ -94,20 +94,17 @@ class DirectoryResource extends ResourceBase {
 				// Get the business phones
 				$phones = $user->getBusinessPhones();
 
-				// Check if there isn't a business phone set
-				if( !is_array( $phones ) ) {
+				// Check if there is a business phone set. This filters out a lot of admin "fake" users 
+ 				if( isset( $phones[ 0 ] ) && strlen( $phones[ 0 ] ) > 0 ) {
 
-					// Juset set the array to have one empty element
-					$phones[ 0 ] = null;
+					// Set up our people array for this person
+					$people[] = [
+						'displayName' => $user->getDisplayName(),
+						'department' => $user->getDepartment(),
+						'mail' => $user->getMail(),
+						'phone' => $phones[ 0 ],
+					];
 				}
-
-				// Set up our people array for this person
-				$people[] = [
-					'displayName' => $user->getDisplayName(),
-					'department' => $user->getDepartment(),
-					'mail' => $user->getMail(),
-					'phone' => $phones[ 0 ],
-				];
 			}
 		}
 

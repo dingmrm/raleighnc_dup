@@ -124,7 +124,7 @@
     "drupal/jquery_ui_autocomplete": "^1.1",
     "drupal/jquery_ui_checkboxradio": "^1.2",
     "drupal/layout_paragraphs": "2.0.x",
-    "drupal/linkchecker": "^1.0@beta",
+    "drupal/linkchecker": "^2.0@alpha",
     "drupal/linkit": "6.0.0-beta3",
     "drupal/masquerade": "^2.0",
     "drupal/maxlength": "^2.0",

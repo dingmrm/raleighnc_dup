@@ -30,6 +30,14 @@
           {% if content.field_subtitle|field_value %}
           <p class="c-page-header__subtitle">{{ content.field_subtitle|field_value }}</p>
           {% endif %}
+          <div class="c-page-header__dateline">
+            {%
+              include '@cityofraleigh-components/dateline/dateline.twig' with {
+                text: 'Updated: '|t ~ node.getChangedTime()|date('M j, Y'),
+                modifiers: ['ruled'],
+            }
+            %}
+          </div>
           {{ title_suffix }}
         </div>
         {% if drupal_view_result('status_alerts_by_relation', 'by_projects', node.id()) %}

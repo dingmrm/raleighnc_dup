@@ -18,7 +18,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *   id = "regex_pattern_field",
  *   label = @Translation("Add GA click for phone numbers."),
  *   field_types = {
- *      "text_long"
+ *      "text_long",
+ *      "telephone",
  *   }
  * )
  */
@@ -112,7 +113,7 @@ class RegexPatternFormatter extends FormatterBase implements ContainerFactoryPlu
 
         $field_type = $item->getFieldDefinition()->getType();
 
-        if($field_type === "text_long") {
+        if($field_type === "text_long" || $field_type === "telephone") {
 
           $field_value = $item->getValue();
 

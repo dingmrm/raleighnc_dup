@@ -13,7 +13,7 @@ dependencies:
 id: services_by_relation
 label: 'Services by Relation'
 module: views
-description: ''
+description: 'See raleigh_views.module for dynamic changes to contextual filters.'
 tag: ''
 base_table: node_field_data
 base_field: nid
@@ -384,40 +384,16 @@ display:
           validate_options: {  }
           break_phrase: false
           not: false
-      defaults:
-        group_by: false
-        relationships: false
-        arguments: false
-      relationships: {  }
-      group_by: false
-      display_description: ''
-      display_extenders:
-        metatag_display_extender: {  }
-    cache_metadata:
-      max-age: -1
-      contexts:
-        - 'languages:language_content'
-        - 'languages:language_interface'
-        - url
-        - url.query_args
-        - 'user.node_grants:view'
-        - user.permissions
-      tags: {  }
-  by_division:
-    id: by_division
-    display_title: 'By Division'
-    display_plugin: embed
-    position: 4
-    display_options:
-      arguments:
-        field_division_or_service_unit_target_id:
-          id: field_division_or_service_unit_target_id
-          table: node__field_division_or_service_unit
-          field: field_division_or_service_unit_target_id
+        nid:
+          id: nid
+          table: node_field_data
+          field: nid
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: numeric
+          entity_type: node
+          entity_field: nid
+          plugin_id: node_nid
           default_action: 'not found'
           exception:
             value: all
@@ -443,10 +419,14 @@ display:
             type: none
             fail: 'not found'
           validate_options: {  }
-          break_phrase: false
+          break_phrase: true
           not: false
       defaults:
+        group_by: false
+        relationships: false
         arguments: false
+      relationships: {  }
+      group_by: false
       display_description: ''
       display_extenders:
         metatag_display_extender: {  }

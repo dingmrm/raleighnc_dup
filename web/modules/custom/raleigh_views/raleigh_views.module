@@ -126,26 +126,6 @@ function raleigh_views_views_query_alter(ViewExecutable $view, Sql $query) {
     return;
   }
 
-  if ($id == 'services_by_relation' && $display == 'by_department' ) {
-//	$node = \Drupal::routeMatch()->getParameter( 'node' );
-// dpm( $node );
-//	$departments = $node->get( 'field_organizational_unit' )->getValue();
-
-//	$view->setArguments( [ $departments ] );
-//dpm( $departments );
-	//	$query->setWhereGroup('OR', 0);
-//	kint( $query->where );
-//	$orgFilter = $view->getDisplay()->getOption('arguments')[ 'field_organizational_unit_target_id' ];
-//dpm( $view->args[0] );
-//	kint( $orgFilter );
-//	$query->where[ 0 ][ 'conditions' ][ 1 ][ 'value' ][ ':node__field_organizational_unit_field_organizational_unit_target_id1 '] = $view->args[ 0 ];
-//	$query->setWhereGroup('OR', 0 );
-//	kint( $query->where );
-//	dbq($query );
-	return;
-  }
-
-
   // Filter news with org units tagged by field_department OR field_division_or_service_unit.
   if ($id == 'news_by_relation' && $display == 'by_org_unit') {
     $query->setWhereGroup('OR', 0);
@@ -175,13 +155,6 @@ function raleigh_views_status_alerts_title(ViewExecutable $view) {
 }
 // }//closing the null check function RESJ 20201205
 
-/*
-function raleigh_views_views_pre_build(ViewExecutable $view) {
-  if ($view->id() == 'services_by_relation' && $display == 'by_department' ) {
-  }
-}
-*/
-
 /**
  * Implements hook_views_pre_view().
  */
@@ -201,52 +174,32 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
     }
   }
 
-  // if ($view->id() == 'services_by_relation') {
-  //   switch ($display_id) {
-  //     case 'by_department':
-	// 	// Check if any arguments for the viewe are set
-  //       if (isset($args[0])) {
-	      
-	// 	  // Attempt to load the node we are currently on
-	// 	  $node = \Drupal\node\Entity\Node::load( $args[ 0 ] );
+  if ($view->id() == 'services_by_relation') {
+    switch ($display_id) {
+      case 'by_department':
+        // For a given org unit, we want to show all services that have been:
+        //   1. Tagged this org unit directly with field_department
+        //   2. Tagged a child org unit with field_department that has tagged this org unit with field_organization_unit
+        //   3. Tagged a child org unit with field_division_or_service_unit that has tagged this org unit with field_organization_unit
 
-	// 	  // Check if we actually loaded a node
-	// 	  if( $node ) {
+        if (isset($args[0])) {
+          // Attempt to load the node we are currently on
+          $node = \Drupal\node\Entity\Node::load($args[0]);
 
-	// 		// Override only for the org unit pages
-	// 		if( $node->bundle() == 'organizational_unit' ) {
+          // Check if we actually loaded a node and it's an org unit.
+          if ($node && $node->bundle() == 'organizational_unit') {
+            $unit_children = raleigh_views_org_unit_children($args[0]);
+            $children_services = raleigh_views_org_unit_children_services($unit_children);
+            $args[1] = implode('+', $children_services);
 
-	// 			// Get the departments associated with the node we are on
-	// 			$departments = $node->get( 'field_organizational_unit' )->getValue();
-
-	// 			// Clear out the old arguments
-	// 			$args[0] = '';
-
-	// 			// Loop through each department  on this node
-	// 			foreach( $departments as $department ) {
-
-	// 				// Add the department target ID to the arguments
-	// 				$args[0] .= $department[ 'target_id' ] . '+';
-	// 			}
-
-	// 			// Nuke the right most +
-	// 			$args[ 0 ] = rtrim( $args[ 0 ], '+' );
-
-	// 			// Exit out of the function to avoid running the below code
-	// 			return;
-	// 		}
-	// 	  }
-
-	// 	  if ($parent_id = $view->args[0]) {
-  //           $unit_children = raleigh_views_org_unit_children($parent_id);
-  //           $children_services = raleigh_views_org_unit_children_services($unit_children);
-  //           $args[1] = implode('+', $children_services);
-  //         }
-
-  //       }
-  //       break;
-  //   }
-  // }
+            // Skip the first contextual filter since we are using the second one
+            // to pass in service nids directly.
+            $args[0] = 'all';
+		     }
+        }
+        break;
+    }
+  }
   if(is_object($view)){
     if ($view->id() === 'status_alerts_by_relation') {
       switch ($display_id) {
@@ -318,8 +271,8 @@ function raleigh_views_org_unit_children_services(array $org_ids = []) {
     ->accessCheck(FALSE)
     ->condition('type', 'service');
   $orCondition = $query->orConditionGroup();
-  $orCondition->condition('field_lead_organizational_unit.target_id', $org_ids, 'IN');
-  $orCondition->condition('field_organizational_unit.target_id', $org_ids, 'IN');
+  $orCondition->condition('field_department.target_id', $org_ids, 'IN');
+  $orCondition->condition('field_division_or_service_unit.target_id', $org_ids, 'IN');
   $org_service_ids = $query
     ->condition($orCondition)
     ->execute();

@@ -163,7 +163,7 @@ card:
 climate-plan:
   css:
     component:
-      build/components/climate-plan/climate-plan.component.css: {}     
+      build/components/climate-plan/climate-plan.component.css: {}
 
 # Code Legend
 code-legend:
@@ -459,6 +459,12 @@ social-share:
   css:
     component:
       build/components/social-share/social-share.component.css: {}
+
+# Social Media Links
+social-media-links:
+  css:
+    component:
+      build/components/social-media-links/social-media-links.component.css: {}
 
 # Section Header
 section-header:

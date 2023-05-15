@@ -224,6 +224,18 @@ function raleigh_site_node_view_alter(array &$build, EntityInterface $entity, En
   // Exit if not a Core Service.
   switch ($display->id()) {
     case 'node.service_core.full':
+      $storage = \Drupal::entityTypeManager()->getStorage('node');
+      $bundle = 'service_core';
+      $field = 'field_social_links';
+
+      // Initialize some variables during the first pass through.
+        $query = $storage->getQuery()
+          ->condition('type', $bundle)
+          ->notexists('field_social_links.platform_values')
+          ->accessCheck(FALSE);
+        $nids = $query->execute();
+
+
       // We need to manually create a menu to avoid using the default menu template which has extensive
       // stying specific to the home page.
       $menu_id = 'city-council';
@@ -371,13 +383,13 @@ function raleigh_site_page_attachments(array &$page) {
   if ($node instanceof \Drupal\node\NodeInterface) {
 
     // Nodes with field_core_service field.
-    if($node->hasField('field_core_service')) { 
+    if($node->hasField('field_core_service')) {
 
       // add core services meta tags.
       foreach($node->get('field_core_service') as $core_service) {
 
         $node_id = $core_service->target_id;
-        
+
         $core_service_node = Node::load($node_id);
 
 		if( $core_service_node != null ) {
@@ -444,12 +456,12 @@ function raleigh_site_page_attachments(array &$page) {
 					'content' => $department_node->get('title')->value,
 				],
         	];
-		}	
+		}
 
         $page['#attached']['html_head'][] = [$ralieghnc_meta, 'ralieghnc_service_unit' . $node_id];
 
       }
-          
+
   }
 
 }
@@ -484,6 +496,3 @@ function raleigh_site_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $
     $form[ 'field_date' ][ 'widget' ][ 0 ][ 'end_value' ][ '#required' ] = TRUE;
   }
 }
-
-
-

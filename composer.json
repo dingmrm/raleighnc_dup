@@ -165,6 +165,7 @@
     "drupal/simplesamlphp_auth": "^3.2",
     "drupal/siteimprove": "^1.10",
     "drupal/smsframework": "^2.1",
+    "drupal/social_media_links": "^2.9",
     "drupal/stage_file_proxy": "^1.0@beta",
     "drupal/stories": "^2.0@alpha",
     "drupal/svg_image": "^1.9",

@@ -57,7 +57,7 @@
           {{ title_suffix }}
         </div>
       </header>
-      {% if content.field_text_intro|field_value or content.field_social_media|field_value %}
+      {% if content.field_text_intro|field_value or content.field_social_media|field_value or content.field_social_links is not empty %}
       <div class="page-content o-layout-h-offset-content">
         {% if content.field_text_intro|field_value %}
         {{ content.field_text_intro }}
@@ -80,10 +80,10 @@
               <dd class="c-term-list__value">{{ content.field_contact|field_value }}</dd>
             </dl>
           {% endif %}
-          {% if content.field_social_media|field_value %}
+          {% if content.field_social_links is not empty %}
             <dl class="c-term-list c-term-list--loose">
               <dt class="c-term-list__label u-tt-none">{{'Follow us'|t}}</dt>
-              <dd class="c-term-list__value">{{ content.field_social_media|field_value }}</dd>
+              <dd class="c-term-list__value">{{ content.field_social_links }}</dd>
             </dl>
           {% endif %}
           {% if content.field_department|field_value %}

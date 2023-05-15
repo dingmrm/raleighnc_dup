@@ -31,7 +31,7 @@ path_list: |-
   /careers-jobs-and-volunteering/city-raleigh-benefits-working-us
   /careers-jobs-and-volunteering/city-raleigh-meet-few-us
   /careers-jobs-and-volunteering/city-raleigh-learn-about-some-our-key-jobs
-role_toggle: 'exclude listed'
+role_toggle: 'include listed'
 role_list:
   anonymous: anonymous
 status_toggle: 'exclude listed'

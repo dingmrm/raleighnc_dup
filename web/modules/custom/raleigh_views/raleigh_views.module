@@ -61,6 +61,7 @@ function raleigh_views_preprocess_views_view_directory_list(&$variables) {
 function raleigh_views_preprocess_views_view_status_alerts_places($node) {
   $nid = $node->id();
   $query = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'status_alert')
     ->condition('field_place_affected', $nid)
     ->condition('status', 1)
@@ -74,6 +75,7 @@ function raleigh_views_preprocess_views_view_status_alerts_places($node) {
 function raleigh_views_preprocess_views_view_status_alerts_projects($node) {
   $nid = $node->id();
   $query = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'status_alert')
     ->condition('field_project_affected', $nid)
     ->condition('status', 1)
@@ -85,6 +87,7 @@ function raleigh_views_preprocess_views_view_status_alerts_projects($node) {
 function raleigh_views_preprocess_views_view_status_alerts_events($node) {
   $nid = $node->id();
   $query = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'status_alert')
     ->condition('field_event_affected', $nid)
     ->condition('status', 1)
@@ -97,6 +100,7 @@ function raleigh_views_preprocess_views_view_status_alerts_events($node) {
 function raleigh_views_preprocess_views_view_status_alerts_services($node) {
   $nid = $node->id();
   $query = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'status_alert')
     ->condition('field_service_affected', $nid)
     ->condition('status', 1)
@@ -114,13 +118,34 @@ function raleigh_views_views_query_alter(ViewExecutable $view, Sql $query) {
   $display = $view->current_display;
 
   if ($id == 'services_by_relation' && in_array($display, ['by_core_service'])) {
-    // Exclude any services that are referenced by the Core Service's field_featured_services field.
+	// Exclude any services that are referenced by the Core Service's field_featured_services field.
     $subquery = \Drupal::database()->select('node__field_featured_services', 'featured');
     $subquery->addField('featured', 'field_featured_services_target_id', 'target_id');
     $subquery->condition('entity_id', $view->args[0], '=');
     $query->addWhere('', 'node_field_data.nid', $subquery, 'NOT IN');
     return;
   }
+
+  if ($id == 'services_by_relation' && $display == 'by_department' ) {
+//	$node = \Drupal::routeMatch()->getParameter( 'node' );
+// dpm( $node );
+//	$departments = $node->get( 'field_organizational_unit' )->getValue();
+
+//	$view->setArguments( [ $departments ] );
+//dpm( $departments );
+	//	$query->setWhereGroup('OR', 0);
+//	kint( $query->where );
+//	$orgFilter = $view->getDisplay()->getOption('arguments')[ 'field_organizational_unit_target_id' ];
+//dpm( $view->args[0] );
+//	kint( $orgFilter );
+//	$query->where[ 0 ][ 'conditions' ][ 1 ][ 'value' ][ ':node__field_organizational_unit_field_organizational_unit_target_id1 '] = $view->args[ 0 ];
+//	$query->setWhereGroup('OR', 0 );
+//	kint( $query->where );
+//	dbq($query );
+	return;
+  }
+
+
   // Filter news with org units tagged by field_department OR field_division_or_service_unit.
   if ($id == 'news_by_relation' && $display == 'by_org_unit') {
     $query->setWhereGroup('OR', 0);
@@ -150,6 +175,13 @@ function raleigh_views_status_alerts_title(ViewExecutable $view) {
 }
 // }//closing the null check function RESJ 20201205
 
+/*
+function raleigh_views_views_pre_build(ViewExecutable $view) {
+  if ($view->id() == 'services_by_relation' && $display == 'by_department' ) {
+  }
+}
+*/
+
 /**
  * Implements hook_views_pre_view().
  */
@@ -169,19 +201,52 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
     }
   }
 
-  if ($view->id() == 'services_by_relation') {
-    switch ($display_id) {
-      case 'by_department':
-        if (isset($args[0])) {
-          if ($parent_id = $view->args[0]) {
-            $unit_children = raleigh_views_org_unit_children($parent_id);
-            $children_services = raleigh_views_org_unit_children_services($unit_children);
-            $args[1] = implode('+', $children_services);
-          }
-        }
-        break;
-    }
-  }
+  // if ($view->id() == 'services_by_relation') {
+  //   switch ($display_id) {
+  //     case 'by_department':
+	// 	// Check if any arguments for the viewe are set
+  //       if (isset($args[0])) {
+	      
+	// 	  // Attempt to load the node we are currently on
+	// 	  $node = \Drupal\node\Entity\Node::load( $args[ 0 ] );
+
+	// 	  // Check if we actually loaded a node
+	// 	  if( $node ) {
+
+	// 		// Override only for the org unit pages
+	// 		if( $node->bundle() == 'organizational_unit' ) {
+
+	// 			// Get the departments associated with the node we are on
+	// 			$departments = $node->get( 'field_organizational_unit' )->getValue();
+
+	// 			// Clear out the old arguments
+	// 			$args[0] = '';
+
+	// 			// Loop through each department  on this node
+	// 			foreach( $departments as $department ) {
+
+	// 				// Add the department target ID to the arguments
+	// 				$args[0] .= $department[ 'target_id' ] . '+';
+	// 			}
+
+	// 			// Nuke the right most +
+	// 			$args[ 0 ] = rtrim( $args[ 0 ], '+' );
+
+	// 			// Exit out of the function to avoid running the below code
+	// 			return;
+	// 		}
+	// 	  }
+
+	// 	  if ($parent_id = $view->args[0]) {
+  //           $unit_children = raleigh_views_org_unit_children($parent_id);
+  //           $children_services = raleigh_views_org_unit_children_services($unit_children);
+  //           $args[1] = implode('+', $children_services);
+  //         }
+
+  //       }
+  //       break;
+  //   }
+  // }
   if(is_object($view)){
     if ($view->id() === 'status_alerts_by_relation') {
       switch ($display_id) {
@@ -250,6 +315,7 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
  */
 function raleigh_views_org_unit_children_services(array $org_ids = []) {
   $query = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'service');
   $orCondition = $query->orConditionGroup();
   $orCondition->condition('field_lead_organizational_unit.target_id', $org_ids, 'IN');
@@ -272,6 +338,7 @@ function raleigh_views_org_unit_children_services(array $org_ids = []) {
 function raleigh_views_org_unit_children($parent_id) {
   $unit_ids = [$parent_id];
   $org_children_ids = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'organizational_unit')
     ->condition('field_organizational_unit.target_id', $parent_id, 'IN')
     ->execute();

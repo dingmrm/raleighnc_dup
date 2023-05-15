@@ -7,12 +7,12 @@ dependencies:
 id: services
 label: Services
 type: 'canonical_entities:node'
-pattern: '[node:field_core_service:0:entity:title]/[node:title]'
+pattern: '[node:field_core_service:0:entity:title]/services/[node:title]'
 selection_criteria:
-  59f26086-81e2-4050-a5a0-a70e1e92289b:
+  a9ac3a1f-d9b5-4006-91fa-c7a721a4868d:
     id: 'entity_bundle:node'
     negate: false
-    uuid: 907a1d44-cdab-4724-b950-7a60b17d3b81
+    uuid: a9ac3a1f-d9b5-4006-91fa-c7a721a4868d
     context_mapping:
       node: node
     bundles:

@@ -1,0 +1,83 @@
+_core:
+  default_config_hash: yOPH6uEZYRHbg2OFP-bze0jGr06fI-Gr_66W-vA8Faw
+report-only:
+  enable: false
+  reporting:
+    plugin: none
+enforce:
+  enable: true
+  directives:
+    default-src:
+      base: self
+      sources:
+        - 'https://www.arcgis.com/'
+        - 'https://www.google-analytics.com/'
+        - 'https://bam.nr-data.net/'
+        - 'https://services.arcgisonline.com/'
+        - 'https://cdn.arcgis.com/'
+        - 'https://basemaps.arcgis.com/'
+        - 'https://maps.raleighnc.gov/'
+        - 'https://services.arcgis.com/'
+        - 'https://js.arcgis.com/'
+        - 'https://maps.wakegov.com/arcgis/'
+        - 'https://static.arcgis.com/'
+        - 'https://my2.siteimprove.com/'
+        - 'https://cdn.jsdelivr.net/'
+    font-src:
+      base: self
+      sources:
+        - 'https://fonts.gstatic.com/s/'
+        - 'https://themes.googleusercontent.com/static/fonts/'
+        - 'https://js.arcgis.com/'
+    frame-src:
+      base: self
+      sources:
+        - www.youtube.com
+        - youtube.com
+        - app.powerbigov.us/view
+        - 'https://seeclickfix.com/'
+    img-src:
+      base: self
+      sources:
+        - 'https://googleads.g.doubleclick.net/'
+        - 'https://www.arcgis.com/'
+        - 'https://www.google-analytics.com'
+        - 'https://15202832.global.siteimproveanalytics.io/image.aspx'
+        - 'http://img.youtube.com'
+        - 'data:'
+        - 'https://cdn.arcgis.com/'
+        - 'https://js.arcgis.com/'
+        - 'https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/'
+    script-src:
+      base: self
+      flags:
+        - unsafe-inline
+        - unsafe-eval
+      sources:
+        - 'blob:'
+    script-src-elem:
+      base: self
+      flags:
+        - unsafe-inline
+      sources:
+        - www.googletagmanager.com/
+        - 'https://siteimproveanalytics.com/'
+        - 'https://bam.nr-data.net'
+        - 'https://www.google-analytics.com/'
+        - 'https://js-agent.newrelic.com/'
+        - 'https://js-agent.newrelic.com/'
+        - 'https://js.arcgis.com/'
+        - 'https://www.gstatic.com/'
+        - 'blob:'
+    style-src:
+      base: self
+      flags:
+        - unsafe-inline
+    style-src-elem:
+      base: self
+      flags:
+        - unsafe-inline
+      sources:
+        - 'https://js.arcgis.com/'
+  reporting:
+    plugin: sitelog

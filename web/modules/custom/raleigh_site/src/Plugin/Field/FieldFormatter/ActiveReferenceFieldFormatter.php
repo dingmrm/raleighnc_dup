@@ -75,6 +75,7 @@ class ActiveReferenceFieldFormatter extends FormatterBase {
     $query_result = $entity_storage->getQuery()
       ->condition('vid', $vid)
       ->sort('weight', 'ASC')
+      ->accessCheck(TRUE)
       ->execute();
 
     // Load the terms.

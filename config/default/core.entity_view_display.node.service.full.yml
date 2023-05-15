@@ -18,12 +18,14 @@ dependencies:
     - field.field.node.service.field_mailing_list_name
     - field.field.node.service.field_metatags
     - field.field.node.service.field_organizational_unit
+    - field.field.node.service.field_service_type
     - field.field.node.service.field_subtitle
     - field.field.node.service.field_text_intro
     - node.type.service
   module:
     - dynamic_entity_reference
     - entity_reference_revisions
+    - raleigh_fieldformatter
     - text
     - user
 id: node.service.full
@@ -45,11 +47,13 @@ content:
     weight: 13
     region: content
   field_contact:
-    type: text_default
+    type: regex_pattern_field
     label: above
-    settings: {  }
+    settings:
+      regex_pattern_text: ''
+      regex_replacement_text: ''
     third_party_settings: {  }
-    weight: 12
+    weight: 14
     region: content
   field_content_primary:
     type: entity_reference_revisions_entity_view
@@ -147,5 +151,6 @@ hidden:
   field_lead_organizational_unit: true
   field_metatags: true
   field_organizational_unit: true
+  field_service_type: true
   langcode: true
   links: true

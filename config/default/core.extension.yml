@@ -35,6 +35,7 @@ module:
   cor_search_directory: 0
   critical_css: 0
   crop: 0
+  csp: 0
   csv_serialization: 0
   ctools: 0
   custom_meta: 0
@@ -123,6 +124,7 @@ module:
   raleigh_dashboard: 0
   raleigh_events: 0
   raleigh_feedback: 0
+  raleigh_fieldformatter: 0
   raleigh_gtranslate: 0
   raleigh_landing: 0
   raleigh_petition_council: 0
@@ -151,7 +153,6 @@ module:
   simple_recaptcha_webform: 0
   simplesamlphp_auth: 0
   siteimprove: 0
-  stories: 0
   stories_media: 0
   style_options: 0
   svg_image: 0

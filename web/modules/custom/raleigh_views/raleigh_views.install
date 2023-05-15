@@ -10,6 +10,7 @@
  */
 function raleigh_views_update_8101() {
   $empty_services = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'service')
     ->notExists('field_featured')
     ->execute();

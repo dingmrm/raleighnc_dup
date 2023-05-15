@@ -1,0 +1,8 @@
+uuid: e05df955-fb81-415d-8a8a-72e6c7b18638
+langcode: en
+status: true
+dependencies: {  }
+name: 'Service Type'
+vid: service_type
+description: ''
+weight: 0

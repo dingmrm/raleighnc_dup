@@ -1,0 +1,14 @@
+field.formatter.settings.regex_pattern_text:
+  type: mapping
+  label: 'Regex pattern text'
+  mapping:
+    text_length:
+      type: string
+      label: 'Text Length'
+field.formatter.settings.regex_replacement_text:
+  type: mapping
+  label: 'Regex replacement text'
+  mapping:
+    text_length:
+      type: string
+      label: 'Text Length'

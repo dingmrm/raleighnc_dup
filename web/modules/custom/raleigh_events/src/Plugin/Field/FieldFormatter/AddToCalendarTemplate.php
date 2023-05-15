@@ -101,7 +101,7 @@ class AddToCalendarTemplate extends FormatterBase {
 
       $service->setWidgetValues($config_values);
       $build = $service->generateWidget();
-      $return = render($build);
+      $return = \Drupal::service('renderer')->render($build);
     }
     else {
       $return = $this->fieldDefinition->getSetting('off_label');
@@ -154,7 +154,9 @@ class AddToCalendarTemplate extends FormatterBase {
         }
         else {
           $value = $entity->get($field)->view(['label' => 'hidden']);
-          $value = strip_tags(render($value));
+
+          $value = \Drupal::service('renderer')->render($value);
+          $value = strip_tags($value);
         }
         break;
     }

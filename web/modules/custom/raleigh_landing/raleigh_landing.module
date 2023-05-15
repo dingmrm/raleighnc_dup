@@ -227,12 +227,14 @@ function raleigh_landing_homepage_events() {
   $event_ids = [];
   $event_type_ids = \Drupal::entityQuery('taxonomy_term')
     ->condition('vid', 'event_type')
+    ->accessCheck(FALSE)
     ->execute();
   if (!empty($event_type_ids)) {
     $now = new DrupalDateTime('now');
     $system_timezone = \Drupal::config('system.date')->get('timezone')['default'];
     $now->setTimezone(new \DateTimeZone($system_timezone));
     $query = \Drupal::entityQuery('node')
+      ->accessCheck(FALSE)
       ->condition('type', 'event')
       ->condition('field_date', $now->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT), '>=')
       ->condition('status', 1);
@@ -250,6 +252,7 @@ function raleigh_landing_homepage_events() {
     }
     if ((6 - count($event_ids)) > 0) {
       $events = $query
+        ->accessCheck(FALSE)
         ->condition('field_event_type', $event_type)
         ->condition($orCondition)
         ->sort('field_date', 'ASC')
@@ -274,6 +277,7 @@ function raleigh_landing_homepage_events() {
  */
 function raleigh_landing_core_service_news($node) {
   $query = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'news')
     ->condition('field_featured', TRUE)
     ->condition('field_core_service', $node->id())
@@ -290,6 +294,7 @@ function raleigh_landing_core_service_news($node) {
     return $results;
   }
   $query = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
     ->condition('type', 'news')
     ->condition('status', 1)
     ->condition('field_core_service', $node->id())

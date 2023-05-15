@@ -17,14 +17,14 @@ describe('Pathauto', () => {
     Page: /[core-service-title]/[node-title]
     Place: /[core-service-title]/places/[node-title]
     Project: /projects/[node-title]
-    Service: /[core-service-title]/[node-title]
+    Service: /[core-service-title]/services/[node-title]
     Status Alert: /status-alerts/[node-title]
-    Support Page: /[core-service-title]/[service-title]/[node-title]
+    Support Page: /[core-service-title]/services/[supported-service-title]/[node-title]
     */
 
   it('Has the correct path alias for Alert nodes', function() {
     // Alert: /alerts/[node-title]
-  
+
     // Create pathAutoAdmin
     cy.createUserWithRole('pathAutoAdmin', 'pathAutoAdminPass', ['administrator'])
       .as('pathAutoAdmin');
@@ -52,7 +52,7 @@ describe('Pathauto', () => {
 
   it('Has the correct path alias for Blog nodes', function() {
     // Blog: /blogs/[blog-series-title]/[node-title]
-  
+
     // Create pathAutoAdmin
     cy.createUserWithRole('pathAutoAdmin', 'pathAutoAdminPass', ['administrator'])
       .as('pathAutoAdmin');
@@ -177,7 +177,7 @@ describe('Pathauto', () => {
       .should('not.exist');
     cy.get('[data-drupal-selector="edit-field-image-primary-0-subform-field-stories-image-current-items-0"]')
       .should('exist');
-    
+
     cy.get('#edit-field-department-0-target-id')
       .type('Planning and Development (51761)');
     cy.get('#edit-field-core-service-0-target-id')
@@ -193,7 +193,7 @@ describe('Pathauto', () => {
 
   it('Has the correct path alias for Page nodes', function() {
     // Page: /[core-service-title]/[node-title]
-  
+
     // Create pathAutoAdmin
     cy.createUserWithRole('pathAutoAdmin', 'pathAutoAdminPass', ['administrator'])
       .as('pathAutoAdmin');
@@ -233,7 +233,7 @@ describe('Pathauto', () => {
       .type('Planning and Development (51761)');
     cy.get('#edit-field-core-service-0-target-id')
       .type('Parks (41)');
-    
+
     // Add an image
     cy.get('#field-image-primary-stories-image-add-more')
       .click();
@@ -258,7 +258,7 @@ describe('Pathauto', () => {
       .should('not.exist');
     cy.get('[data-drupal-selector="edit-field-image-primary-0-subform-field-stories-image-current-items-0"]')
       .should('exist');
-    
+
 
     cy.get('[data-drupal-selector="edit-revision-log-0-value"]')
       .type('Cypress Path Alias Test')
@@ -309,12 +309,12 @@ describe('Pathauto', () => {
       .should('not.exist');
     cy.get('[data-drupal-selector="edit-field-image-primary-0-subform-field-stories-image-current-items-0"]')
       .should('exist');
-    
+
     cy.get('#edit-field-department-0-target-id')
       .type('Planning and Development (51761)');
     cy.get('#edit-field-core-service-0-target-id')
       .type('Parks (41)');
-      
+
     cy.get('#edit-field-project-type')
       .select('Affordable Housing');
     cy.get('#edit-field-project-funding')
@@ -332,7 +332,7 @@ describe('Pathauto', () => {
   });
 
   it('Has the correct path alias for Service nodes', function() {
-    // Service: /[core-service-title]/[node-title]
+    // Service: /[core-service-title]/service/[node-title]
 
     cy.createUserWithRole('pathAutoAdmin', 'pathAutoAdminPass', ['administrator'])
     .as('pathAutoAdmin');
@@ -374,6 +374,8 @@ describe('Pathauto', () => {
       .type('Planning and Development (51761)');
     cy.get('#edit-field-core-service-0-target-id')
       .type('Parks (41)');
+    cy.get('#edit-field-division-or-service-unit-0-target-id')
+      .type('Parking (34051)');
 
     // Type into ckeditor field
     cy.get('#edit-field-contact-0-format--2')
@@ -388,7 +390,7 @@ describe('Pathauto', () => {
       .should('have.value', 'Cypress Path Alias Test');
     cy.get('#edit-submit').click();
     cy.location().should((location) => {
-      expect(location.pathname).to.eq('/parks/example-cypress-service');
+      expect(location.pathname).to.eq('/parks/services/example-cypress-service');
     });
   });
 
@@ -428,7 +430,7 @@ describe('Pathauto', () => {
 
   it('Has the correct path alias for Support Page nodes', function() {
     // Support Page: /[core-service-title]/[service-title]/[node-title]
-    
+
     // Create pathAutoAdmin
     cy.createUserWithRole('pathAutoAdmin', 'pathAutoAdminPass', ['administrator'])
       .as('pathAutoAdmin');
@@ -472,13 +474,15 @@ describe('Pathauto', () => {
       .type('Parks (41)');
     cy.get('#edit-field-division-or-service-unit-0-target-id')
       .type('Parking (34051)');
+    cy.get('#edit-field-supported-services-0-target-id')
+      .type('Public Participation (43876)');
 
     cy.get('[data-drupal-selector="edit-revision-log-0-value"]')
       .type('Cypress Path Alias Test')
       .should('have.value', 'Cypress Path Alias Test');
     cy.get('#edit-submit').click();
     cy.location().should((location) => {
-      expect(location.pathname).to.eq('/parks/parking/example-cypress-support-page');
+      expect(location.pathname).to.eq('/parks/services/public-participation/example-cypress-support-page');
     });
 
   });
@@ -518,7 +522,7 @@ describe('Pathauto', () => {
         alias: '/city-clerk/service-unit/example-cypress-organization-service-unit'
       }
     ]).as('orgUnits');
-    
+
     // Create pathAutoAdmin
     cy.createUserWithRole('pathAutoAdmin', 'pathAutoAdminPass', ['administrator'])
       .as('pathAutoAdmin');
@@ -546,4 +550,3 @@ describe('Pathauto', () => {
     });
   });
 });
-

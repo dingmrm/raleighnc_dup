@@ -2,10 +2,12 @@
 
 namespace Drupal\raleigh_site;
 
+use \Twig\Extension\AbstractExtension;
+
 /**
  * Twig extension.
  */
-class RaleighDateStyle extends \Twig_Extension {
+class RaleighDateStyle extends AbstractExtension {
   /**
    * {@inheritdoc}
    */

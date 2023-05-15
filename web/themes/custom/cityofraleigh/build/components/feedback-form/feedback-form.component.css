@@ -27,7 +27,7 @@
 .c-feedback-form legend {
   color: #01426A;
   font-size: 1.11111rem;
-  margin: 0;
+  margin: 0 0 2rem;
   text-transform: none; }
   @media (min-width: 37.5em) {
     .c-feedback-form legend {
@@ -40,27 +40,32 @@
   border-radius: unset;
   border: none;
   font-size: .75em;
-  font-weight: bold; }
+  font-weight: bold;
+  cursor: pointer; }
   .c-feedback-form .ui-button:first-of-type {
     margin-right: 1.66667rem; }
+  .c-feedback-form .ui-button:hover {
+    background-color: #01426A;
+    color: white; }
 
-@media (min-width: 48em) and (max-width: 61.9375em) {
-  .c-feedback-form .js-webform-webform-buttons {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    -webkit-transform: translateY(-50%);
-        -ms-transform: translateY(-50%);
-            transform: translateY(-50%); } }
+.c-feedback-form :checked + .ui-button {
+  background-color: #01426A;
+  color: white; }
 
-@media (min-width: 87.5em) {
-  .c-feedback-form .js-webform-webform-buttons {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    -webkit-transform: translateY(-50%);
-        -ms-transform: translateY(-50%);
-            transform: translateY(-50%); } }
+.c-feedback-form .js-webform-webform-buttons {
+  margin: -1rem; }
+  .c-feedback-form .js-webform-webform-buttons .ui-button {
+    margin: 1rem; }
+  @media (min-width: 48em) and (max-width: 61.9375em) {
+    .c-feedback-form .js-webform-webform-buttons {
+      position: absolute;
+      right: 0;
+      top: -4rem; } }
+  @media (min-width: 87.5em) {
+    .c-feedback-form .js-webform-webform-buttons {
+      position: absolute;
+      right: 0;
+      top: -4rem; } }
 
 .c-feedback-form .js-form-item:not(:first-child) {
   margin-top: 1.66667rem; }
@@ -73,7 +78,10 @@
   width: 100%; }
 
 .c-feedback-form .webform-buttons--wrapper + .js-form-item {
-  margin-top: 3.33333rem; }
+  margin-top: 1.66667rem; }
+  @media (min-width: 62em) and (max-width: 87.4375em) {
+    .c-feedback-form .webform-buttons--wrapper + .js-form-item {
+      margin-top: 3.33333rem; } }
 
 .c-feedback-form .webform-actions {
   margin-top: 1.66667rem; }
@@ -84,6 +92,10 @@
 
 .c-feedback-form .webform-confirmation__message {
   margin: 0; }
+
+.c-feedback-form .form-item-disclaimer {
+  font-size: .825rem;
+  line-height: 1.5; }
 
 .c-feedback-form div[data-drupal-messages],
 .c-feedback-form .messages--status {

@@ -14,11 +14,15 @@ dependencies:
     - field.field.node.support_pages.field_image_primary
     - field.field.node.support_pages.field_metatags
     - field.field.node.support_pages.field_subtitle
+    - field.field.node.support_pages.field_support_mailing_list_id
+    - field.field.node.support_pages.field_support_mailing_list_name
+    - field.field.node.support_pages.field_support_type
     - field.field.node.support_pages.field_supported_services
     - node.type.support_pages
   module:
     - entity_reference_revisions
     - metatag
+    - raleigh_fieldformatter
     - text
     - user
 id: node.support_pages.full
@@ -47,9 +51,11 @@ content:
     weight: 7
     region: content
   field_contact:
-    type: text_default
+    type: regex_pattern_field
     label: above
-    settings: {  }
+    settings:
+      regex_pattern_text: ''
+      regex_replacement_text: ''
     third_party_settings: {  }
     weight: 10
     region: content
@@ -140,6 +146,5 @@ content:
     weight: 12
     region: content
 hidden:
-  field_support_mailing_list_id: true
-  field_support_mailing_list_name: true
+  field_support_type: true
   langcode: true

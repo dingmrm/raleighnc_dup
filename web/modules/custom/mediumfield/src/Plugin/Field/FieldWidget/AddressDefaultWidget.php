@@ -48,7 +48,7 @@ class AddressDefaultWidget extends WidgetBase {
         $attributes['id'] = array('document-window-launcher');
 
         //hidden field attributes
-        $hiddenAttributeValue = drupal_get_path('module','field_example');
+        $hiddenAttributeValue = \Drupal::service('extension.list.module')->getPath('field_example');
         $hiddenAttributeValue = $hiddenAttributeValue . "/application/base.php";
         $hiddenAttributes['value'] = array($hiddenAttributeValue);
         $hiddenAttributes['class'] = "launch-site-url";

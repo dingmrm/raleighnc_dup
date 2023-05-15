@@ -521,7 +521,9 @@ button {
       padding: 1rem 2rem; } }
   input[type="submit"]:hover,
   button:hover {
-    border-color: #046A38; }
+    border-color: #046A38;
+    -webkit-box-shadow: 0 0 1px 1px #046A38 inset;
+            box-shadow: 0 0 1px 1px #046A38 inset; }
   input[type="submit"]:focus,
   button:focus {
     border-color: #046A38;

@@ -12,8 +12,8 @@ id: node.service_core.field_social_media
 field_name: field_social_media
 entity_type: node
 bundle: service_core
-label: 'Social Media'
-description: ''
+label: 'Social Media (Deprecated)'
+description: 'This is the legacy paragraphs base field. It has been replaced with a field_social_links field provided by the Social Media Links field module. '
 required: false
 translatable: false
 default_value: {  }
@@ -25,14 +25,50 @@ settings:
       social_media: social_media
     negate: 0
     target_bundles_drag_drop:
+      accolade:
+        weight: 37
+        enabled: false
       address:
         weight: 19
+        enabled: false
+      boards_commissions_or_committees:
+        weight: 39
+        enabled: false
+      department_directory:
+        weight: 40
+        enabled: false
+      document_links:
+        weight: 41
         enabled: false
       erl_section:
         weight: 20
         enabled: false
+      events_embed:
+        weight: 43
+        enabled: false
       file:
         weight: 21
+        enabled: false
+      findmyservice:
+        weight: 45
+        enabled: false
+      hours:
+        weight: 46
+        enabled: false
+      key_link:
+        weight: 47
+        enabled: false
+      key_links:
+        weight: 48
+        enabled: false
+      map:
+        weight: 49
+        enabled: false
+      no_header_text:
+        weight: 51
+        enabled: false
+      non_document_links:
+        weight: 50
         enabled: false
       place:
         weight: 22
@@ -40,9 +76,15 @@ settings:
       project_phase:
         weight: 23
         enabled: false
+      sitewide_alert:
+        weight: 54
+        enabled: false
       social_media:
         weight: 24
         enabled: true
+      social_media_embed:
+        weight: 56
+        enabled: false
       social_media_link:
         weight: 25
         enabled: false
@@ -78,5 +120,17 @@ settings:
         enabled: false
       stories_web_video:
         weight: 36
+        enabled: false
+      table:
+        weight: 69
+        enabled: false
+      table_search:
+        weight: 70
+        enabled: false
+      text_and_image:
+        weight: 71
+        enabled: false
+      video_gallery:
+        weight: 72
         enabled: false
 field_type: entity_reference_revisions

@@ -10,7 +10,7 @@ extlink_follow_no_override: false
 extlink_subdomains: true
 extlink_alert: true
 extlink_alert_text: 'This link will take you to an external website or online application, which will open in a new tab. Please turn off your pop-up blocker.'
-extlink_exclude: (cityofraleigh0drupal\.blob\.core\.usgovcloudapi\.net)|(instagram\.com)|(facebook\.com)|(twitter\.com)|(youtube\.com)|(granicus\.com)
+extlink_exclude: (cityofraleigh0drupal\.blob\.core\.usgovcloudapi\.net)|(instagram\.com)|(facebook\.com)|(twitter\.com)|(youtube\.com)|(granicus\.com)|(linkedin\.com)
 extlink_include: ''
 extlink_class: ext
 extlink_label: '(link is external)'
@@ -23,6 +23,6 @@ extlink_use_font_awesome: false
 extlink_font_awesome_classes:
   links: 'fa fa-external-link'
   mailto: 'fa fa-envelope-o'
-extlink_icon_placement: '0'
+extlink_icon_placement: append
 whitelisted_domains:
   - translate.google.com

@@ -293,3 +293,143 @@ function raleigh_site_post_update_populate_support_type_vocabulary() {
   // Clear the cache for the taxonomy terms.
   \Drupal::entityTypeManager()->getStorage('taxonomy_term')->resetCache();
 }
+
+/**
+ * Set default values of field_social_links on certain nodes.
+ */
+function raleigh_site_post_update_populate_social_links(&$sandbox) {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $bundle = 'service_core';
+  $field = 'field_social_links';
+
+  // Initialize some variables during the first pass through.
+  if (!isset($sandbox['total'])) {
+    $query = $storage->getQuery()
+      ->condition('type', $bundle)
+      ->notexists('field_social_links.platform_values')
+      ->accessCheck(FALSE);
+    $nids = $query->execute();
+    $sandbox['total'] = count($nids);
+    $sandbox['ids'] = array_chunk($nids, 20);
+    $sandbox['current'] = 0;
+  }
+
+  if ($sandbox['total'] == 0) {
+    $sandbox['#finished'] = 1;
+    return;
+  }
+
+  // Default social link values
+  $default = [
+    'facebook' => [
+      'value' => 'raleighgov',
+    ],
+    'instagram' => [
+      'value' => 'raleighgov',
+    ],
+    'linkedin' => [
+      'value' => 'company/city-of-raleigh',
+    ],
+    'twitter' => [
+      'value' => 'raleighgov',
+    ],
+    'youtube' => [
+      'value' => '@cityofraleigh/videos',
+    ],
+  ];
+
+  // There are currently a few core services with custom social links.
+  // We want to preserve those.
+  $core_services = [
+    // Stormwater
+    '56656' => [
+      'facebook' => [
+        'value' => 'RaleighWater',
+      ],
+      'twitter' => [
+        'value' => 'Raleigh_Water',
+      ],
+    ],
+    // Planning
+    '211' => [
+      'facebook' => [
+        'value' => 'RaleighPlanning',
+      ],
+      'instagram' => [
+        'value' => 'raleighplanning',
+      ],
+      'twitter' => [
+        'value' => 'RaleighPlanning',
+      ],
+    ],
+    // Permits
+    '181' => [
+      'facebook' => [
+        'value' => 'RaleighPermits',
+      ],
+      'instagram' => [
+        'value' => 'raleighpermits',
+      ],
+      'twitter' => [
+        'value' => 'RaleighPermits',
+      ],
+    ],
+    // Arts
+    '151' => [
+      'facebook' => [
+        'value' => 'OfficeOfRaleighArts',
+      ],
+      'instagram' => [
+        'value' => 'raleigh_arts',
+      ],
+      'twitter' => [
+        'value' => 'raleigharts',
+      ],
+    ],
+    // Water and Sewer
+    '91' => [
+      'facebook' => [
+        'value' => 'RaleighWater',
+      ],
+      'twitter' => [
+        'value' => 'raleigh_water',
+      ],
+    ],
+    // Parks
+    '41' => [
+      'facebook' => [
+        'value' => 'RaleighParks',
+      ],
+      'instagram' => [
+        'value' => 'raleighparks',
+      ],
+      'twitter' => [
+        'value' => 'raleighparks',
+      ],
+    ],
+  ];
+
+  $nids = array_shift($sandbox['ids']);
+  $nodes = $storage->loadMultiple($nids);
+
+  // Loop through the core services and set the default values.
+  /* @var $node \Drupal\node\NodeInterface $node */
+  foreach ($nodes as $node) {
+    $nid = $node->id();
+    $platform_values = $default;
+
+    // Override defaults if needed.
+    if (!empty($core_services[$nid])) {
+      $platform_values = array_merge($platform_values, $core_services[$nid]);
+    }
+
+    // $should_save = TRUE;
+    $node->$field->appendItem([
+      'platform_values' => $platform_values,
+    ]);
+    $node->save();
+    $sandbox['current']++;
+  }
+
+  $sandbox['#finished'] = min(($sandbox['current'] / $sandbox['total']), 1);
+}

@@ -49,6 +49,7 @@ enforce:
         - 'https://cdn.arcgis.com/'
         - 'https://js.arcgis.com/'
         - 'https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/'
+        - 'https://customer.cludo.com/'
     script-src:
       base: self
       flags:

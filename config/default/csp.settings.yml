@@ -23,6 +23,7 @@ enforce:
         - 'https://static.arcgis.com/'
         - 'https://my2.siteimprove.com/'
         - 'https://cdn.jsdelivr.net/'
+        - 'https://api-us1.cludo.com/'
     font-src:
       base: self
       sources:

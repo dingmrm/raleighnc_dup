@@ -4,6 +4,7 @@ namespace Drupal\raleigh_directory\Plugin\rest\resource;
 
 use Drupal\rest\Plugin\ResourceBase;
 use Drupal\rest\ResourceResponse;
+use Drupal\rest\ModifiedResourceResponse;
 
 use GuzzleHttp\Client;
 use Microsoft\Graph\Graph;
@@ -73,8 +74,8 @@ class DirectoryResource extends ResourceBase {
 		// Set our response to be the results
 		$response = ['message' => $people ];
 
-		// Return the response
-		return new ResourceResponse( $people );
+		// Return the response without any caching
+		return new ModifiedResourceResponse( $people, 200 );
 	}
 
 

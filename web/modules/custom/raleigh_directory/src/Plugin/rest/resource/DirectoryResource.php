@@ -85,27 +85,118 @@ class DirectoryResource extends ResourceBase {
 		// Set up an empty array to handle our parsed users
 		$people = [];
 
+		// Load the config for the module
+		$config =\Drupal::config( 'raleigh_directory.settings' );
+
 		// Ensure there's a response
 		if( is_array( $users ) ) {
+
+			// Decode our job titles to hide from the results based on our module config
+			$hiddenTitles = json_decode( $config->get( 'titles' ) );
 
 			// Loop through each of our users
 			foreach( $users as $user ) {
 				
-				// Get the business phones
-				$phones = $user->getBusinessPhones();
+				// Ensure this record has an employee ID
+				if( $user->getEmployeeId() !== null ) {
 
-				// Check if there is a business phone set. This filters out a lot of admin "fake" users 
- 				if( isset( $phones[ 0 ] ) && strlen( $phones[ 0 ] ) > 0 ) {
+					// Get the business phones
+					$phones = $user->getBusinessPhones();
 
-					// Set up our people array for this person
-					$people[] = [
-						'displayName' => $user->getDisplayName(),
-						'department' => $user->getDepartment(),
-						'mail' => $user->getMail(),
-						'phone' => $phones[ 0 ],
-					];
+					// Assume this user is okay to show based on title
+					$safeTitle = true;
+
+					// Loop through all of the titles that should be hidden
+					foreach( $hiddenTitles as $title ) {
+
+						// Check if this user's title is one that should remove them from the directory
+						if( strtolower( $user->getJobTitle() ) == strtolower( $title->title ) ) {
+
+							// Do not add this user to our people array
+							$safeTitle = false;
+						}
+					}
+
+					// Check if there is a business phone set. This filters out a lot of admin "fake" users 
+					if( isset( $phones[ 0 ] ) && strlen( $phones[ 0 ] ) > 0 && $safeTitle ) {
+
+						// Set up our people array for this person
+						$people[] = [
+							'displayName' => $user->getDisplayName(),
+							'department' => $user->getDepartment(),
+							'mail' => $user->getMail(),
+							'phone' => $phones[ 0 ],
+						];
+					}
 				}
 			}
+		}
+
+		// Decode the JSON of any overridden / injected users from our module config
+		$injectedUsers = json_decode( $config->get( 'injections' ) );
+
+		// Decode our hidden users from our module config
+		$hiddenUsers = json_decode( $config->get( 'hidden' ) );
+
+		// Set up an empty array to hold the indexes to remove from the people array based on module overrides
+		$hiddenIndexes = [];
+
+		\Drupal::logger('my_module')->notice( '<pre>' . print_r( $hiddenTitles, 1 ) . '</pre>' );
+
+		// Loop through each of the users
+		foreach( $injectedUsers as $injection ) {
+			
+			// Assume we have a new user to inject
+			$newUser = true;
+
+			// Loop through the results from AD until we have seen everyone or we found an existing matching user
+			for( $i = 0; $i < count( $people) && $newUser; $i++ ) {
+				
+				// Check if the current AD record matches the person we assume to be a new user, indicating it's not a new user
+				if( strtolower( $people[ $i ][ 'displayName' ] ) == strtolower( $injection->displayName ) || strtolower( $people[ $i ][ 'mail' ] ) == strtolower( $injection->email ) ) {
+
+					// Override the AD results
+					$people[ $i ] = [
+						'displayName' => $injection->displayName,
+						'department' => $injection->department,
+						'mail' => $injection->email,
+						'phone' => $injection->phone,
+					];
+				
+					// Indicate this user is not a new user
+					$newUser = false;
+				}
+
+				// Check if the current user we're examing should be hidden based on their email
+				foreach( $hiddenUsers as $hidden ) {
+
+					// See if our mails match
+					if( strtolower( $people[ $i ][ 'mail' ] ) == strtolower( $hidden->email ) ) {
+
+						// They do, so indicate that we want to remove this index from the result
+						$hiddenIndexes[] = $i;
+					}
+				}
+			}
+
+			// This person is indeed a user to manually add to the directory
+			if( $newUser ) {
+
+				// Push them onto the people array
+				$people[] = [
+					'displayName' => $injection->displayName,
+					'department' => $injection->department,
+					'mail' => $injection->email,
+					'phone' => $injection->phone,
+				];
+			}
+		}	
+
+		// Loop through the indexes to hide
+		foreach( $hiddenIndexes as $index ) {
+
+			// Remove that person from the array
+			unset( $people[ $index ] );
 		}
 
 		// Return the array of people in a php serialization friendly format
@@ -138,7 +229,7 @@ class DirectoryResource extends ResourceBase {
 		if( isset( $_GET[ 'department' ] ) ) {
 
 			// Add the search parameter onto our search stack
-			array_push( $filterStringArray, 'department eq \'' . $_GET[ 'lastname' ] .'\')' );
+			array_push( $filterStringArray, 'department eq \'' . $_GET[ 'department' ] .'\'' );
 		}
 
 		// Turn our filter array into one big giant string seperated by ands

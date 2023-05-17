@@ -70,7 +70,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 
 		// Display our user injection form
 		$form[ 'injections' ] = [
-			'#type' => 'fieldset',
+			'#type' => 'details',
 			'#title' => $this->t( 'Custom Entries and Individual Overrides' ),
 			'#prefix' => '<div id="'. $wrapper_id .'">',
 			'#description' => $this->t( 'Users who do not exist in AD but should be in the directory can be added here manually. You can also override an existing users data by adding them to this form. Users will match on either display name or email, and if a match is found the values here will be used over those in Active Directory.' ),
@@ -178,8 +178,8 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 
 		// Display the hide user form
 		$form[ 'hide_users' ] = [
-			'#type' => 'fieldset',
-			'#title' => $this->t( 'Hide Users' ),
+			'#type' => 'details',
+			'#title' => $this->t( 'Hidden Users' ),
 			'#prefix' => '<div id="'. $wrapper_id .'">',
 			'#description' => $this->t( 'Email addresses of users who should not be in the directory.' ),
 			'#suffix' => '</div>',
@@ -228,7 +228,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Add the add user button to our form
 		$form[ 'hide_users' ][ 'add_hidden' ] = [
 			'#type' => 'submit',
-			'#value' => $this->t('Hide another user'),
+			'#value' => $this->t('Add Hidden User'),
 			'#name' => '_add_hidden',
 			'#submit' => [ '::addOneHidden' ],
 			'#ajax' => [
@@ -267,10 +267,10 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 
 		// Display the hide titles form
 		$form[ 'hide_titles' ] = [
-			'#type' => 'fieldset',
-			'#title' => $this->t( 'Hide Job Titles' ),
+			'#type' => 'details',
+			'#title' => $this->t( 'Hidden Job Titles' ),
 			'#prefix' => '<div id="'. $wrapper_id .'">',
-			'#description' => $this->t( 'Job titles which should not appear in the public directory.' ),
+			'#description' => $this->t( 'Users who have these titles will not appear in the public directory.' ),
 			'#suffix' => '</div>',
 		];
 
@@ -317,7 +317,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Add the add user button to our form
 		$form[ 'hide_titles' ][ 'add_title' ] = [
 			'#type' => 'submit',
-			'#value' => $this->t('Hide another title'),
+			'#value' => $this->t('Add Hidden Job Title'),
 			'#name' => '_add_hidden',
 			'#submit' => [ '::addOneTitle' ],
 			'#ajax' => [

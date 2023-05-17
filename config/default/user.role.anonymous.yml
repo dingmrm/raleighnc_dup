@@ -4,10 +4,12 @@ status: true
 dependencies:
   config:
     - filter.format.restricted_html
+    - rest.resource.ad_employee_directory_resource
   module:
     - contact
     - filter
     - media
+    - rest
     - system
 _core:
   default_config_hash: j5zLMOdJBqC0bMvSdth5UebkprJB8g_2FXHqhfpJzow
@@ -21,3 +23,4 @@ permissions:
   - 'access user contact forms'
   - 'use text format restricted_html'
   - 'view media'
+  - 'restful get ad_employee_directory_resource'

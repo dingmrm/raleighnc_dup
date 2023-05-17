@@ -1,0 +1,5 @@
+name: City of Raleigh - AD Employee Directory Integration
+type: module
+description: 'Integrates the active directory employee directory with Drupal'
+core_version_requirement: ^9 || ^10
+package: 'Custom'

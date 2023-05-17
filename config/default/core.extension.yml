@@ -32,10 +32,8 @@ module:
   content_moderation: 0
   content_moderation_notifications: 0
   contextual: 0
-  cor_search_directory: 0
   critical_css: 0
   crop: 0
-  csp: 0
   csv_serialization: 0
   ctools: 0
   custom_meta: 0
@@ -55,6 +53,7 @@ module:
   entity_embed: 0
   entity_extra_field: 0
   entity_extra_field_ui: 0
+  entity_reference_layout: 0
   entity_reference_revisions: 0
   erl_layouts: 0
   field: 0
@@ -121,9 +120,9 @@ module:
   quick_node_clone: 0
   raleigh_alerts: 0
   raleigh_dashboard: 0
+  raleigh_directory: 0
   raleigh_events: 0
   raleigh_feedback: 0
-  raleigh_fieldformatter: 0
   raleigh_gtranslate: 0
   raleigh_landing: 0
   raleigh_petition_council: 0
@@ -140,6 +139,7 @@ module:
   resave_all_nodes: 0
   responsive_image: 0
   rest: 0
+  restui: 0
   robotstxt: 0
   scheduled_transitions: 0
   scheduler: 0

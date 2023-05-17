@@ -25,6 +25,7 @@ function renderEmployeeTableRow(name,department,phone,email){
     return returnString;
 }
 
+/*
 function renderEmployeesTable(directoryData){
     var returnString = "";
     returnString += '<table id="cor-directroy-table" class="c-directory-table">';
@@ -42,7 +43,97 @@ function renderEmployeesTable(directoryData){
 
     return returnString;
 }
+*/
 
+/**
+ * nicole.benes@raleighnc.gov re-writing display function
+ * 
+ * @param {*} directoryData 
+ */
+function renderEmployeesTable( directoryData ) {
+
+	// Set up our string of HTML to return
+	var html = '<table id="cor-directroy-table" class="c-directory-table">';
+
+	// Loop through our results
+	directoryData.forEach( function( entry ) {
+
+		// Display a table row with our directory entry
+		html += "<tr class='c-directory-table__row'>";
+			html += "<td class='c-directory-table__cell-name-department'>";
+				html += "<span class='c-directory-table__cell-name'>" + entry.displayName + "</span><br>";
+				html += "<span class='c-directory-table__cell-department'>" + entry.department + "</span>";
+			html += "</td>";
+
+			html += "<td class='c-directory-table__cell-tel'>";
+				html += "<div class='c-info c-info--phone'><a href='tel:" + entry.phone + "'>" +  entry.phone + "</a></div>";
+			html += "</td>";
+
+			html += "<td class='c-directory-table__cell-email'>";
+				html += "<div class='c-info c-info--email'><a href='mailto:" + entry.mail + "'>email</a></div>";
+			html += "</td>";
+		html += "</tr>";	
+	});
+
+	// Close the table
+	html += '</table>';
+
+	// Return our markup
+	return html;
+}
+
+/**
+ * nicole.benes@raleighnc.gov rewrite for on-pantheon directory
+ * 
+ * @param {*} firstName 
+ * @param {*} lastName 
+ * @param {*} department 
+ */
+function directorySearch( firstName, lastName, department ){
+
+	// Add loading text to
+	jQuery( '#cor-directory-results' ).text( 'Loading...' );
+
+	// Set up an object to handle our query
+	var query = {};
+
+	// Add firstname parameter if needed
+	if( firstName ) {
+		query.firstname = firstName;
+	}
+
+	// Add lastname parameter if needed
+	if( lastName ) {
+		query.lastname = lastName;
+	}
+
+	// Add department parameter if needed
+	if( department ) {
+		query.department = department;
+	}
+
+	// Preform our get query 
+	jQuery.get( '/directory/employees', query, function( data ) {
+
+		// Empty out the response area
+		jQuery("#cor-directory-results").empty();
+
+		// Check if didn't get any results
+		if( data.length == 0 ) {
+
+			// Display that no results were found
+			jQuery( '#cor-directory-results' ).text( 'No entries found.' );
+
+		// We got results
+		} else {
+
+			// Output the results
+			jQuery( '#cor-directory-results' ).html( renderEmployeesTable(data) );
+		}
+	});
+}
+
+/*
 function directorySearch(firstName,lastName,department){
 
 	jQuery("#cor-directory-results").text("Loading...");
@@ -78,7 +169,7 @@ function directorySearch(firstName,lastName,department){
             }
         });
 }
-
+*/
 
 
 

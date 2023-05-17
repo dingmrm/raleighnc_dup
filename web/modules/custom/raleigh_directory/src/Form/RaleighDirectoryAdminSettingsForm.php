@@ -43,6 +43,61 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Load the config for the module
 		$config = $this->config (static::SETTINGS );
 
+		// Display our api settings form
+		$form[ 'api' ] = [
+			'#type' => 'details',
+			'#title' => $this->t( 'API Connection Strings' ),
+			'#description' => $this->t( 'The keys needed to authenticate with Active Directory.' ),
+		];
+
+		// Flags to determine if an API key field is missing
+		$requireAPI = true;
+		$requireClient = true;
+		$requireSecret = true;
+
+		// String to display as placeholder text
+		$placeholder = '';
+
+		if( strlen( $config->get( 'tennant_id' ) ) > 0 ) {
+			$placeholder = 'A value is stored for the tennant ID.';
+			$requireAPI = false;
+		}
+
+		$form[ 'api' ][ 'tennant' ] = [
+			'#type' => 'password',
+			'#required' => $requireAPI,
+			'#title' => $this->t( 'API Tennant ID' ),
+			'#description' => $this->t( 'The tennant ID.' ),
+			'#placeholder' => strlen( $placeholder ) > 0 ? $placeholder : '',
+		];
+
+		if( strlen( $config->get( 'client_id' ) ) > 0 ) {
+			$placeholder = 'A value is stored for the Client ID.';
+			$requireClient = false;
+		}
+
+		$form[ 'api' ][ 'client' ] = [
+			'#type' => 'password',
+			'#required' => $requireClient,
+			'#title' => $this->t( 'API Client ID' ),
+			'#description' => $this->t( 'The client ID.' ),
+			'#placeholder' => strlen( $placeholder ) > 0 ? $placeholder : '',		
+		];
+
+		if( strlen( $config->get( 'client_secret' ) ) > 0 ) {
+			$placeholder = 'A value is stored for the Client Secret.';
+			$requireSecret = false;
+		}
+
+		$form[ 'api' ][ 'secret' ] = [
+			'#type' => 'password',
+			'#required' => $requireSecret,
+			'#title' => $this->t( 'API Client Secret' ),
+			'#description' => $this->t( 'The client secret.' ),
+			'#placeholder' => strlen( $placeholder ) > 0 ? $placeholder : '',		
+		];
+
+
 		/*
 		 * ---------------------------------------------------------
 		 * CUSTOM / OVERRIDEN USERS
@@ -341,6 +396,20 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		$injections = $this->parseInjections( $form_state->getValue( 'users' ) );
 		$hidden = $this->parseHidden( $form_state->getValue( 'hidden' ) );
 		$titles = $this->parseTitles( $form_state->getValue( 'titles' ) );
+
+		// Only save tennant / client / secret config if data was entered in them
+		if( strlen( $form_state->getValue( 'tennant' ) ) > 0 ) {
+			$this->config(static::SETTINGS)->set( 'tennant_id', $form_state->getValue( 'tennant' ) );
+		}
+
+		if( strlen( $form_state->getValue( 'client' ) ) > 0 ) {
+			$this->config(static::SETTINGS)->set( 'client_id', $form_state->getValue( 'client' ) );
+		}
+
+		if( strlen( $form_state->getValue( 'secret' ) ) > 0 ) {
+			$this->config(static::SETTINGS)->set( 'client_secret', $form_state->getValue( 'secret' ) );
+		}
+
 
 		// Retrieve the configuration.
 		$this->config(static::SETTINGS)

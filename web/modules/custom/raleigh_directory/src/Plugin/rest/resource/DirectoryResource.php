@@ -28,10 +28,14 @@ class DirectoryResource extends ResourceBase {
  	 * @return \Drupal\rest\ResourceResponse
  	 */
 	public function get() {
-		// Client info for connecting to AD
-		$tenantId = "f03ae146-d945-4924-95c0-7b661c30ddbb";
-		$clientId = "45ea2b24-5f63-4e8c-b639-b35337ad3824";
-		$clientSecret = "wzmKFWIG881umcoZT20:#$=";
+
+		// Load the config for the module
+		$config = \Drupal::config( 'raleigh_directory.settings' );
+
+		// Load our connection information from the module configuration
+		$tenantId = $config->get( 'tennant_id' );
+		$clientId = $config->get( 'client_id' );
+		$clientSecret = $config->get( 'client_secret' );
 
 		// Use guzzle to get an access token using our credentials
 		$guzzle = new \GuzzleHttp\Client(['verify' => false]);
@@ -87,7 +91,7 @@ class DirectoryResource extends ResourceBase {
 		$people = [];
 
 		// Load the config for the module
-		$config =\Drupal::config( 'raleigh_directory.settings' );
+		$config = \Drupal::config( 'raleigh_directory.settings' );
 
 		// Ensure there's a response
 		if( is_array( $users ) ) {
@@ -303,11 +307,6 @@ class DirectoryResource extends ResourceBase {
 	private static function peopleSort( $a, $b ) {
 		if( $a[ 'department' ] == $b[ 'department' ] ) {
 			return $a[ 'displayName' ] < $b[ 'displayName' ] ? -1 : 1;
-			/*
-			if( $a[ 'displayName' ] > $b[ 'displayName' ] ) {
-				return 1;
-			}
-*/
 		}
 
 		return $a[ 'department' ] < $b[ 'department' ] ? -1 : 1;

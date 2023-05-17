@@ -200,7 +200,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
     if( document.querySelector("#staff-search-submit") !== null ) {
         document.querySelector("#staff-search-submit").onclick = function(){
-            console.log('dir search...');
+//            console.log('dir search...');
 
             var firstName = document.querySelector("#staff-first-name-input").value;
             var lastName = document.querySelector("#staff-last-name-input").value;

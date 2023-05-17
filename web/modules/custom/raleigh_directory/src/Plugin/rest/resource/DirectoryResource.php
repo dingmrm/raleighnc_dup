@@ -74,7 +74,7 @@ class DirectoryResource extends ResourceBase {
 		$response = ['message' => $people ];
 
 		// Return the response
-		return new ResourceResponse($response);
+		return new ResourceResponse( $people );
 	}
 
 

@@ -5,3 +5,18 @@ raleigh_directory.settings:
     _title: 'Raleigh Employee Directory Settings'
   requirements:
     _permission: 'administer site configuration'
+
+raleigh_directory.site_directory:
+  path: '/directory'
+  defaults:
+    _controller: '\Drupal\raleigh_directory\Controller\SearchDirController::directory'
+    _title: "Staff directory"
+  requirements:
+    _permission: 'access content'
+
+raleigh_directory.site_search:
+  path: '/site-search'
+  defaults:
+    _controller: '\Drupal\raleigh_directory\Controller\SearchDirController::search'
+  requirements:
+    _permission: 'access content'

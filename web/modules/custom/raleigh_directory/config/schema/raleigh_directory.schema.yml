@@ -25,3 +25,10 @@ raleigh_directory.settings:
         email:
           type: string
           label: 'E-mail'
+    titles:
+      type: mapping
+      label: 'Hidden Titles'
+      mapping:
+        title:
+          type: string
+          label: 'Title'

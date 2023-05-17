@@ -59,7 +59,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			$injections = json_decode( $config->get( 'injections' ) );
 			
 			// If there were no users set, set the value to 1 to show the empty row
-			$injection_count = empty( $injections ) ? 1 : count( $injections );
+			$injection_count = empty( $injections ) ? 0 : count( $injections );
 
 			// Update the form state
 			$form_state->set( 'injection_count', $injection_count );
@@ -123,7 +123,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			];
 			
 			// If there are more than one row, we need to show the remove button
-			if( $injection_count > 1 ) {
+			if( $injection_count > 0 ) {
 				$form[ 'injections' ][ 'users' ][ $i ][ 'remove' ] = [
 					'#type' => 'submit',
 					'#name' => 'remove_injection_ids_'.$i,
@@ -167,7 +167,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			$hidden = json_decode( $config->get( 'hidden' ) );
 			
 			// If there were no users set, set the value to 1 to show the empty row
-			$hidden_count = empty( $hidden ) ? 1 : count( $hidden );
+			$hidden_count = empty( $hidden ) ? 0 : count( $hidden );
 
 			// Update the form state
 			$form_state->set( 'hidden_count', $hidden_count );
@@ -185,7 +185,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			'#suffix' => '</div>',
 		];
 
-		// Set up the injected user table
+		// Set up the hide user table
 		$form[ 'hide_users' ][ 'hidden' ] = [
 			'#type' => 'table',
 			'#tree' => TRUE,
@@ -210,7 +210,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			];
 			
 			// If there are more than one row, we need to show the remove button
-			if( $injection_count > 1 ) {
+			if( $hidden_count > 0 ) {
 				$form[ 'hide_users' ][ 'hidden' ][ $i ][ 'remove' ] = [
 					'#type' => 'submit',
 					'#name' => 'remove_hidden_ids_'.$i,
@@ -238,6 +238,96 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			],
 		];			
 
+
+
+		/*
+		 * ---------------------------------------------------------
+		 * HIDDEN TITLES
+		 * ---------------------------------------------------------
+		 */
+
+		// Get the value of titles_count, if it is set
+		$titles_count = $form_state->get( 'titles_count' );
+
+		// If titles_count is null, we are loading the page for the first time
+		if( $titles_count === null ) {
+
+			// Load the config for users to be hidden
+			$titles = json_decode( $config->get( 'titles' ) );
+			
+			// If there were no users set, set the value to 1 to show the empty row
+			$titles_count = empty( $titles ) ? 0 : count( $titles );
+
+			// Update the form state
+			$form_state->set( 'titles_count', $titles_count );
+		}
+
+		// Get the html ID of the "edit-users" element
+		$wrapper_id = Html::getUniqueId( 'edit-titles' );		
+
+		// Display the hide titles form
+		$form[ 'hide_titles' ] = [
+			'#type' => 'fieldset',
+			'#title' => $this->t( 'Hide Job Titles' ),
+			'#prefix' => '<div id="'. $wrapper_id .'">',
+			'#description' => $this->t( 'Job titles which should not appear in the public directory.' ),
+			'#suffix' => '</div>',
+		];
+
+		// Set up the hide_titles user table
+		$form[ 'hide_titles' ][ 'titles' ] = [
+			'#type' => 'table',
+			'#tree' => TRUE,
+			'#header' => array(
+				$this->t( 'Title' ),
+				$this->t( '' ),
+			),
+		];
+
+		// Loop through all of the titles
+		for ($i = 0; $i < $titles_count; $i++) {
+
+			// Ensure removed rows don't display
+			if( $i === $form_state->get( 'remove_title_ids' ) ) {
+				continue;
+			}
+
+			$form[ 'hide_titles' ][ 'titles' ][ $i ][ 'title' ] = [
+				'#default_value' => ( $titles[ $i ]->title ?? '' ),
+				'#size' => 50,
+				'#type' => 'textfield',
+			];
+			
+			// If there are more than one row, we need to show the remove button
+			if( $titles_count > 0 ) {
+				$form[ 'hide_titles' ][ 'titles' ][ $i ][ 'remove' ] = [
+					'#type' => 'submit',
+					'#name' => 'remove_title_ids_'.$i,
+					'#value' => $this->t( 'Remove' ),
+					'#submit' => ['::removeTitleCallback'],
+					'#limit_validation_errors' => [],
+					'#ajax' => [
+						'callback' => '::titlesFieldCallback',
+						'wrapper' => $wrapper_id,
+					],
+				];			
+			}
+		}
+
+		// Add the add user button to our form
+		$form[ 'hide_titles' ][ 'add_title' ] = [
+			'#type' => 'submit',
+			'#value' => $this->t('Hide another title'),
+			'#name' => '_add_hidden',
+			'#submit' => [ '::addOneTitle' ],
+			'#ajax' => [
+				'callback' => '::titlesFieldCallback',
+				'wrapper' => $wrapper_id,
+				'effect' => 'fade',
+			],
+		];			
+
+
 		// Return our form
 		return parent::buildForm($form, $form_state);
 	}
@@ -250,16 +340,20 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Turn the injection information into a string for storage
 		$injections = $this->parseInjections( $form_state->getValue( 'users' ) );
 		$hidden = $this->parseHidden( $form_state->getValue( 'hidden' ) );
+		$titles = $this->parseTitles( $form_state->getValue( 'titles' ) );
 
 		// Retrieve the configuration.
 		$this->config(static::SETTINGS)
 			// Set the submitted configuration setting.
 			->set( 'injections', $injections )
 			->set( 'hidden', $hidden )
+			->set( 'titles', $titles )
 			->save();
 
 		parent::submitForm($form, $form_state);
 	}
+
+
 
 	/**
 	 * Callback for both ajax account buttons.
@@ -270,6 +364,8 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		return $form[ 'injections' ];
 	}
 
+
+
 	/**
 	 * Callback for both ajax account buttons.
 	 *
@@ -278,6 +374,19 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 	public function hiddenFieldCallback(array &$form, FormStateInterface $form_state) {
 		return $form[ 'hide_users' ];
 	}
+
+
+
+	/**
+	 * Callback for both ajax account buttons.
+	 *
+	 * Selects and returns the fieldset with the names in it.
+	 */
+	public function titlesFieldCallback(array &$form, FormStateInterface $form_state) {
+		return $form[ 'hide_titles' ];
+	}
+
+
 
   	/**
   	 * Submit handler for the "add injection" button.
@@ -294,6 +403,8 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		$form_state->setRebuild();
 	}
 	
+
+
   	/**
   	 * Submit handler for the "add hidden" button.
    	 *
@@ -308,7 +419,26 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// don't do this, the form builder will not call buildForm().
 		$form_state->setRebuild();
 	}
+
+
 	
+  	/**
+  	 * Submit handler for the "add title" button.
+   	 *
+   	 * Increments the max counter and causes a rebuild.
+   	 */
+	public function addOneTitle(array &$form, FormStateInterface $form_state) {
+		$id_field = $form_state->get('titles_count');
+		$add_button = $id_field + 1;
+		$form_state->set( 'titles_count', $add_button );
+		// Since our buildForm() method relies on the value of 'num_names' to
+		// generate 'gtag_id' form elements, we have to tell the form to rebuild. If we
+		// don't do this, the form builder will not call buildForm().
+		$form_state->setRebuild();
+	}
+
+
+
 	/**
 	 * Submit handler for the "remove injection" button.
 	 *
@@ -324,6 +454,8 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// don't do this, the form builder will not call buildForm().
 		$form_state->setRebuild();
 	}
+
+
 
 	/**
 	 * Submit handler for the "remove hidden" button.
@@ -342,10 +474,34 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 	}
 
 
+
+	/**
+	 * Submit handler for the "remove hidden" button.
+	 *
+	 * Decrements the max counter and causes a form rebuild.
+	 */
+	public function removeTitleCallback(array &$form, FormStateInterface $form_state) {
+		$removed_trigger = $form_state->getTriggeringElement();
+		$injection_id = (int)substr($removed_trigger['#name'], strlen('remove_title_ids_'));
+		$form_state->set('remove_title_ids', $injection_id);
+
+		// Since our buildForm() method relies on the value of 'num_names' to
+		// generate 'name' form elements, we have to tell the form to rebuild. If we
+		// don't do this, the form builder will not call buildForm().
+		$form_state->setRebuild();
+	}
+
+
+
 	/**
 	 * Parse the injected users into json so we can easily store it
 	 */
 	private function parseInjections( $injections ) {
+
+		// Return empty if there's no data in the form for this field
+		if( !is_array( $injections ) ) {
+			return json_encode( '' );
+		}
 
 		// Set up an empty array to hold our users
 		$users = [];
@@ -370,10 +526,17 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		return json_encode( $users );
 	}
 
+
+
 	/**
 	 * Parse the hidden users into json so we can easily store it
 	 */
 	private function parseHidden( $hidden ) {
+
+		// Return empty if there's no data in the form for this field
+		if( !is_array( $hidden ) ) {
+			return json_encode( '' );
+		}
 
 		// Set up an empty array to hold our users
 		$users = [];
@@ -393,5 +556,37 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 
 		// Return a JSON encoded version of the data
 		return json_encode( $users );
+	}
+
+
+
+	/**
+	 * Parse the hidden titles into json so we can easily store it
+	 */
+	private function parseTitles( $titlesToHide ) {
+
+		// Return empty if there's no data in the form for this field
+		if( !is_array( $titlesToHide ) ) {
+			return json_encode( '' );
+		}
+
+		// Set up an empty array to hold our users
+		$titles = [];
+
+		// Loop through each of the users to inject
+		foreach( $titlesToHide as $key => $value ) {
+
+			// We only care if it has an integer key
+			if( is_int( $key ) ) {
+
+				// Push the data for the injected user onto the user array
+				$titles[] = [
+					'title' => $value[ 'title' ],
+				];
+			}
+		}
+
+		// Return a JSON encoded version of the data
+		return json_encode( $titles );
 	}
 }

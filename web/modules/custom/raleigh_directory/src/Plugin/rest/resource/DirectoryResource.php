@@ -118,7 +118,7 @@ class DirectoryResource extends ResourceBase {
 					}
 
 					// Check if there is a business phone set. This filters out a lot of admin "fake" users 
-					if( isset( $phones[ 0 ] ) && strlen( $phones[ 0 ] ) > 0 && $safeTitle ) {
+					if( isset( $phones[ 0 ] ) && strlen( $phones[ 0 ] ) > 0 && $safeTitle && strlen( $user->getDepartment() > 0 ) ) {
 
 						// Set up our people array for this person
 						$people[] = [
@@ -155,16 +155,38 @@ class DirectoryResource extends ResourceBase {
 				// Check if the current AD record matches the person we assume to be a new user, indicating it's not a new user
 				if( strtolower( $people[ $i ][ 'displayName' ] ) == strtolower( $injection->displayName ) || strtolower( $people[ $i ][ 'mail' ] ) == strtolower( $injection->email ) ) {
 
-					// Override the AD results
-					$people[ $i ] = [
-						'displayName' => $injection->displayName,
-						'department' => $injection->department,
-						'mail' => $injection->email,
-						'phone' => $injection->phone,
-					];
-				
-					// Indicate this user is not a new user
-					$newUser = false;
+					// Check if we are limiting based on department
+					if( isset( $_GET[ 'department' ] ) ) {
+
+						// Check if the department being searched for matches this users department
+						if( $_GET[ 'department' ] == $injection->department ) {
+							
+							// The new department matches our search, so safe to override
+							$people[ $i ] = [
+								'displayName' => $injection->displayName,
+								'department' => $injection->department,
+								'mail' => $injection->email,
+								'phone' => $injection->phone,
+							];
+
+							// Indicate this user is not a new user
+							$newUser = false;
+						}
+						
+					// We are not limiting by department so safe to override
+					} else {
+
+						// Override the AD results
+						$people[ $i ] = [
+							'displayName' => $injection->displayName,
+							'department' => $injection->department,
+							'mail' => $injection->email,
+							'phone' => $injection->phone,
+						];
+					
+						// Indicate this user is not a new user
+						$newUser = false;
+					}
 				}
 
 				// Check if the current user we're examing should be hidden based on their email
@@ -177,6 +199,39 @@ class DirectoryResource extends ResourceBase {
 						$hiddenIndexes[] = $i;
 					}
 				}
+			}
+
+			// Ensure we're not adding someone who should be filtered out based on user parameters, starting with department
+			if( isset( $_GET[ 'department' ] ) ) {
+
+				// Check if the department being searched for matches this users department
+				if( $_GET[ 'department' ] != $injection->department ) {
+
+					// It doesn't so don't add this user
+					$newUser = false;
+				}
+			}
+
+			// Check if we are looking for first or last names
+			if( isset( $_GET[ 'lastname' ] ) || isset( $_GET[ 'lastname' ] ) ) {
+
+				// Explode our display name
+				$name = explode( ',', $displayName );
+
+				// Check if the last names match
+				if( isset( $_GET[ 'lastname' ] ) && $_GET[ 'lastname' ] != $name[ 0 ] ) {
+
+					// They don't, so not someone to add to the array
+					$newUser = false;
+				}
+
+				// Check if the first names match
+				if( isset( $_GET[ 'firstname' ] ) && $_GET[ 'firstname' ] != $name[ 1 ] ) {
+
+					// They don't, so not someone to add to the array
+					$newUser = false;
+				}
+
 			}
 
 			// This person is indeed a user to manually add to the directory
@@ -198,6 +253,9 @@ class DirectoryResource extends ResourceBase {
 			// Remove that person from the array
 			unset( $people[ $index ] );
 		}
+
+		// Sort the array by department and displayname
+		usort( $people, 'self::peopleSort' );
 
 		// Return the array of people in a php serialization friendly format
 		return $people;
@@ -234,5 +292,23 @@ class DirectoryResource extends ResourceBase {
 
 		// Turn our filter array into one big giant string seperated by ands
 		return join(" and ",$filterStringArray);
+	}
+
+
+
+	/**
+	 * Sort our people array
+	 */
+	private static function peopleSort( $a, $b ) {
+		if( $a[ 'department' ] == $b[ 'department' ] ) {
+			return $a[ 'displayName' ] < $b[ 'displayName' ] ? -1 : 1;
+			/*
+			if( $a[ 'displayName' ] > $b[ 'displayName' ] ) {
+				return 1;
+			}
+*/
+		}
+
+		return $a[ 'department' ] < $b[ 'department' ] ? -1 : 1;
 	}
 }

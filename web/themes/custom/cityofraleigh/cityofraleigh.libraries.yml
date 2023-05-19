@@ -460,6 +460,12 @@ social-share:
     component:
       build/components/social-share/social-share.component.css: {}
 
+# Social Media Links
+social-media-links:
+  css:
+    component:
+      build/components/social-media-links/social-media-links.component.css: {}
+
 # Section Header
 section-header:
   css:

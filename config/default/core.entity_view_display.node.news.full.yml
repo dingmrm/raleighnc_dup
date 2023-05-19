@@ -25,6 +25,7 @@ dependencies:
     - node.type.news
   module:
     - entity_reference_revisions
+    - layout_paragraphs
     - raleigh_fieldformatter
     - raleigh_site
     - text
@@ -58,7 +59,7 @@ content:
     weight: 6
     region: content
   field_content_primary:
-    type: entity_reference_revisions_entity_view
+    type: layout_paragraphs
     label: hidden
     settings:
       view_mode: full

@@ -11,29 +11,35 @@ use Drupal\Core\Form\FormStateInterface;
  */
 class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 
-  /** 
-   * Config settings.
-   *
-   * @var string
-   */
-  const SETTINGS = 'raleigh_directory.settings';
 
-  /** 
-   * {@inheritdoc}
-   */
-  public function getFormId() {
-    return 'raleigh_directory_admin_settings';
-  }
 
-  /** 
-   * {@inheritdoc}
-   */
-  protected function getEditableConfigNames() {
-    return [
-      static::SETTINGS,
-    ];
-  }
 
+	/** 
+	 * Config settings.
+	 *
+	 * @var string
+	 */
+	const SETTINGS = 'raleigh_directory.settings';
+
+
+	/** 
+	 * {@inheritdoc}
+	 */
+	public function getFormId() {
+		return 'raleigh_directory_admin_settings';
+	}
+
+
+	/** 
+	 * {@inheritdoc}
+	 */
+	protected function getEditableConfigNames() {
+		return [
+			static::SETTINGS,
+		];
+	}
+
+	
 	/** 
 	 * Code for this form was reverse engineered from the google_analytics module for the most part
 	 * {@inheritdoc}
@@ -42,11 +48,12 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 
 		// Load the config for the module
 		$config = $this->config (static::SETTINGS );
-
+	
 		// Display our api settings form
 		$form[ 'api' ] = [
 			'#type' => 'details',
 			'#title' => $this->t( 'API Connection Strings' ),
+			'#open' => $form_state->get( 'api_details' ),
 			'#description' => $this->t( 'The keys needed to authenticate with Active Directory.' ),
 		];
 
@@ -123,17 +130,28 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Get the html ID of the "edit-users" element
 		$wrapper_id = Html::getUniqueId( 'edit-users' );
 
+		// Check if we have set a status for the injection details collapable widget
+		$injectionsDetails = $form_state->get( 'injection_details' );
+
+		// No data found for the injection details widget
+		if( $injectionsDetails === null ) {
+
+			// Set that we haven't opened the injection details tab
+			$form_state->set( 'injection_details', false );
+		}
+
 		// Display our user injection form
-		$form[ 'injections' ] = [
+		$form[ 'injection' ] = [
 			'#type' => 'details',
 			'#title' => $this->t( 'Custom Entries and Individual Overrides' ),
+			'#open' => $injectionsDetails,
 			'#prefix' => '<div id="'. $wrapper_id .'">',
 			'#description' => $this->t( 'Users who do not exist in AD but should be in the directory can be added here manually. You can also override an existing users data by adding them to this form. Users will match on either display name or email, and if a match is found the values here will be used over those in Active Directory.' ),
 			'#suffix' => '</div>',
 		];
 
 		// Set up the injected user table
-		$form[ 'injections' ][ 'users' ] = [
+		$form[ 'injection' ][ 'table' ] = [
 			'#type' => 'table',
 			'#tree' => TRUE,
 			'#header' => array(
@@ -148,30 +166,32 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Loop through all of the injected users
 		for ($i = 0; $i < $injection_count; $i++) {
 
-			// Ensure removed rows don't display
-			if( $i === $form_state->get( 'remove_injection_ids' ) ) {
+			// Check if we have an array of hidden IDs and if so, if this item is in that array
+			if( is_array( $form_state->get( 'remove_injection_ids' ) ) && in_array( $i, $form_state->get( 'remove_injection_ids' ) ) ) {
+
+				// Don't show this row
 				continue;
 			}
 
-			$form[ 'injections' ][ 'users' ][ $i ][ 'displayName' ] = [
+			$form[ 'injection' ][ 'table' ][ $i ][ 'displayName' ] = [
 				'#default_value' => ( $injections[ $i ]->displayName ?? '' ),
 				'#size' => 50,
 				'#type' => 'textfield',
 			];
 
-			$form[ 'injections' ][ 'users' ][ $i ][ 'email' ] = [
+			$form[ 'injection' ][ 'table' ][ $i ][ 'email' ] = [
 				'#default_value' => ( $injections[ $i ]->email ?? '' ),
 				'#size' => 50,
 				'#type' => 'email',
 			];
 			
-			$form[ 'injections' ][ 'users' ][ $i ][ 'phone' ] = [
+			$form[ 'injection' ][ 'table' ][ $i ][ 'phone' ] = [
 				'#default_value' => ( $injections[ $i ]->phone ?? '' ),
 				'#size' => 20,
 				'#type' => 'tel',
 			];
 			
-			$form[ 'injections' ][ 'users' ][ $i ][ 'department' ] = [
+			$form[ 'injection' ][ 'table' ][ $i ][ 'department' ] = [
 				'#default_value' => ( $injections[ $i ]->department ?? '' ),
 				'#size' => 50,
 				'#type' => 'textfield',
@@ -179,14 +199,15 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			
 			// If there are more than one row, we need to show the remove button
 			if( $injection_count > 0 ) {
-				$form[ 'injections' ][ 'users' ][ $i ][ 'remove' ] = [
+				$form[ 'injection' ][ 'table' ][ $i ][ 'remove' ] = [
 					'#type' => 'submit',
 					'#name' => 'remove_injection_ids_'.$i,
 					'#value' => $this->t( 'Remove' ),
-					'#submit' => ['::removeInjectionCallback'],
+					'#buttonType' => 'injection',					
+					'#submit' => ['::removeCallback'],
 					'#limit_validation_errors' => [],
 					'#ajax' => [
-						'callback' => '::injectionsFieldCallback',
+						'callback' => '::fieldCallback',
 						'wrapper' => $wrapper_id,
 					],
 				];			
@@ -194,13 +215,14 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		}
 
 		// Add the add user button to our form
-		$form[ 'injections' ][ 'add_injection' ] = [
+		$form[ 'injection' ][ 'add_injection' ] = [
 			'#type' => 'submit',
 			'#value' => $this->t('Add another user'),
+			'#buttonType' => 'injection',				
 			'#name' => '_add_user',
-			'#submit' => [ '::addOneInjection' ],
+			'#submit' => [ '::addCallback' ],
 			'#ajax' => [
-				'callback' => '::injectionsFieldCallback',
+				'callback' => '::fieldCallback',
 				'wrapper' => $wrapper_id,
 				'effect' => 'fade',
 			],
@@ -231,17 +253,28 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Get the html ID of the "edit-users" element
 		$wrapper_id = Html::getUniqueId( 'edit-hidden' );		
 
+		// Check if we have set a status for the hidden users details collapable widget
+		$hiddenDetails = $form_state->get( 'hidden_details' );
+
+		// No data found for the hidden users details widget
+		if( $hiddenDetails === null ) {
+
+			// Set that we haven't opened the hidden users details tab
+			$form_state->set( 'hidden_details', false );
+		}
+
 		// Display the hide user form
-		$form[ 'hide_users' ] = [
+		$form[ 'hidden' ] = [
 			'#type' => 'details',
 			'#title' => $this->t( 'Hidden Users' ),
+			'#open' => $hiddenDetails,			
 			'#prefix' => '<div id="'. $wrapper_id .'">',
 			'#description' => $this->t( 'Email addresses of users who should not be in the directory.' ),
 			'#suffix' => '</div>',
 		];
 
 		// Set up the hide user table
-		$form[ 'hide_users' ][ 'hidden' ] = [
+		$form[ 'hidden' ][ 'table' ] = [
 			'#type' => 'table',
 			'#tree' => TRUE,
 			'#header' => array(
@@ -253,12 +286,14 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Loop through all of the injected users
 		for ($i = 0; $i < $hidden_count; $i++) {
 
-			// Ensure removed rows don't display
-			if( $i === $form_state->get( 'remove_hidden_ids' ) ) {
+			// Check if we have an array of hidden IDs and if so, if this item is in that array
+			if( is_array( $form_state->get( 'remove_hidden_ids' ) ) && in_array( $i, $form_state->get( 'remove_hidden_ids' ) ) ) {
+				
+				// Don't display this row
 				continue;
 			}
 
-			$form[ 'hide_users' ][ 'hidden' ][ $i ][ 'email' ] = [
+			$form[ 'hidden' ][ 'table' ][ $i ][ 'email' ] = [
 				'#default_value' => ( $hidden[ $i ]->email ?? '' ),
 				'#size' => 50,
 				'#type' => 'email',
@@ -266,14 +301,15 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			
 			// If there are more than one row, we need to show the remove button
 			if( $hidden_count > 0 ) {
-				$form[ 'hide_users' ][ 'hidden' ][ $i ][ 'remove' ] = [
+				$form[ 'hidden' ][ 'table' ][ $i ][ 'remove' ] = [
 					'#type' => 'submit',
 					'#name' => 'remove_hidden_ids_'.$i,
+					'#buttonType' => 'hidden',
 					'#value' => $this->t( 'Remove' ),
-					'#submit' => ['::removeHiddenCallback'],
+					'#submit' => ['::removeCallback'],
 					'#limit_validation_errors' => [],
 					'#ajax' => [
-						'callback' => '::hiddenFieldCallback',
+						'callback' => '::fieldCallback',
 						'wrapper' => $wrapper_id,
 					],
 				];			
@@ -281,13 +317,14 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		}
 
 		// Add the add user button to our form
-		$form[ 'hide_users' ][ 'add_hidden' ] = [
+		$form[ 'hidden' ][ 'users' ] = [
 			'#type' => 'submit',
 			'#value' => $this->t('Add Hidden User'),
 			'#name' => '_add_hidden',
-			'#submit' => [ '::addOneHidden' ],
+			'#buttonType' => 'hidden',			
+			'#submit' => [ '::addCallback' ],
 			'#ajax' => [
-				'callback' => '::hiddenFieldCallback',
+				'callback' => '::fieldCallback',
 				'wrapper' => $wrapper_id,
 				'effect' => 'fade',
 			],
@@ -302,7 +339,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		 */
 
 		// Get the value of titles_count, if it is set
-		$titles_count = $form_state->get( 'titles_count' );
+		$titles_count = $form_state->get( 'title_count' );
 
 		// If titles_count is null, we are loading the page for the first time
 		if( $titles_count === null ) {
@@ -314,23 +351,37 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			$titles_count = empty( $titles ) ? 0 : count( $titles );
 
 			// Update the form state
-			$form_state->set( 'titles_count', $titles_count );
+			$form_state->set( 'title_count', $titles_count );
 		}
 
 		// Get the html ID of the "edit-users" element
 		$wrapper_id = Html::getUniqueId( 'edit-titles' );		
 
+		// Get the html ID of the "edit-users" element
+		$wrapper_id = Html::getUniqueId( 'edit-hidden' );		
+
+		// Check if we have set a status for the title details collapable widget
+		$titleDetails = $form_state->get( 'title_details' );
+
+		// No data found for the title details widget
+		if( $titleDetails === null ) {
+
+			// Set that we haven't opened the title details tab
+			$form_state->set( 'title_details', false );
+		}
+
 		// Display the hide titles form
-		$form[ 'hide_titles' ] = [
+		$form[ 'title' ] = [
 			'#type' => 'details',
 			'#title' => $this->t( 'Hidden Job Titles' ),
+			'#open' => $titleDetails,
 			'#prefix' => '<div id="'. $wrapper_id .'">',
 			'#description' => $this->t( 'Users who have these titles will not appear in the public directory.' ),
 			'#suffix' => '</div>',
 		];
 
 		// Set up the hide_titles user table
-		$form[ 'hide_titles' ][ 'titles' ] = [
+		$form[ 'title' ][ 'table' ] = [
 			'#type' => 'table',
 			'#tree' => TRUE,
 			'#header' => array(
@@ -342,12 +393,14 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Loop through all of the titles
 		for ($i = 0; $i < $titles_count; $i++) {
 
-			// Ensure removed rows don't display
-			if( $i === $form_state->get( 'remove_title_ids' ) ) {
+			// Check if we have an array of hidden IDs and if so, if this item is in that array
+			if( is_array( $form_state->get( 'remove_title_ids' ) ) && in_array( $i, $form_state->get( 'remove_title_ids' ) ) ) {
+
+				// Don't display this row
 				continue;
 			}
 
-			$form[ 'hide_titles' ][ 'titles' ][ $i ][ 'title' ] = [
+			$form[ 'title' ][ 'table' ][ $i ][ 'title' ] = [
 				'#default_value' => ( $titles[ $i ]->title ?? '' ),
 				'#size' => 50,
 				'#type' => 'textfield',
@@ -355,14 +408,15 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			
 			// If there are more than one row, we need to show the remove button
 			if( $titles_count > 0 ) {
-				$form[ 'hide_titles' ][ 'titles' ][ $i ][ 'remove' ] = [
+				$form[ 'title' ][ 'table' ][ $i ][ 'remove' ] = [
 					'#type' => 'submit',
 					'#name' => 'remove_title_ids_'.$i,
+					'#buttonType' => 'title',
 					'#value' => $this->t( 'Remove' ),
-					'#submit' => ['::removeTitleCallback'],
+					'#submit' => ['::removeCallback'],
 					'#limit_validation_errors' => [],
 					'#ajax' => [
-						'callback' => '::titlesFieldCallback',
+						'callback' => '::fieldCallback',
 						'wrapper' => $wrapper_id,
 					],
 				];			
@@ -370,13 +424,14 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		}
 
 		// Add the add user button to our form
-		$form[ 'hide_titles' ][ 'add_title' ] = [
+		$form[ 'title' ][ 'add_title' ] = [
 			'#type' => 'submit',
 			'#value' => $this->t('Add Hidden Job Title'),
+			'#buttonType' => 'title',
 			'#name' => '_add_hidden',
-			'#submit' => [ '::addOneTitle' ],
+			'#submit' => [ '::addCallback' ],
 			'#ajax' => [
-				'callback' => '::titlesFieldCallback',
+				'callback' => '::fieldCallback',
 				'wrapper' => $wrapper_id,
 				'effect' => 'fade',
 			],
@@ -419,147 +474,86 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			->set( 'titles', $titles )
 			->save();
 
+		// Trigger the parent submit form
 		parent::submitForm($form, $form_state);
 	}
 
 
-
 	/**
-	 * Callback for both ajax account buttons.
+	 * Callback for ajax buttons.
 	 *
 	 * Selects and returns the fieldset with the names in it.
 	 */
-	public function injectionsFieldCallback(array &$form, FormStateInterface $form_state) {
-		return $form[ 'injections' ];
-	}
+	public function fieldCallback(array &$form, FormStateInterface $form_state) {
+		// Get our triggering element
+		$trigger = $form_state->getTriggeringElement();
 
+		// Return the fieldset of the type clicked
+		return $form[ $trigger[ '#buttonType' ] ];
+	}
 
 
 	/**
-	 * Callback for both ajax account buttons.
-	 *
-	 * Selects and returns the fieldset with the names in it.
-	 */
-	public function hiddenFieldCallback(array &$form, FormStateInterface $form_state) {
-		return $form[ 'hide_users' ];
-	}
-
-
-
-	/**
-	 * Callback for both ajax account buttons.
-	 *
-	 * Selects and returns the fieldset with the names in it.
-	 */
-	public function titlesFieldCallback(array &$form, FormStateInterface $form_state) {
-		return $form[ 'hide_titles' ];
-	}
-
-
-
-  	/**
-  	 * Submit handler for the "add injection" button.
-   	 *
-   	 * Increments the max counter and causes a rebuild.
+  	 * Generic submit handler for the "add" buttons.
    	 */
-	public function addOneInjection(array &$form, FormStateInterface $form_state) {
-		$id_field = $form_state->get('injection_count');
-		$add_button = $id_field + 1;
-		$form_state->set( 'injection_count', $add_button );
-		// Since our buildForm() method relies on the value of 'num_names' to
-		// generate 'gtag_id' form elements, we have to tell the form to rebuild. If we
-		// don't do this, the form builder will not call buildForm().
+	public function addCallback(array &$form, FormStateInterface $form_state) {
+
+		// Get our triggering element
+		$trigger = $form_state->getTriggeringElement();
+
+		// Get the what type of remove button was pressed
+		$type = $trigger[ '#buttonType' ];
+
+		// Get the current number of items in the list
+		$count = $form_state->get( $type . '_count');
+
+		// Update the number of items by one
+		$form_state->set( $type . '_count', $count + 1 );
+
+		// Keep the title details tab open on form rebuild
+		$form_state->set( $type . '_details', true );
+		
+		// Rebuild the form
 		$form_state->setRebuild();
 	}
+
+
+	/**
+	 * Generic submit handler for the "remove" buttons on the form
+	 */
+	public function removeCallback( array &$form, FormStateInterface $form_state ) {
+
+		// Get our triggering element
+		$trigger = $form_state->getTriggeringElement();
+
+		// Get the what type of remove button was pressed
+		$type = $trigger[ '#buttonType' ];
+
+		// Figure out which row was marked to be removed
+		$id = ( int ) substr( $trigger[ '#name' ], strlen( 'remove_' . $type . '_ids_' ) );
+
+		// Try to load the array of hidden IDs for this type
+		$hiddenIDs = $form_state->get( 'remove_' . $type . '_ids' );
 	
+		// Check if we failed to load the array
+		if( $hiddenIDs === null ) {
 
+			// Initialize a new array to hold our hidden IDs
+			$hiddenIDs = [];
+		}
 
-  	/**
-  	 * Submit handler for the "add hidden" button.
-   	 *
-   	 * Increments the max counter and causes a rebuild.
-   	 */
-	public function addOneHidden(array &$form, FormStateInterface $form_state) {
-		$id_field = $form_state->get('hidden_count');
-		$add_button = $id_field + 1;
-		$form_state->set( 'hidden_count', $add_button );
-		// Since our buildForm() method relies on the value of 'num_names' to
-		// generate 'gtag_id' form elements, we have to tell the form to rebuild. If we
-		// don't do this, the form builder will not call buildForm().
+		// Push this ID onto our hidden IDs array
+		$hiddenIDs[] = $id;
+
+		// Update the form state with our new hidden IDs array
+		$form_state->set( 'remove_' . $type . '_ids', $hiddenIDs );
+
+		// Keep the title details tab open on form rebuild
+		$form_state->set( $type . '_details', true );
+
+		// Trigger a rebuild of the form
 		$form_state->setRebuild();
 	}
-
-
-	
-  	/**
-  	 * Submit handler for the "add title" button.
-   	 *
-   	 * Increments the max counter and causes a rebuild.
-   	 */
-	public function addOneTitle(array &$form, FormStateInterface $form_state) {
-		$id_field = $form_state->get('titles_count');
-		$add_button = $id_field + 1;
-		$form_state->set( 'titles_count', $add_button );
-		// Since our buildForm() method relies on the value of 'num_names' to
-		// generate 'gtag_id' form elements, we have to tell the form to rebuild. If we
-		// don't do this, the form builder will not call buildForm().
-		$form_state->setRebuild();
-	}
-
-
-
-	/**
-	 * Submit handler for the "remove injection" button.
-	 *
-	 * Decrements the max counter and causes a form rebuild.
-	 */
-	public function removeInjectionCallback(array &$form, FormStateInterface $form_state) {
-		$removed_trigger = $form_state->getTriggeringElement();
-		$injection_id = (int)substr($removed_trigger['#name'], strlen('remove_injection_ids_'));
-		$form_state->set('remove_injection_ids', $injection_id);
-
-		// Since our buildForm() method relies on the value of 'num_names' to
-		// generate 'name' form elements, we have to tell the form to rebuild. If we
-		// don't do this, the form builder will not call buildForm().
-		$form_state->setRebuild();
-	}
-
-
-
-	/**
-	 * Submit handler for the "remove hidden" button.
-	 *
-	 * Decrements the max counter and causes a form rebuild.
-	 */
-	public function removeHiddenCallback(array &$form, FormStateInterface $form_state) {
-		$removed_trigger = $form_state->getTriggeringElement();
-		$injection_id = (int)substr($removed_trigger['#name'], strlen('remove_hidden_ids_'));
-		$form_state->set('remove_hidden_ids', $injection_id);
-
-		// Since our buildForm() method relies on the value of 'num_names' to
-		// generate 'name' form elements, we have to tell the form to rebuild. If we
-		// don't do this, the form builder will not call buildForm().
-		$form_state->setRebuild();
-	}
-
-
-
-	/**
-	 * Submit handler for the "remove hidden" button.
-	 *
-	 * Decrements the max counter and causes a form rebuild.
-	 */
-	public function removeTitleCallback(array &$form, FormStateInterface $form_state) {
-		$removed_trigger = $form_state->getTriggeringElement();
-		$injection_id = (int)substr($removed_trigger['#name'], strlen('remove_title_ids_'));
-		$form_state->set('remove_title_ids', $injection_id);
-
-		// Since our buildForm() method relies on the value of 'num_names' to
-		// generate 'name' form elements, we have to tell the form to rebuild. If we
-		// don't do this, the form builder will not call buildForm().
-		$form_state->setRebuild();
-	}
-
 
 
 	/**

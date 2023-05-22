@@ -113,7 +113,7 @@ function directorySearch( firstName, lastName, department ){
 	}
 
 	// Preform our get query 
-	jQuery.get( '/directory/employees', query, function( data ) {
+	jQuery.get( '/directory/employees/external', query, function( data ) {
 
 		// Empty out the response area
 		jQuery("#cor-directory-results").empty();

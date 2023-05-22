@@ -17,7 +17,7 @@ use Microsoft\Graph\Model;
  *   id = "ad_employee_directory_resource",
  *   label = @Translation("AD Employee Directory Resource"),
  *   uri_paths = {
- *     "canonical" = "/directory/employees"
+ *     "canonical" = "/directory/employees/external"
  *   }
  * )
  */

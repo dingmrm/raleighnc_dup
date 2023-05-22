@@ -143,6 +143,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Display our user injection form
 		$form[ 'injection' ] = [
 			'#type' => 'details',
+			'#tree' => TRUE,
 			'#title' => $this->t( 'Custom Entries and Individual Overrides' ),
 			'#open' => $injectionsDetails,
 			'#prefix' => '<div id="'. $wrapper_id .'">',
@@ -266,6 +267,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Display the hide user form
 		$form[ 'hidden' ] = [
 			'#type' => 'details',
+			'#tree' => TRUE,
 			'#title' => $this->t( 'Hidden Users' ),
 			'#open' => $hiddenDetails,			
 			'#prefix' => '<div id="'. $wrapper_id .'">',
@@ -373,6 +375,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		// Display the hide titles form
 		$form[ 'title' ] = [
 			'#type' => 'details',
+			'#tree' => TRUE,
 			'#title' => $this->t( 'Hidden Job Titles' ),
 			'#open' => $titleDetails,
 			'#prefix' => '<div id="'. $wrapper_id .'">',
@@ -446,11 +449,11 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 	 * {@inheritdoc}
 	 */
   	public function submitForm(array &$form, FormStateInterface $form_state) {
-		
+
 		// Turn the injection information into a string for storage
-		$injections = $this->parseInjections( $form_state->getValue( 'users' ) );
-		$hidden = $this->parseHidden( $form_state->getValue( 'hidden' ) );
-		$titles = $this->parseTitles( $form_state->getValue( 'titles' ) );
+		$injections = $this->parseInjections( $form_state->getValue( [ 'injection', 'table' ] ) );
+		$hidden = $this->parseHidden( $form_state->getValue( [ 'hidden', 'table' ] ) );
+		$titles = $this->parseTitles( $form_state->getValue( [ 'title', 'table' ] ) );
 
 		// Only save tennant / client / secret config if data was entered in them
 		if( strlen( $form_state->getValue( 'tennant' ) ) > 0 ) {
@@ -560,6 +563,9 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 	 * Parse the injected users into json so we can easily store it
 	 */
 	private function parseInjections( $injections ) {
+
+		\Drupal::logger('my_module')->notice( '<pre>' . print_r( $injections, 1 ) . '</pre>');
+
 
 		// Return empty if there's no data in the form for this field
 		if( !is_array( $injections ) ) {

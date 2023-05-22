@@ -83,6 +83,7 @@ class DirectoryResource extends ResourceBase {
 	}
 
 
+
 	/*
 	 * Function to parse the MS Graph object of type "user" into something JSON can work with 
 	 */
@@ -145,8 +146,6 @@ class DirectoryResource extends ResourceBase {
 
 		// Set up an empty array to hold the indexes to remove from the people array based on module overrides
 		$hiddenIndexes = [];
-
-		\Drupal::logger('my_module')->notice( '<pre>' . print_r( $hiddenTitles, 1 ) . '</pre>' );
 
 		// Loop through each of the users
 		foreach( $injectedUsers as $injection ) {
@@ -218,7 +217,7 @@ class DirectoryResource extends ResourceBase {
 			}
 
 			// Check if we are looking for first or last names
-			if( isset( $_GET[ 'lastname' ] ) || isset( $_GET[ 'lastname' ] ) ) {
+			if( isset( $_GET[ 'firstname' ] ) || isset( $_GET[ 'lastname' ] ) ) {
 
 				// Explode our display name
 				$name = explode( ',', $displayName );
@@ -265,6 +264,8 @@ class DirectoryResource extends ResourceBase {
 		// Return the array of people in a php serialization friendly format
 		return $people;
 	}
+
+	
 
 	/*
 	 * Function to parse any $_GET parameters. Not sure this is really intended by Drupal to be allowed, but

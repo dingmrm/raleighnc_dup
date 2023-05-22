@@ -76,6 +76,9 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			'#title' => $this->t( 'API Tennant ID' ),
 			'#description' => $this->t( 'The tennant ID.' ),
 			'#placeholder' => strlen( $placeholder ) > 0 ? $placeholder : '',
+			'#attributes' => [
+				'autocomplete' => 'off',
+			],
 		];
 
 		if( strlen( $config->get( 'client_id' ) ) > 0 ) {
@@ -89,6 +92,9 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			'#title' => $this->t( 'API Client ID' ),
 			'#description' => $this->t( 'The client ID.' ),
 			'#placeholder' => strlen( $placeholder ) > 0 ? $placeholder : '',		
+			'#attributes' => [
+				'autocomplete' => 'off',
+			],
 		];
 
 		if( strlen( $config->get( 'client_secret' ) ) > 0 ) {
@@ -102,6 +108,9 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			'#title' => $this->t( 'API Client Secret' ),
 			'#description' => $this->t( 'The client secret.' ),
 			'#placeholder' => strlen( $placeholder ) > 0 ? $placeholder : '',		
+			'#attributes' => [
+				'autocomplete' => 'off',
+			],
 		];
 
 

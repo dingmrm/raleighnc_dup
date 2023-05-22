@@ -71,7 +71,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		}
 
 		$form[ 'api' ][ 'tennant' ] = [
-			'#type' => 'password',
+			'#type' => 'textfield',
 			'#required' => $requireAPI,
 			'#title' => $this->t( 'API Tennant ID' ),
 			'#description' => $this->t( 'The tennant ID.' ),
@@ -87,7 +87,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		}
 
 		$form[ 'api' ][ 'client' ] = [
-			'#type' => 'password',
+			'#type' => 'textfield',
 			'#required' => $requireClient,
 			'#title' => $this->t( 'API Client ID' ),
 			'#description' => $this->t( 'The client ID.' ),
@@ -103,7 +103,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		}
 
 		$form[ 'api' ][ 'secret' ] = [
-			'#type' => 'password',
+			'#type' => 'textfield',
 			'#required' => $requireSecret,
 			'#title' => $this->t( 'API Client Secret' ),
 			'#description' => $this->t( 'The client secret.' ),

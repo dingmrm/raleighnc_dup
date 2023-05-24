@@ -8,7 +8,6 @@ dependencies:
     - field.field.paragraph.stories_slideshow.field_stories_slideshow
     - paragraphs.paragraphs_type.stories_slideshow
   module:
-    - entity_browser_entity_form
     - inline_entity_form
 _core:
   default_config_hash: sDhr89H1OAxraj7k5mUf6_yln5hQacmXWdJgysNq6n8
@@ -18,7 +17,7 @@ bundle: stories_slideshow
 mode: default
 content:
   field_stories_slideshow:
-    type: inline_entity_form_complex
+    type: inline_entity_form_simple
     weight: 0
     region: content
     settings:
@@ -26,17 +25,10 @@ content:
       override_labels: false
       label_singular: ''
       label_plural: ''
-      allow_new: true
-      allow_existing: true
-      match_operator: CONTAINS
-      allow_duplicate: false
       collapsible: false
       collapsed: false
       revision: false
-      removed_reference: optional
-    third_party_settings:
-      entity_browser_entity_form:
-        entity_browser_id: stories_slideshow
+    third_party_settings: {  }
 hidden:
   created: true
   field_stories_alignment: true

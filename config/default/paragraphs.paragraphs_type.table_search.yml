@@ -3,7 +3,7 @@ langcode: en
 status: true
 dependencies: {  }
 id: table_search
-label: 'Table Search'
+label: 'Table - Search Form'
 icon_uuid: null
 icon_default: null
 description: 'Provides a search across all content entered in tables within the Table component.'

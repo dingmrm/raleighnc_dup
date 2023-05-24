@@ -13,3 +13,4 @@ dialog_settings:
     modal: false
     drupalAutoButtons: false
     dialogClass: lpb-dialog
+    resizable: true

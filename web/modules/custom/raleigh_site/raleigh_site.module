@@ -451,3 +451,18 @@ function raleigh_site_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $
     $form[ 'field_date' ][ 'widget' ][ 0 ][ 'end_value' ][ '#required' ] = TRUE;
   }
 }
+
+/**
+ * Implements hook_form_FORM_ID_alter()
+ *
+ * Customizations of layout paragraphs component forms.
+ */
+function raleigh_site_form_layout_paragraphs_component_form_alter(&$form, FormStateInterface $form_state, $context) {
+  // Attach custom css to component form.
+  $form['#attached']['library'][] = 'raleigh_site/layout_paragraphs_component_form';
+
+  // Change slideshow fieldset to container. Otherwise it looks like a repetetive nested mess.
+  if ($form['#paragraph']->bundle() == 'stories_slideshow' && isset($form['field_stories_slideshow']['widget']['0'])) {
+    $form['field_stories_slideshow']['widget']['0']['#type'] = 'container';
+  }
+}

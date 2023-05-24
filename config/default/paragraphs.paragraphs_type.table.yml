@@ -3,8 +3,8 @@ langcode: en
 status: true
 dependencies: {  }
 id: table
-label: Table
+label: 'Table - Freeform'
 icon_uuid: null
 icon_default: null
-description: ''
+description: 'A freeform text area for adding tables. '
 behavior_plugins: {  }

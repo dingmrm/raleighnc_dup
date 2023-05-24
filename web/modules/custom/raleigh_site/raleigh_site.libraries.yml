@@ -1,0 +1,4 @@
+layout_paragraphs_component_form:
+  css:
+    theme:
+      css/layout-paragraphs-component-form.css: {}

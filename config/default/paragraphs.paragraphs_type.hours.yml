@@ -1,9 +1,12 @@
 uuid: 224dc97b-2c67-43d9-acd6-3d57fe10ec3d
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  content:
+    - 'file:file:552c7919-4a3f-4e74-96c1-ffb6ef1f61e8'
 id: hours
 label: Hours
-icon_uuid: null
+icon_uuid: 552c7919-4a3f-4e74-96c1-ffb6ef1f61e8
+icon_default: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACySURBVHgB7ZNNDoIwEEbfVA6AN5C7WdZ6AvAEhi11oSeDG+jShYD92RhMNIiu7EsnnU6baTuTT3DkpqBn433FkVpvva/rBmTFx0irbPI9AyVC6m2wF+WmDPvMQ9zQ5mzdlEWSwRW6xL6aC0Yv+QKKH5PYklT2HwXdrXHLgJz8NLkH0mLW2WNEcdAlvVS4sjgb2NlDoeFTezC3Z/9JqFoU2gui0Eb5iUwnCu0tUWij/M+hO/24c36CCt0jAAAAAElFTkSuQmCC'
 description: ''
 behavior_plugins: {  }

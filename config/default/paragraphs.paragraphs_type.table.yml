@@ -1,10 +1,12 @@
 uuid: 091206df-ec71-43bf-9f2e-addaa371d9e8
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  content:
+    - 'file:file:24efd2cc-e442-4cfd-94e3-0dc2f48bf0f9'
 id: table
 label: 'Table - Freeform'
-icon_uuid: null
-icon_default: null
+icon_uuid: 24efd2cc-e442-4cfd-94e3-0dc2f48bf0f9
+icon_default: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABcSURBVHgB7dKxDcAgDETRO5RBWM5LheHiTRxRkNZCylH5NVAgkPUh7H4AdkjQm+7yKfr17YcRf7IRc2kQqwdSXDFU5BPsfdM17cbZipyqyKmKnKrIqQORGQ4V0l8QPSQSzAPmiQAAAABJRU5ErkJggg=='
 description: 'A freeform text area for adding tables. '
 behavior_plugins: {  }

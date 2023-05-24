@@ -2,6 +2,8 @@ uuid: ba821afd-9930-4744-b669-3049debebe7b
 langcode: en
 status: true
 dependencies:
+  content:
+    - 'file:file:6c235d13-3010-4523-b280-273add4ab381'
   module:
     - layout_paragraphs
   enforced:
@@ -11,8 +13,8 @@ _core:
   default_config_hash: '-FsgqkvjFVhlaAXRoLJm50Z4MJLaIri6bzCnEAMskd8'
 id: erl_section
 label: Section
-icon_uuid: null
-icon_default: null
+icon_uuid: 6c235d13-3010-4523-b280-273add4ab381
+icon_default: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAB5SURBVHgB7ZS7EYAgEER3GQvB3sSioDjpBCHAQALP0WMGx5ccCZ+9BwCjQzi/5WKhAqPRW7yQ7HSMgyPexIVUioEyrDtpoZ7guYPagfP8Xg46tqgieniMCMsMAW0CiYkbttoEfhWdTMrv4JLxHXzhN2WK0IL5tg3PDv3ZHljrI4htAAAAAElFTkSuQmCC'
 description: 'Entity Reference Layout Section'
 behavior_plugins:
   layout_paragraphs:

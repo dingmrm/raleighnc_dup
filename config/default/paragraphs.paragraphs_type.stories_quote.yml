@@ -1,11 +1,14 @@
 uuid: a808af92-003a-437e-b1b1-837695acceff
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  content:
+    - 'file:file:0b039415-283d-421b-af79-8da4f231b760'
 _core:
   default_config_hash: vclwnELneqEQB_Gca0_hsAOwQLqq6uwkpATnvOcMzHc
 id: stories_quote
 label: Quote
-icon_uuid: null
-description: null
+icon_uuid: 0b039415-283d-421b-af79-8da4f231b760
+icon_default: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAClSURBVHgB7ZXdDYAgDIQP00F0N3UodTfdBH8iiYCYQtEHw/dWAi29CxTohhndNMPgxkIIUDWgL0tufBY91jmoBWPbmKjinQEfZy9xzmDoGyTC60AAQenFquPGOwIPyGv/To5dVw1mfvwMu6EorYMpH95BDv2KB4yUxYM4BB7YWocgr1zqn3NcbrPUFD1ju4Dg3w9Nxg/mwZUXPEh/B8y9+TwITMYVSa84Qz8/RmYAAAAASUVORK5CYII='
+description: ''
 behavior_plugins: {  }

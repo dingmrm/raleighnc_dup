@@ -7,6 +7,11 @@ erl_widget:
   css:
     theme:
       css/erl-widget.css: { preprocess: true }
+layout_twocol_bricks:
+  version: 1.0.x
+  css:
+    theme:
+      css/layout-twocol-bricks.css: { preprocess: true }
 media_library:
   version: VERSION
   css:

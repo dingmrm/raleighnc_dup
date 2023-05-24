@@ -12,22 +12,16 @@
   </div>
   {% endif %}
 
-  {% if content.first_above and content.second_above %}
-  <div class="o-layout-sidebar-after o-layout-sidebar-after--1-2">
-  {% endif %}
-  {% if content.first_above %}
-    <div {{ region_attributes.first_above.addClass('layout__region', 'layout__region--first-above', 'o-layout-sidebar-after__primary', 'o-layout-v-inset--bottom') }}>
-      {{ content.first_above }}
-    </div>
-  {% endif %}
+  {% if content.first_above or content.second_above %}
+    <div class="o-layout-sidebar-after o-layout-sidebar-after--1-2">
+      <div {{ region_attributes.first_above.addClass('layout__region', 'layout__region--first-above', 'o-layout-sidebar-after__primary', 'o-layout-v-inset--bottom') }}>
+        {{ content.first_above }}
+      </div>
 
-  {% if content.second_above %}
-    <div {{ region_attributes.second_above.addClass('layout__region', 'layout__region--second-above', 'o-layout-sidebar-after__secondary', 'o-layout-v-inset--bottom') }}>
-      {{ content.second_above }}
+      <div {{ region_attributes.second_above.addClass('layout__region', 'layout__region--second-above', 'o-layout-sidebar-after__secondary', 'o-layout-v-inset--bottom') }}>
+        {{ content.second_above }}
+      </div>
     </div>
-  {% endif %}
-  {% if content.first_above and content.second_above %}
-  </div>
   {% endif %}
 
   {% if content.middle %}
@@ -36,22 +30,15 @@
   </div>
   {% endif %}
 
-  {% if content.first_below and content.second_below %}
-  <div class="o-layout-sidebar-after o-layout-sidebar-after--1-2">
-  {% endif %}
-  {% if content.first_below %}
-  <div {{ region_attributes.first_below.addClass('layout__region', 'layout__region--first-below', 'o-layout-sidebar-after__primary', 'o-layout-v-inset--bottom') }}>
-    {{ content.first_below }}
-  </div>
-  {% endif %}
-
-  {% if content.second_below %}
-  <div {{ region_attributes.second_below.addClass('layout__region', 'layout__region--second-below', 'o-layout-sidebar-after__secondary', 'o-layout-v-inset--bottom') }}>
-    {{ content.second_below }}
-  </div>
-  {% endif %}
-  {% if content.first_below and content.second_below %}
-  </div>
+  {% if content.first_below or content.second_below %}
+    <div class="o-layout-sidebar-after o-layout-sidebar-after--1-2">
+      <div {{ region_attributes.first_below.addClass('layout__region', 'layout__region--first-below', 'o-layout-sidebar-after__primary', 'o-layout-v-inset--bottom') }}>
+        {{ content.first_below }}
+      </div>
+      <div {{ region_attributes.second_below.addClass('layout__region', 'layout__region--second-below', 'o-layout-sidebar-after__secondary', 'o-layout-v-inset--bottom') }}>
+        {{ content.second_below }}
+      </div>
+    </div>
   {% endif %}
 
   {% if content.bottom %}

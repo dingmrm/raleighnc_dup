@@ -7351,7 +7351,7 @@
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/mercury_editor.git",
-                "reference": "de4d49d7b740636f7fb79013eebb7ca28954517f"
+                "reference": "e2aca70d66d3121cdf43709d9aa583cdf5baed0e"
             },
             "require": {
                 "drupal/core": "^9 || ^10",
@@ -7374,7 +7374,7 @@
                 },
                 "drupal": {
                     "version": "2.1.x-dev",
-                    "datestamp": "1683792338",
+                    "datestamp": "1684928544",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Dev releases are not covered by Drupal security advisories."

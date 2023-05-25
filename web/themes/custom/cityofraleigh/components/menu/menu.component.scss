@@ -341,7 +341,7 @@
     .menu__link {
       &[href^="/"],
       &[href^=".."] {
-        color: $blue-sky;
+        color: white;
         font-family: $ff-sans;
         @include fs(meta);
         font-weight: $fw-medium;

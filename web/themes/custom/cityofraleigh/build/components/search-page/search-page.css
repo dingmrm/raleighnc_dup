@@ -29,8 +29,8 @@
   .related-searches-container > .facet-list-item > a {
     line-height: 1.1;
     font-size: 0.83333rem;
-    background-color: #4c8c2b;
-    border: solid 1px #4C8C2B;
+    background-color: #417925;
+    border: solid 1px #417925;
     color: #fff;
     display: inline-block;
     font-family: "Typold W05", sans-serif;
@@ -51,8 +51,8 @@
       text-decoration: underline; }
     .related-searches-container > .facet-list-item > a:focus, .related-searches-container > .facet-list-item > a:active {
       border: solid 1px #046A38;
-      -webkit-box-shadow: 0 0 4px #4C8C2B;
-              box-shadow: 0 0 4px #4C8C2B; }
+      -webkit-box-shadow: 0 0 4px #417925;
+              box-shadow: 0 0 4px #417925; }
 
 .related-searches-header {
   margin-bottom: 1em; }
@@ -126,7 +126,7 @@
     #cludo-search-results .search-results > ul .search-results-item h2 {
       font-family: "Typold W05", sans-serif;
       font-weight: 500;
-      color: #4C8C2B;
+      color: #417925;
       white-space: nowrap;
       overflow: hidden;
       -o-text-overflow: ellipsis;
@@ -156,7 +156,7 @@
               order: 2;
       margin-top: 6px; }
       #cludo-search-results .search-results > ul .search-results-item .path:hover {
-        color: #4C8C2B; }
+        color: #417925; }
 
 #cludo-search-results .cludo-page-navigation {
   border-top: 1px solid #ccc;
@@ -174,7 +174,7 @@
     padding: 0;
     width: auto; }
   #cludo-search-results .cludo-page-navigation .search_page_list > li.active {
-    border-bottom: 2px solid #4C8C2B;
+    border-bottom: 2px solid #417925;
     color: #333;
     text-decoration: none;
     display: block;

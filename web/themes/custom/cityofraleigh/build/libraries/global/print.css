@@ -180,8 +180,8 @@ html {
 
 :root {
   --color-text: #333;
-  --link-color-text: #009CBD;
-  --link-color-text-hover: #009CBD; }
+  --link-color-text: #008099;
+  --link-color-text-hover: #008099; }
 
 body {
   font-size: 1rem;
@@ -313,7 +313,7 @@ blockquote {
     margin-top: 1.66667rem; }
   blockquote:before {
     content: open-quote;
-    color: #009CBD;
+    color: #008099;
     font-family: "Merriweather", serif;
     font-size: 4em;
     left: -30px;
@@ -324,7 +324,7 @@ blockquote {
     width: 3.33333rem; }
   blockquote cite {
     font-size: 0.83333rem;
-    color: #009CBD;
+    color: #008099;
     display: block;
     font-family: "Typold W05", sans-serif;
     font-style: normal;
@@ -338,7 +338,7 @@ blockquote {
         font-size: 0.83333rem; } }
     blockquote cite:before {
       content: "";
-      background-color: #009CBD;
+      background-color: #008099;
       display: inline-block;
       margin-left: -3.33333rem;
       margin-right: 1.66667rem;
@@ -347,7 +347,7 @@ blockquote {
       position: relative;
       vertical-align: middle; }
     blockquote cite a {
-      color: #009CBD; }
+      color: #008099; }
   @media (min-width: 48em) {
     .o-layout-h-offset-content blockquote {
       margin-left: -7.69231%;
@@ -457,7 +457,7 @@ textarea {
       font-size: 0.77778rem; } }
   input:hover,
   textarea:hover {
-    border-color: #009CBD; }
+    border-color: #008099; }
   input:focus,
   textarea:focus {
     border-color: #01426A;
@@ -498,8 +498,8 @@ input::-webkit-datetime-edit {
 
 input[type="submit"],
 button {
-  background-color: #4C8C2B;
-  border: 1px solid #4C8C2B;
+  background-color: #417925;
+  border: 1px solid #417925;
   color: #fff;
   font-size: 0.83333rem;
   font-family: "Typold W05", sans-serif;
@@ -591,7 +591,7 @@ input[type="text"].hasDatepicker {
       padding-right: 2.66667rem; } }
   select:hover,
   input[type="text"].hasDatepicker:hover {
-    border-color: #009CBD; }
+    border-color: #008099; }
   select:focus,
   input[type="text"].hasDatepicker:focus {
     border-color: #01426A;
@@ -1375,16 +1375,16 @@ a.skip-link.visually-hidden:active {
 .c-list--social .paragraph--type--social-media-link a {
   background-position: 50% 50%;
   background-repeat: no-repeat;
-  -webkit-box-shadow: 0 0 0 #4C8C2B inset;
-          box-shadow: 0 0 0 #4C8C2B inset;
+  -webkit-box-shadow: 0 0 0 #417925 inset;
+          box-shadow: 0 0 0 #417925 inset;
   display: block;
   padding: 0.66667rem;
   -webkit-transition: all .15s ease-in-out;
   -o-transition: all .15s ease-in-out;
   transition: all .15s ease-in-out; }
   .c-list--social .paragraph--type--social-media-link a:hover, .c-list--social .paragraph--type--social-media-link a:focus, .c-list--social .paragraph--type--social-media-link a:active {
-    -webkit-box-shadow: 0 -2px 0 #4C8C2B inset;
-            box-shadow: 0 -2px 0 #4C8C2B inset; }
+    -webkit-box-shadow: 0 -2px 0 #417925 inset;
+            box-shadow: 0 -2px 0 #417925 inset; }
 
 .c-list--social .paragraph--type--social-media-link .icon {
   display: block;
@@ -1551,14 +1551,14 @@ a.skip-link.visually-hidden:active {
       background-size: 0.66667rem; }
   .ui-datepicker .ui-datepicker-prev,
   .ui-datepicker .ui-datepicker-next {
-    border: 1px solid rgba(0, 156, 189, 0);
+    border: 1px solid rgba(0, 128, 153, 0);
     border-radius: 50%;
     cursor: pointer;
     top: 0; }
     .ui-datepicker .ui-datepicker-prev.ui-state-hover,
     .ui-datepicker .ui-datepicker-next.ui-state-hover {
       background: #E0EFF4;
-      border-color: #009CBD; }
+      border-color: #008099; }
 
 table.ui-datepicker-calendar {
   margin: 0; }
@@ -1576,15 +1576,15 @@ table.ui-datepicker-calendar {
     background: none;
     border: 1px solid rgba(1, 66, 106, 0); }
   table.ui-datepicker-calendar .ui-state-hover {
-    background-color: #009CBD;
+    background-color: #008099;
     color: #fff;
     text-decoration: underline; }
   table.ui-datepicker-calendar .ui-state-highlight {
-    border-color: #009CBD;
+    border-color: #008099;
     color: #000;
     font-weight: 700; }
   table.ui-datepicker-calendar .ui-state-active {
-    background-color: #009CBD;
+    background-color: #008099;
     color: #fff; }
 
 .media + .media {
@@ -1597,7 +1597,7 @@ table.ui-datepicker-calendar {
 
 .media__title {
   font-size: 1rem;
-  color: #4C8C2B;
+  color: #417925;
   color: #000;
   font-weight: 700;
   margin: 0; }
@@ -1726,20 +1726,20 @@ table.ui-datepicker-calendar {
   --color-text: #fff;
   --link-color-text: #fff;
   --link-color-text-hover: #fff;
-  background-color: #4C8C2B; }
+  background-color: #417925; }
 
 .t-red {
   --color-text: #fff;
   --link-color-text: #fff;
   --link-color-text-hover: #fff;
-  background-color: #4C8C2B; }
+  background-color: #417925; }
 
 .t-sky {
   --link-color-text: #01426A;
   --link-color-text-hover: #01426A;
   background-color: #E0EFF4; }
   .t-sky .icon path {
-    fill: #009CBD; }
+    fill: #008099; }
 
 .t-twilight {
   --color-text: #fff;

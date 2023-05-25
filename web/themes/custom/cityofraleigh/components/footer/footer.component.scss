@@ -9,7 +9,7 @@
   padding-top: rem(60px);
   position: relative;
   z-index: 20;
-  
+
   @include bp(small) {
     margin-top: rem(30px);
   }
@@ -116,11 +116,6 @@
   margin-top: rem(30px);
   width: 100%;
 }
-
-.menu--social-accounts {
-
-}
-
 
 @include bp(medium) {
   .c-footer {

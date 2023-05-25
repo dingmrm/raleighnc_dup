@@ -33,7 +33,7 @@ dependencies:
     - google_analytics
     - media
     - node
-    - quick_node_clone
+    - replicate_ui
     - siteimprove
     - system
     - taxonomy
@@ -62,7 +62,6 @@ permissions:
   - 'access webform overview'
   - 'access webform submission user'
   - 'administer nodes'
-  - 'clone event content'
   - 'create blog_post content'
   - 'create icon media'
   - 'create image media'
@@ -105,3 +104,4 @@ permissions:
   - 'view own unpublished content'
   - 'view own unpublished media'
   - 'view the administration theme'
+  - 'replicate entities'

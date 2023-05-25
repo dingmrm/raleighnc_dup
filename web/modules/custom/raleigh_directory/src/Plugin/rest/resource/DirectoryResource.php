@@ -220,7 +220,7 @@ class DirectoryResource extends ResourceBase {
 			if( isset( $_GET[ 'firstname' ] ) || isset( $_GET[ 'lastname' ] ) ) {
 
 				// Explode our display name
-				$name = explode( ',', $displayName );
+				$name = explode( ',', $injection->displayName );
 
 				// Check if the last names match
 				if( isset( $_GET[ 'lastname' ] ) && $_GET[ 'lastname' ] != $name[ 0 ] ) {

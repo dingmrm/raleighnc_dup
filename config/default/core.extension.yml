@@ -118,7 +118,6 @@ module:
   path_alias: 0
   path_redirect_import: 0
   protected_pages: 0
-  quick_node_clone: 0
   raleigh_alerts: 0
   raleigh_dashboard: 0
   raleigh_directory: 0
@@ -138,6 +137,8 @@ module:
   rdf: 0
   redirect: 0
   redis: 0
+  replicate: 0
+  replicate_ui: 0
   resave_all_nodes: 0
   responsive_image: 0
   rest: 0

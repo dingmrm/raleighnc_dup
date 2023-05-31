@@ -42,6 +42,7 @@ enforce:
         - app.powerbigov.us/view
         - 'https://seeclickfix.com/'
         - 'https://www.google.com'
+        - 'https://widget.sizeup.com/'
     img-src:
       base: self
       sources:

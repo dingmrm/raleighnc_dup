@@ -55,6 +55,7 @@ enforce:
         - 'https://js.arcgis.com/'
         - 'https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/'
         - 'https://customer.cludo.com/'
+        - 'https://www.googletagmanager.com/'
     script-src:
       base: self
       flags:

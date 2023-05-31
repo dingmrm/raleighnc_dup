@@ -75,6 +75,7 @@ enforce:
         - 'https://js-agent.newrelic.com/'
         - 'https://js.arcgis.com/'
         - 'https://www.gstatic.com/'
+        - 'https://widget.sizeup.com/'
         - 'blob:'
     style-src:
       base: self

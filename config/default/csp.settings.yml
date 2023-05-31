@@ -38,6 +38,7 @@ enforce:
         - youtube.com
         - app.powerbigov.us/view
         - 'https://seeclickfix.com/'
+        - 'https://www.google.com'
     img-src:
       base: self
       sources:

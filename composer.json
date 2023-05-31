@@ -257,9 +257,6 @@
       },
       "enable-patching": true,
       "patches": {
-        "drupal/addtocalendar": {
-          "Issue #3002818: Allow to alter the values in the widget by contrib/custom modules": "https://www.drupal.org/files/issues/2021-01-19/3002818-10.addtocalendar.Allow-to-alter-the-values-in-the-widget-by-contribcustom-modules.patch"
-        },
         "drupal/config_ignore": {
           "Issue #2857247: Support for export filtering via Drush": "https://www.drupal.org/files/issues/2020-01-11/support-for-export-2857247-44.patch"
         },

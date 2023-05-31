@@ -27,6 +27,7 @@ enforce:
         - 'https://www.google.com'
         - 'https://maps.arcgis.com'
         - 'https://ral.maps.arcgis.com'
+        - 'https://services1.arcgis.com'
     font-src:
       base: self
       sources:

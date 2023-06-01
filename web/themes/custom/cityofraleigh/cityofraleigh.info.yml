@@ -21,10 +21,8 @@ regions:
 libraries:
   - cityofraleigh/global
   - cityofraleigh/fonts
-  #- cityofraleigh/maps
   - cityofraleigh/stencil
   - cityofraleigh/tablesaw
-  # - cityofraleigh/parksevents
 
 libraries-extend:
   jquery_ui_datepicker/datepicker:

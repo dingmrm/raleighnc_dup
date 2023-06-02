@@ -60,7 +60,7 @@
           -ms-transform: scaleY(1);
               transform: scaleY(1); }
     .site__header .menu--main .menu__link:active:after, .site__header .menu--main .menu__link.is-active:after {
-      background-color: #4C8C2B;
+      background-color: #417925;
       -webkit-transform: scaleY(1);
           -ms-transform: scaleY(1);
               transform: scaleY(1); }
@@ -126,7 +126,7 @@
               box-shadow: 0 0 4px #01426A;
       z-index: 2; }
     .site__drawer .menu--main .menu__link.is-active {
-      border-left: 6px solid #4C8C2B; }
+      border-left: 6px solid #417925; }
 
 .c-header__menu-main {
   display: none; }
@@ -149,7 +149,7 @@
     border-bottom: 1px solid #01426A;
     padding-bottom: 1.66667rem; }
   .menu--secondary[data-depth="0"] > .menu__item > .menu__link {
-    color: #4C8C2B;
+    color: #417925;
     display: block;
     font-size: 1rem;
     font-weight: 500;
@@ -217,7 +217,7 @@
   .menu--social-accounts .menu__item:not(:first-child) {
     margin-left: 1rem; }
   .menu--social-accounts .menu__item .menu__link[href^="/"], .menu--social-accounts .menu__item .menu__link[href^=".."] {
-    color: #E0EFF4;
+    color: white;
     font-family: "Typold W05", sans-serif;
     font-size: 0.66667rem;
     font-weight: 500;

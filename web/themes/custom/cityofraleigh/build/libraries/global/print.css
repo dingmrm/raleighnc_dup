@@ -180,8 +180,8 @@ html {
 
 :root {
   --color-text: #333;
-  --link-color-text: #009CBD;
-  --link-color-text-hover: #009CBD; }
+  --link-color-text: #008099;
+  --link-color-text-hover: #008099; }
 
 body {
   font-size: 1rem;
@@ -313,7 +313,7 @@ blockquote {
     margin-top: 1.66667rem; }
   blockquote:before {
     content: open-quote;
-    color: #009CBD;
+    color: #008099;
     font-family: "Merriweather", serif;
     font-size: 4em;
     left: -30px;
@@ -324,7 +324,7 @@ blockquote {
     width: 3.33333rem; }
   blockquote cite {
     font-size: 0.83333rem;
-    color: #009CBD;
+    color: #008099;
     display: block;
     font-family: "Typold W05", sans-serif;
     font-style: normal;
@@ -338,7 +338,7 @@ blockquote {
         font-size: 0.83333rem; } }
     blockquote cite:before {
       content: "";
-      background-color: #009CBD;
+      background-color: #008099;
       display: inline-block;
       margin-left: -3.33333rem;
       margin-right: 1.66667rem;
@@ -347,7 +347,7 @@ blockquote {
       position: relative;
       vertical-align: middle; }
     blockquote cite a {
-      color: #009CBD; }
+      color: #008099; }
   @media (min-width: 48em) {
     .o-layout-h-offset-content blockquote {
       margin-left: -7.69231%;
@@ -457,7 +457,7 @@ textarea {
       font-size: 0.77778rem; } }
   input:hover,
   textarea:hover {
-    border-color: #009CBD; }
+    border-color: #008099; }
   input:focus,
   textarea:focus {
     border-color: #01426A;
@@ -498,8 +498,8 @@ input::-webkit-datetime-edit {
 
 input[type="submit"],
 button {
-  background-color: #4C8C2B;
-  border: 1px solid #4C8C2B;
+  background-color: #417925;
+  border: 1px solid #417925;
   color: #fff;
   font-size: 0.83333rem;
   font-family: "Typold W05", sans-serif;
@@ -591,7 +591,7 @@ input[type="text"].hasDatepicker {
       padding-right: 2.66667rem; } }
   select:hover,
   input[type="text"].hasDatepicker:hover {
-    border-color: #009CBD; }
+    border-color: #008099; }
   select:focus,
   input[type="text"].hasDatepicker:focus {
     border-color: #01426A;
@@ -1379,16 +1379,16 @@ a.skip-link.visually-hidden:active {
 .c-list--social .paragraph--type--social-media-link a {
   background-position: 50% 50%;
   background-repeat: no-repeat;
-  -webkit-box-shadow: 0 0 0 #4C8C2B inset;
-          box-shadow: 0 0 0 #4C8C2B inset;
+  -webkit-box-shadow: 0 0 0 #417925 inset;
+          box-shadow: 0 0 0 #417925 inset;
   display: block;
   padding: 0.66667rem;
   -webkit-transition: all .15s ease-in-out;
   -o-transition: all .15s ease-in-out;
   transition: all .15s ease-in-out; }
   .c-list--social .paragraph--type--social-media-link a:hover, .c-list--social .paragraph--type--social-media-link a:focus, .c-list--social .paragraph--type--social-media-link a:active {
-    -webkit-box-shadow: 0 -2px 0 #4C8C2B inset;
-            box-shadow: 0 -2px 0 #4C8C2B inset; }
+    -webkit-box-shadow: 0 -2px 0 #417925 inset;
+            box-shadow: 0 -2px 0 #417925 inset; }
 
 .c-list--social .paragraph--type--social-media-link .icon {
   display: block;
@@ -1555,14 +1555,14 @@ a.skip-link.visually-hidden:active {
       background-size: 0.66667rem; }
   .ui-datepicker .ui-datepicker-prev,
   .ui-datepicker .ui-datepicker-next {
-    border: 1px solid rgba(0, 156, 189, 0);
+    border: 1px solid rgba(0, 128, 153, 0);
     border-radius: 50%;
     cursor: pointer;
     top: 0; }
     .ui-datepicker .ui-datepicker-prev.ui-state-hover,
     .ui-datepicker .ui-datepicker-next.ui-state-hover {
       background: #E0EFF4;
-      border-color: #009CBD; }
+      border-color: #008099; }
 
 table.ui-datepicker-calendar {
   margin: 0; }
@@ -1580,15 +1580,15 @@ table.ui-datepicker-calendar {
     background: none;
     border: 1px solid rgba(1, 66, 106, 0); }
   table.ui-datepicker-calendar .ui-state-hover {
-    background-color: #009CBD;
+    background-color: #008099;
     color: #fff;
     text-decoration: underline; }
   table.ui-datepicker-calendar .ui-state-highlight {
-    border-color: #009CBD;
+    border-color: #008099;
     color: #000;
     font-weight: 700; }
   table.ui-datepicker-calendar .ui-state-active {
-    background-color: #009CBD;
+    background-color: #008099;
     color: #fff; }
 
 .media + .media {
@@ -1601,7 +1601,7 @@ table.ui-datepicker-calendar {
 
 .media__title {
   font-size: 1rem;
-  color: #4C8C2B;
+  color: #417925;
   color: #000;
   font-weight: 700;
   margin: 0; }
@@ -1730,20 +1730,20 @@ table.ui-datepicker-calendar {
   --color-text: #fff;
   --link-color-text: #fff;
   --link-color-text-hover: #fff;
-  background-color: #4C8C2B; }
+  background-color: #417925; }
 
 .t-red {
   --color-text: #fff;
   --link-color-text: #fff;
   --link-color-text-hover: #fff;
-  background-color: #4C8C2B; }
+  background-color: #417925; }
 
 .t-sky {
   --link-color-text: #01426A;
   --link-color-text-hover: #01426A;
   background-color: #E0EFF4; }
   .t-sky .icon path {
-    fill: #009CBD; }
+    fill: #008099; }
 
 .t-twilight {
   --color-text: #fff;
@@ -1801,11 +1801,78 @@ table.ui-datepicker-calendar {
 @media print {
   @page {
     margin: .5in; }
+  :root {
+    --content-width: 80ch;
+    --print-color: #000;
+    --print-background-color: #fff; }
+  html,
+  body,
+  body.is-scrolled {
+    padding-top: 0 !important;
+    top: 0 !important;
+    margin-top: 0 !important;
+    height: auto; }
+  html {
+    font-size: 9pt; }
+  body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 9pt;
+    background-color: transparent !important;
+    border-color: #000; }
+  a {
+    color: revert !important; }
+  figure,
+  img,
+  iframe,
+  svg,
+  :after,
+  :before {
+    /* IE4-8 and 9 (deprecated). */
+    -webkit-filter: Gray();
+            filter: Gray();
+    /* SVG version for IE10, Chrome 17, FF3.5,
+      Safari 5.2 and Opera 11.6 */
+    filter: url("#grayscale");
+    /* CSS3 filter, at the moment Webkit only. Prefix it for
+      future implementations */
+    -webkit-filter: grayscale(100%);
+    filter: grayscale(100%);
+    /* future-proof */ }
   .print-only {
     display: block; }
   .print-timestamp {
     font-family: "Typold W05", sans-serif;
-    margin-bottom: 30px; }
+    margin-bottom: 2rem;
+    text-align: right;
+    font-size: .75rem;
+    line-height: 1.2; }
+    .print-timestamp img {
+      float: left;
+      margin: 0 1rem 1rem 0;
+      width: 6rem; }
+    .print-timestamp br:first-of-type {
+      display: none; }
+  .site__content {
+    clear: both; }
+  .page-content {
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto; }
+    .page-content .c-intro img,
+    .page-content .paragraph--type--stories-image:not(:last-child) {
+      width: 50%;
+      float: right;
+      margin: 3.33333rem -4ch 2rem 4ch; }
+      .page-content .c-intro img .media,
+      .page-content .paragraph--type--stories-image:not(:last-child) .media {
+        width: 100% !important;
+        max-width: none !important; }
+  .o-layout--section {
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto; }
   /* hide sitewide elements that are not necessary for printing */
   .nav-trigger,
   label[for="nav-trigger"],
@@ -1845,10 +1912,12 @@ table.ui-datepicker-calendar {
   hr,
   .c-header__logo,
   .rc-anchor-pt,
-  .si-toggle-container {
+  .si-toggle-container,
+  .tablesaw-bar,
+  .addtocalendar {
     display: none !important; }
   .site__header {
-    display: block;
+    display: none;
     margin: 0 !important;
     border: 0;
     -webkit-box-shadow: none;
@@ -1858,19 +1927,9 @@ table.ui-datepicker-calendar {
     height: .75in !important; }
     .site__header:before {
       display: none; }
-  html,
-  body,
-  body.is-scrolled {
-    padding-top: 0 !important;
-    top: 0 !important;
-    margin-top: 0 !important;
-    height: auto; }
   ol.linked > li a {
     background: none; }
-  h1, h2, h3, h4, h5, h6, p, ul {
-    page-break-after: avoid;
-    -webkit-column-break-after: avoid;
-            break-after: avoid;
+  h1, h2, h3, h4, h5, h6, p {
     page-break-inside: avoid;
     -webkit-column-break-inside: avoid;
             break-inside: avoid; }
@@ -1885,9 +1944,10 @@ table.ui-datepicker-calendar {
     width: auto;
     height: auto;
     float: none;
-    font-weight: bold;
     position: static;
     overflow: visible; }
+  h1, h2, h3 {
+    font-weight: bold; }
   .c-page-header__image {
     margin-bottom: .5in !important; }
   ul:not([class]),
@@ -1911,74 +1971,60 @@ table.ui-datepicker-calendar {
   .o-layout-sidebar-after .o-layout-sidebar-after__primary,
   .o-layout-sidebar-after .o-layout-sidebar-after__secondary {
     width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important; }
+    margin: 0 auto !important;
+    padding: 0 !important;
+    max-width: var(--content-width); }
   .o-layout-sidebar-after .o-layout-sidebar-after__secondary {
     margin-top: .5in !important; }
   .o-layout-h-offset-content {
-    margin: 0; }
-  body {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    font-size: 16pt;
-    background-color: transparent !important;
-    border-color: #000; }
-    body a {
-      color: revert !important; }
-  html {
-    font-size: 100%; }
-  a:after {
+    margin-left: auto;
+    margin-right: auto; }
+  .o-layout-grid {
+    display: block !important; }
+    .o-layout-grid > * {
+      max-width: none;
+      margin: 0;
+      padding: 0; }
+    .o-layout-grid > * + * {
+      margin-top: 2rem !important; }
+  a:not(.c-jump-link__target):after {
     content: " (" attr(href) ")";
     font-family: "Typold W05", sans-serif;
-    font-size: 80%;
-    font-size: 10px !important;
+    font-size: 8pt;
     font-style: italic;
     display: block;
-    word-break: break-all; }
+    word-break: break-all;
+    max-width: none !important;
+    background: none;
+    text-transform: none;
+    width: auto;
+    height: auto;
+    list-style: inherit;
+    position: static; }
+  h1 a:after, h2 a:after, h3 a:after, h4 a:after, p a:after {
+    display: inline-block;
+    margin-left: .125em;
+    margin-right: .125em; }
   .c-slideshow-video:after,
   .c-video:after {
-    content: "Video has been removed for printing";
-    font-size: 80%;
+    content: "[ Video has been removed for printing ]";
+    font-size: 8pt;
     font-style: italic; }
-  .page-content .paragraph.paragraph[data-align="end"].paragraph--type--stories-web-video, .page-content .paragraph.paragraph[data-align="start"].paragraph--type--stories-web-video, .page-content .paragraph [data-align="end"].paragraph--type--stories-web-video,
-  .page-content .paragraph [data-align="start"].paragraph--type--stories-web-video {
-    float: none;
-    margin-right: 0;
-    margin-left: 0; }
   p {
-    font-size: 13px;
+    font-size: inherit;
     orphans: 2;
     widows: 2; }
   .c-intro p:not([class]) {
-    font-size: 14px; }
+    font-size: inherit; }
   ul:not([class]),
   ol:not([class]),
   dl:not([class]) {
-    font-size: 13px; }
-  figure,
-  img,
-  iframe,
-  svg,
-  :after,
-  :before {
-    max-width: 50% !important;
-    /* IE4-8 and 9 (deprecated). */
-    -webkit-filter: Gray();
-            filter: Gray();
-    /* SVG version for IE10, Chrome 17, FF3.5, 
-      Safari 5.2 and Opera 11.6 */
-    filter: url("#grayscale");
-    /* CSS3 filter, at the moment Webkit only. Prefix it for
-      future implementations */
-    -webkit-filter: grayscale(100%);
-    filter: grayscale(100%);
-    /* future-proof */ }
+    font-size: inherit; }
   .c-page-header {
     /* IE4-8 and 9 (deprecated). */
     -webkit-filter: Gray();
             filter: Gray();
-    /* SVG version for IE10, Chrome 17, FF3.5, 
+    /* SVG version for IE10, Chrome 17, FF3.5,
       Safari 5.2 and Opera 11.6 */
     filter: url("#grayscale");
     /* CSS3 filter, at the moment Webkit only. Prefix it for
@@ -1999,7 +2045,7 @@ table.ui-datepicker-calendar {
     margin-right: 0;
     max-width: 50%;
     width: 100%; }
-  ul, img, video, table, figure, .media__image, .table, .c-page-info, blockquote {
+  img, video, table, figure, .media__image, .table, .c-page-info, blockquote {
     page-break-inside: avoid;
     -webkit-column-break-inside: avoid;
             break-inside: avoid; }
@@ -2019,6 +2065,11 @@ table.ui-datepicker-calendar {
     thead th {
       background-color: #ccc;
       border-color: #000; }
+  .page-content .paragraph.paragraph[data-align="end"].paragraph--type--stories-web-video, .page-content .paragraph.paragraph[data-align="start"].paragraph--type--stories-web-video, .page-content .paragraph [data-align="end"].paragraph--type--stories-web-video,
+  .page-content .paragraph [data-align="start"].paragraph--type--stories-web-video {
+    float: none;
+    margin-right: 0;
+    margin-left: 0; }
   table,
   table tr td,
   table tr th {
@@ -2030,13 +2081,12 @@ table.ui-datepicker-calendar {
   .t-twilight,
   .t-sky,
   .c-homepage__accolade .accolade {
-    background-color: transparent;
-    border: 2px solid #ccc; }
+    background-color: transparent; }
   blockquote,
   .o-layout-h-offset-content blockquote {
     background-color: transparent;
     border: 2px solid #ccc;
-    font-size: 13px;
+    font-size: inherit;
     padding: .25in; }
     blockquote:before,
     .o-layout-h-offset-content blockquote:before {
@@ -2078,17 +2128,112 @@ table.ui-datepicker-calendar {
     .c-homepage__banner .banner__content .banner__title,
     .c-homepage__banner .banner__content .banner__subtitle {
       text-shadow: none; }
+  .c-section-header {
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%; }
   .c-section-header--primary {
     padding-bottom: .25in;
-    padding-top: .5in; }
+    padding-top: .5in;
+    flex-wrap: nowrap;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+            flex-direction: row;
+    display: -webkit-box !important;
+    display: flex !important;
+    -webkit-box-align: end;
+            align-items: flex-end; }
+  .c-section-header__heading {
+    line-height: 1.1;
+    margin-right: 2ch;
+    margin-bottom: 0; }
+  .c-section-header__separator {
+    display: none !important; }
+  .c-section-header__link {
+    display: block;
+    text-align: right;
+    width: auto;
+    margin-left: auto; }
+  .c-teaser {
+    background: transparent !important;
+    min-height: auto;
+    padding: 0;
+    border: 0 !important;
+    display: -webkit-box;
+    display: flex;
+    -webkit-box-pack: justify;
+            justify-content: space-between; }
+    .c-teaser .c-teaser__content {
+      padding: 0;
+      -webkit-box-flex: 1;
+              flex: 1; }
+    .c-teaser .c-teaser__image {
+      align-self: flex-start;
+      -webkit-box-flex: 0;
+              flex: none;
+      margin-right: 2ch;
+      width: 33.33333%; }
   .c-teaser__info * {
-    font-size: 10px !important; }
+    font-size: .825em !important; }
+  .home-council-menu ~ .views-element-container {
+    margin-top: 4rem; }
+  .c-directory--featured {
+    width: 100%; }
+    .c-directory--featured::after {
+      content: "";
+      clear: both; }
+    .c-directory--featured .c-directory__headshot {
+      float: left;
+      margin-right: 24px;
+      width: 80px; }
+    .c-directory--featured .c-directory__title,
+    .c-directory--featured .c-directory__job-title {
+      margin-left: 104px;
+      margin-top: 0; }
   .c-service-teaser {
     background: transparent !important;
-    border-color: #000;
-    min-height: auto; }
+    min-height: auto;
+    padding: 0;
+    border: 0; }
     .c-service-teaser svg {
       fill: #000; }
+  .c-project-teaser {
+    background: transparent !important;
+    min-height: auto;
+    padding: 0;
+    border: 0 !important;
+    display: -webkit-box;
+    display: flex;
+    -webkit-box-pack: justify;
+            justify-content: space-between; }
+    .c-project-teaser:after {
+      content: none; }
+    .c-project-teaser .c-project-teaser__title {
+      padding: 0;
+      -webkit-box-flex: 1;
+              flex: 1; }
+    .c-project-teaser .c-project-teaser__thumbnail {
+      align-self: flex-start;
+      -webkit-box-flex: 0;
+              flex: none;
+      margin-right: 2ch;
+      width: 33.33333%; }
+    .c-project-teaser .c-project-teaser__service-icon {
+      display: none; }
+  .c-jump-link {
+    display: block;
+    border: 0 !important;
+    padding: 0;
+    text-transform: none;
+    font-family: inherit;
+    text-decoration: underline;
+    letter-spacing: normal;
+    font-size: inherit; }
+    .c-jump-link:after {
+      content: none !important; }
+    .c-jump-link + .c-jump-link {
+      margin-top: .5em; }
   .c-directory,
   .c-teaser--news,
   .c-project-teaser {
@@ -2103,14 +2248,20 @@ table.ui-datepicker-calendar {
     .c-project-teaser .media {
       max-width: 100% !important;
       width: 100% !important; }
-  .c-project-teaser .c-project-teaser__service-icon svg {
-    fill: #000; }
-  .c-featured--has-image .c-featured__image,
-  .c-featured--has-image .c-featured__content {
-    padding: .25in; }
-  .c-featured--has-image .c-featured__dateline {
-    margin-bottom: 0;
-    padding-bottom: 0; }
+  .c-featured--has-image {
+    display: -webkit-box;
+    display: flex; }
+    .c-featured--has-image .c-featured__image,
+    .c-featured--has-image .c-featured__content {
+      padding: 0; }
+    .c-featured--has-image .c-featured__image {
+      margin-right: 2ch;
+      width: 50%; }
+    .c-featured--has-image .c-featured__dateline {
+      margin-bottom: 0;
+      padding-bottom: 0; }
+  .c-featured__title {
+    line-height: 1.2 !important; }
   .c-homepage__directory .o-layout-grid--4 > li {
     page-break-after: avoid;
     -webkit-column-break-after: avoid;
@@ -2119,6 +2270,8 @@ table.ui-datepicker-calendar {
     -webkit-column-break-inside: avoid;
             break-inside: avoid;
     width: 25%; }
+  .accolade__cta:after {
+    content: none !important; }
   .o-layout-grid--4 > li {
     page-break-after: avoid;
     -webkit-column-break-after: avoid;
@@ -2146,11 +2299,10 @@ table.ui-datepicker-calendar {
       page-break-inside: avoid;
       -webkit-column-break-inside: avoid;
               break-inside: avoid; }
-  #find-my-service input {
-    border-color: #000; }
-  #find-my-service button {
-    display: none;
-    visibility: hidden; }
+  #find-my-service {
+    display: none !important; }
+  .c-page-info > * {
+    max-width: none; }
   .site__content.o-layout-v-inset--top,
   .o-layout-h-inset--asym {
     padding: 0 !important;
@@ -2192,9 +2344,14 @@ table.ui-datepicker-calendar {
     width: 200px; }
   .paragraph--type--map {
     height: 500px; }
+  .c-page-header {
+    padding-top: 0 !important;
+    margin-top: 0; }
   .c-page-header__title {
-    font-size: 40px;
+    font-size: 2rem;
     font-weight: bold; }
+  .c-project-masthead {
+    margin-bottom: 2rem; }
   .c-page-header__image .media__image,
   .c-project-masthead .media__image {
     background: transparent;
@@ -2213,4 +2370,70 @@ table.ui-datepicker-calendar {
   .c-page-header__image figure,
   .c-project-masthead figure {
     max-width: 100% !important;
-    width: 100% !important; } }
+    width: 100% !important; }
+  .c-term-list--grid {
+    grid-row-gap: .5rem;
+    grid-template-columns: -webkit-min-content auto;
+    grid-template-columns: min-content auto; }
+  .o-layout-inset--tight {
+    padding: 0; }
+  .c-page-info .icon {
+    display: none; }
+  .c-page-info p:not([class]) {
+    margin-top: .25em; }
+  .c-homepage__messages-outer {
+    max-width: var(--content-width);
+    margin: 2rem auto 0; }
+  .c-homepage__messages-inner {
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: transparent !important; }
+    .c-homepage__messages-inner > * {
+      position: static !important; }
+  .c-homepage .byline {
+    margin-top: 0; }
+  .atabs__list {
+    display: none; }
+  .c-project-tabs__panel {
+    display: block !important; }
+  * + .c-project-tabs__panel {
+    margin-top: 6rem; }
+  ol.o-layout-grid {
+    margin-left: 0;
+    margin-right: 0; }
+    ol.o-layout-grid > * {
+      width: auto; }
+  ol.o-layout-grid.o-layout-grid--3.linked {
+    display: block; }
+    ol.o-layout-grid.o-layout-grid--3.linked > li {
+      display: block;
+      margin: 0;
+      min-width: 0;
+      min-height: 0;
+      padding: 0; }
+    ol.o-layout-grid.o-layout-grid--3.linked a {
+      background-color: transparent;
+      border: 0;
+      padding: 0;
+      font-size: inherit; }
+  .c-council-home-menu.c-council-home-menu {
+    display: block; }
+    .c-council-home-menu.c-council-home-menu > li {
+      border: 0;
+      display: block;
+      margin: 0;
+      min-width: 0;
+      min-height: 0;
+      padding: 0;
+      background: none !important;
+      width: 100% !important;
+      min-height: none !important; }
+      .c-council-home-menu.c-council-home-menu > li + li {
+        margin-top: .5em; }
+      .c-council-home-menu.c-council-home-menu > li:after {
+        content: none !important; }
+    .c-council-home-menu.c-council-home-menu a {
+      background-color: transparent;
+      border: 0;
+      padding: 0;
+      font-size: inherit; } }

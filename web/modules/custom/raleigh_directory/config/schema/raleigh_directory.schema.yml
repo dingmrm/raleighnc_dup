@@ -1,0 +1,43 @@
+raleigh_directory.settings:
+  type: config_object
+  label: 'Raleigh Directory Settings'
+  mapping:
+    tennant_id:
+      type: string
+      label: 'Tennant ID'
+    client_id:
+      type: string
+      label: 'Client ID'
+    client_secret:
+      type: string
+      label: 'Client Secret'
+    injected_user:
+      type: mapping
+      label: 'Injected Users'
+      mapping:
+        display_nane:
+          type: string
+          label: 'Display Namne'
+        email:
+          type: string
+          label: 'E-mail'
+        phone:
+          type: string
+          label: 'Phone'
+        department:
+          type: string
+          label: 'Department'
+    hidden_users:
+      type: mapping
+      label: 'Hidden Users'
+      mapping:
+        email:
+          type: string
+          label: 'E-mail'
+    titles:
+      type: mapping
+      label: 'Hidden Titles'
+      mapping:
+        title:
+          type: string
+          label: 'Title'

@@ -140,11 +140,11 @@
   padding-bottom: 20px; }
 
 h3.status-alert__subtitle {
-  color: #4C8C2B;
+  color: #417925;
   margin: 10px 0; }
 
 h4.status-alert__subtitle {
-  color: #4C8C2B;
+  color: #417925;
   margin: 20px 0; }
 
 .status-alert-full {
@@ -177,7 +177,7 @@ h4.status-alert__subtitle {
 
 .status-alert-full a.go-back-link {
   color: white;
-  background: #4C8C2B;
+  background: #417925;
   padding: 8px 12px;
   margin-top: 20px;
   float: right;
@@ -185,7 +185,7 @@ h4.status-alert__subtitle {
 
 .status-alert-full a.go-back-link::before {
   color: white;
-  background: #4C8C2B;
+  background: #417925;
   content: '<  ';
   fill: #333;
   padding-left: 6px;

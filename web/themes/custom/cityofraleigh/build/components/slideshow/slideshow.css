@@ -64,7 +64,7 @@
               box-shadow: none;
       text-decoration: underline; }
   .c-slideshow__nav-links .slick-active button {
-    border-bottom: 2px solid #4C8C2B;
+    border-bottom: 2px solid #417925;
     color: #333; }
 
 .c-slideshow__button--next {
@@ -157,7 +157,7 @@
     opacity: 1;
     position: relative; }
     .c-slideshow-video .c-slideshow__nav .slick-slide.slick-current:before {
-      background-color: #4C8C2B;
+      background-color: #417925;
       content: "";
       height: 6px;
       left: 0.66667rem;
@@ -179,7 +179,7 @@
   width: 100%; }
 
 .c-slideshow-video .c-slideshow__nav__title {
-  color: #4C8C2B;
+  color: #417925;
   text-decoration: underline;
   font-size: 0.77778rem;
   cursor: pointer;

@@ -54,8 +54,11 @@ parksevents:
     libraries/parksevents/main.c8249f6d680c21a4a5e7.js: {}
 
 tablesearch:
+  css:
+    component:
+      libraries/tablesearch/tablesearch.css: {}
   js:
-    js/table-filter.js: {}
+    libraries/tablesearch/tablesearch.js: {}
 
 #
 # Vendor Libraries
@@ -101,7 +104,7 @@ tablesaw:
     vendor/tablesaw/dist/tablesaw.jquery.js: {}
     vendor/tablesaw/dist/tablesaw-init.js: {}
   dependencies:
-      - core/jquery
+    - core/jquery
 
 #
 # Component Library
@@ -271,7 +274,8 @@ find-my-service:
    theme:
      build/components/find-my-service/find-my-service.css: {}
  js:
-  //cdn.jsdelivr.net/npm/raleigh-map-components/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
+#  //cdn.jsdelivr.net/npm/raleigh-map-components/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
+  //cdn.jsdelivr.net/npm/raleigh-map-components-dev/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
   build/components/find-my-service/find-my-service.js: { defer: true }
 
 # List Link

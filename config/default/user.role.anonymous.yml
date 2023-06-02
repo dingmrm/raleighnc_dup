@@ -21,6 +21,6 @@ permissions:
   - 'access content'
   - 'access site-wide contact form'
   - 'access user contact forms'
+  - 'restful get ad_employee_directory_resource'
   - 'use text format restricted_html'
   - 'view media'
-  - 'restful get ad_employee_directory_resource'

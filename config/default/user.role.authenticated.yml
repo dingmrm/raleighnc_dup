@@ -93,6 +93,7 @@ permissions:
   - 'edit own web_video media'
   - 'edit own webform'
   - 'opt-in or out of google analytics tracking'
+  - 'replicate entities'
   - 'use content_moderation transition create_new_draft'
   - 'use content_moderation transition re_submit_for_approval'
   - 'use content_moderation transition submit_for_approval'
@@ -104,4 +105,3 @@ permissions:
   - 'view own unpublished content'
   - 'view own unpublished media'
   - 'view the administration theme'
-  - 'replicate entities'

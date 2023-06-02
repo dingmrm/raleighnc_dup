@@ -48,7 +48,7 @@
 %}
 {% if content is not empty %}
   {% block paragraph %}
-    <div{{ attributes.addClass(classes).setAttribute('id', 'paragraph--' ~ paragraph.id()) }}>
+    <div{{ attributes.addClass(classes) }}>
       {% block content %}
         {% if content.field_heading|render %}
         <h3>{{ content.field_heading }}</h3>

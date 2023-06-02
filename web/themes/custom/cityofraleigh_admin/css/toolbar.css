@@ -1,0 +1,16 @@
+.toolbar-icon[href='/admin/content/moderated']:before {
+  background-image: url(../images/core/icons/acacac/file.svg);
+}
+
+.toolbar-icon[href='/admin/content/moderated']:hover:before,
+.toolbar-icon[href='/admin/content/moderated']:active:before,
+.toolbar-icon[href='/admin/content/moderated'].is-active:before {
+  background-image: url(../images/core/icons/ffffff/file.svg);
+}
+
+/* Override input padding added by the raleigh web components */
+#admin-toolbar-search-input {
+  font-size: 1em !important;
+  line-height: 2;
+  padding: 0 0.4rem !important;
+}

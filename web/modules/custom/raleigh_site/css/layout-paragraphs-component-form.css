@@ -1,0 +1,11 @@
+.fieldset.media-library-widget {
+  min-width: min(800px, calc(100vw - 40px), 100%);
+}
+
+.media-library-widget-modal .media-library-item--grid, .media-library-selection .media-library-item--grid {
+  min-width: 200px;
+}
+
+.media-library-widget__toggle-weight.media-library-widget__toggle-weight.action-link:focus {
+  position: absolute;
+}

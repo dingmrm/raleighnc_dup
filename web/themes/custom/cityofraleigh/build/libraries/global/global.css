@@ -1082,6 +1082,10 @@ a.skip-link.visually-hidden:active {
   .o-layout-grid--6 > * {
     width: 33.33333%; } }
 
+.layout--twocol-bricks > * {
+  width: 100%;
+  max-width: 100%; }
+
 @media (min-width: 62em) {
   .o-layout-sidebar-after .o-layout-sidebar-after__primary {
     margin-right: 9.09091%;
@@ -1105,10 +1109,10 @@ a.skip-link.visually-hidden:active {
     padding-top: 0;
     flex-basis: 25%; }
   .o-layout-sidebar-after--1-2 .o-layout-sidebar-after__primary {
-    flex-basis: 44.44444%;
+    width: 44.44444%;
     margin-right: 11.11111%; }
   .o-layout-sidebar-after--1-2 .o-layout-sidebar-after__secondary {
-    flex-basis: 44.44444%;
+    width: 44.44444%;
     padding-top: 0; }
   .page-content .l--layout-twocolumn-halves {
     -webkit-box-pack: justify;

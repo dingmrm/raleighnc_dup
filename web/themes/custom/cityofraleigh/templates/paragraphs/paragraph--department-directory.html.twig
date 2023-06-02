@@ -52,7 +52,7 @@
 {#      {{ dump(paragraph.field_department.target_id) }}#}
 {#      {{ drupal_view('directory', 'block_3', field_department.target_id) }}#}
 {#    </div>#}
-    <div{{ attributes.addClass(classes).setAttribute('id', 'paragraph--' ~ paragraph.id()) }}>
+    <div{{ attributes.addClass(classes) }}>
       {% block content %}
         {{ content }}
       {% endblock %}

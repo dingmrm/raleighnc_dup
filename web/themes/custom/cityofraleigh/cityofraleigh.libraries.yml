@@ -507,6 +507,7 @@ slideshow:
   js:
     build/components/slideshow/slideshow.js: {}
   dependencies:
+    - core/drupal
     - core/jquery
     - cityofraleigh/slick
 

@@ -380,6 +380,13 @@
   }
 }
 
+.layout--twocol-bricks {
+  > * {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
 @include bp(large) {
   .o-layout-sidebar-after {
     .o-layout-sidebar-after__primary {
@@ -420,12 +427,12 @@
 
     &--1-2 {
       .o-layout-sidebar-after__primary {
-        flex-basis: percentage(4 / 9);
+        width: percentage(4 / 9);
         margin-right: percentage(1 / 9);
       }
 
       .o-layout-sidebar-after__secondary {
-        flex-basis: percentage(4 / 9);
+        width: percentage(4 / 9);
         padding-top: 0;
       }
     }

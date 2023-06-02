@@ -1,11 +1,14 @@
 uuid: 96aded48-759d-4819-af43-c4c8c3f0c66e
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  content:
+    - 'file:file:3f423c5d-d3ed-4f26-b278-e300d55329f2'
 _core:
   default_config_hash: 83Vm2gdh2yxrgWdivuOaR6XGxLpsB_HAeWPGm8mG4qw
 id: stories_link_list
 label: 'Link List'
-icon_uuid: null
-description: null
+icon_uuid: 3f423c5d-d3ed-4f26-b278-e300d55329f2
+icon_default: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACySURBVHgB7ZNNDoIwEEbfVA6AN5C7WdZ6AvAEhi11oSeDG+jShYD92RhMNIiu7EsnnU6baTuTT3DkpqBn433FkVpvva/rBmTFx0irbPI9AyVC6m2wF+WmDPvMQ9zQ5mzdlEWSwRW6xL6aC0Yv+QKKH5PYklT2HwXdrXHLgJz8NLkH0mLW2WNEcdAlvVS4sjgb2NlDoeFTezC3Z/9JqFoU2gui0Eb5iUwnCu0tUWij/M+hO/24c36CCt0jAAAAAElFTkSuQmCC'
+description: ''
 behavior_plugins: {  }

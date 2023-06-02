@@ -50,7 +50,7 @@
 %}
 {% if content is not empty %}
   {% block paragraph %}
-    <div{{ attributes.addClass(classes).setAttribute('id', 'paragraph--' ~ paragraph.id()) }}>
+    <div{{ attributes.addClass(classes) }}>
       {% block content %}
       {{ content }}
       {% endblock %}

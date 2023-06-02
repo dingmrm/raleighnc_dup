@@ -1,0 +1,12 @@
+uuid: 45e3c936-c60a-4a10-b9ff-4f8ecdf2c94d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: d4pLCmjTG-dPg_O4NKLNcrwXxypvnJvxA-J15PW00c8
+id: node.me_selection_preview
+label: 'Mercury: Selection Preview'
+targetEntityType: node
+cache: true

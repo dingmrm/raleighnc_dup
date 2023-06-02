@@ -2,7 +2,7 @@ tennant_id: f03ae146-d945-4924-95c0-7b661c30ddbb
 client_id: 45ea2b24-5f63-4e8c-b639-b35337ad3824
 client_secret: 'wzmKFWIG881umcoZT20:#$='
 titles: '[{"title":"Police Officer"},{"title":"Senior Police Officer"},{"title":"Police Sergeant"},{"title":"Police Volunteer"},{"title":"Police Captain"},{"title":"Police Detective"},{"title":"Police Lieutenant"},{"title":"Police Major"},{"title":"Police Intern"},{"title":"Police Background Investigator"},{"title":"First Class Police Officer"},{"title":"Police Officer Recruit"},{"title":"Animal Control Officer"},{"title":"Police Officer Recruit"},{"title":"Fire Lieutenant"},{"title":"Firefighter"},{"title":"Senior Firefighter"},{"title":"Firefighter Recruit"},{"title":"Firefighter-7"},{"title":"Division Fire Chief-7"},{"title":"Fire Battalion Chief-7"},{"title":"Fire Captain-7"},{"title":"Fire Lieutenant-7"},{"title":"Senior Firefighter-7"},{"title":"First Class Firefighter-7"},{"title":"Council"},{"title":"Mayor Pro-Tem"},{"title":"Mayor"}]'
-injections: '[{"displayName":"Benes, Nicole \"Is Not A Crazy Cat Lady\"","email":"Nicole.Benes@raleighnc.gov","phone":"800-867-5309","department":"Information Technology"}]'
+injections: '""'
 hidden: '[{"email":"James.Alberque@raleighnc.gov"}]'
 client: null
 secret: null

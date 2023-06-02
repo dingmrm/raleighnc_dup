@@ -24,6 +24,10 @@ enforce:
         - 'https://my2.siteimprove.com/'
         - 'https://cdn.jsdelivr.net/'
         - 'https://api-us1.cludo.com/'
+        - 'https://www.google.com'
+        - 'https://maps.arcgis.com'
+        - 'https://ral.maps.arcgis.com'
+        - 'https://services1.arcgis.com'
     font-src:
       base: self
       sources:
@@ -37,6 +41,8 @@ enforce:
         - youtube.com
         - app.powerbigov.us/view
         - 'https://seeclickfix.com/'
+        - 'https://www.google.com'
+        - 'https://widget.sizeup.com/'
     img-src:
       base: self
       sources:
@@ -50,6 +56,7 @@ enforce:
         - 'https://js.arcgis.com/'
         - 'https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/'
         - 'https://customer.cludo.com/'
+        - 'https://www.googletagmanager.com/'
     script-src:
       base: self
       flags:
@@ -70,6 +77,7 @@ enforce:
         - 'https://js-agent.newrelic.com/'
         - 'https://js.arcgis.com/'
         - 'https://www.gstatic.com/'
+        - 'https://widget.sizeup.com/'
         - 'blob:'
     style-src:
       base: self

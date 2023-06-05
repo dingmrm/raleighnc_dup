@@ -22,7 +22,6 @@ dialog_settings:
   _defaults:
     width: fit-content
     height: fit-content
-    modal: false
     drupalAutoButtons: false
     dialogClass: lpb-dialog
     resizable: true

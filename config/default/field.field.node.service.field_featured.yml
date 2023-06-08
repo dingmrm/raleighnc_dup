@@ -9,7 +9,7 @@ id: node.service.field_featured
 field_name: field_featured
 entity_type: node
 bundle: service
-label: Featured
+label: 'Feature at the top of the list on related core services pages'
 description: ''
 required: false
 translatable: false

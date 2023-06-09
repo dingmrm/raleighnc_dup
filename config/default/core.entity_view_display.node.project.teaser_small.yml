@@ -5,6 +5,8 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser_small
     - field.field.node.project.field_associated_events
+    - field.field.node.project.field_climate_action_plan
+    - field.field.node.project.field_climate_plan_action
     - field.field.node.project.field_contact
     - field.field.node.project.field_content_primary
     - field.field.node.project.field_core_service
@@ -65,6 +67,8 @@ content:
     region: content
 hidden:
   field_associated_events: true
+  field_climate_action_plan: true
+  field_climate_plan_action: true
   field_contact: true
   field_content_primary: true
   field_date_completion: true

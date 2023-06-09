@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.full
     - field.field.node.service.field_climate_action_plan
+    - field.field.node.service.field_climate_plan_action
     - field.field.node.service.field_contact
     - field.field.node.service.field_content_primary
     - field.field.node.service.field_core_service
@@ -148,6 +149,7 @@ content:
     weight: 4
     region: content
 hidden:
+  field_climate_plan_action: true
   field_lead_organizational_unit: true
   field_metatags: true
   field_organizational_unit: true

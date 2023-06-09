@@ -4,6 +4,8 @@ status: true
 dependencies:
   config:
     - field.field.node.project.field_associated_events
+    - field.field.node.project.field_climate_action_plan
+    - field.field.node.project.field_climate_plan_action
     - field.field.node.project.field_contact
     - field.field.node.project.field_content_primary
     - field.field.node.project.field_core_service
@@ -55,6 +57,14 @@ content:
       link: true
     third_party_settings: {  }
     weight: 20
+    region: content
+  field_climate_plan_action:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 29
     region: content
   field_contact:
     type: text_default
@@ -278,4 +288,5 @@ content:
     weight: 16
     region: content
 hidden:
+  field_climate_action_plan: true
   langcode: true

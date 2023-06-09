@@ -1,0 +1,25 @@
+uuid: 1774ebae-0fa1-4b76-aee8-ed4d0618887a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_climate_plan_action
+    - node.type.project
+id: node.project.field_climate_plan_action
+field_name: field_climate_plan_action
+entity_type: node
+bundle: project
+label: 'Climate Plan Action'
+description: 'Select any Climate Action Plan actions that apply to this project.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: climate_action_plan
+      display_name: entity_reference_1
+      arguments: {  }
+field_type: entity_reference

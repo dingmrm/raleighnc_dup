@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.icon
     - field.field.node.service.field_climate_action_plan
+    - field.field.node.service.field_climate_plan_action
     - field.field.node.service.field_contact
     - field.field.node.service.field_content_primary
     - field.field.node.service.field_core_service
@@ -45,6 +46,7 @@ content:
     region: content
 hidden:
   field_climate_action_plan: true
+  field_climate_plan_action: true
   field_contact: true
   field_content_primary: true
   field_core_service: true

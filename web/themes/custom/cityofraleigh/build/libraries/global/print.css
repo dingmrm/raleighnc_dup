@@ -1423,14 +1423,25 @@ a.skip-link.visually-hidden:active {
   position: absolute;
   left: 0.33333rem; }
 
+:root {
+  --align-space-x: 3.3333rem;
+  --align-space-y: 1.6667rem; }
+
 .align-left {
-  margin: 0 1rem 1rem 0; }
+  margin: 0 var(--align-space-x) var(--align-space-y) 0; }
 
 .align-right {
-  margin: 0 0 1rem 1rem; }
+  margin: 0 0 var(--align-space-y) var(--align-space-x); }
 
 .align-center {
   display: table; }
+  .align-center:not(:last-child) {
+    margin-bottom: var(--align-space-y); }
+
+* + .align-left, * +
+.align-right, * +
+.align-center {
+  margin-top: var(--align-space-y); }
 
 .uppercase {
   text-transform: uppercase; }

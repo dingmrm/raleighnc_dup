@@ -41,7 +41,7 @@ filters:
     status: true
     weight: -49
     settings:
-      allowed_html: '<br> <p> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <span class="uppercase"> <ol class="list--number list--letter list--mix" type reversed start> <cite> <dl> <dt> <dd> <center> <img src alt data-entity-type data-entity-uuid data-entity-substitution data-align data-caption> <a hreflang data-entity-type data-entity-uuid data-entity-substitution href> <blockquote cite> <ul type> <strong> <em> <u> <code class="language-*"> <pre> <s> <sub> <sup> <li> <hr> <table> <tr> <td rowspan colspan> <th rowspan colspan> <thead> <tbody> <tfoot> <caption> <drupal-media data-entity-type data-entity-uuid alt data-view-mode data-align>'
+      allowed_html: '<br> <p> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <span class="uppercase"> <ol class="list--number list--letter list--mix" type reversed start> <cite> <dl> <dt> <dd> <center> <img src alt data-entity-type data-entity-uuid data-entity-substitution data-align data-caption> <a hreflang data-entity-type data-entity-uuid data-entity-substitution href> <blockquote cite> <ul type> <figure> <figcaption> <strong> <em> <u> <code class="language-*"> <pre> <s> <sub> <sup> <li> <hr> <table> <tr> <td rowspan colspan> <th rowspan colspan> <thead> <tbody> <tfoot> <caption> <drupal-media data-entity-type data-entity-uuid alt data-view-mode data-align>'
       filter_html_help: true
       filter_html_nofollow: false
   filter_htmlcorrector:

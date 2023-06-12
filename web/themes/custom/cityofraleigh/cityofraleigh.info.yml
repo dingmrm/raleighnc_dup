@@ -39,8 +39,8 @@ components:
     cityofraleigh-icons:
       - images/icons
 
-ckeditor_stylesheets:
-  - build/libraries/global/global.css
+ckeditor5-stylesheets:
+  - build/libraries/global/ckeditor5.css
   - fonts/typold/fonts.css
   - //fonts.googleapis.com/css?family=Merriweather:400,400i,700,700i&display=swap
   - //fast.fonts.net/t/1.css?apiType=css&projectid=09a27af5-492a-4d81-8d5f-487f867ffe85

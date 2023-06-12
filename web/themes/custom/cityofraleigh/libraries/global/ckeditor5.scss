@@ -1,0 +1,17 @@
+//
+// @file
+// Global Styles - Primary Import Document
+//
+// Import Partials
+@import "_partials";
+
+.ck-content {
+  // The Base
+  @import "scss/base";
+  @import "scss/layout";
+  @import "scss/list";
+  @import "scss/wysiwyg";
+  @import "scss/media";
+  @import "scss/theme";
+  @import "scss/utilities";
+}

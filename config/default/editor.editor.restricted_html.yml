@@ -28,10 +28,6 @@ settings:
       - numberedList
       - '|'
       - blockQuote
-      - '|'
-      - sourceEditing
-      - '|'
-      - code
   plugins:
     ckeditor5_heading:
       enabled_headings:
@@ -40,22 +36,6 @@ settings:
         - heading4
         - heading5
         - heading6
-    ckeditor5_sourceEditing:
-      allowed_tags:
-        - '<cite>'
-        - '<dl>'
-        - '<dt>'
-        - '<dd>'
-        - '<center>'
-        - '<h2 id>'
-        - '<h3 id>'
-        - '<h4 id>'
-        - '<h5 id>'
-        - '<h6 id>'
-        - '<a hreflang>'
-        - '<blockquote cite>'
-        - '<ul type>'
-        - '<ol type>'
     ckeditor5_list:
       reversed: false
       startIndex: true

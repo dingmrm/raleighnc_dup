@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - filter.format.basic_html
+    - filter.format.full_html
     - media.type.file
     - media.type.icon
     - media.type.image
@@ -93,15 +94,16 @@ permissions:
   - 'edit own web_video media'
   - 'edit own webform'
   - 'opt-in or out of google analytics tracking'
+  - 'replicate entities'
   - 'use content_moderation transition create_new_draft'
   - 'use content_moderation transition re_submit_for_approval'
   - 'use content_moderation transition submit_for_approval'
   - 'use editorial_workflow transition create_new_draft'
   - 'use siteimprove'
   - 'use text format basic_html'
+  - 'use text format full_html'
   - 'view all media revisions'
   - 'view media'
   - 'view own unpublished content'
   - 'view own unpublished media'
   - 'view the administration theme'
-  - 'replicate entities'

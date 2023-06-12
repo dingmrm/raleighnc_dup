@@ -33,3 +33,14 @@ matchers:
       limit: 100
       include_unpublished: false
     weight: 0
+  9f39b90c-7b38-444b-b676-56da756a98ce:
+    id: 'entity:media'
+    uuid: 9f39b90c-7b38-444b-b676-56da756a98ce
+    settings:
+      metadata: '[media:field_file_alt_text] - [media:field_media_file:entity:extension] '
+      bundles:
+        file: file
+      group_by_bundle: false
+      substitution_type: media
+      limit: 100
+    weight: 0

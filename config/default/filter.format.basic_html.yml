@@ -2,8 +2,15 @@ uuid: fff7e041-d47c-4265-9716-85dab1036d61
 langcode: en
 status: true
 dependencies:
+  config:
+    - core.entity_view_mode.media.16_9
+    - core.entity_view_mode.media.1_1
+    - core.entity_view_mode.media.full
   module:
+    - blazy
     - editor
+    - entity_embed
+    - linkit
     - media
 _core:
   default_config_hash: P8ddpAIKtawJDi5SzOwCzVnnNYqONewSTJ6Xn0dW_aQ
@@ -15,42 +22,97 @@ filters:
     id: filter_html
     provider: filter
     status: true
-    weight: -10
+    weight: -49
     settings:
-      allowed_html: '<a href hreflang data-entity-type data-entity-uuid data-entity-substitution> <em> <strong> <cite> <blockquote cite> <code> <ul type> <ol start type> <li> <dl> <dt> <dd> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <p> <br> <span> <img src alt height width data-entity-type data-entity-uuid data-entity-substitution data-align data-caption> <s> <sup> <sub> <u> <hr> <table> <caption> <tbody> <thead> <tfoot> <th> <td> <tr> <h1> <pre>'
-      filter_html_help: false
+      allowed_html: '<br> <p> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <span class="uppercase"> <ol class="list--number list--letter list--mix" type reversed start> <cite> <dl> <dt> <dd> <center> <img src alt data-entity-type data-entity-uuid data-entity-substitution data-align data-caption> <a hreflang data-entity-type data-entity-uuid data-entity-substitution href> <blockquote cite> <ul type> <figure> <figcaption> <strong> <em> <u> <s> <sub> <sup> <li> <table> <tr> <td rowspan colspan> <th rowspan colspan> <thead> <tbody> <tfoot> <caption> <drupal-media data-entity-type data-entity-uuid alt data-view-mode data-align>'
+      filter_html_help: true
       filter_html_nofollow: false
   filter_align:
     id: filter_align
     provider: filter
-    status: false
-    weight: 7
+    status: true
+    weight: -41
     settings: {  }
   filter_caption:
     id: filter_caption
     provider: filter
     status: false
-    weight: 8
+    weight: -44
     settings: {  }
   editor_file_reference:
     id: editor_file_reference
     provider: editor
     status: false
-    weight: 11
+    weight: -40
     settings: {  }
-  media_embed:
-    id: media_embed
-    provider: media
-    status: false
-    weight: 100
-    settings:
-      default_view_mode: default
-      allowed_view_modes: {  }
-      allowed_media_types: {  }
   linkit:
     id: linkit
     provider: linkit
     status: true
-    weight: -11
+    weight: -50
     settings:
       title: false
+  blazy_filter:
+    id: blazy_filter
+    provider: blazy
+    status: false
+    weight: -45
+    settings:
+      media_switch: ''
+      hybrid_style: ''
+      box_style: ''
+      box_caption: ''
+      filter_tags:
+        img: img
+        iframe: iframe
+      use_data_uri: '0'
+  filter_url:
+    id: filter_url
+    provider: filter
+    status: false
+    weight: -46
+    settings:
+      filter_url_length: 72
+  media_embed:
+    id: media_embed
+    provider: media
+    status: true
+    weight: -38
+    settings:
+      default_view_mode: full
+      allowed_view_modes:
+        '16_9': '16_9'
+        '1_1': '1_1'
+        full: full
+      allowed_media_types:
+        image: image
+  filter_autop:
+    id: filter_autop
+    provider: filter
+    status: true
+    weight: -47
+    settings: {  }
+  filter_html_image_secure:
+    id: filter_html_image_secure
+    provider: filter
+    status: true
+    weight: -43
+    settings: {  }
+  filter_htmlcorrector:
+    id: filter_htmlcorrector
+    provider: filter
+    status: true
+    weight: -42
+    settings: {  }
+  entity_embed:
+    id: entity_embed
+    provider: entity_embed
+    status: false
+    weight: -39
+    settings: {  }
+  filter_html_escape:
+    id: filter_html_escape
+    provider: filter
+    status: false
+    weight: -48
+    settings: {  }

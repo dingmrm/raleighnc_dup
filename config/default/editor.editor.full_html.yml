@@ -1,80 +1,92 @@
-uuid: 504ab59e-b7a2-48b0-8880-0fda11eaacda
+uuid: 48ef902a-3f02-4f7d-888d-246e5e70c7ce
 langcode: en
 status: true
 dependencies:
   config:
     - filter.format.full_html
   module:
-    - ckeditor
-    - editor_file
-third_party_settings:
-  editor_file:
-    status: true
-    scheme: public
-    directory: inline-files
-    extensions: 'pdf docx doc xlsx xls'
-    max_size: ''
-_core:
-  default_config_hash: 967ijj7p6i7rwrYl7r08WQFeCY_c23YAh0h8u-w_CXM
+    - ckeditor5
 format: full_html
-editor: ckeditor
+editor: ckeditor5
 settings:
   toolbar:
-    rows:
-      -
-        -
-          name: Formatting
-          items:
-            - Styles
-            - Bold
-            - Italic
-            - Underline
-            - Strike
-            - Superscript
-            - Outdent
-            - Indent
-            - Subscript
-            - '-'
-            - RemoveFormat
-        -
-          name: Linking
-          items:
-            - DrupalLink
-            - DrupalUnlink
-        -
-          name: Lists
-          items:
-            - BulletedList
-            - NumberedList
-        -
-          name: Media
-          items:
-            - Blockquote
-            - DrupalFile
-            - Table
-            - HorizontalRule
-        -
-          name: 'Block Formatting'
-          items:
-            - Format
-        -
-          name: Tools
-          items:
-            - ShowBlocks
-            - Source
-            - PasteText
-            - PasteFromWord
+    items:
+      - style
+      - bold
+      - italic
+      - underline
+      - strikethrough
+      - superscript
+      - subscript
+      - removeFormat
+      - link
+      - '|'
+      - heading
+      - bulletedList
+      - numberedList
+      - outdent
+      - indent
+      - '|'
+      - drupalMedia
+      - insertTable
+      - blockQuote
+      - '|'
+      - sourceEditing
   plugins:
-    drupallink:
+    ckeditor5_heading:
+      enabled_headings:
+        - heading2
+        - heading3
+        - heading4
+        - heading5
+        - heading6
+    ckeditor5_style:
+      styles:
+        -
+          label: Uppercase
+          element: '<span class="uppercase">'
+        -
+          label: 'Number List'
+          element: '<ol class="list--number">'
+        -
+          label: 'Letter List'
+          element: '<ol class="list--letter">'
+        -
+          label: 'Mix List'
+          element: '<ol class="list--mix">'
+    ckeditor5_sourceEditing:
+      allowed_tags:
+        - '<cite>'
+        - '<dl>'
+        - '<dt>'
+        - '<dd>'
+        - '<center>'
+        - '<span>'
+        - '<img src alt data-entity-type data-entity-uuid data-entity-substitution data-align data-caption>'
+        - '<a hreflang data-entity-type data-entity-uuid data-entity-substitution>'
+        - '<blockquote cite>'
+        - '<ul type>'
+        - '<h2 id>'
+        - '<h3 id>'
+        - '<h4 id>'
+        - '<h5 id>'
+        - '<h6 id>'
+        - '<ol type>'
+        - '<figure>'
+        - '<figcaption>'
+    ckeditor5_list:
+      reversed: true
+      startIndex: true
+    media_media:
+      allow_view_mode_override: true
+    linkit_extension:
       linkit_enabled: true
       linkit_profile: basic
-    stylescombo:
-      styles: "span.uppercase|Uppercase\r\nol.list--number|Number List\r\nol.list--letter|Letter List\r\nol.list--mix|Mix List"
 image_upload:
-  status: false
+  status: true
   scheme: public
   directory: inline-images
   max_size: ''
   max_dimensions:
-    width: null
-    height: null
+    width: 0
+    height: 0

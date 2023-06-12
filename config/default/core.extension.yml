@@ -18,6 +18,7 @@ module:
   captcha: 0
   change_author_action: 0
   ckeditor: 0
+  ckeditor5: 0
   color: 0
   comment: 0
   components: 0

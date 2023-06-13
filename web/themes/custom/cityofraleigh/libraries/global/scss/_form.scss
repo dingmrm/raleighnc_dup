@@ -204,3 +204,16 @@ table.ui-datepicker-calendar {
     color: $white;
   }
 }
+
+.form-required:after {
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	background-size: 7px 7px;
+	margin: 0 0.3em;
+	content: "";
+	vertical-align: super;
+	/* Use a background image to prevent screen readers from announcing the text. */
+	background-image: url(../../../../../../core/misc/icons/ee0000/required.svg);
+	background-repeat: no-repeat;
+}

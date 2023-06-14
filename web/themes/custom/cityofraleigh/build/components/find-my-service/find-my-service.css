@@ -12,21 +12,20 @@
     transition: all .2s ease-out !important; }
   .find-service input:focus, .find-service textarea:focus {
     line-height: 22px !important; }
+  .find-service .esri-search__label {
+    font-size: 1.15rem;
+    font-weight: bold; }
   @media (min-width: 37.5em) {
     .find-service input, .find-service textarea {
-      font-size: 0.77778rem !important; } }
-  @media (min-width: 37.5em) {
-    .find-service input, .find-service textarea {
-      padding: 0.66667rem 1rem !important; } }
+      font-size: 0.77778rem !important;
+      padding: 0.66667rem 1rem !important; }
+    .find-service find-my-service .o-layout-h-inset {
+      padding-left: 0;
+      padding-right: 0; } }
 
 input,
 select {
   font-size: 0.88889rem !important; }
-
-@media (min-width: 37.5em) {
-  input,
-  select {
-    font-size: 0.77778rem !important; } }
 
 input[type="submit"],
 button {

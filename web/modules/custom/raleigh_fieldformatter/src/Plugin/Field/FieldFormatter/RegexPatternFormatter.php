@@ -113,7 +113,7 @@ class RegexPatternFormatter extends FormatterBase implements ContainerFactoryPlu
 
         $field_type = $item->getFieldDefinition()->getType();
 
-        if($field_type === "text_long" || $field_type === "telephone") {
+        if($field_type === "text_long") {
 
           $field_value = $item->getValue();
 

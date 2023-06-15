@@ -1,0 +1,13 @@
+services:
+  plugin.manager.no_translate:
+    class: Drupal\raleigh_notranslate\Plugin\NoTranslateManager
+    parent: default_plugin_manager
+
+
+  raleigh_notranslate.no_translate_wrap:
+    class: Drupal\raleigh_notranslate\NoTranslateService
+    arguments:
+      - '@plugin.manager.no_translate'
+      - '@entity_type.manager'
+      - '@config.factory'
+      - '@request_stack'

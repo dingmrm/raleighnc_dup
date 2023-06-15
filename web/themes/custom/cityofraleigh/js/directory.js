@@ -61,7 +61,7 @@ function renderEmployeesTable( directoryData ) {
 		// Display a table row with our directory entry
 		html += "<tr class='c-directory-table__row'>";
 			html += "<td class='c-directory-table__cell-name-department'>";
-				html += "<span class='c-directory-table__cell-name'>" + entry.displayName + "</span><br>";
+				html += "<span translate='no' class='c-directory-table__cell-name'>" + entry.displayName + "</span><br>";
 				html += "<span class='c-directory-table__cell-department'>" + entry.department + "</span>";
 			html += "</td>";
 

@@ -42,7 +42,7 @@ filters:
     status: true
     weight: -49
     settings:
-      allowed_html: '<br> <p> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <span class="uppercase notranslate" translate="no"> <ol class="list--number list--letter list--mix" type reversed start> <cite> <dl> <dt> <dd> <center> <img src alt data-entity-type data-entity-uuid data-entity-substitution data-align data-caption> <a hreflang data-entity-type data-entity-uuid data-entity-substitution href> <blockquote cite> <ul type> <figure> <figcaption> <strong> <em> <u> <s> <sub> <sup> <li> <table> <tr> <td rowspan colspan> <th rowspan colspan> <thead> <tbody> <tfoot> <caption> <drupal-media data-entity-type data-entity-uuid alt data-view-mode data-align>'
+      allowed_html: '<br> <p> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <span class="uppercase notranslate"> <ol class="list--number list--letter list--mix" type reversed start> <cite> <dl> <dt> <dd> <center> <img src alt data-entity-type data-entity-uuid data-entity-substitution data-align data-caption> <a hreflang data-entity-type data-entity-uuid data-entity-substitution href> <blockquote cite> <ul type> <figure> <figcaption> <strong> <em> <u> <s> <sub> <sup> <li> <table> <tr> <td rowspan colspan> <th rowspan colspan> <thead> <tbody> <tfoot> <caption> <drupal-media data-entity-type data-entity-uuid alt data-view-mode data-align>'
       filter_html_help: true
       filter_html_nofollow: false
   filter_htmlcorrector:
@@ -84,6 +84,25 @@ filters:
         img: img
         iframe: iframe
       use_data_uri: '0'
+  entity_embed:
+    id: entity_embed
+    provider: entity_embed
+    status: false
+    weight: -38
+    settings: {  }
+  filter_html_escape:
+    id: filter_html_escape
+    provider: filter
+    status: false
+    weight: -43
+    settings: {  }
+  filter_url:
+    id: filter_url
+    provider: filter
+    status: false
+    weight: -42
+    settings:
+      filter_url_length: 72
   media_embed:
     id: media_embed
     provider: media
@@ -97,22 +116,3 @@ filters:
         full: full
       allowed_media_types:
         image: image
-  filter_url:
-    id: filter_url
-    provider: filter
-    status: false
-    weight: -42
-    settings:
-      filter_url_length: 72
-  entity_embed:
-    id: entity_embed
-    provider: entity_embed
-    status: false
-    weight: -38
-    settings: {  }
-  filter_html_escape:
-    id: filter_html_escape
-    provider: filter
-    status: false
-    weight: -43
-    settings: {  }

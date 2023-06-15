@@ -45,6 +45,19 @@ filters:
     status: false
     weight: -40
     settings: {  }
+  media_embed:
+    id: media_embed
+    provider: media
+    status: true
+    weight: -38
+    settings:
+      default_view_mode: full
+      allowed_view_modes:
+        '16_9': '16_9'
+        '1_1': '1_1'
+        full: full
+      allowed_media_types:
+        image: image
   linkit:
     id: linkit
     provider: linkit
@@ -66,37 +79,17 @@ filters:
         img: img
         iframe: iframe
       use_data_uri: '0'
-  filter_url:
-    id: filter_url
-    provider: filter
+  entity_embed:
+    id: entity_embed
+    provider: entity_embed
     status: false
-    weight: -46
-    settings:
-      filter_url_length: 72
-  media_embed:
-    id: media_embed
-    provider: media
-    status: true
-    weight: -38
-    settings:
-      default_view_mode: full
-      allowed_view_modes:
-        '16_9': '16_9'
-        '1_1': '1_1'
-        full: full
-      allowed_media_types:
-        image: image
+    weight: -39
+    settings: {  }
   filter_autop:
     id: filter_autop
     provider: filter
     status: true
     weight: -47
-    settings: {  }
-  filter_html_image_secure:
-    id: filter_html_image_secure
-    provider: filter
-    status: true
-    weight: -43
     settings: {  }
   filter_htmlcorrector:
     id: filter_htmlcorrector
@@ -104,15 +97,22 @@ filters:
     status: true
     weight: -42
     settings: {  }
-  entity_embed:
-    id: entity_embed
-    provider: entity_embed
-    status: false
-    weight: -39
-    settings: {  }
   filter_html_escape:
     id: filter_html_escape
     provider: filter
     status: false
     weight: -48
     settings: {  }
+  filter_html_image_secure:
+    id: filter_html_image_secure
+    provider: filter
+    status: true
+    weight: -43
+    settings: {  }
+  filter_url:
+    id: filter_url
+    provider: filter
+    status: false
+    weight: -46
+    settings:
+      filter_url_length: 72

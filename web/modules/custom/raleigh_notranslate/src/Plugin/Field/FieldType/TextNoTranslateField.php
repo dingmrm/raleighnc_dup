@@ -80,7 +80,7 @@ class TextNoTranslateField extends FieldItemBase {
     return $properties;
 
   }
-  
+
   /**
    * {@inheritdoc}
    */
@@ -92,14 +92,14 @@ class TextNoTranslateField extends FieldItemBase {
     // Get the current settings
     $settings = $this->getSettings();
 
-    // Add the description field enabling checkbox
-    $element['value'] = [
-        '#type' => 'checkbox',
-        '#title' => t('<em>No translate</em> field'),
-        '#default_value' => $settings['value'],
-        '#description' => t('Set no translation for text in field.'),
-        '#weight' => 8,
-    ];
+    // // Add the description field enabling checkbox
+    // $element['value'] = [
+    //     '#type' => 'checkbox',
+    //     '#title' => t('<em>No translate</em> field'),
+    //     '#default_value' => $settings['value'],
+    //     '#description' => t('Set no translation for text in field.'),
+    //     '#weight' => 8,
+    // ];
   
     return $element;
 

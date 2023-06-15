@@ -54,7 +54,7 @@ class NoTranslateField extends FieldItemBase {
       ];
       
       return $schema;
-      
+
   }
 
 
@@ -150,18 +150,16 @@ public static function propertyDefinitions(FieldStorageDefinitionInterface $fiel
     parent::storageSettingsForm($form, $form_state, $has_data);
 
     // Get the current settings
-    $settings = $this->getSettings();
+    // $settings = $this->getSettings();
 
-    $user_input = $form_state->getUserInput();
-
-    // Add the description field enabling checkbox
-    $element['value'] = [
-        '#type' => 'checkbox',
-        '#title' => t('<em>No translate</em> field'),
-        '#default_value' => $settings['value'],
-        '#description' => t('Set no translation for text in field.'),
-        '#weight' => 8,
-    ];
+    // // Add the description field enabling checkbox
+    // $element['value'] = [
+    //     '#type' => 'checkbox',
+    //     '#title' => t('<em>No translate</em> field'),
+    //     '#default_value' => $settings['value'],
+    //     '#description' => t('Set no translation for text in field.'),
+    //     '#weight' => 8,
+    // ];
 
          
     return $element;

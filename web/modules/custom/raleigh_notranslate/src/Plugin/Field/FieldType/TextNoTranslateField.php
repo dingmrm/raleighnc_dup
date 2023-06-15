@@ -27,23 +27,23 @@ class TextNoTranslateField extends FieldItemBase {
    * {@inheritdoc}
    */
   public static function schema(FieldStorageDefinitionInterface $field_definition) {
-       // Get the parent schema
-       $schema['columns'] = [
-        'value' => [
-          'type' => 'varchar',
-          'length' => $field_definition->getSetting("length"),
-        ],
-        'no_translate' => [
-          'description' => 'Flag to control whether this file should be displayed when viewing content.',
-          'type' => 'int',
-          'size' => 'tiny',
-          'unsigned' => TRUE,
-          'default' => 1,
-        ],
-        ];
+    // Get the parent schema
+    $schema['columns'] = [
+      'value' => [
+        'type' => 'varchar',
+        'length' => $field_definition->getSetting("length"),
+      ],
+      'no_translate' => [
+        'description' => 'Flag to control whether this file should be displayed when viewing content.',
+        'type' => 'int',
+        'size' => 'tiny',
+        'unsigned' => TRUE,
+        'default' => 1,
+      ],
+    ];
 
+    return $schema;
 
-       return $schema;
   }
 
   /**
@@ -81,7 +81,6 @@ class TextNoTranslateField extends FieldItemBase {
 
   }
   
-
   /**
    * {@inheritdoc}
    */

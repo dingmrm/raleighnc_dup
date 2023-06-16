@@ -105,28 +105,42 @@ class NoTranslateFormatter extends FormatterBase implements ContainerFactoryPlug
    */
   public function viewElements(FieldItemListInterface $items, $langcode) {
 
+    // Return value for the field.
     $element = [];
 
     foreach ($items as $item) {
+      
+      $field_type = $item->getFieldDefinition()->getType();
+      $text = $item->getValue();
 
-      if($item->getFieldDefinition()->getType()) {
+      // Set attributes for menu list item.
+      $attributes = [];
 
-        $field_type = $item->getFieldDefinition()->getType();
+      if($field_type === "string" || $field_type === "notranslate") {
+        // Set attributes for menu list item.
+        $attributes = new Attribute([
+          'translate' => 'no',
+        ]);
 
-          // Set attributes for menu list item.
-          $attributes = [];
+        
+        if(isset($text['value'])) {
 
-        if($field_type === "string" || $field_type === "notranslate") {
+          $element[] = [
+            '#type' => 'html_tag',
+            '#tag' => 'span',
+            '#attributes' => $attributes,
+            '#value' => $text['value'],
+          ];
 
-          $text = $item->getValue();
+        }
 
-          // Set attributes for menu list item.
-          $attributes = new Attribute([
-            'translate' => 'no',
-          ]);
+      } else if($field_type === "text_notranslate") {
 
-          
-          if(isset($text['value'])) {
+          if(isset($text['no_translate']) && $text['no_translate'] === "1") {
+            // Set attributes for menu list item.
+            $attributes = new Attribute([
+              'translate' => 'no',
+            ]);
 
             $element[] = [
               '#type' => 'html_tag',
@@ -135,24 +149,14 @@ class NoTranslateFormatter extends FormatterBase implements ContainerFactoryPlug
               '#value' => $text['value'],
             ];
 
-        } else if($field_type === "text_notranslate") {
-
-            if(isset($text['no_translate'])) {
-              // Set attributes for menu list item.
-              $attributes = new Attribute([
-                'translate' => 'no',
-              ]);
-            }
+          } else {
 
             $element[] = [
-              '#type' => 'html_tag',
-              '#tag' => 'span',
-              '#attributes' => $attributes,
-              '#value' => $text['value'],
-            ];    
-          }
+              '#markup' =>  \Drupal\Core\Render\Markup::create($text['value']),
+            ];
+
+          }    
         }
-      }
     }
     
     return $element;

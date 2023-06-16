@@ -64,29 +64,34 @@ function raleigh_notranslate_entity_view_alter(array &$build, \Drupal\Core\Entit
 
     $field_definitions = \Drupal::service('entity_field.manager')->getFieldDefinitions('node', $node_type);
     
-    $no_translate_title = "";
-
-    foreach($field_definitions as $definition) {
-
+    $no_translate_field = array_filter($field_definitions, function ($definition) {
       if($definition->getType() === 'notranslate' && $definition->get('settings')['no_translate_fields'] !== null) {
+        return $definition;
+      }
+    },);
+
+    if(!empty($no_translate_field)) {
+      foreach($no_translate_field as $definition) {
+
         $no_translate_fields = $definition->get('settings');
+
         // Loop through the field settings and get the no translate title.
         foreach($no_translate_fields['no_translate_fields'] as $key => $value) {
-
+  
           $build_key = $key;
-
+  
           if($build_key !== "title") {
             $build_key = "field_" . $build_key;
           }
-
+  
           // If this display mode uses field.
           if(isset($build[$build_key]) && $value === 1) {
-
+  
             $build[$build_key] = $entity->$build_key->view([
               'label' => 'hidden',
               'type' => 'no_translate_formatter',
             ]);
-
+  
           }
         }
       }

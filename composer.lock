@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c7a07f99862ad59e81bab2ebed713f6b",
+    "content-hash": "2d49d552b460b9e7f35afd40954eff2d",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -23387,6 +23387,7 @@
         "drupal/symfony_mailer": 10,
         "drupal/viewfield": 15,
         "drupal/views_entity_form_field": 10,
+        "drupal/viewsreference": 10,
         "drupal/webform_views": 15,
         "pantheon-upstreams/upstream-configuration": 20
     },

@@ -202,6 +202,7 @@
     "drupal/views_filters_populate": "^2.0",
     "drupal/views_ical": "^1.0",
     "drupal/views_url_path_arguments": "^1.1",
+    "drupal/viewsreference": "^2.0@beta",
     "drupal/webform": "^6",
     "drupal/webform_scheduled_tasks": "^2.0",
     "drupal/webform_views": "^5.0@alpha",

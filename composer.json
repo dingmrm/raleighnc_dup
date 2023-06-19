@@ -184,7 +184,7 @@
     "drupal/social_media_links": "^2.9",
     "drupal/stage_file_proxy": "^2.0",
     "drupal/stories": "^2.0@alpha",
-    "drupal/svg_image": "^1.9",
+    "drupal/svg_image": "^3.0",
     "drupal/swiftmailer": "^2.2",
     "drupal/symfony_mailer": "^1.1@beta",
     "drupal/system_status": "^2.8",

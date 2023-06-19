@@ -192,7 +192,7 @@
     "drupal/tac_lite": "^1.5",
     "drupal/total_control": "^3.0",
     "drupal/twig_field_value": "^2",
-    "drupal/twig_tweak": "^2.3",
+    "drupal/twig_tweak": "^3.2",
     "drupal/twig_vardumper": "^2",
     "drupal/upgrade_status": "^3.7",
     "drupal/viewfield": "^3.0@alpha",

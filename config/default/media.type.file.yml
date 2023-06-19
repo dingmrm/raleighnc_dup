@@ -1,12 +1,7 @@
 uuid: 5aeda28b-bf4b-4aef-bfbb-43ccc70a7342
 langcode: en
 status: true
-dependencies:
-  module:
-    - crop
-third_party_settings:
-  crop:
-    image_field: _none
+dependencies: {  }
 _core:
   default_config_hash: tR-QPj8TCeAyfwJ3spmRMQ9dNB38_ofsXGsVaDuS3Qs
 id: file
@@ -17,5 +12,4 @@ queue_thumbnail_downloads: false
 new_revision: true
 source_configuration:
   source_field: field_media_file
-field_map:
-  name: name
+field_map: {  }

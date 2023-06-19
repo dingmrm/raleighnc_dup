@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - filter.format.basic_html
-    - filter.format.full_html
     - media.type.file
     - media.type.icon
     - media.type.image
@@ -101,7 +100,6 @@ permissions:
   - 'use editorial_workflow transition create_new_draft'
   - 'use siteimprove'
   - 'use text format basic_html'
-  - 'use text format full_html'
   - 'view all media revisions'
   - 'view media'
   - 'view own unpublished content'

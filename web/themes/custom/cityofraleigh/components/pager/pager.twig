@@ -3,9 +3,8 @@
 {{ attach_library('cityofraleigh/pager') }}
 
 {% if items %}
-  <nav role="navigation" aria-labelledby="pagination-heading" {{ component.attributes('c-pager', modifiers, attr) }}>
-    <h4 id="pagination-heading" class="visually-hidden">{{ 'Pagination'|t }}</h4>
-    <ul class="c-pager__items js-pager__items">
+  <nav aria-label="Breadcrumb" {{ component.attributes('c-pager', modifiers, attr) }}>
+    <ol class="c-pager__items js-pager__items">
       {# Print first item if we are not on the first page. #}
       {% if items.first %}
         <li class="c-pager__item pager__item--first">
@@ -36,7 +35,7 @@
           {% else %}
             {% set title = 'Go to page @key'|t({'@key': key}) %}
           {% endif %}
-          <a href="{{ item.href }}" class="c-pager__link" title="{{ title }}"{{ item.attributes|without('href', 'title').addClass('c-pager__link') }} {{ current == key ? 'aria-current="page"' }}>
+          <a href="{{ item.href }}" title="{{ title }}"{{ item.attributes|without('href', 'title').addClass('c-pager__link') }} {{ current == key ? 'aria-current="page"' }}>
             <span class="visually-hidden">
               {{ current == key ? 'Current page'|t : 'Page'|t }}
             </span>
@@ -70,6 +69,6 @@
           </a>
         </li>
       {% endif %}
-    </ul>
+    </ol>
   </nav>
 {% endif %}

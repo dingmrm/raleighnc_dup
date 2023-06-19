@@ -60,6 +60,13 @@ tablesearch:
   js:
     libraries/tablesearch/tablesearch.js: {}
 
+views.ajax:
+  js:
+    libraries/views/ajax_view.js: {}
+  dependencies:
+    - views/views.ajax
+
+
 #
 # Vendor Libraries
 #

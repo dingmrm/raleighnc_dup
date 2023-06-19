@@ -42,7 +42,7 @@
 %}
 
 {% if rows %}
-<div{{ attributes.addClass(classes) }}>
+<div{{ attributes.addClass(classes).setAttribute('id', dom_id) }}>
 {% endif %}
   {% block title %}
   {% if view.display_handler.getBaseId() == 'page' and view.title %}

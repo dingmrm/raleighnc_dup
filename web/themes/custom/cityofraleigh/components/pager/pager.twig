@@ -3,7 +3,7 @@
 {{ attach_library('cityofraleigh/pager') }}
 
 {% if items %}
-  <nav aria-label="Breadcrumb" {{ component.attributes('c-pager', modifiers, attr) }}>
+  <nav aria-label="{{ 'Pager'|t }}" {{ component.attributes('c-pager', modifiers, attr) }}>
     <ol class="c-pager__items js-pager__items">
       {# Print first item if we are not on the first page. #}
       {% if items.first %}

@@ -1,0 +1,23 @@
+uuid: 116b2632-3d54-4a98-b642-d58650857b9a
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - raleigh_notranslate
+id: node.field_no_translation
+field_name: field_no_translation
+entity_type: node
+type: notranslate
+settings:
+  no_translate: 0
+  no_translate_fields: {  }
+  length: 255
+  value: ''
+module: raleigh_notranslate
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

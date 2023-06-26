@@ -1,0 +1,28 @@
+uuid: 743e675a-f373-4f1f-9211-be4d14d2e7ef
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_no_translation
+    - node.type.directory_entry
+  module:
+    - raleigh_notranslate
+id: node.directory_entry.field_no_translation
+field_name: field_no_translation
+entity_type: node
+bundle: directory_entry
+label: 'No translation'
+description: ''
+required: false
+translatable: false
+default_value:
+  - {  }
+default_value_callback: ''
+settings:
+  no_translate_fields:
+    title: 1
+    directory_first_name: 1
+    directory_job_title: 0
+    directory_last_name: 1
+    position: 0
+field_type: notranslate

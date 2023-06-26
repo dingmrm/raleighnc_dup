@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.service.field_climate_action_plan
+    - field.field.node.service.field_climate_plan_action
     - field.field.node.service.field_contact
     - field.field.node.service.field_content_primary
     - field.field.node.service.field_core_service
@@ -27,6 +28,7 @@ dependencies:
     - dynamic_entity_reference
     - field_group
     - metatag
+    - multiple_selects
     - paragraphs
     - path
     - scheduler
@@ -38,7 +40,7 @@ third_party_settings:
         - field_department
         - field_division_or_service_unit
         - field_core_service
-        - field_climate_action_plan
+        - field_climate_plan_action
       label: Organization
       region: content
       parent_name: ''
@@ -55,6 +57,7 @@ third_party_settings:
       children:
         - field_lead_organizational_unit
         - field_organizational_unit
+        - field_climate_action_plan
       label: 'Org Unit (Deprecated)'
       region: content
       parent_name: ''
@@ -80,13 +83,20 @@ content:
     third_party_settings: {  }
   field_climate_action_plan:
     type: dynamic_entity_reference_default
-    weight: 31
+    weight: 2
     region: content
     settings:
       match_operator: CONTAINS
       match_limit: 5
       size: 40
       placeholder: 'Type and select: Raleigh''s Climate Plan in Action'
+    third_party_settings: {  }
+  field_climate_plan_action:
+    type: multiple_options_select
+    weight: 31
+    region: content
+    settings:
+      element_type: select
     third_party_settings: {  }
   field_contact:
     type: text_textarea
@@ -198,7 +208,7 @@ content:
     third_party_settings: {  }
   field_organizational_unit:
     type: entity_reference_autocomplete
-    weight: 0
+    weight: 1
     region: content
     settings:
       match_operator: CONTAINS

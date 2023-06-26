@@ -12,9 +12,9 @@ name: stories_slideshow
 label: Slideshow
 display: modal
 display_configuration:
-  width: ''
-  height: ''
-  link_text: 'Select Slideshows'
+  width: '650'
+  height: '500'
+  link_text: 'Select entities'
   auto_open: false
 selection_display: no_display
 selection_display_configuration: {  }

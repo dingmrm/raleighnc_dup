@@ -3,30 +3,21 @@ langcode: en
 status: true
 dependencies:
   config:
-    - entity_browser.browser.stories_web_video
     - field.field.paragraph.video_gallery.field_gallery_video
     - paragraphs.paragraphs_type.video_gallery
   module:
-    - entity_browser
+    - media_library
 id: paragraph.video_gallery.default
 targetEntityType: paragraph
 bundle: video_gallery
 mode: default
 content:
   field_gallery_video:
-    type: entity_browser_entity_reference
+    type: media_library_widget
     weight: 0
     region: content
     settings:
-      entity_browser: stories_web_video
-      field_widget_display: rendered_entity
-      field_widget_edit: true
-      field_widget_remove: true
-      field_widget_replace: false
-      open: false
-      field_widget_display_settings:
-        view_mode: stories_eb_selection
-      selection_mode: selection_append
+      media_types: {  }
     third_party_settings: {  }
 hidden:
   created: true

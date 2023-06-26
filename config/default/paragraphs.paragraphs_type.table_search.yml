@@ -1,10 +1,12 @@
 uuid: 85bc458f-ec79-4687-b392-34a25603ff95
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  content:
+    - 'file:file:2844f42f-46c8-4756-9367-d2460d69bb9e'
 id: table_search
-label: 'Table Search'
-icon_uuid: null
-icon_default: null
+label: 'Table - Search Form'
+icon_uuid: 2844f42f-46c8-4756-9367-d2460d69bb9e
+icon_default: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFsSURBVHgB7ZXdbYMwEMf/JuapL3SDsEGzQUfoCIlUUPpUMgHtBFGeGkElkg0yQjeBDUrfKhXins2HohSwo/Qpyk9CmOPufPadz8AVDUyr4UUpqY3BxA6WvQC+gZInELgDYzniR3fInGsnkCEI+bAHlMU9BJcyR8kZcp25pVNA5LsYFS5NsqUvRzmX4xt+i2g4+iY+M6aJA7v4VOMRd7GeZSZm1QR+HGKPQEX3VyVr99mLhXrHXmXX5OcYQVtnYYPIW3ByviRB0LsWpglPdMod5dOPvzgNpkp4wrJbZH66mL+NqdJS8v0sk1xty6nOh1g/ZfXI0VfRmVzGBNVpnCdj/BcyyRW5rKIVlVVIbSClOu/QPjgHx/Sdg7K13Vp4916wZyugp6/ozkE3OQX+SoEF5q2iqW3JD/WhzUzb6CRmSQ6oD5V22H7b5dI0Z+b3QUUTdd2zBvJTo18BaxyzD2onE2rdE7podgf/rpzHLxuHaoffYAd1AAAAAElFTkSuQmCC'
 description: 'Provides a search across all content entered in tables within the Table component.'
 behavior_plugins: {  }

@@ -16,11 +16,13 @@ dependencies:
     - field.field.node.directory_entry.field_directory_machine_imported
     - field.field.node.directory_entry.field_directory_phone_numbers
     - field.field.node.directory_entry.field_division_or_service_unit
+    - field.field.node.directory_entry.field_no_translation
     - field.field.node.directory_entry.field_position
     - field.field.node.directory_entry.field_terms_serving
     - node.type.directory_entry
   module:
     - datetime_range
+    - raleigh_notranslate
     - telephone
     - text
     - user
@@ -137,6 +139,14 @@ content:
       link: true
     third_party_settings: {  }
     weight: 12
+    region: content
+  field_no_translation:
+    type: no_translate_formatter
+    label: above
+    settings:
+      no_translate_markup: ''
+    third_party_settings: {  }
+    weight: 17
     region: content
   field_position:
     type: string

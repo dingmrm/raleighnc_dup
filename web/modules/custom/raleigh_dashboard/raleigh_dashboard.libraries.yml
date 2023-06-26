@@ -1,5 +1,0 @@
-raleigh-dashboard:
-  version: VERSION
-  css:
-    theme:
-      css/raleigh-dashboard.css: {}

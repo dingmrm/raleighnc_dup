@@ -1,4 +1,4 @@
-{% 
+{%
   set classes = [
     'paragraph',
     'paragraph--type--' ~ paragraph.bundle|clean_class,
@@ -8,7 +8,7 @@
   ]
 %}
 {% block paragraph %}
-  {# <div{{ attributes.addClass(classes).setAttribute('id', 'paragraph--' ~ paragraph.id()).removeAttribute('data-align') }}> #}
+  {# <div{{ attributes.addClass(classes).removeAttribute('data-align') }}> #}
   <div{{ attributes.addClass(classes).removeAttribute('data-align') }}>
     <a class="c-jump-link__target" id="{{ 'paragraph--' ~ paragraph.id() }}"></a>
     {% block content %}

@@ -1,9 +1,12 @@
 uuid: 465e8857-24a5-4483-abe1-0aa93b180ac8
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  content:
+    - 'file:file:e636432c-a3f2-4d2a-ba27-ad269284ce0c'
 id: file
 label: File
-icon_uuid: null
+icon_uuid: e636432c-a3f2-4d2a-ba27-ad269284ce0c
+icon_default: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHHSURBVHgBrVXbVcJAEL27iX5bQuhAS6ADrUA4Eg5+CRUAFYBfcAgeYwWWQAt2kJTAv4R1dvIgbwjmHnJ2M+zO805GwN54gLDQCoQPZ9BJS2R7yjWUlZeYyc6xBf4D21FlYhNNMXSmOGLMewkXG3tSd1yimfIFFGYQuONHkaGhM2vPgEKPV8PswDh0ItkbWjNwBZpG8M5rcPAQmF4oFF/honwIomkOIql+GYu4R8iHX+MBbn/PspftElI9Jwa39gw1qGZRWFBLa8HtYUqSkC0fA82gMS5EeYqG20dmSIg97+1Nr3BOR2hvPdSgGMFoZSE4LnT26Dcnzu9pXZRfFxZH2MhAcDPllhf4oSaaRdIlrkQ2RZwGRQ95Lc0ntICTAZ0aJaJUqAnWfR8t4JSiwPzm9odwibJu6emYtobRLTjAtTN2/H/qk51O0T03imHMUQXuFKpPEOww+rSKyoWFXDflaVqfGhl0uWNjIzES5eSgpOgyPpV+x1OTKU5L/K69PZJCRQozVyLlsYPRPRl6lNefebEyk2r96p8iqVCeumdiM+ygKbSR0arLkejoZEnRIzSfaGkjwFnnzs/hill7Kc7Pg7IaXQqqzR/H5KVxNZ8fpwAAAABJRU5ErkJggg=='
 description: ''
 behavior_plugins: {  }

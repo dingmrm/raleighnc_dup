@@ -402,6 +402,13 @@ function cityofraleigh_preprocess_raleigh_code_legend(array &$variables) {
 }
 
 /**
+ * Implements hook_preprocess_views_view().
+ */
+function cityofraleigh_preprocess_views_view(array &$variables) {
+  $variables['#attached']['library'][] = 'cityofraleigh/views.ajax';
+}
+
+/**
  * Implements hook_form_FORM_ID_alter().
  */
 function cityofraleigh_form_views_exposed_form_alter(&$form, FormStateInterface $form_state, $form_id) {

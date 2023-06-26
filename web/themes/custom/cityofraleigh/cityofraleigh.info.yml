@@ -21,14 +21,14 @@ regions:
 libraries:
   - cityofraleigh/global
   - cityofraleigh/fonts
-  #- cityofraleigh/maps
   - cityofraleigh/stencil
   - cityofraleigh/tablesaw
-  # - cityofraleigh/parksevents
 
 libraries-extend:
   jquery_ui_datepicker/datepicker:
     - cityofraleigh/datepickerFix
+  toolbar/toolbar:
+    - cityofraleigh_admin/toolbar
   social_media_links/social_media_links.theme:
     - cityofraleigh/social-media-links
 

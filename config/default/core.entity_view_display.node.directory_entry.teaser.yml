@@ -17,6 +17,7 @@ dependencies:
     - field.field.node.directory_entry.field_directory_machine_imported
     - field.field.node.directory_entry.field_directory_phone_numbers
     - field.field.node.directory_entry.field_division_or_service_unit
+    - field.field.node.directory_entry.field_no_translation
     - field.field.node.directory_entry.field_position
     - field.field.node.directory_entry.field_terms_serving
     - node.type.directory_entry
@@ -64,6 +65,7 @@ hidden:
   field_directory_machine_imported: true
   field_directory_phone_numbers: true
   field_division_or_service_unit: true
+  field_no_translation: true
   field_position: true
   field_terms_serving: true
   langcode: true

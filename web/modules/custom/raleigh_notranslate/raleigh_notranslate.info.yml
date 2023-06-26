@@ -1,0 +1,6 @@
+name: RaleighNC No Translate Module
+type: module
+description: RaleighNC No translate module for field formatters.
+core_version_requirement: ^9 || ^10
+version: '1.0'
+package: 'RaleighNC'

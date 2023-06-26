@@ -1,11 +1,14 @@
 uuid: 749c3d44-7cd7-4ca5-9bea-5a796ddd7292
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  content:
+    - 'file:file:7866b692-d38a-45a3-be51-3910ba16b118'
 _core:
   default_config_hash: WPZELSBpsvMgOqwThaCwrzh7ZQzFztwfIQnG0hVFffA
 id: stories_text
 label: Text
-icon_uuid: null
-description: null
+icon_uuid: 7866b692-d38a-45a3-be51-3910ba16b118
+icon_default: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACBSURBVHgB7ZUBCoAgDEX/pIPk3bJD6eHyJpYFElFtiUKFD0QEN9meIiFi7ARQj1vIww06LYUxapvBQ8xaEpMwLqyjAAqV6ZDLIwc5CB3kV2BHLdn2fQfnB1DwbHHRAXeRJZ5eD8l6mZ1+eQc1+9QcCNI3BzyFHBz+6x1lHPyi11fM44oekZVUJ8kAAAAASUVORK5CYII='
+description: ''
 behavior_plugins: {  }

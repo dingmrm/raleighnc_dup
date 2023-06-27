@@ -153,7 +153,7 @@
     "drupal/office_hours": "^1.2",
     "drupal/optional_end_date": "^1.0@beta",
     "drupal/pages_restriction": "^1.2",
-    "drupal/pantheon_advanced_page_cache": "^1.2",
+    "drupal/pantheon_advanced_page_cache": "^2.1",
     "drupal/paragraphs": "^1.7",
     "drupal/path_redirect_import": "^1.0",
     "drupal/pathauto": "^1.6",

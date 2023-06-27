@@ -88,7 +88,7 @@
     "drupal/adminimal_theme": "^1.5",
     "drupal/advagg": "^4.1",
     "drupal/auditfiles": "^2.11",
-    "drupal/better_exposed_filters": "^5",
+    "drupal/better_exposed_filters": "^6.0",
     "drupal/blazy": "^2.9",
     "drupal/bootstrap": "^3.1",
     "drupal/bulk_update_fields": "^2.0",

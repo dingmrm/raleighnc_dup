@@ -61,7 +61,6 @@ dependencies:
     - image
     - media
     - metatag
-    - module_filter
     - node
     - panels
     - paragraphs
@@ -138,7 +137,6 @@ permissions:
   - 'administer menu'
   - 'administer meta tags'
   - 'administer migrations'
-  - 'administer module_filter'
   - 'administer modules'
   - 'administer node display'
   - 'administer node fields'

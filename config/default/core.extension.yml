@@ -74,8 +74,10 @@ module:
   image: 0
   inline_entity_form: 0
   jquery_ui: 0
+  jquery_ui_autocomplete: 0
   jquery_ui_checkboxradio: 0
   jquery_ui_datepicker: 0
+  jquery_ui_menu: 0
   jquery_ui_slider: 0
   jquery_ui_touch_punch: 0
   jsonapi: 0
@@ -101,6 +103,7 @@ module:
   metatag_views: 0
   migrate: 0
   moderated_content_bulk_publish: 0
+  module_filter: 0
   multiple_selects: 0
   mysql: 0
   node: 0

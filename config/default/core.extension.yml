@@ -101,7 +101,6 @@ module:
   metatag_views: 0
   migrate: 0
   moderated_content_bulk_publish: 0
-  module_filter: 0
   multiple_selects: 0
   mysql: 0
   node: 0

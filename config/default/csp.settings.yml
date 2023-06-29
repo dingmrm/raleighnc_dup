@@ -28,6 +28,7 @@ enforce:
         - 'https://maps.arcgis.com'
         - 'https://ral.maps.arcgis.com'
         - 'https://services1.arcgis.com'
+        - 'https://id.siteimprove.com/'
     font-src:
       base: self
       sources:
@@ -43,6 +44,7 @@ enforce:
         - 'https://seeclickfix.com/'
         - 'https://www.google.com'
         - 'https://widget.sizeup.com/'
+        - 'https://raleigh.granicus.com/'
     img-src:
       base: self
       sources:
@@ -79,6 +81,7 @@ enforce:
         - 'https://www.gstatic.com/'
         - 'https://widget.sizeup.com/'
         - 'blob:'
+        - 'https://www.googleadservices.com/'
     style-src:
       base: self
       flags:

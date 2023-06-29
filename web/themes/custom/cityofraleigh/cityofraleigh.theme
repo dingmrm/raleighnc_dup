@@ -413,8 +413,8 @@ function cityofraleigh_preprocess_views_view(array &$variables) {
  */
 function cityofraleigh_form_views_exposed_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   // Group min/max date ranges into a single fieldset.
-  if (isset($form['date_wrapper']['date']) && isset($form['date_wrapper']['date']['min']) && isset($form['date_wrapper']['date']['max'])) {
-    $form['date'] = $form['date_wrapper']['date'];
+  if (isset($form['date_wrapper']['date_wrapper']['date']) && isset($form['date_wrapper']['date_wrapper']['date']['min']) && isset($form['date_wrapper']['date_wrapper']['date']['max'])) {
+    $form['date'] = $form['date_wrapper']['date_wrapper']['date'];
     unset($form['date_wrapper']);
     $form['date']['#type'] = 'fieldset';
     $form['date']['#attributes']['class'][] = 'form-item--date-range';

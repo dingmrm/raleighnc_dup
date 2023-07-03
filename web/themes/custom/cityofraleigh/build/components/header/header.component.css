@@ -595,6 +595,9 @@ body,
   overflow-x: hidden;
   position: relative; }
 
+.adminimal-admin-toolbar .site__main {
+  overflow: hidden; }
+
 .site__drawer {
   background: #E0EFF4;
   background: #F2F2F2;

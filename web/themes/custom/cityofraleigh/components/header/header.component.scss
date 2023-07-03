@@ -695,6 +695,10 @@ body,
   position: relative;
 }
 
+.adminimal-admin-toolbar .site__main {
+	overflow: hidden; 
+}
+
 .site__drawer {
   background: $blue-sky;
   background: $black-midnight-05;

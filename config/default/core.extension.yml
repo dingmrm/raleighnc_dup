@@ -34,7 +34,6 @@ module:
   contextual: 0
   critical_css: 0
   crop: 0
-  csp: 0
   csv_serialization: 0
   ctools: 0
   custom_meta: 0

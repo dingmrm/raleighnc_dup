@@ -596,7 +596,7 @@ body,
   position: relative; }
 
 .adminimal-admin-toolbar .site__main,
-#me-iframe-wrapper .site__main {
+.path-mercury-editor-preview .site__main {
   overflow: hidden; }
 
 .site__drawer {

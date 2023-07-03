@@ -695,8 +695,12 @@ body,
   position: relative;
 }
 
-.adminimal-admin-toolbar .site__main {
-	overflow: hidden; 
+// Without this there is a weird extra scrollbar for admins / when editing
+.adminimal-admin-toolbar,
+#me-iframe-wrapper {
+	.site__main {
+		overflow: hidden; 
+	}
 }
 
 .site__drawer {

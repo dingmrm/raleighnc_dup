@@ -595,7 +595,8 @@ body,
   overflow-x: hidden;
   position: relative; }
 
-.adminimal-admin-toolbar .site__main {
+.adminimal-admin-toolbar .site__main,
+#me-iframe-wrapper .site__main {
   overflow: hidden; }
 
 .site__drawer {

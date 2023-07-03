@@ -26,7 +26,6 @@ dependencies:
   module:
     - dynamic_entity_reference
     - entity_reference_revisions
-    - layout_paragraphs
     - raleigh_fieldformatter
     - text
     - user
@@ -41,7 +40,7 @@ content:
     weight: 0
     region: content
   field_climate_action_plan:
-    type: layout_paragraphs
+    type: dynamic_entity_reference_label
     label: above
     settings:
       link: true

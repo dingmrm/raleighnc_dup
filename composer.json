@@ -219,6 +219,7 @@
     "guzzlehttp/guzzle": "^6.5",
     "kint-php/kint": "^4.2",
     "league/csv": "^9.2",
+    "mglaman/composer-drupal-lenient": "^1.0",
     "microsoft/microsoft-graph": "^1.97",
     "pantheon-systems/drupal-integrations": "^9",
     "pantheon-upstreams/upstream-configuration": "self.version",
@@ -336,6 +337,7 @@
       }
   },
   "config": {
+<<<<<<< HEAD
     "preferred-install": "dist",
     "sort-packages": true,
     "platform": {
@@ -346,6 +348,19 @@
       "drupal/core-composer-scaffold": true,
       "composer/installers": true,
       "simplesamlphp/composer-module-installer": true
+=======
+      "preferred-install": "dist",
+      "sort-packages": true,
+      "platform": {
+          "php": "8.1"
+      },
+      "allow-plugins": {
+      "cweagans/composer-patches": true,
+      "drupal/core-composer-scaffold": true,
+      "composer/installers": true,
+      "simplesamlphp/composer-module-installer": true,
+      "mglaman/composer-drupal-lenient": true
+>>>>>>> 55f9a4708 (COR-1286: update views_url_path_args with patch)
     }
   },
   "scripts": {

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bd0977999c489e1580323aa89417de0a",
+    "content-hash": "8880f971f33c809975295e7898ecf6c1",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1952,26 +1952,26 @@
         },
         {
             "name": "drupal/addtocalendar",
-            "version": "3.2.0",
+            "version": "3.3.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/addtocalendar.git",
-                "reference": "8.x-3.2"
+                "reference": "8.x-3.3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/addtocalendar-8.x-3.2.zip",
-                "reference": "8.x-3.2",
-                "shasum": "b739326d98008f4091f71e0d5d21b5baa93a5dec"
+                "url": "https://ftp.drupal.org/files/projects/addtocalendar-8.x-3.3.zip",
+                "reference": "8.x-3.3",
+                "shasum": "92ed466bc3f23f20384c7a52ff6ff17361666374"
             },
             "require": {
-                "drupal/core": "^8 || ^9"
+                "drupal/core": "^9.3 || ^10"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-3.2",
-                    "datestamp": "1591256432",
+                    "version": "8.x-3.3",
+                    "datestamp": "1684784136",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -1986,6 +1986,10 @@
                 {
                     "name": "anand.toshniwal93",
                     "homepage": "https://www.drupal.org/user/3345088"
+                },
+                {
+                    "name": "danflanagan8",
+                    "homepage": "https://www.drupal.org/user/3615359"
                 },
                 {
                     "name": "gagarine",
@@ -4973,26 +4977,26 @@
         },
         {
             "name": "drupal/entity_extra_field",
-            "version": "2.0.0-alpha3",
+            "version": "2.0.0-alpha4",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/entity_extra_field.git",
-                "reference": "2.0.0-alpha3"
+                "reference": "2.0.0-alpha4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/entity_extra_field-2.0.0-alpha3.zip",
-                "reference": "2.0.0-alpha3",
-                "shasum": "ade58623d8616912f375aacc53680920fb930208"
+                "url": "https://ftp.drupal.org/files/projects/entity_extra_field-2.0.0-alpha4.zip",
+                "reference": "2.0.0-alpha4",
+                "shasum": "64202433d2d6dd1aa9fad0ceb52798205b6d7cfe"
             },
             "require": {
-                "drupal/core": "^8.7.7 || ^9"
+                "drupal/core": "^8.7.7 || ^9 || ^10"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.0.0-alpha3",
-                    "datestamp": "1618978108",
+                    "version": "2.0.0-alpha4",
+                    "datestamp": "1686249790",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Project has not opted into security advisory coverage!"

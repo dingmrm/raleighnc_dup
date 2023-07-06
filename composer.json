@@ -95,7 +95,7 @@
     "drupal/cache_control_override": "^1.0@alpha",
     "drupal/captcha": "^1.1",
     "drupal/change_author_action": "^1.0@alpha",
-    "drupal/components": "2.4.0",
+    "drupal/components": "^3.0@beta",
     "drupal/config_direct_save": "^2.1",
     "drupal/config_ignore": "^2.3",
     "drupal/config_pages": "^2.2",

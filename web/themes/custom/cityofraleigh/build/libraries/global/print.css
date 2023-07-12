@@ -2449,3 +2449,7 @@ table.ui-datepicker-calendar {
       border: 0;
       padding: 0;
       font-size: inherit; } }
+
+.form-item-meetingdateselect {
+	width: 15%;
+}

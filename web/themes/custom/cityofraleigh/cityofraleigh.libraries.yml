@@ -339,11 +339,17 @@ intro:
     component:
       build/components/intro/intro.component.css: {}
 
-# More Link
+# Menu
 menu:
   css:
     component:
       build/components/menu/menu.component.css: {}
+
+# Menu Card
+menu-card:
+  css:
+    component:
+      build/components/menu-card/menu-card.component.css: {}
 
 # Messages
 messages:

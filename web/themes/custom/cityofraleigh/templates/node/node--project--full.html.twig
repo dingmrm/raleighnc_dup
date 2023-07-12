@@ -46,6 +46,17 @@
       </header>
       <div class="page-content o-layout-h-offset-content">
         {{ content.field_text_intro }}
+        {% if node.field_is_master_project.value is same as '1' and not node.field_related_projects.is_empty %}
+        <section class="c-details">
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Related Projects'|t,
+            modifiers: ['secondary']
+          } %}
+          <div class="o-layout-h-content-spill">
+            {{ content.field_related_projects }}
+          </div>
+        </section>
+        {% endif %}
         <div class="c-details">
           {% include '@cityofraleigh-components/section-header/section-header.twig' with {
             text: 'Project Details'|t,

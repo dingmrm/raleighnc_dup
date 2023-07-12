@@ -1,0 +1,23 @@
+uuid: 1ea42e87-cc64-447a-9f93-d0ea91e420fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_is_master_project
+    - node.type.project
+id: node.project.field_is_master_project
+field_name: field_is_master_project
+entity_type: node
+bundle: project
+label: 'Is this a master project?'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

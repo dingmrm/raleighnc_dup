@@ -890,6 +890,11 @@ a.skip-link.visually-hidden:active {
   padding-left: var(--space-offset-left);
   padding-right: var(--space-offset-right); }
 
+@media (min-width: 87.5em) {
+  .o-layout-h-content-spill {
+    margin-left: -7.69231%;
+    margin-right: -7.69231%; } }
+
 .o-layout-section:not(:first-child) {
   margin-top: 30px; }
 

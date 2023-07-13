@@ -1608,6 +1608,9 @@ table.ui-datepicker-calendar {
   background-image: url(../../../../../../core/misc/icons/ee0000/required.svg);
   background-repeat: no-repeat; }
 
+.form-item-meetingdateselect {
+  width: 15%; }
+
 .media + .media {
   margin-top: 3.33333rem; }
 

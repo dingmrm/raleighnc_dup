@@ -73,7 +73,6 @@
       }
   ],
   "require": {
-    "bevacqua/dragula": "^3.7",
     "bower-asset/dragula": "^3.7",
     "composer/installers": "^1.9",
     "cweagans/composer-patches": "^1.7.3",
@@ -82,7 +81,7 @@
     "dinbror/blazy": "^1.8",
     "drupal/acquia_purge": "^1.1",
     "drupal/address": "^1.7",
-    "drupal/addtocalendar": "^3.2",
+    "drupal/addtocalendar": "^3.3",
     "drupal/admin_toolbar": "^3.3",
     "drupal/adminimal_admin_toolbar": "^1.0",
     "drupal/adminimal_theme": "^1.5",
@@ -136,7 +135,7 @@
     "drupal/inline_entity_form": "^1.0@RC",
     "drupal/jquery_ui_autocomplete": "^2.0",
     "drupal/jquery_ui_checkboxradio": "^1.2",
-    "drupal/layout_paragraphs": "2.0.x",
+    "drupal/layout_paragraphs": "^2.0",
     "drupal/linkchecker": "^2.0@alpha",
     "drupal/linkit": "^6.0.0-rc1",
     "drupal/masquerade": "^2.0",
@@ -282,7 +281,7 @@
       "enable-patching": true,
       "patches": {
         "drupal/addtocalendar": {
-          "Issue #3002818: Allow to alter the values in the widget by contrib/custom modules": "https://www.drupal.org/files/issues/2021-01-19/3002818-10.addtocalendar.Allow-to-alter-the-values-in-the-widget-by-contribcustom-modules.patch"
+          "Issue #3002818: Allow to alter the values in the widget by contrib/custom modules": "https://www.drupal.org/files/issues/2023-07-06/addtocalendar-allow-to-alter-field-in-widget-3002818-12.patch"
         },
         "drupal/config_ignore": {
           "Issue #2857247: Support for export filtering via Drush": "https://www.drupal.org/files/issues/2020-01-11/support-for-export-2857247-44.patch"
@@ -295,8 +294,10 @@
           "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2022-02-22/2977362-36.patch",
           "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch",
-          "Issue #3007424: Multiple usages of FieldPluginBase::getEntity do not check for NULL, leading to WSOD": "https://www.drupal.org/files/issues/2023-01-05/3007424-146-9.5.x.patch"
-        },
+          "Issue #3007424: Multiple usages of FieldPluginBase::getEntity do not check for NULL, leading to WSOD": "https://www.drupal.org/files/issues/2023-01-05/3007424-146-9.5.x.patch",
+		  "Issue #3354054: PluginNotFoundException: The views_view:view.comment.page_published plugin does not exist": "https://www.drupal.org/files/issues/2023-04-15/fix-views-route-name-3354054-9.patch"
+
+		},
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"
         },
@@ -318,10 +319,7 @@
         },
         "drupal/video_embed_field": {
           "Issue #2913598: Provide title attribute in iframe tag for accessibility": "https://www.drupal.org/files/issues/2019-09-19/video_embed_field-title_attribute-2913598-29.patch"
-        },
-		"drupal/views": {
-		  "Issue #3354054: PluginNotFoundException: The views_view:view.comment.page_published plugin does not exist": "https://www.drupal.org/files/issues/2023-04-15/fix-views-route-name-3354054-9.patch"
-		}
+        }
       },
       "composer-exit-on-patch-failure": true,
       "patchLevel": {

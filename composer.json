@@ -318,7 +318,10 @@
         },
         "drupal/video_embed_field": {
           "Issue #2913598: Provide title attribute in iframe tag for accessibility": "https://www.drupal.org/files/issues/2019-09-19/video_embed_field-title_attribute-2913598-29.patch"
-        }
+        },
+		"drupal/views": {
+		  "Issue #3354054: PluginNotFoundException: The views_view:view.comment.page_published plugin does not exist": "https://www.drupal.org/files/issues/2023-04-15/fix-views-route-name-3354054-9.patch"
+		}
       },
       "composer-exit-on-patch-failure": true,
       "patchLevel": {

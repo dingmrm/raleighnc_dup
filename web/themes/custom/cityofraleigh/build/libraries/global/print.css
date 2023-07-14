@@ -1604,7 +1604,8 @@ table.ui-datepicker-calendar {
   background-repeat: no-repeat; }
 
 .form-item-meetingdateselect {
-  width: 15%; }
+  width: 15%;
+  min-width: 340px; }
 
 .media + .media {
   margin-top: 3.33333rem; }

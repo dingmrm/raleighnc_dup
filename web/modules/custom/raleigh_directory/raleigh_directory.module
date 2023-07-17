@@ -1,0 +1,17 @@
+<?php
+function raleigh_directory_theme($existing, $type, $theme, $path){
+  return [
+    'search_template' => [
+
+    ],
+    'directory_template' => [
+
+    ],
+    'popular_results' => [
+      'variables' => [
+        'label' => NULL,
+        'results' => NULL,
+      ]
+    ]
+  ];
+}

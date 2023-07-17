@@ -1,0 +1,14 @@
+/**
+ * @file
+ * Addons styles
+ */
+
+.layout--twocol-bricks {
+  justify-content: space-between;
+}
+
+@media screen and (min-width: 40em) {
+  .layout--twocol-bricks > .layout__region--first-above, .layout--twocol-bricks > .layout__region--second-above, .layout--twocol-bricks > .layout__region--first-below, .layout--twocol-bricks > .layout__region--second-below {
+     flex: 0 1 47%;
+ }
+}

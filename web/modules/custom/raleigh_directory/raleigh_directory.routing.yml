@@ -18,5 +18,6 @@ raleigh_directory.site_search:
   path: '/site-search'
   defaults:
     _controller: '\Drupal\raleigh_directory\Controller\SearchDirController::search'
+    _title: 'Search'
   requirements:
     _permission: 'access content'

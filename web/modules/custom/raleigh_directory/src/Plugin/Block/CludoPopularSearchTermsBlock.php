@@ -1,6 +1,6 @@
 <?php
 
-namespace Drupal\cor_search_directory\Plugin\Block;
+namespace Drupal\raleigh_directory\Plugin\Block;
 
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Block\BlockBase;
@@ -15,7 +15,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * Provides a cludo: popular search terms block.
  *
  * @Block(
- *   id = "cor_search_directory_cludo_popular_search_terms",
+ *   id = "raleigh_directory_cludo_popular_search_terms",
  *   admin_label = @Translation("Cludo: Popular Search Terms"),
  *   category = @Translation("Search")
  * )
@@ -152,10 +152,10 @@ class CludoPopularSearchTermsBlock extends BlockBase implements ContainerFactory
       ];
     }
 
-    $build['content'] = [
+	$build['content'] = [
       '#theme' => 'popular_results',
       '#label' => t('Popular Results'),
-      '#results' => $results,
+	  '#results' => $results,
       '#cache' => [
         // Cache results for 24hrs.
         'max_age' => 86400,

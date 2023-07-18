@@ -1,0 +1,17 @@
+uuid: 5f12d061-59de-4456-bfd1-c760d4395ae7
+langcode: en
+status: true
+dependencies:
+  module:
+    - raleigh_feedback
+title: 'Default cron handler'
+id: raleigh_feedback_cron
+weight: 0
+module: raleigh_feedback
+callback: raleigh_feedback_cron
+scheduler:
+  id: simple
+launcher:
+  id: serial
+logger:
+  id: database

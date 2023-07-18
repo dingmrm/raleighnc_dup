@@ -1,0 +1,17 @@
+uuid: ca3fafd8-387a-4468-963c-98f6bec64f78
+langcode: en
+status: true
+dependencies:
+  module:
+    - raleigh_landing
+title: 'Default cron handler'
+id: raleigh_landing_cron
+weight: 0
+module: raleigh_landing
+callback: raleigh_landing_cron
+scheduler:
+  id: simple
+launcher:
+  id: serial
+logger:
+  id: database

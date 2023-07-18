@@ -1,0 +1,17 @@
+uuid: a0f5ef8f-ce46-4019-9ad3-b181a550fc40
+langcode: en
+status: true
+dependencies:
+  module:
+    - raleigh_stale_content
+title: 'Default cron handler'
+id: raleigh_stale_content_cron
+weight: 0
+module: raleigh_stale_content
+callback: raleigh_stale_content_cron
+scheduler:
+  id: simple
+launcher:
+  id: serial
+logger:
+  id: database

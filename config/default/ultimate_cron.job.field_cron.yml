@@ -1,0 +1,17 @@
+uuid: e727bb59-e10e-4e2c-a45a-7b529e3a7a7d
+langcode: en
+status: true
+dependencies:
+  module:
+    - field
+title: 'Purges deleted Field API data'
+id: field_cron
+weight: 0
+module: field
+callback: field_cron
+scheduler:
+  id: simple
+launcher:
+  id: serial
+logger:
+  id: database

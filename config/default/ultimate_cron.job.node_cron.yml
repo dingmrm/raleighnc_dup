@@ -1,0 +1,17 @@
+uuid: 3f9d2cc4-3ecf-4d28-988f-0073f4f0579f
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+title: 'Updates search rankings for nodes'
+id: node_cron
+weight: 0
+module: node
+callback: node_cron
+scheduler:
+  id: simple
+launcher:
+  id: serial
+logger:
+  id: database

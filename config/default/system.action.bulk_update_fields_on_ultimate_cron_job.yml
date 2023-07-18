@@ -1,0 +1,11 @@
+uuid: 64d8da79-6255-4bf2-a7d2-0e2e8d1b85a9
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_ultimate_cron_job
+label: 'Bulk Update Cron Job Fields'
+type: ultimate_cron_job
+plugin: bulk_update_fields_action_base
+configuration: {  }

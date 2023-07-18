@@ -9,10 +9,6 @@
         "url": "https://asset-packagist.org"
       },
       {
-        "type": "composer",
-        "url": "https://packages.drupal.org/lenient"
-      },
-      {
           "type": "package",
           "package": {
               "name": "enyo/dropzone",
@@ -197,6 +193,7 @@
     "drupal/twig_field_value": "^2",
     "drupal/twig_tweak": "^3.2",
     "drupal/twig_vardumper": "^2",
+    "drupal/ultimate_cron": "^2.0@alpha",
     "drupal/upgrade_status": "^3.7",
     "drupal/viewfield": "^3.0@alpha",
     "drupal/views_bulk_operations": "^4",

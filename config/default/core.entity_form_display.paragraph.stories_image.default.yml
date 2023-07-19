@@ -8,6 +8,7 @@ dependencies:
     - paragraphs.paragraphs_type.stories_image
   module:
     - media_library
+    - media_library_edit
 _core:
   default_config_hash: j5wqJcu_aIXLzBwvllfAQx0sMLvu-sqlf8dNElMXb7o
 id: paragraph.stories_image.default
@@ -27,7 +28,9 @@ content:
     region: content
     settings:
       media_types: {  }
-    third_party_settings: {  }
+    third_party_settings:
+      media_library_edit:
+        show_edit: '1'
 hidden:
   created: true
   status: true

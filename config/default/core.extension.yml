@@ -34,7 +34,6 @@ module:
   contextual: 0
   critical_css: 0
   crop: 0
-  csp: 0
   csv_serialization: 0
   ctools: 0
   custom_meta: 0
@@ -94,6 +93,7 @@ module:
   media_entity_file_replace: 0
   media_entity_slideshow: 0
   media_library: 0
+  media_library_edit: 0
   mediumfield: 0
   menu_ui: 0
   mercury_editor: 0
@@ -120,6 +120,7 @@ module:
   path_alias: 0
   path_redirect_import: 0
   protected_pages: 0
+  purge: 0
   raleigh_alerts: 0
   raleigh_dashboard: 0
   raleigh_directory: 0
@@ -175,6 +176,7 @@ module:
   total_control: 0
   twig_field_value: 0
   twig_tweak: 0
+  ultimate_cron: 0
   update: 0
   upgrade_status: 0
   user: 0

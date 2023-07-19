@@ -1,0 +1,19 @@
+{%
+  set classes = [
+    'o-layout-grid',
+    'o-layout-grid--3',
+    'o-layout-grid--tight'
+  ]
+%}
+{%
+  set title_classes = [
+    'field__label',
+    label_display == 'visually_hidden' ? 'visually-hidden',
+  ]
+%}
+
+<div{{ attributes.addClass(classes) }}>
+  {% for item in items %}
+    {{ item.content }}
+  {% endfor %}
+</div>

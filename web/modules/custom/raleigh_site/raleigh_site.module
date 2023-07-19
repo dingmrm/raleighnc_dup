@@ -450,6 +450,19 @@ function raleigh_site_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $
     $form[ 'field_date' ][ 'widget' ][ 0 ][ 'end_value' ][ '#title' ] = 'End Date';
     $form[ 'field_date' ][ 'widget' ][ 0 ][ 'end_value' ][ '#required' ] = TRUE;
   }
+
+  $project_node_forms = [
+    'node_project_mercury_editor_form',
+    'node_project_form',
+    'node_project_edit_form',
+  ];
+  if (in_array($form_id, $project_node_forms) && isset($form['field_related_projects']) ) {
+    $form['field_related_projects']['#states'] = [
+      'visible' => [
+        ':input[name="field_is_master_project[value]"]' => ['checked' => TRUE],
+      ],
+    ];
+  }
 }
 
 /**

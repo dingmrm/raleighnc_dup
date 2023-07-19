@@ -5,7 +5,7 @@ dependencies:
   config:
     - webform.webform.feedback
   module:
-    - ctools
+    - node
     - webform
   theme:
     - cityofraleigh
@@ -23,6 +23,7 @@ settings:
   webform_id: feedback
   default_data: ''
   redirect: false
+  lazy: false
 visibility:
   'entity_bundle:node':
     id: 'entity_bundle:node'

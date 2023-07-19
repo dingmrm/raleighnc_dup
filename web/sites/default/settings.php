@@ -101,6 +101,13 @@ if (file_exists($site_settings)) {
 }
 
 /**
+ * Set automated cron to run every 5 minutes. 
+ * Do no trust autmoated cron settings.
+ * This will run all queue workers and cron hooks.
+ */
+ $config['automated_cron.settings']['interval'] = 300;
+
+/**
  * If there is a local settings file, then include it
  */
 $local_settings = __DIR__ . "/settings.local.php";

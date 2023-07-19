@@ -1,0 +1,18 @@
+uuid: 7e51f9a3-3a13-49cc-9e27-c4ba705268b3
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_is_master_project
+field_name: field_is_master_project
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

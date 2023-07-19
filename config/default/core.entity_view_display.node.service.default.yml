@@ -24,6 +24,7 @@ dependencies:
     - node.type.service
   module:
     - entity_reference_revisions
+    - layout_paragraphs
     - metatag
     - text
     - user
@@ -96,7 +97,7 @@ content:
     weight: 1
     region: content
   field_image_primary:
-    type: entity_reference_revisions_entity_view
+    type: layout_paragraphs
     label: above
     settings:
       view_mode: default

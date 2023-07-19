@@ -15,6 +15,7 @@ dependencies:
     - field.field.node.project.field_division_or_service_unit
     - field.field.node.project.field_gis_map
     - field.field.node.project.field_image_primary
+    - field.field.node.project.field_is_master_project
     - field.field.node.project.field_metatags
     - field.field.node.project.field_overall_completion
     - field.field.node.project.field_participating_departments
@@ -27,6 +28,7 @@ dependencies:
     - field.field.node.project.field_project_phases
     - field.field.node.project.field_project_status
     - field.field.node.project.field_project_type
+    - field.field.node.project.field_related_projects
     - field.field.node.project.field_responsible_department
     - field.field.node.project.field_service_unit
     - field.field.node.project.field_subtitle
@@ -141,6 +143,16 @@ content:
     third_party_settings: {  }
     weight: 2
     region: content
+  field_is_master_project:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 30
+    region: content
   field_metatags:
     type: metatag_empty_formatter
     label: hidden
@@ -236,6 +248,14 @@ content:
       link: true
     third_party_settings: {  }
     weight: 4
+    region: content
+  field_related_projects:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 31
     region: content
   field_responsible_department:
     type: entity_reference_label

@@ -1,8 +1,22 @@
 _core:
   default_config_hash: lZDKo7p2TDqp_nhmajtFifLZOvycKDhQofnSKIS8Sk0
 content_types:
+  alert: '1'
+  alert_update: '1'
+  blog_post: '1'
+  directory_entry: '1'
+  event: '1'
+  event_series: '1'
+  internal_update: '1'
   news: '1'
+  organizational_unit: '1'
   page: '1'
+  place: '1'
+  project: '1'
+  service: '1'
+  service_core: '1'
+  status_alert: '1'
+  support_pages: '1'
 edit_screen_theme: claro
 skip_create_form: {  }
 mobile_presets:

@@ -1,4 +1,5 @@
 .c-project-masthead {
+  overflow: hidden;
   padding-bottom: 34.78261%;
   position: relative; }
   .c-project-masthead + .o-layout-section:not(:first-child) {

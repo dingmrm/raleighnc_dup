@@ -62,14 +62,14 @@ set classes = [
   {% if drupal_view_result('services', 'homepage') %}
   <div class="o-layout--section c-homepage__services">
     {% include '@cityofraleigh-components/section-header/section-header.twig' with {
-      text: 'Popular Services'|t,
+      text: 'Services'|t,
       link: {
         text: 'All services'|t,
         url: '/services',
       },
       modifiers: ['primary']
     } %}
-    <h4 class="byline">From paying a bill to finding a job – most used services are below, or click "All Services" to browse the full list.</h4>
+    <h4 class="byline">From paying a bill to finding a job, SELECT A POPULAR SERVICE below or choose "All Services" to browse the full list.</h4>
     <a href="#find-my-service" class="visually-hidden focusable skip-link">Skip popular services</a>
 	{{ drupal_view('services', 'homepage') }}
     <div id="find-my-service" class="o-layout--section">

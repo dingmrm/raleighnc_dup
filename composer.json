@@ -282,7 +282,7 @@
       "enable-patching": true,
       "patches": {
         "drupal/addtocalendar": {
-          "Issue #3002818: Allow to alter the values in the widget by contrib/custom modules": "https://www.drupal.org/files/issues/2023-07-06/addtocalendar-allow-to-alter-field-in-widget-3002818-12.patch"
+          "Issue #3002818: Allow to alter the values in the widget by contrib/custom modules": "https://www.drupal.org/files/issues/2023-07-26/addtocalendar-allow-to-alter-field-in-widget-3002818-14_0.patch"
         },
         "drupal/config_ignore": {
           "Issue #2857247: Support for export filtering via Drush": "https://www.drupal.org/files/issues/2020-01-11/support-for-export-2857247-44.patch"

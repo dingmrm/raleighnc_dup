@@ -62,7 +62,7 @@
           <hr />
         {% endif %}
         {{ content.field_text_intro }}
-        {{ content.field_content_primary }}
+        {{ content.field_content_primary|field_value }}
         {{ drupal_region('midcontent') }}
       </div>
     </div>

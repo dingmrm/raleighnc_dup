@@ -197,6 +197,7 @@
     "drupal/upgrade_status": "^3.7",
     "drupal/viewfield": "^3.0@alpha",
     "drupal/views_bulk_operations": "^4",
+    "drupal/views_current_path": "^3.0",
     "drupal/views_data_export": "^1.2",
     "drupal/views_entity_form_field": "^1.0@beta",
     "drupal/views_filters_populate": "^2.0",
@@ -282,7 +283,7 @@
       "enable-patching": true,
       "patches": {
         "drupal/addtocalendar": {
-          "Issue #3002818: Allow to alter the values in the widget by contrib/custom modules": "https://www.drupal.org/files/issues/2023-07-26/addtocalendar-allow-to-alter-field-in-widget-3002818-14_0.patch"
+          "Issue #3002818: Allow to alter the values in the widget by contrib/custom modules": "https://www.drupal.org/files/issues/2023-07-27/addtocalendar-allow-to-alter-field-in-widget-3002818-15.patch"
         },
         "drupal/config_ignore": {
           "Issue #2857247: Support for export filtering via Drush": "https://www.drupal.org/files/issues/2020-01-11/support-for-export-2857247-44.patch"

@@ -42,7 +42,6 @@ dependencies:
   module:
     - block
     - block_content
-    - comment
     - config
     - config_pages
     - contact
@@ -108,9 +107,6 @@ permissions:
   - 'administer block_content fields'
   - 'administer block_content form display'
   - 'administer blocks'
-  - 'administer comment display'
-  - 'administer comment fields'
-  - 'administer comment form display'
   - 'administer config_pages display'
   - 'administer config_pages fields'
   - 'administer config_pages form display'

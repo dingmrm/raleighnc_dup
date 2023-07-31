@@ -126,7 +126,7 @@
 
 @include bp(x-large) {
   .page-content {
-    .paragraph--type--stories-image .media,
+    .paragraph--type--stories-image figure.media,
     .paragraph > .c-video,
     .paragraph > .c-slideshow-video,
     .paragraph > .c-slideshow {

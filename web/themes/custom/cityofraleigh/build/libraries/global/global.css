@@ -1709,13 +1709,13 @@ table.ui-datepicker-calendar {
     clear: both; } }
 
 @media (min-width: 87.5em) {
-  .page-content .paragraph--type--stories-image .media,
+  .page-content .paragraph--type--stories-image figure.media,
   .page-content .paragraph > .c-video,
   .page-content .paragraph > .c-slideshow-video,
   .page-content .paragraph > .c-slideshow {
     margin-left: -7.69231%;
     margin-right: -7.69231%; }
-    .page-node-type-alert .page-content .paragraph--type--stories-image .media, .page-node-type-alert
+    .page-node-type-alert .page-content .paragraph--type--stories-image figure.media, .page-node-type-alert
     .page-content .paragraph > .c-video, .page-node-type-alert
     .page-content .paragraph > .c-slideshow-video, .page-node-type-alert
     .page-content .paragraph > .c-slideshow {

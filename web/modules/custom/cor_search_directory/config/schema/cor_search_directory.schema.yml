@@ -1,7 +1,0 @@
-block.settings.cor_search_directory_cludo_popular_search_terms:
-  type: block_settings
-  label: 'Cludo: Popular Search Terms block'
-  mapping:
-    limit:
-      type: int
-      label: Limit

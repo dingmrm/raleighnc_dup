@@ -1,6 +1,0 @@
-name: Global referer token
-description: Creates a global token for the page referer
-package: Custom
-type: module
-core: 8.x
-core_version_requirement: ">=8"

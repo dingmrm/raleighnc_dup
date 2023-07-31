@@ -83,7 +83,6 @@ permissions:
   - 'edit own status_alert content'
   - 'edit own support_pages content'
   - 'have total control'
-  - 'replace files'
   - 'reschedule scheduled transitions node blog_post'
   - 'reschedule scheduled transitions node event'
   - 'reschedule scheduled transitions node event_series'

@@ -145,6 +145,7 @@
     "drupal/media_library_edit": "^3.0",
     "drupal/memcache": "^2.1",
     "drupal/mercury_editor": "2.1.x-dev",
+    "drupal/mercury_editor_content_lock": "^1.0@alpha",
     "drupal/metatag": "^1.11",
     "drupal/moderated_content_bulk_publish": "^2.0",
     "drupal/module_filter": "^4.0",

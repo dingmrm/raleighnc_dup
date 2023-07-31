@@ -96,6 +96,7 @@ module:
   mediumfield: 0
   menu_ui: 0
   mercury_editor: 0
+  mercury_editor_content_lock: 0
   metatag: 0
   metatag_open_graph: 0
   metatag_twitter_cards: 0

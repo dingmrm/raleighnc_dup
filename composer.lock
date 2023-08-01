@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "44dfffcab60ee875698e5bb88939dabd",
+    "content-hash": "b9dec037ecbec2bc0e88bfaa239b0430",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -7909,26 +7909,26 @@
         },
         {
             "name": "drupal/pages_restriction",
-            "version": "1.5.0",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/pages_restriction.git",
-                "reference": "8.x-1.5"
+                "reference": "2.0.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/pages_restriction-8.x-1.5.zip",
-                "reference": "8.x-1.5",
-                "shasum": "0587d1d7bdbafe606b2552a54352def780f173b5"
+                "url": "https://ftp.drupal.org/files/projects/pages_restriction-2.0.0.zip",
+                "reference": "2.0.0",
+                "shasum": "a6d637c854e17a85d11a8d07032f8f6a263f1803"
             },
             "require": {
-                "drupal/core": "^8 || ^9"
+                "drupal/core": "^8 || ^9 || ^10"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-1.5",
-                    "datestamp": "1642623644",
+                    "version": "2.0.0",
+                    "datestamp": "1681737736",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"

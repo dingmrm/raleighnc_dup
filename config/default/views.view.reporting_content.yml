@@ -1284,6 +1284,15 @@ display:
           admin_label: 'field_department: Content'
           plugin_id: standard
           required: false
+        field_organizational_unit:
+          id: field_organizational_unit
+          table: node__field_organizational_unit
+          field: field_organizational_unit
+          relationship: none
+          group_type: group
+          admin_label: 'field_organizational_unit: Content'
+          plugin_id: standard
+          required: true
       show_admin_links: false
       display_extenders: {  }
     cache_metadata:

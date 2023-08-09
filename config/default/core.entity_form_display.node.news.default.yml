@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_form_mode.node.inline
+    - core.entity_form_mode.paragraph.fixed_position
     - field.field.node.news.field_associated_events
     - field.field.node.news.field_contact
     - field.field.node.news.field_content_primary
@@ -32,7 +33,6 @@ dependencies:
     - layout_paragraphs
     - mediumfield
     - metatag
-    - paragraphs
     - path
     - scheduler
     - text
@@ -157,16 +157,17 @@ content:
       display_label: true
     third_party_settings: {  }
   field_image_primary:
-    type: entity_reference_paragraphs
+    type: inline_entity_form_simple
     weight: 3
     region: content
     settings:
-      title: image
-      title_plural: images
-      edit_mode: open
-      add_mode: button
-      form_display_mode: fixed_position
-      default_paragraph_type: _none
+      form_mode: fixed_position
+      override_labels: false
+      label_singular: ''
+      label_plural: ''
+      collapsible: false
+      collapsed: false
+      revision: false
     third_party_settings: {  }
   field_metatags:
     type: metatag_firehose

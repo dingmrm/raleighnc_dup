@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e421885d8556732347a1b96d3b00da7d",
+    "content-hash": "72e37ee1a186d70e8b05d6b5f3427bba",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -7337,7 +7337,7 @@
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/mercury_editor.git",
-                "reference": "1ebd5ccb2886c8c70745274652480ee2f9c0a7d0"
+                "reference": "9c741ffba52c9af12536b0fb546edf41034379e2"
             },
             "require": {
                 "drupal/core": "^9 || ^10",
@@ -7356,8 +7356,8 @@
                     "dev-2.1.x": "2.1.x-dev"
                 },
                 "drupal": {
-                    "version": "2.1.0-alpha4+69-dev",
-                    "datestamp": "1690852344",
+                    "version": "2.1.0-alpha6+1-dev",
+                    "datestamp": "1691481452",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Dev releases are not covered by Drupal security advisories."
@@ -10118,7 +10118,7 @@
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/style_options.git",
-                "reference": "e5ab4bbcef28268fbf21d3da360a40ffa8924441"
+                "reference": "12011efe2eab0cf7c110af63700452c6dac3b0ca"
             },
             "require": {
                 "drupal/core": "^9 || ^10"
@@ -10129,8 +10129,8 @@
                     "dev-1.0.x": "1.0.x-dev"
                 },
                 "drupal": {
-                    "version": "1.0.0-alpha2+1-dev",
-                    "datestamp": "1690158965",
+                    "version": "1.0.0-alpha3+3-dev",
+                    "datestamp": "1690956154",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Dev releases are not covered by Drupal security advisories."
@@ -22955,16 +22955,16 @@
         },
         {
             "name": "sebastian/global-state",
-            "version": "3.0.2",
+            "version": "3.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/global-state.git",
-                "reference": "de036ec91d55d2a9e0db2ba975b512cdb1c23921"
+                "reference": "66783ce213de415b451b904bfef9dda0cf9aeae0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/global-state/zipball/de036ec91d55d2a9e0db2ba975b512cdb1c23921",
-                "reference": "de036ec91d55d2a9e0db2ba975b512cdb1c23921",
+                "url": "https://api.github.com/repos/sebastianbergmann/global-state/zipball/66783ce213de415b451b904bfef9dda0cf9aeae0",
+                "reference": "66783ce213de415b451b904bfef9dda0cf9aeae0",
                 "shasum": ""
             },
             "require": {
@@ -23007,7 +23007,7 @@
             ],
             "support": {
                 "issues": "https://github.com/sebastianbergmann/global-state/issues",
-                "source": "https://github.com/sebastianbergmann/global-state/tree/3.0.2"
+                "source": "https://github.com/sebastianbergmann/global-state/tree/3.0.3"
             },
             "funding": [
                 {
@@ -23015,7 +23015,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2022-02-10T06:55:38+00:00"
+            "time": "2023-08-02T09:23:32+00:00"
         },
         {
             "name": "sebastian/object-enumerator",

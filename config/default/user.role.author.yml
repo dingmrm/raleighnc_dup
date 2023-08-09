@@ -66,8 +66,6 @@ permissions:
   - 'create status_alert content'
   - 'create support_pages content'
   - 'create webform'
-  - 'delete own place content'
-  - 'delete place revisions'
   - 'dropzone upload files'
   - 'edit any alert_update content'
   - 'edit any blog_post content'

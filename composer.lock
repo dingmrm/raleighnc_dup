@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "db92d11f318bfcaee421dd76a6682ff6",
+    "content-hash": "72e37ee1a186d70e8b05d6b5f3427bba",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -7386,6 +7386,56 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/mercury_editor",
                 "issues": "https://www.drupal.org/project/issues/mercury_editor"
+            }
+        },
+        {
+            "name": "drupal/mercury_editor_content_lock",
+            "version": "1.0.0-alpha1",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/mercury_editor_content_lock.git",
+                "reference": "1.0.0-alpha1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/mercury_editor_content_lock-1.0.0-alpha1.zip",
+                "reference": "1.0.0-alpha1",
+                "shasum": "ce576a74110fc5257737e6d89dda6971e342785a"
+            },
+            "require": {
+                "drupal/content_lock": "*",
+                "drupal/core": "^9.4 || ^10",
+                "drupal/mercury_editor": "*"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.0-alpha1",
+                    "datestamp": "1690794188",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Project has not opted into security advisory coverage!"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "justin2pin",
+                    "homepage": "https://www.drupal.org/user/278450"
+                },
+                {
+                    "name": "pixelwhip",
+                    "homepage": "https://www.drupal.org/user/275292"
+                }
+            ],
+            "description": "Lightweight integration with the Content Lock module.",
+            "homepage": "https://www.drupal.org/project/mercury_editor_content_lock",
+            "support": {
+                "source": "https://git.drupalcode.org/project/mercury_editor_content_lock"
             }
         },
         {
@@ -23453,6 +23503,7 @@
         "drupal/linkchecker": 15,
         "drupal/media_bulk_upload": 15,
         "drupal/mercury_editor": 20,
+        "drupal/mercury_editor_content_lock": 15,
         "drupal/node_revision_delete": 10,
         "drupal/optional_end_date": 10,
         "drupal/resave_all_nodes": 15,

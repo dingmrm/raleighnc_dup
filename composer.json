@@ -310,6 +310,9 @@
           "Issue #2943526: Honey Pot missing Primary Key": "https://www.drupal.org/files/issues/2018-07-31/honeypot-fix_missing_primary_key-8.x-2943526-6.patch",
           "Issue Drupal Core (8.8.4) Update Forces Honeypot to Recall Hook_Update_N": "https://www.drupal.org/files/issues/2020-04-01/update_hook-3121331-4.patch"
         },
+        "drupal/mercury_editor": {
+          "Issue #3379180: Disable contextual links within the preview": "https://git.drupalcode.org/project/mercury_editor/-/merge_requests/7.patch"
+        },
         "drupal/node_revisions_autoclean": {
           "Drupal 9 Readiness": "./patches/node_revisions_autoclean_d9.patch"
         },

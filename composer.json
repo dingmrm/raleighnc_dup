@@ -179,7 +179,6 @@
     "drupal/seckit": "^2.0",
     "drupal/simple_block": "^1.0@beta",
     "drupal/simple_recaptcha": "^1.0@alpha",
-    "drupal/simplesamlphp_auth": "4.x-dev@dev",
     "drupal/siteimprove": "^2.0",
     "drupal/smsframework": "^2.1",
     "drupal/social_media_links": "^2.9",

@@ -9,6 +9,11 @@
         "url": "https://asset-packagist.org"
       },
       {
+        "name": "drupal/simplesamlphp_auth",
+        "type": "vcs",
+        "url": "https://git.drupalcode.org/issue/simplesamlphp_auth-3349278.git"
+      },
+      {
           "type": "package",
           "package": {
               "name": "enyo/dropzone",
@@ -100,6 +105,7 @@
     "drupal/content_lock": "^2.0",
     "drupal/content_moderation_notifications": "^3.2",
     "drupal/core-composer-scaffold": "^9",
+    "drupal/core-project-message": "^9",
     "drupal/core-recommended": "^9",
     "drupal/critical_css": "^1.17",
     "drupal/csv_serialization": "^2.0 || ^3.0",
@@ -206,7 +212,6 @@
     "drush/drush": "^10.3",
     "enyo/dropzone": "^5.7",
     "geerlingguy/drupal-vm": "^6.0",
-    "guzzlehttp/guzzle": "^6.5",
     "kint-php/kint": "^4.2",
     "league/csv": "^9.2",
     "mglaman/composer-drupal-lenient": "^1.0",
@@ -214,7 +219,7 @@
     "pantheon-systems/drupal-integrations": "^9",
     "pantheon-upstreams/upstream-configuration": "self.version",
     "simplesamlphp/composer-module-installer": "^1.1",
-    "simplesamlphp/simplesamlphp": "^1.19.7",
+    "simplesamlphp/simplesamlphp": "^1.19 || ^2.1 || dev-simplesamlphp-2.1",
     "symfony/phpunit-bridge": "^6.2"
   },
   "require-dev": {
@@ -317,7 +322,7 @@
 
       },
       "drupal-lenient": {
-        "allowed-list": ["drupal/tac_lite", "drupal/views_filters_populate"]
+        "allowed-list": ["drupal/simplesamlphp_auth", "drupal/tac_lite", "drupal/views_filters_populate", "drupal/cache_control_override", "drupal/adminimal_theme", "drupal/auditfiles"]
       },
       "composer-exit-on-patch-failure": true,
       "patchLevel": {

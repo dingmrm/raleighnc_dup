@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0368ad46d0ca2e619284542584fd3e1f",
+    "content-hash": "756337cac7819627235746c2c33d1c8a",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -10884,61 +10884,6 @@
             "time": "2022-09-18T07:06:19+00:00"
         },
         {
-            "name": "geerlingguy/drupal-vm",
-            "version": "6.0.4",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/geerlingguy/drupal-vm.git",
-                "reference": "01545c37d96d4973b57ec6e842e54c40d0988207"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/geerlingguy/drupal-vm/zipball/01545c37d96d4973b57ec6e842e54c40d0988207",
-                "reference": "01545c37d96d4973b57ec6e842e54c40d0988207",
-                "shasum": ""
-            },
-            "type": "vm",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jeff Geerling",
-                    "homepage": "https://www.jeffgeerling.com"
-                },
-                {
-                    "name": "Oskar Schöldström",
-                    "homepage": "http://oxy.fi"
-                }
-            ],
-            "description": "A VM for local Drupal development, built with Vagrant + Ansible",
-            "homepage": "https://www.drupalvm.com",
-            "keywords": [
-                "drupal",
-                "vagrant",
-                "virtual machine",
-                "vm"
-            ],
-            "support": {
-                "docs": "http://docs.drupalvm.com",
-                "issues": "https://github.com/geerlingguy/drupal-vm/issues",
-                "source": "https://github.com/geerlingguy/drupal-vm"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/geerlingguy",
-                    "type": "github"
-                },
-                {
-                    "url": "https://www.patreon.com/geerlingguy",
-                    "type": "patreon"
-                }
-            ],
-            "abandoned": true,
-            "time": "2021-05-28T20:26:07+00:00"
-        },
-        {
             "name": "grasmash/expander",
             "version": "3.0.0",
             "source": {
@@ -11967,22 +11912,6 @@
                 "source": "https://github.com/pantheon-systems/drupal-integrations/tree/9.0.5"
             },
             "time": "2023-05-17T17:44:50+00:00"
-        },
-        {
-            "name": "pantheon-upstreams/upstream-configuration",
-            "version": "dev-master",
-            "dist": {
-                "type": "path",
-                "url": "upstream-configuration",
-                "reference": "9542d5ac59c22fe5b54868cc99367db9e9895f51"
-            },
-            "type": "project",
-            "extra": {
-                "_README": "To make a custom upstream, clone this repository and add any dependencies to be provided by this upstream to this composer.json file. Leave the root-level composer.json file for the exclusive use of each individual site; do not modify it after your custom upstream has been published. See https://pantheon.io/docs/create-custom-upstream for more information."
-            },
-            "transport-options": {
-                "relative": true
-            }
         },
         {
             "name": "pear/archive_tar",
@@ -16044,8 +15973,7 @@
         "drupal/views_entity_form_field": 10,
         "drupal/viewsreference": 10,
         "drupal/webform": 10,
-        "drupal/webform_views": 15,
-        "pantheon-upstreams/upstream-configuration": 20
+        "drupal/webform_views": 15
     },
     "prefer-stable": true,
     "prefer-lowest": false,

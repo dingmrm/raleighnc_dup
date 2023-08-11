@@ -208,13 +208,11 @@
     "drupal/xmlsitemap": "^1.0",
     "drush/drush": "^12",
     "enyo/dropzone": "^5.7",
-    "geerlingguy/drupal-vm": "^6.0",
     "kint-php/kint": "^4.2",
     "league/csv": "^9.2",
     "mglaman/composer-drupal-lenient": "^1.0",
     "microsoft/microsoft-graph": "^1.97",
     "pantheon-systems/drupal-integrations": "^9",
-    "pantheon-upstreams/upstream-configuration": "self.version",
     "simplesamlphp/composer-module-installer": "^1.1"
   },
   "conflict": {

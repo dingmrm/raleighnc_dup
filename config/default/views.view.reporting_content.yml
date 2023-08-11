@@ -5,7 +5,7 @@ dependencies:
   config:
     - field.storage.node.field_core_service
     - field.storage.node.field_date
-    - field.storage.node.field_organizational_unit
+    - field.storage.node.field_department
     - field.storage.node.field_organizational_unit_type
     - taxonomy.vocabulary.organizational_unit_type
   module:
@@ -605,15 +605,15 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        field_organizational_unit:
-          id: field_organizational_unit
-          table: node__field_organizational_unit
-          field: field_organizational_unit
+        field_department:
+          id: field_department
+          table: node__field_department
+          field: field_department
           relationship: none
           group_type: group
           admin_label: ''
           plugin_id: field
-          label: Departments
+          label: Department
           exclude: false
           alter:
             alter_text: false
@@ -1080,10 +1080,10 @@ display:
           hierarchy: false
           limit: true
           error_message: true
-        field_organizational_unit_target_id_reference:
-          id: field_organizational_unit_target_id_reference
-          table: node__field_organizational_unit
-          field: field_organizational_unit_target_id_reference
+        field_department_target_id_reference:
+          id: field_department_target_id_reference
+          table: node__field_department
+          field: field_department_target_id_reference
           relationship: none
           group_type: group
           admin_label: ''
@@ -1093,14 +1093,14 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_organizational_unit_target_id_reference_op
-            label: Departments
+            operator_id: field_department_target_id_reference_op
+            label: Department
             description: ''
             use_operator: false
-            operator: field_organizational_unit_target_id_reference_op
+            operator: field_department_target_id_reference_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: field_organizational_unit_target_id_reference
+            identifier: field_department_target_id_reference
             required: false
             remember: false
             multiple: false
@@ -1127,17 +1127,13 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
-          sub_handler: 'default:node'
+          sub_handler: views
           widget: autocomplete
           sub_handler_settings:
-            target_bundles:
-              organizational_unit: organizational_unit
-            sort:
-              field: _none
-              direction: ASC
-            auto_create: false
-            auto_create_bundle: ''
-            target_bundles_update: 'Update form'
+            view:
+              view_name: departments
+              display_name: entity_reference_1
+              arguments: {  }
       filter_groups:
         operator: AND
         groups:
@@ -1269,7 +1265,16 @@ display:
           group_type: group
           admin_label: 'field_organizational_unit: Content'
           plugin_id: standard
-          required: true
+          required: false
+        field_department:
+          id: field_department
+          table: node__field_department
+          field: field_department
+          relationship: none
+          group_type: group
+          admin_label: 'field_department: Content'
+          plugin_id: standard
+          required: false
       show_admin_links: false
       display_extenders: {  }
     cache_metadata:
@@ -1285,7 +1290,7 @@ display:
       tags:
         - 'config:field.storage.node.field_core_service'
         - 'config:field.storage.node.field_date'
-        - 'config:field.storage.node.field_organizational_unit'
+        - 'config:field.storage.node.field_department'
         - 'config:field.storage.node.field_organizational_unit_type'
         - 'config:workflow_list'
   data_export_3:
@@ -1334,6 +1339,15 @@ display:
           admin_label: 'field_organizational_unit: Content'
           plugin_id: standard
           required: false
+        field_department:
+          id: field_department
+          table: node__field_department
+          field: field_department
+          relationship: none
+          group_type: group
+          admin_label: 'field_department: Content'
+          plugin_id: standard
+          required: false
       display_description: ''
       display_extenders:
         metatag_display_extender:
@@ -1364,7 +1378,7 @@ display:
       tags:
         - 'config:field.storage.node.field_core_service'
         - 'config:field.storage.node.field_date'
-        - 'config:field.storage.node.field_organizational_unit'
+        - 'config:field.storage.node.field_department'
         - 'config:field.storage.node.field_organizational_unit_type'
         - 'config:workflow_list'
   page_my_department:
@@ -1409,6 +1423,6 @@ display:
       tags:
         - 'config:field.storage.node.field_core_service'
         - 'config:field.storage.node.field_date'
-        - 'config:field.storage.node.field_organizational_unit'
+        - 'config:field.storage.node.field_department'
         - 'config:field.storage.node.field_organizational_unit_type'
         - 'config:workflow_list'

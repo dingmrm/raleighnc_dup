@@ -121,6 +121,7 @@
     "drupal/entity_reference_revisions": "^1.8",
     "drupal/entity_usage": "^2.0@beta",
     "drupal/entityqueue": "^1.0",
+    "drupal/externalauth": "*",
     "drupal/extlink": "^1.1",
     "drupal/field_group": "^3.0",
     "drupal/file_browser": "^1.2",

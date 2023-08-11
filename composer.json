@@ -211,7 +211,6 @@
     "drupal/webform": "^6.2@beta",
     "drupal/webform_views": "^5.0@alpha",
     "drupal/xmlsitemap": "^1.0",
-    "drush/drush": "^10.3",
     "enyo/dropzone": "^5.7",
     "geerlingguy/drupal-vm": "^6.0",
     "kint-php/kint": "^4.2",

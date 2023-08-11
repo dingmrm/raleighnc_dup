@@ -219,7 +219,7 @@
     "pantheon-systems/drupal-integrations": "^9",
     "pantheon-upstreams/upstream-configuration": "self.version",
     "simplesamlphp/composer-module-installer": "^1.1",
-    "simplesamlphp/simplesamlphp": "^1.19 || ^2.1 || dev-simplesamlphp-2.1",
+    "simplesamlphp/simplesamlphp": "^1.19",
     "symfony/phpunit-bridge": "^6.2"
   },
   "require-dev": {
@@ -340,7 +340,8 @@
       "drupal/core-composer-scaffold": true,
       "composer/installers": true,
       "simplesamlphp/composer-module-installer": true,
-      "mglaman/composer-drupal-lenient": true
+      "mglaman/composer-drupal-lenient": true,
+      "drupal/core-project-message": true
     }
   },
   "scripts": {

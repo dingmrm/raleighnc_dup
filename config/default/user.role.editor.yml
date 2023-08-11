@@ -87,6 +87,7 @@ permissions:
   - 'delete any slideshow media'
   - 'delete any web_video media'
   - 'delete media'
+  - 'delete own files'
   - 'dropzone upload files'
   - 'edit any alert_update content'
   - 'edit any blog_post content'

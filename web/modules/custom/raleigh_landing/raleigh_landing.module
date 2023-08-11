@@ -192,6 +192,7 @@ function raleigh_landing_remove_homepage_reference(EntityInterface $node) {
  */
 function raleigh_landing_get_homepage() {
   $homepage_ids = \Drupal::entityQuery('config_pages')
+    ->accessCheck(FALSE)
     ->condition('type', 'homepage')
     ->execute();
   if ($id = array_shift($homepage_ids)) {

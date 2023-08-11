@@ -284,9 +284,6 @@
         "drupal/node_revisions_autoclean": {
           "Drupal 9 Readiness": "./patches/node_revisions_autoclean_d9.patch"
         },
-        "drupal/optional_end_date": {
-          "Add try catch to handle Entity Storage Exception": "./patches/optional-end-date-entity-storage-exception.patch"
-        },
         "drupal/simplesamlphp_auth": {
 		      "Issue #2124117: Unable to masquerade when logging in via SAML": "https://www.drupal.org/files/issues/2022-06-16/2124117-21.patch"
 		  },

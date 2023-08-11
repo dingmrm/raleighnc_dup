@@ -6,7 +6,7 @@ _core:
   default_config_hash: tR-QPj8TCeAyfwJ3spmRMQ9dNB38_ofsXGsVaDuS3Qs
 id: file
 label: File
-description: 'Add documents to the site''s file repository.'
+description: "Add documents to the site's file repository."
 source: file
 queue_thumbnail_downloads: false
 new_revision: true

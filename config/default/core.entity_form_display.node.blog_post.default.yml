@@ -25,6 +25,7 @@ dependencies:
     - paragraphs
     - path
     - scheduler
+    - scheduler_content_moderation_integration
     - text
 third_party_settings:
   field_group:
@@ -187,13 +188,18 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 17
+    weight: 52
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: options_select
-    weight: 19
+    type: scheduler_moderation
+    weight: 53
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 50
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -224,13 +230,13 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 18
+    weight: 54
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: options_select
-    weight: 20
+    type: scheduler_moderation
+    weight: 55
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -242,5 +248,4 @@ content:
 hidden:
   field_blog_mailing_list_name: true
   promote: true
-  scheduler_settings: true
   sticky: true

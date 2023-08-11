@@ -4,10 +4,12 @@ status: true
 dependencies:
   module:
     - content_moderation
+    - file
 id: content_reviewer
 label: 'Content Reviewer'
 weight: -3
 is_admin: null
 permissions:
+  - 'delete own files'
   - 'view any unpublished content'
   - 'view latest version'

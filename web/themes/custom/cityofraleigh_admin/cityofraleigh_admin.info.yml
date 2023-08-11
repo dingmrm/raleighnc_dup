@@ -28,3 +28,6 @@ libraries-extend:
     - cityofraleigh_admin/media_library
   toolbar/toolbar:
     - cityofraleigh_admin/toolbar
+
+dependencies:
+  - 'stable9:stable9'

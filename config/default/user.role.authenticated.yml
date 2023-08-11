@@ -29,6 +29,7 @@ dependencies:
     - content_moderation
     - dropzonejs
     - entity_browser
+    - file
     - filter
     - google_analytics
     - media
@@ -68,6 +69,7 @@ permissions:
   - 'create slideshow media'
   - 'create web_video media'
   - 'delete own file media'
+  - 'delete own files'
   - 'delete own icon media'
   - 'delete own image media'
   - 'delete own slideshow media'

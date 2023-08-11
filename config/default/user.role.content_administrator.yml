@@ -145,6 +145,7 @@ permissions:
   - 'delete own directory_entry content'
   - 'delete own event content'
   - 'delete own event_series content'
+  - 'delete own files'
   - 'delete own news content'
   - 'delete own organizational_unit content'
   - 'delete own page content'

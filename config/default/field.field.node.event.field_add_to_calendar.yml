@@ -17,7 +17,7 @@ required: false
 translatable: false
 default_value:
   -
-    value: 1
+    value: '1'
 default_value_callback: ''
 settings:
   on_label: 'Add to Calendar'
@@ -49,9 +49,9 @@ settings:
     atc_privacy: public
     data_secure: auto
     data_calendars:
-      iCalendar: iCalendar
       'Google Calendar': 'Google Calendar'
       'Outlook Online': 'Outlook Online'
-      Outlook: 0
-      'Yahoo! Calendar': 0
+      iCalendar: iCalendar
+      Outlook: '0'
+      'Yahoo! Calendar': '0'
 field_type: add_to_calendar_field

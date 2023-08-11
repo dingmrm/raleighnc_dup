@@ -24,7 +24,7 @@ third_party_settings:
     unpublish_revision: false
 name: Alert
 type: alert
-description: 'Time sensitive announcements and emergencies that fall in the news feed with an ''Alert'' tag and optionally displayed as a site-wide banner. '
+description: "Time sensitive announcements and emergencies that fall in the news feed with an 'Alert' tag and optionally displayed as a site-wide banner. "
 help: ''
 new_revision: true
 preview_mode: 0

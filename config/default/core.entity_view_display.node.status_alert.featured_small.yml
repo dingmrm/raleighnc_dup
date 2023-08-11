@@ -42,6 +42,7 @@ content:
       separator: '-'
     third_party_settings:
       addtocalendar:
+        addtocalendar_show: 0
         addtocalendar_settings:
           style: blue
           display_text: 'Add to Calendar'
@@ -66,12 +67,11 @@ content:
           atc_privacy: public
           data_secure: auto
           data_calendars:
-            iCalendar: 0
-            'Google Calendar': 0
-            Outlook: 0
-            'Outlook Online': 0
-            'Yahoo! Calendar': 0
-        addtocalendar_show: 0
+            'Google Calendar': '0'
+            'Outlook Online': '0'
+            iCalendar: '0'
+            Outlook: '0'
+            'Yahoo! Calendar': '0'
     weight: 2
     region: content
   field_alert_type:

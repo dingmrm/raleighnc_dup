@@ -24,6 +24,8 @@ dependencies:
     - node.type.support_pages
     - workflows.workflow.author_workflow
     - workflows.workflow.content_moderation
+    - workflows.workflow.editor_workflow
+    - workflows.workflow.editorial_workflow
   module:
     - content_moderation
     - draggableviews
@@ -66,8 +68,6 @@ permissions:
   - 'create status_alert content'
   - 'create support_pages content'
   - 'create webform'
-  - 'delete own place content'
-  - 'delete place revisions'
   - 'dropzone upload files'
   - 'edit any alert_update content'
   - 'edit any blog_post content'
@@ -97,7 +97,10 @@ permissions:
   - 'use author_workflow transition create_new_draft'
   - 'use author_workflow transition submit_for_approval'
   - 'use author_workflow transition submit_for_review'
+  - 'use content_moderation transition archive'
   - 'use content_moderation transition changes_needed'
+  - 'use editor_workflow transition archive'
+  - 'use editorial_workflow transition archive'
   - 'use text format basic_html'
   - 'use text format full_html'
   - 'use text format restricted_html'

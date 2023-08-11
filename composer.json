@@ -93,7 +93,6 @@
     "drupal/bulk_update_fields": "^2.0",
     "drupal/cache_control_override": "^1.0@alpha",
     "drupal/captcha": "^1.1",
-    "drupal/change_author_action": "^1.0@alpha",
     "drupal/components": "^3.0@beta",
     "drupal/config_direct_save": "^3.0",
     "drupal/config_ignore": "^2.3",
@@ -144,6 +143,8 @@
     "drupal/mercury_editor": "2.1.x-dev",
     "drupal/mercury_editor_content_lock": "^1.0@alpha",
     "drupal/metatag": "^1.11",
+    "drupal/migrate_source_csv": "^3.5",
+    "drupal/migrate_tools": "^6.0",
     "drupal/moderated_content_bulk_publish": "^2.0",
     "drupal/module_filter": "^4.0",
     "drupal/multiple_selects": "^1.0",
@@ -153,7 +154,6 @@
     "drupal/pages_restriction": "^2.0",
     "drupal/pantheon_advanced_page_cache": "^2.1",
     "drupal/paragraphs": "^1.7",
-    "drupal/path_redirect_import": "^1.0",
     "drupal/pathauto": "^1.6",
     "drupal/protected_pages": "^1.1",
     "drupal/prototype": "^4.0",
@@ -168,21 +168,21 @@
     "drupal/robotstxt": "^1.4",
     "drupal/scanner": "^1.0@RC",
     "drupal/scheduled_transitions": "^2.0",
-    "drupal/scheduler": "^1.0",
-    "drupal/scheduler_content_moderation_integration": "^1.4",
+    "drupal/scheduler": "^2.0",
+    "drupal/scheduler_content_moderation_integration": "^2.0@beta",
     "drupal/seckit": "^2.0",
     "drupal/simple_block": "^1.0@beta",
     "drupal/simple_recaptcha": "^1.0@alpha",
-    "drupal/simplesamlphp_auth": "^3.2",
+    "drupal/simplesamlphp_auth": "4.x-dev@dev",
     "drupal/siteimprove": "^2.0",
     "drupal/smsframework": "^2.1",
     "drupal/social_media_links": "^2.9",
+    "drupal/stable": "^2.0",
     "drupal/stage_file_proxy": "^2.0",
     "drupal/stories": "^3.0@alpha",
     "drupal/svg_image": "^3.0",
     "drupal/swiftmailer": "^2.2",
     "drupal/symfony_mailer": "^1.1@beta",
-    "drupal/system_status": "^2.8",
     "drupal/tablefield": "^2.1",
     "drupal/tac_lite": "^1.5",
     "drupal/total_control": "^3.0",
@@ -209,6 +209,7 @@
     "guzzlehttp/guzzle": "^6.5",
     "kint-php/kint": "^4.2",
     "league/csv": "^9.2",
+    "mglaman/composer-drupal-lenient": "^1.0",
     "microsoft/microsoft-graph": "^1.97",
     "pantheon-systems/drupal-integrations": "^9",
     "pantheon-upstreams/upstream-configuration": "self.version",
@@ -226,9 +227,6 @@
       "jcalderonzumba/mink-phantomjs-driver": "^0.3.1",
       "mikey179/vfsstream": "^1.2",
       "phpunit/phpunit": "^8",
-      "pr0ject-x/px": "^1.0",
-      "pr0ject-x/px-drupal": "^1.0",
-      "pr0ject-x/px-drupalvm": "^1.0",
       "symfony/css-selector": "^2.8"
   },
   "conflict": {
@@ -277,9 +275,6 @@
       ],
       "enable-patching": true,
       "patches": {
-        "drupal/addtocalendar": {
-          "Issue #3002818: Allow to alter the values in the widget by contrib/custom modules": "https://www.drupal.org/files/issues/2023-07-27/addtocalendar-allow-to-alter-field-in-widget-3002818-15.patch"
-        },
         "drupal/config_ignore": {
           "Issue #2857247: Support for export filtering via Drush": "https://www.drupal.org/files/issues/2020-01-11/support-for-export-2857247-44.patch"
         },
@@ -310,12 +305,21 @@
           "Add try catch to handle Entity Storage Exception": "./patches/optional-end-date-entity-storage-exception.patch"
         },
         "drupal/simplesamlphp_auth": {
-          "Issue #2837029: All site forms fail after allowing Authenticated user role to log in with local accounts": "https://www.drupal.org/files/issues/2837029-2.patch",
-		  "Issue #2124117: Unable to masquerade when logging in via SAML": "https://www.drupal.org/files/issues/2022-06-16/2124117-21.patch"
-		},
+		      "Issue #2124117: Unable to masquerade when logging in via SAML": "https://www.drupal.org/files/issues/2022-06-16/2124117-21.patch"
+		  },
         "drupal/video_embed_field": {
           "Issue #2913598: Provide title attribute in iframe tag for accessibility": "https://www.drupal.org/files/issues/2019-09-19/video_embed_field-title_attribute-2913598-29.patch"
+        },
+        "drupal/tac_lite": {
+          "Drupal 10 Compadibility": "https://www.drupal.org/files/issues/2022-12-02/3325055-drupal-10-compatibility-02.patch"
+        },
+        "drupal/views_filters_populate": {
+          "Drupal 10 Compadibility": "https://www.drupal.org/files/issues/2023-05-15/views_filters_populate_d10-3290488-5.patch"
         }
+
+      },
+      "drupal-lenient": {
+        "allowed-list": ["drupal/tac_lite", "drupal/views_filters_populate"]
       },
       "composer-exit-on-patch-failure": true,
       "patchLevel": {
@@ -332,7 +336,8 @@
       "cweagans/composer-patches": true,
       "drupal/core-composer-scaffold": true,
       "composer/installers": true,
-      "simplesamlphp/composer-module-installer": true
+      "simplesamlphp/composer-module-installer": true,
+      "mglaman/composer-drupal-lenient": true
     }
   },
   "scripts": {

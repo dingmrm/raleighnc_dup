@@ -220,7 +220,6 @@
       "behat/behat": "3.*",
       "behat/mink": "^1.7",
       "behat/mink-extension": "^2.2",
-      "behat/mink-goutte-driver": "^1.2",
       "drush-ops/behat-drush-endpoint": "^0.0.4",
       "mikey179/vfsstream": "^1.2"
   },

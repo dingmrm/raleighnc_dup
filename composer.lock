@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "69331fcef1a20e5259bd08618be9296f",
+    "content-hash": "f313d7d3459922ce5764eb0bfb2ac4ec",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -20153,6 +20153,7 @@
         "drupal/entity_extra_field": 15,
         "drupal/entity_reference_layout": 15,
         "drupal/entity_usage": 10,
+        "drupal/gin": 5,
         "drupal/gin_toolbar": 5,
         "drupal/inline_entity_form": 5,
         "drupal/linkchecker": 15,

@@ -149,6 +149,7 @@ module:
   shortcut: 0
   simple_recaptcha: 0
   simple_recaptcha_webform: 0
+  simplesamlphp_auth: 0
   siteimprove: 0
   social_media_links: 0
   social_media_links_field: 0
@@ -191,6 +192,7 @@ module:
   pathauto: 1
   xmlsitemap: 1
   content_translation: 10
+  externalauth: 10
   views: 10
   paragraphs: 11
   tac_lite: 100

@@ -138,6 +138,7 @@
     "drupal/layout_paragraphs": "^2.0",
     "drupal/linkchecker": "^2.0@alpha",
     "drupal/linkit": "^6.0.0-rc1",
+    "drupal/mailsystem": "^4.4",
     "drupal/masquerade": "^2.0",
     "drupal/maxlength": "^2.0",
     "drupal/media_entity_file_replace": "^1.0",

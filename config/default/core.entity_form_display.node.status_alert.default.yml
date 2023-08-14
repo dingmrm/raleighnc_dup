@@ -29,6 +29,7 @@ dependencies:
     - paragraphs
     - path
     - scheduler
+    - scheduler_content_moderation_integration
     - text
 third_party_settings:
   field_group:
@@ -243,18 +244,18 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 19
+    weight: 52
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: options_select
-    weight: 29
+    type: scheduler_moderation
+    weight: 53
     region: content
     settings: {  }
     third_party_settings: {  }
   scheduler_settings:
-    weight: 28
+    weight: 50
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -292,13 +293,13 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 21
+    weight: 54
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: options_select
-    weight: 20
+    type: scheduler_moderation
+    weight: 55
     region: content
     settings: {  }
     third_party_settings: {  }

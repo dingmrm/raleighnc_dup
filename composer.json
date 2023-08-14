@@ -206,6 +206,7 @@
     "drupal/views_url_path_arguments": "^1.1",
     "drupal/viewsreference": "^2.0@beta",
     "drupal/webform": "^6.2@beta",
+    "drupal/webform_scheduled_tasks": "~2.0",
     "drupal/webform_views": "^5.0@alpha",
     "drupal/xmlsitemap": "^1.0",
     "drush/drush": "^11.0",

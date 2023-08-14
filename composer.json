@@ -9,11 +9,6 @@
         "url": "https://asset-packagist.org"
       },
       {
-        "name": "drupal/simplesamlphp_auth",
-        "type": "vcs",
-        "url": "https://git.drupalcode.org/issue/simplesamlphp_auth-3349278.git"
-      },
-      {
           "type": "package",
           "package": {
               "name": "enyo/dropzone",
@@ -197,7 +192,7 @@
     "drupal/twig_field_value": "^2",
     "drupal/twig_tweak": "^3.2",
     "drupal/ultimate_cron": "^2.0@alpha",
-    "drupal/upgrade_status": "*",
+    "drupal/upgrade_status": "^4.0",
     "drupal/video_embed_field": "^2.5",
     "drupal/viewfield": "^3.0@alpha",
     "drupal/views_bulk_operations": "^4",
@@ -217,11 +212,11 @@
     "geerlingguy/drupal-vm": "^6.0",
     "kint-php/kint": "^4.2",
     "league/csv": "^9.2",
-    "mglaman/composer-drupal-lenient": "^1.0",
     "microsoft/microsoft-graph": "^1.97",
     "pantheon-systems/drupal-integrations": "^9",
     "pantheon-upstreams/upstream-configuration": "self.version",
-    "simplesamlphp/composer-module-installer": "^1.1"
+    "simplesamlphp/composer-module-installer": "^1.1",
+    "simplesamlphp/simplesamlphp": "^1.19.7"
   },
   "conflict": {
           "drupal/drupal": "*"
@@ -299,21 +294,12 @@
           "Add try catch to handle Entity Storage Exception": "./patches/optional-end-date-entity-storage-exception.patch"
         },
         "drupal/simplesamlphp_auth": {
-		      "Issue #2124117: Unable to masquerade when logging in via SAML": "https://www.drupal.org/files/issues/2022-06-16/2124117-21.patch"
-		  },
+          "Issue #2837029: All site forms fail after allowing Authenticated user role to log in with local accounts": "https://www.drupal.org/files/issues/2837029-2.patch",
+		  "Issue #2124117: Unable to masquerade when logging in via SAML": "https://www.drupal.org/files/issues/2022-06-16/2124117-21.patch"
+		    },
         "drupal/video_embed_field": {
           "Issue #2913598: Provide title attribute in iframe tag for accessibility": "https://www.drupal.org/files/issues/2019-09-19/video_embed_field-title_attribute-2913598-29.patch"
-        },
-        "drupal/tac_lite": {
-          "Drupal 10 Compadibility": "https://www.drupal.org/files/issues/2022-12-02/3325055-drupal-10-compatibility-02.patch"
-        },
-        "drupal/views_filters_populate": {
-          "Drupal 10 Compadibility": "https://www.drupal.org/files/issues/2023-05-15/views_filters_populate_d10-3290488-5.patch"
         }
-
-      },
-      "drupal-lenient": {
-        "allowed-list": ["drupal/simplesamlphp_auth", "drupal/tac_lite", "drupal/views_filters_populate", "drupal/cache_control_override", "drupal/adminimal_theme", "drupal/auditfiles"]
       },
       "composer-exit-on-patch-failure": true,
       "patchLevel": {
@@ -331,7 +317,6 @@
       "drupal/core-composer-scaffold": true,
       "composer/installers": true,
       "simplesamlphp/composer-module-installer": true,
-      "mglaman/composer-drupal-lenient": true,
       "drupal/core-project-message": true
     }
   },

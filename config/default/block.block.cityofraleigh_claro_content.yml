@@ -1,0 +1,22 @@
+uuid: 74a79b68-dd2c-4bc3-b1c8-d394e94e4ff4
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - cityofraleigh_claro
+_core:
+  default_config_hash: fNNLN48MSGSLiqwIFywCuxH2Dk_IxDbaP0kYhg_IPrg
+id: cityofraleigh_claro_content
+theme: cityofraleigh_claro
+region: content
+weight: -3
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

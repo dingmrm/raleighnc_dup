@@ -1,0 +1,20 @@
+uuid: 135fc857-787b-4bd6-9a90-481d6b2e2daf
+langcode: en
+status: true
+dependencies:
+  module:
+    - raleigh_alerts
+  theme:
+    - cityofraleigh_claro
+id: cityofraleigh_claro_raleighsitewidealert
+theme: cityofraleigh_claro
+region: header
+weight: -6
+provider: null
+plugin: raleigh_alert_block
+settings:
+  id: raleigh_alert_block
+  label: 'Raleigh Sitewide Alert'
+  label_display: '0'
+  provider: raleigh_alerts
+visibility: {  }

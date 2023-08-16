@@ -1,23 +1,9 @@
 _core:
   default_config_hash: lZDKo7p2TDqp_nhmajtFifLZOvycKDhQofnSKIS8Sk0
 content_types:
-  alert: '0'
-  alert_update: '0'
-  blog_post: '0'
-  directory_entry: '0'
-  event: '0'
-  event_series: '0'
-  internal_update: '0'
   news: '1'
-  organizational_unit: '0'
   page: '1'
-  place: '0'
-  project: '0'
-  service: '0'
-  service_core: '0'
-  status_alert: '0'
-  support_pages: '0'
-edit_screen_theme: claro
+edit_screen_theme: cityofraleigh_claro
 skip_create_form: {  }
 mobile_presets:
   -

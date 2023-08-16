@@ -1,0 +1,11 @@
+.me-node-form .field--widget-moderation-state-default {
+  border-top: 0;
+}
+
+.me-node-form .field--widget-moderation-state-default .form-wrapper > * {
+  margin-bottom: 0;
+}
+
+.me-node-form .field--widget-moderation-state-default .form-wrapper > * + * {
+  margin-top: .75rem;
+}

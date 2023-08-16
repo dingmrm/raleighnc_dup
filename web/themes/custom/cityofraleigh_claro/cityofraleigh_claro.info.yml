@@ -1,0 +1,9 @@
+name: City of Raleigh - Claro
+type: theme
+description: 'Claro overrides for City of Raleigh'
+core_version_requirement: ^8 || ^9 || ^10
+base theme: claro
+
+libraries-extend:
+  mercury_editor/node_form:
+    - cityofraleigh_claro/me_node_form

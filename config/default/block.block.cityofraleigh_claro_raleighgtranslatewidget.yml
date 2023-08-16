@@ -1,0 +1,20 @@
+uuid: be20ecb6-d5b3-4688-afbb-9c352f8098fa
+langcode: en
+status: true
+dependencies:
+  module:
+    - raleigh_gtranslate
+  theme:
+    - cityofraleigh_claro
+id: cityofraleigh_claro_raleighgtranslatewidget
+theme: cityofraleigh_claro
+region: footer
+weight: 0
+provider: null
+plugin: raleigh_gtranslate_block
+settings:
+  id: raleigh_gtranslate_block
+  label: 'Raleigh GTranslate Widget'
+  label_display: '0'
+  provider: raleigh_gtranslate
+visibility: {  }

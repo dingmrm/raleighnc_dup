@@ -1,0 +1,22 @@
+uuid: 41f6f8a4-0553-4c95-a971-19258efde95e
+langcode: en
+status: true
+dependencies:
+  theme:
+    - cityofraleigh_claro
+_core:
+  default_config_hash: qHdtze2DZ2mFfaJadxjZz6epm92_SN9SAFY4yJGl8Fo
+id: cityofraleigh_claro_local_tasks
+theme: cityofraleigh_claro
+region: content
+weight: -6
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

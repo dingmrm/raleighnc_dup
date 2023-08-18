@@ -96,6 +96,7 @@ permissions:
   - 'reschedule scheduled transitions node status_alert'
   - 'reschedule scheduled transitions node support_pages'
   - 'revert place revisions'
+  - 'use author_workflow transition archive'
   - 'use author_workflow transition create_new_draft'
   - 'use author_workflow transition submit_for_approval'
   - 'use author_workflow transition submit_for_review'

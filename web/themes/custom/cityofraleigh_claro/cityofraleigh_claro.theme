@@ -1,5 +1,6 @@
 <?php
 
+use Drupal\Core\Entity\ContentEntityFormInterface;
 
 /**
  * Implements hook_form_alter()
@@ -42,6 +43,22 @@ function cityofraleigh_claro_form_alter( &$form, \Drupal\Core\Form\FormStateInte
       $form['options']['#type'] = 'details';
       $form['options']['#accordion_item'] = TRUE;
       $form['options']['#weight'] = 10;
+    }
+
+    //
+    // Add xmlsitemap form to Mercury Editor
+    //
+    if (\Drupal::moduleHandler()->moduleExists('xmlsitemap')) {
+      $form_object = $form_state->getFormObject();
+
+      // Check if bundle is enabled
+      if ($form_object instanceof ContentEntityFormInterface) {
+        $entity = $form_object->getEntity();
+        if ( xmlsitemap_link_bundle_check_enabled('node', $entity->bundle())) {
+          // Add xmlsitemap form to Mercury Editor
+          xmlsitemap_add_form_link_options($form, $entity->getEntityTypeId(), $entity->bundle(), $entity->id());
+        }
+      }
     }
   }
 }

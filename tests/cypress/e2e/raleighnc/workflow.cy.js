@@ -96,12 +96,12 @@ context('Workflows', () => {
         cy.log(`${role} SHOULD ${hasPermission ? '' : 'NOT '} be able to create ${contentType}`);
 
         if (hasPermission) {
-          cy.get('#block-cityofraleigh-admin-content').should(
+          cy.get('.block-system-main-block').should(
             'not.contain',
             'You are not authorized to access this page.'
           );
         } else {
-          cy.get('#block-cityofraleigh-admin-content').should(
+          cy.get('.block-system-main-block').should(
             'contain',
             'You are not authorized to access this page.'
           );

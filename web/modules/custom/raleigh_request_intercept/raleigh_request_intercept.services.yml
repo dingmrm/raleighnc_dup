@@ -1,0 +1,5 @@
+services:
+  raleigh_redirect_intercept_events_subscriber:
+    class: '\Drupal\raleigh_request_intercept\EventSubscriber\RaleighInterceptRequest'
+    tags:
+      - { name: 'event_subscriber' }

@@ -47,8 +47,9 @@ third_party_settings:
       format_type: details
       format_settings:
         classes: ''
+        show_empty_fields: false
         id: ''
-        open: false
+        open: true
         description: "For Department Directory Select Department and Service Unit\r\nFor Boards, Commissions and Committee Directory Select Department and Boards, Commissions and Committee but DON'T SELECT SERVICE UNIT"
         required_fields: true
     group_boards_commissions:

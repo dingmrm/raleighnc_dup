@@ -63,7 +63,7 @@
       <div class="page-content o-layout-h-offset-content">
         {{ content.field_text_intro }}
         <div{{ content_attributes }}>
-          {{ content.field_content_primary|field_value }}
+          {{ content.field_content_primary }}
         </div>
         {% if drupal_view_result('news_by_relation', 'by_event', node.id()) %}
         <h2>Associated News & Alerts</h2>

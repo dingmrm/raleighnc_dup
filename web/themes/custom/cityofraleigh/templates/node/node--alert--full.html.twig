@@ -38,7 +38,7 @@
 
       <div class="page-content o-layout-h-offset-content">
         {{ content.field_text_intro }}
-        {{ content.field_content_primary|field_value }}
+        {{ content.field_content_primary }}
         {% if drupal_view_result('alert_updates', 'by_alert', node.id()) %}
           <div class="o-layout-subsection o-layout-single-column">
             {% include '@cityofraleigh-components/section-header/section-header.twig' with {

@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - core.entity_form_mode.paragraph.fixed_position
     - field.field.node.service.field_climate_action_plan
     - field.field.node.service.field_climate_plan_action
     - field.field.node.service.field_contact
@@ -27,9 +28,10 @@ dependencies:
     - content_moderation
     - dynamic_entity_reference
     - field_group
+    - inline_entity_form
+    - layout_paragraphs
     - metatag
     - multiple_selects
-    - paragraphs
     - path
     - scheduler
     - scheduler_content_moderation_integration
@@ -108,16 +110,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_content_primary:
-    type: entity_reference_paragraphs
+    type: layout_paragraphs
     weight: 9
     region: content
     settings:
-      title: content
-      title_plural: content
-      edit_mode: open
-      add_mode: dropdown
-      form_display_mode: default
-      default_paragraph_type: _none
+      preview_view_mode: default
+      nesting_depth: 0
+      require_layouts: 0
+      empty_message: ''
     third_party_settings: {  }
   field_core_service:
     type: entity_reference_autocomplete
@@ -163,23 +163,17 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_image_primary:
-    type: paragraphs
+    type: inline_entity_form_simple
     weight: 8
     region: content
     settings:
-      title: image
-      title_plural: images
-      edit_mode: open
-      closed_mode: summary
-      autocollapse: none
-      closed_mode_threshold: 0
-      add_mode: button
-      form_display_mode: fixed_position
-      default_paragraph_type: stories_image
-      features:
-        add_above: '0'
-        collapse_edit_all: '0'
-        duplicate: '0'
+      form_mode: fixed_position
+      override_labels: false
+      label_singular: ''
+      label_plural: ''
+      collapsible: false
+      collapsed: false
+      revision: false
     third_party_settings: {  }
   field_lead_organizational_unit:
     type: entity_reference_autocomplete

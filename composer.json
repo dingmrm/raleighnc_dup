@@ -346,7 +346,8 @@
       "cweagans/composer-patches": true,
       "drupal/core-composer-scaffold": true,
       "composer/installers": true,
-      "simplesamlphp/composer-module-installer": true
+      "simplesamlphp/composer-module-installer": true,
+      "drupal/core-project-message": true
     }
   },
   "scripts": {

@@ -22,6 +22,8 @@
   },
   "dependencies": {
     "backstopjs": "^5.3.2",
+    "cypress-iframe": "^1.0.1",
+    "cypress-mercury-editor": "https://github.com/AtenDesignGroup/cypress-mercury-editor.git",
     "npm-merge-driver": "^2.3.6"
   }
 }

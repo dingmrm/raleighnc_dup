@@ -1,0 +1,25 @@
+uuid: fcb9db0c-8bd4-4fe4-9f23-d17030fcf42a
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.secondary
+  module:
+    - system
+  theme:
+    - cityofraleigh_claro
+id: cityofraleigh_claro_secondary
+theme: cityofraleigh_claro
+region: sidebar_first
+weight: 0
+provider: null
+plugin: 'system_menu_block:secondary'
+settings:
+  id: 'system_menu_block:secondary'
+  label: Secondary
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

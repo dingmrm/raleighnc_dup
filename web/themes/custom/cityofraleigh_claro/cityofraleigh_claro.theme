@@ -1,0 +1,64 @@
+<?php
+
+use Drupal\Core\Entity\ContentEntityFormInterface;
+
+/**
+ * Implements hook_form_alter()
+ */
+function cityofraleigh_claro_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id ) {
+  // If form_id matches the pattern 'node_[bundle]_mercury_editor_form'
+  if (preg_match('/^node_[a-z_]+_mercury_editor_form$/', $form_id)) {
+
+    $form['moderation'] = [
+      '#type' => 'container',
+      '#weight' => -2,
+      '#attributes' => [
+        'class' => ['entity-meta'],
+      ],
+    ];
+    if (isset($form['moderation_state'])) {
+      $form['moderation_state']['#weight'] = 0;
+      $form['moderation_state']['#group'] = 'moderation';
+    }
+    if (isset($form['meta'])) {
+      $form['meta']['#weight'] = 10;
+      $form['meta']['#group'] = 'moderation';
+    }
+    $form['content_state'] = [
+      '#type' => 'container',
+      '#accordion' => TRUE,
+      '#weight' => -1,
+      '#attributes' => [
+        'class' => ['content-state', 'entity-meta'],
+      ],
+    ];
+    if (isset($form['author'])) {
+      $form['author']['#group'] = 'content_state';
+      $form['author']['#type'] = 'details';
+      $form['author']['#accordion_item'] = TRUE;
+      $form['author']['#weight'] = 0;
+    }
+    if (isset($form['options'])) {
+      $form['options']['#group'] = 'content_state';
+      $form['options']['#type'] = 'details';
+      $form['options']['#accordion_item'] = TRUE;
+      $form['options']['#weight'] = 10;
+    }
+
+    //
+    // Add xmlsitemap form to Mercury Editor
+    //
+    if (\Drupal::moduleHandler()->moduleExists('xmlsitemap')) {
+      $form_object = $form_state->getFormObject();
+
+      // Check if bundle is enabled
+      if ($form_object instanceof ContentEntityFormInterface) {
+        $entity = $form_object->getEntity();
+        if ( xmlsitemap_link_bundle_check_enabled('node', $entity->bundle())) {
+          // Add xmlsitemap form to Mercury Editor
+          xmlsitemap_add_form_link_options($form, $entity->getEntityTypeId(), $entity->bundle(), $entity->id());
+        }
+      }
+    }
+  }
+}

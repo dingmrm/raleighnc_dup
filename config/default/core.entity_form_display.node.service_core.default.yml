@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - core.entity_form_mode.paragraph.fixed_position
     - field.field.node.service_core.field_contact
     - field.field.node.service_core.field_content_primary
     - field.field.node.service_core.field_core_service_mailing_list_
@@ -27,11 +28,11 @@ dependencies:
   module:
     - content_moderation
     - field_group
+    - inline_entity_form
     - link
     - maxlength
     - media_library
     - metatag
-    - paragraphs
     - path
     - scheduler
     - scheduler_content_moderation_integration
@@ -46,7 +47,7 @@ third_party_settings:
       label: Organization
       region: content
       parent_name: ''
-      weight: 19
+      weight: 18
       format_type: details
       format_settings:
         classes: ''
@@ -63,7 +64,7 @@ third_party_settings:
       label: Featured
       region: content
       parent_name: ''
-      weight: 8
+      weight: 7
       format_type: html_element
       format_settings:
         classes: ''
@@ -99,33 +100,21 @@ mode: default
 content:
   created:
     type: datetime_timestamp
-    weight: 11
+    weight: 10
     region: content
     settings: {  }
     third_party_settings: {  }
   field_contact:
     type: text_textarea
-    weight: 16
+    weight: 15
     region: content
     settings:
       rows: 5
       placeholder: ''
     third_party_settings: {  }
-  field_content_primary:
-    type: entity_reference_paragraphs
-    weight: 7
-    region: content
-    settings:
-      title: content
-      title_plural: content
-      edit_mode: open
-      add_mode: dropdown
-      form_display_mode: default
-      default_paragraph_type: _none
-    third_party_settings: {  }
   field_core_svc_mailing_list_id:
     type: string_textfield
-    weight: 17
+    weight: 16
     region: content
     settings:
       size: 60
@@ -186,27 +175,21 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_image_primary:
-    type: paragraphs
+    type: inline_entity_form_simple
     weight: 6
     region: content
     settings:
-      title: image
-      title_plural: images
-      edit_mode: open
-      closed_mode: summary
-      autocollapse: none
-      closed_mode_threshold: 0
-      add_mode: button
-      form_display_mode: fixed_position
-      default_paragraph_type: _none
-      features:
-        add_above: '0'
-        collapse_edit_all: '0'
-        duplicate: '0'
+      form_mode: fixed_position
+      override_labels: false
+      label_singular: ''
+      label_plural: ''
+      collapsible: false
+      collapsed: false
+      revision: false
     third_party_settings: {  }
   field_metatags:
     type: metatag_firehose
-    weight: 14
+    weight: 13
     region: content
     settings:
       sidebar: true
@@ -214,7 +197,7 @@ content:
     third_party_settings: {  }
   field_social_links:
     type: social_media_links_field_default
-    weight: 9
+    weight: 8
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -262,13 +245,13 @@ content:
     third_party_settings: {  }
   moderation_state:
     type: moderation_state_default
-    weight: 18
+    weight: 17
     region: content
     settings: {  }
     third_party_settings: {  }
   path:
     type: path
-    weight: 12
+    weight: 11
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -291,7 +274,7 @@ content:
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 15
+    weight: 14
     region: content
     settings:
       display_label: true
@@ -306,7 +289,7 @@ content:
     third_party_settings: {  }
   uid:
     type: entity_reference_autocomplete
-    weight: 10
+    weight: 9
     region: content
     settings:
       match_operator: CONTAINS
@@ -327,11 +310,12 @@ content:
     settings: {  }
     third_party_settings: {  }
   url_redirects:
-    weight: 13
+    weight: 12
     region: content
     settings: {  }
     third_party_settings: {  }
 hidden:
+  field_content_primary: true
   field_core_service_mailing_list_: true
   field_social_media: true
   field_subbrand_logo: true

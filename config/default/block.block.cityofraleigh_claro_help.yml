@@ -1,0 +1,30 @@
+uuid: 31253e0b-5993-4c7e-86c8-96223ec186dd
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+    - node
+  theme:
+    - cityofraleigh_claro
+_core:
+  default_config_hash: MhtNdV__HKRTab0ZPjkPNfYL4Ng4UPBucDLoC7Rg5Eo
+id: cityofraleigh_claro_help
+theme: cityofraleigh_claro
+region: content
+weight: -7
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility:
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      place: place

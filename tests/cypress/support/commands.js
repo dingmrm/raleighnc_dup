@@ -165,3 +165,137 @@ Cypress.Commands.add('createUserWithRole', (username, password, roles = []) => {
       })
     })
 });
+
+Cypress.Commands.add(
+  'typeCkeditor',
+  {
+    prevSubject: true,
+  },
+  (prevSubject, html) => {
+  cy.get(prevSubject).invoke('attr', 'id').as('ckeditorInstance');
+
+  cy.get('@ckeditorInstance').then((id) => {
+    const instance = cy.state('window').CKEDITOR.instances[id];
+    if (instance.status !== "ready") {
+      instance.on("instanceReady", event => {
+        event.editor.setData(html);
+      });
+    } else {
+      instance.setData(html);
+    }
+
+    cy.get(`#${id} + .cke iframe`).its('0.contentDocument').then((contentDoc) => {
+      cy.get(contentDoc).find('body').contains(html);
+    });
+  });
+});
+
+/**
+ * Populates the Primary Image field on a page.
+ * @param {Object} options
+ * @param {String} options.search
+ *  The search term to use in the media library filter to find an image.
+ * @param {String} options.src
+ *  The src attribute of the desired image. Used to verify the image is present.
+ */
+Cypress.Commands.add('corPopulatePrimaryImage', (options) => {
+  const image = {
+    search: 'dix-park-downtown-skyline',
+    src: 'dix-park-downtown-skyline',
+    ...options
+  };
+
+  cy.get('input[data-drupal-selector="edit-field-image-primary-0-inline-entity-form-field-stories-image-open-button"]')
+    .click();
+  cy.get('.media-library-view .views-exposed-form input[data-drupal-selector="edit-name"]')
+    .type(`${image.search}{enter}`);
+  cy.get(`img[src*="${image.src}"]`)
+    .should('be.visible');
+  cy.get('.media-library-view input[data-drupal-selector="edit-media-library-select-form-0"]')
+    .check();
+  cy.get('button.media-library-select')
+    .click();
+  cy.get('a.media-library-edit__link')
+    .should('be.visible');
+});
+
+/**
+ * Ensures supplied value is an array.
+ *
+ * @param {*} value
+ * @param {*} defaultValue
+ * @returns [*]
+ *
+ */
+function forceArrayValue (value, defaultValue) {
+  let inputs;
+
+  switch (typeof value) {
+    case 'string':
+      inputs = [value];
+      break;
+    case 'array':
+      inputs = value.length ? value : [defaultValue];
+      break;
+    default:
+      inputs = [defaultValue];
+  }
+  return inputs;
+}
+
+Cypress.Commands.add('corPopulateTitle', (value) => {
+  cy.get('#edit-title-0-value')
+    .clear()
+    .type(value);
+});
+
+Cypress.Commands.add('corPopulateRevisionLog', (value) => {
+  cy.get('#edit-revision-log-0-value')
+    .clear()
+    .type(value);
+});
+
+Cypress.Commands.add('corPopulateDepartment', (value) => {
+  const defaultValue = 'Parks, Recreation and Cultural Resources (33921)';
+  const inputs = forceArrayValue(value, defaultValue);
+
+  inputs.forEach((input, index) => {
+    cy.get(`input[data-drupal-selector="edit-field-department-${index}-target-id"]`)
+      .type(input);
+
+    if (inputs.length > 1) {
+      cy.get(`input[name="field_department_add_more"]`)
+        .click();
+    }
+  });
+});
+
+Cypress.Commands.add('corPopulateServiceUnit', (value) => {
+  const defaultValue = 'Parks, "Recreation and Cultural Resources-Parks (33271)"';
+  const inputs = forceArrayValue(value, defaultValue);
+
+  inputs.forEach((input, index) => {
+    cy.get(`input[data-drupal-selector="edit-field-division-or-service-unit-${index}-target-id"]`)
+      .type(input);
+
+    if (inputs.length > 1) {
+      cy.get(`input[name="field_division-or-service-unit_add_more"]`)
+        .click();
+    }
+  });
+});
+
+Cypress.Commands.add('corPopulateCoreService', (value) => {
+  const defaultValue = 'Parks (41)';
+  const inputs = forceArrayValue(value, defaultValue);
+
+  inputs.forEach((input, index) => {
+    cy.get(`input[data-drupal-selector="edit-field-core-service-${index}-target-id"]`)
+      .type(input);
+
+    if (inputs.length > 1) {
+      cy.get(`input[name="field_core_service_add_more"]`)
+        .click();
+    }
+  });
+});

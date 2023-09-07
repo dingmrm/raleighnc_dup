@@ -1,0 +1,38 @@
+uuid: 0be5e795-f36a-4ce4-ae33-e403f3ba1b41
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - raleigh_share
+  theme:
+    - cityofraleigh_claro
+id: cityofraleigh_claro_socialshareblock
+theme: cityofraleigh_claro
+region: sidebar_first
+weight: -6
+provider: null
+plugin: socialshareblock
+settings:
+  id: socialshareblock
+  label: 'Social share block'
+  label_display: '0'
+  provider: raleigh_share
+visibility:
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      alert: alert
+      blog_post: blog_post
+      event: event
+      event_series: event_series
+      news: news
+      organizational_unit: organizational_unit
+      page: page
+      place: place
+      project: project
+      service: service
+      service_core: service_core

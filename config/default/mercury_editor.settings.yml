@@ -1,23 +1,23 @@
 _core:
   default_config_hash: lZDKo7p2TDqp_nhmajtFifLZOvycKDhQofnSKIS8Sk0
 content_types:
-  alert: '0'
-  alert_update: '0'
-  blog_post: '0'
-  directory_entry: '0'
-  event: '0'
-  event_series: '0'
-  internal_update: '0'
+  alert: '1'
+  alert_update: '1'
+  blog_post: '1'
+  directory_entry: '1'
+  event: '1'
+  event_series: '1'
+  internal_update: '1'
   news: '1'
-  organizational_unit: '0'
+  organizational_unit: '1'
   page: '1'
-  place: '0'
-  project: '0'
-  service: '0'
-  service_core: '0'
-  status_alert: '0'
-  support_pages: '0'
-edit_screen_theme: claro
+  place: '1'
+  project: '1'
+  service: '1'
+  service_core: '1'
+  status_alert: '1'
+  support_pages: '1'
+edit_screen_theme: cityofraleigh_claro
 skip_create_form: {  }
 mobile_presets:
   -

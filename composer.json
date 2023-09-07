@@ -301,8 +301,11 @@
         },
         "drupal/simplesamlphp_auth": {
           "Issue #2837029: All site forms fail after allowing Authenticated user role to log in with local accounts": "https://www.drupal.org/files/issues/2837029-2.patch",
-		  "Issue #2124117: Unable to masquerade when logging in via SAML": "https://www.drupal.org/files/issues/2022-06-16/2124117-21.patch"
-		    },
+          "Issue #2124117: Unable to masquerade when logging in via SAML": "https://www.drupal.org/files/issues/2022-06-16/2124117-21.patch"
+        },
+        "drupal/siteimprove": {
+          "Issue #3376230: NULL is not defined Javascript error": "https://git.drupalcode.org/project/siteimprove/-/merge_requests/17.patch"
+        },
         "drupal/video_embed_field": {
           "Issue #2913598: Provide title attribute in iframe tag for accessibility": "https://www.drupal.org/files/issues/2019-09-19/video_embed_field-title_attribute-2913598-29.patch"
         }

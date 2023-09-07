@@ -7,7 +7,6 @@
 {% set projects_by_relation = drupal_view_result('projects_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) %}
 {% set status_alerts_by_relation = drupal_view_result('status_alerts_by_relation', 'by_service', node.id()) %}
 
-{#{% set alert_type = content.field_alert_type.0['#title'] %}#}
 {%
   set classes = [
   'status-alert-full'
@@ -18,7 +17,6 @@
   'status-alert-type--' ~ content.field_alert_type.0['#title']|lower,
 ]
 %}
-{#{{ dump(content.field_alert_type.0['#title']) }}#}
 
 <article{{ attributes.addClass(classes) }}>
   <div class="o-layout-sidebar-after o-layout-section">
@@ -70,7 +68,7 @@
         <a class="button go-back-link" href="/services/parks/parks-alerts">Back to Parks Alerts</a>
     {% endif %}
     {% if back_btn == "Road Closure" %}
-        <a class="button go-back-link" href="/services/transit-streets-and-sidewalks/road-closure">Back to Road Closure Alerts</a>
+        <a class="button go-back-link" href="/closures-and-detours">Back to Road Closure Alerts</a>
     {% endif %}
     {% if back_btn == "Greenways" %}
         <a class="button go-back-link" href="/home/content/PRecDesignDevelop/Articles/GreenwayRepairs.html">Back to Greenways Alerts</a>

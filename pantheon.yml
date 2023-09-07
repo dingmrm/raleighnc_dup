@@ -3,3 +3,8 @@ web_docroot: true
 php_version: 8.1
 drush_version: 10
 enforce_https: transitional
+protected_web_paths:
+- /autodiscover/autodiscover.xml
+- /AutoDiscover/autodiscover.xml
+- /xmlrpc.php
+- /undefined

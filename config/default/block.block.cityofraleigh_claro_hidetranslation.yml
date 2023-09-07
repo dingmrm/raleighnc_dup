@@ -1,0 +1,25 @@
+uuid: 74721806-01ca-4386-8a73-2ab30a4baf9d
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:0992d42b-d8d7-4d8b-b998-add0899e2d4d'
+  module:
+    - block_content
+  theme:
+    - cityofraleigh_claro
+id: cityofraleigh_claro_hidetranslation
+theme: cityofraleigh_claro
+region: content
+weight: -2
+provider: null
+plugin: 'block_content:0992d42b-d8d7-4d8b-b998-add0899e2d4d'
+settings:
+  id: 'block_content:0992d42b-d8d7-4d8b-b998-add0899e2d4d'
+  label: 'hide translation'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

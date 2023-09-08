@@ -1,4 +1,4 @@
-uuid: a17b563c-ca68-473a-8ded-4942f842ad88
+uuid: dbee5f7b-8f1a-4470-ae30-c6bbf819f879
 langcode: en
 status: true
 dependencies:
@@ -398,15 +398,6 @@ display:
             date_format: short
             custom_date_format: ''
             timezone: ''
-            tooltip:
-              date_format: ''
-              custom_date_format: ''
-            time_diff:
-              enabled: false
-              future_format: '@interval hence'
-              past_format: '@interval ago'
-              granularity: 2
-              refresh: 60
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -474,15 +465,6 @@ display:
             date_format: short
             custom_date_format: ''
             timezone: ''
-            tooltip:
-              date_format: ''
-              custom_date_format: ''
-            time_diff:
-              enabled: false
-              future_format: '@interval hence'
-              past_format: '@interval ago'
-              granularity: 2
-              refresh: 60
           group_column: value
           group_columns: {  }
           group_rows: true

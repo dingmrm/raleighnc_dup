@@ -479,15 +479,6 @@ display:
             date_format: short
             custom_date_format: ''
             timezone: ''
-            tooltip:
-              date_format: ''
-              custom_date_format: ''
-            time_diff:
-              enabled: false
-              future_format: '@interval hence'
-              past_format: '@interval ago'
-              granularity: 2
-              refresh: 60
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -1266,33 +1257,6 @@ display:
           admin_label: author
           plugin_id: standard
           required: false
-        field_organizational_unit:
-          id: field_organizational_unit
-          table: node__field_organizational_unit
-          field: field_organizational_unit
-          relationship: none
-          group_type: group
-          admin_label: 'field_organizational_unit: Content'
-          plugin_id: standard
-          required: false
-        field_department:
-          id: field_department
-          table: node__field_department
-          field: field_department
-          relationship: none
-          group_type: group
-          admin_label: 'field_department: Content'
-          plugin_id: standard
-          required: false
-        field_organizational_unit:
-          id: field_organizational_unit
-          table: node__field_organizational_unit
-          field: field_organizational_unit
-          relationship: none
-          group_type: group
-          admin_label: 'field_organizational_unit: Content'
-          plugin_id: standard
-          required: true
       show_admin_links: false
       display_extenders: {  }
     cache_metadata:
@@ -1349,7 +1313,7 @@ display:
           group_type: group
           admin_label: author
           plugin_id: standard
-          required: true
+          required: false
       display_description: ''
       display_extenders:
         metatag_display_extender:

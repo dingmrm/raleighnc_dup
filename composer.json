@@ -9,11 +9,6 @@
         "url": "https://asset-packagist.org"
       },
       {
-        "name": "drupal/simplesamlphp_auth",
-        "type": "vcs",
-        "url": "https://git.drupalcode.org/issue/simplesamlphp_auth-3349278.git"
-      },
-      {
           "type": "package",
           "package": {
               "name": "enyo/dropzone",
@@ -180,6 +175,7 @@
     "drupal/seckit": "^2.0",
     "drupal/simple_block": "^1.0@beta",
     "drupal/simple_recaptcha": "^1.0@alpha",
+    "drupal/simplesamlphp_auth": "4.x-dev@dev",
     "drupal/siteimprove": "^2.0",
     "drupal/smsframework": "^2.1",
     "drupal/social_media_links": "^2.9",
@@ -194,6 +190,7 @@
     "drupal/twig_field_value": "^2",
     "drupal/twig_tweak": "^3.2",
     "drupal/ultimate_cron": "^2.0@alpha",
+    "drupal/upgrade_status": "^4.0",
     "drupal/video_embed_field": "^2.5",
     "drupal/viewfield": "^3.0@alpha",
     "drupal/views_bulk_operations": "^4",
@@ -214,7 +211,8 @@
     "mglaman/composer-drupal-lenient": "^1.0",
     "microsoft/microsoft-graph": "^1.97",
     "pantheon-systems/drupal-integrations": "^9",
-    "simplesamlphp/composer-module-installer": "^1.1"
+    "simplesamlphp/composer-module-installer": "^1.1",
+    "simplesamlphp/simplesamlphp": "dev-simplesamlphp-2.1"
   },
   "conflict": {
           "drupal/drupal": "*"

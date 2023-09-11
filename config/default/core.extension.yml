@@ -82,6 +82,7 @@ module:
   language: 0
   layout_discovery: 0
   layout_paragraphs: 0
+  legacy_me_layouts: 0
   link: 0
   linkchecker: 0
   linkit: 0

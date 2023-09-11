@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f3f76c01708f1ba3896ae489478b50a3",
+    "content-hash": "bbba2467fb3faf5ceb22e3db3d526a3b",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -7337,7 +7337,7 @@
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/mercury_editor.git",
-                "reference": "9c741ffba52c9af12536b0fb546edf41034379e2"
+                "reference": "9342d7ddde6d058f4b8900d89beb0ab4e393016e"
             },
             "require": {
                 "drupal/core": "^9 || ^10",
@@ -7345,10 +7345,7 @@
                 "drupal/style_options": "1.0.x-dev@dev"
             },
             "require-dev": {
-                "drupal/layout_paragraphs": "*",
-                "drupal/mercury_editor_components": "*",
-                "drupal/paragraphs": "*",
-                "drupal/style_options": "*"
+                "drupal/layout_paragraphs": "*"
             },
             "type": "drupal-module",
             "extra": {
@@ -7356,8 +7353,8 @@
                     "dev-2.1.x": "2.1.x-dev"
                 },
                 "drupal": {
-                    "version": "2.1.0-alpha6+1-dev",
-                    "datestamp": "1691481452",
+                    "version": "2.1.0-alpha8+3-dev",
+                    "datestamp": "1694208332",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Dev releases are not covered by Drupal security advisories."

@@ -66,14 +66,16 @@ function cityofraleigh_preprocess_page( &$variables ) {
     // Get the current moderation state of the current view
     $state = $node->get('moderation_state')->getValue();
 
-    // Switch based on the current state
-    switch( $state[ 0 ][ 'value' ] ) {
+    if (!empty($state)) {
+      // Switch based on the current state
+      switch( $state[ 0 ][ 'value' ] ) {
 
-      // Archived & draft pages need a variable set to display the status bar
-      case 'archived':
-      case 'draft':
-        $variables[ 'page_status' ][] = $state[ 0 ][ 'value' ];
-        break;
+        // Archived & draft pages need a variable set to display the status bar
+        case 'archived':
+        case 'draft':
+          $variables[ 'page_status' ][] = $state[ 0 ][ 'value' ];
+          break;
+      }
     }
   }
 }

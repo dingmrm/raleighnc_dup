@@ -6,7 +6,7 @@ describe('Internal Update content type', () => {
   beforeEach(() => {
     // NOTE: This will fail if any of the user's content is locked with content lock.
     // Use must unlock the content manually or `drush sqlq "TRUNCATE TABLE content_lock"` to clear all locks.
-    cy.drush('user:cancel', ['contentAdmin'], { 'delete-content': true})
+    cy.drush('user:cancel', ['testAdmin'], { 'delete-content': true})
       .its('output')
       .should('match', /(\[notice\] Deleted user|\[warning\] Unable to load user)/gm)
 
@@ -47,8 +47,7 @@ describe('Internal Update content type', () => {
     //
     cy.corPopulateTitle('Cypress Internal Update Title');
     cy.corPopulateRevisionLog('Initial Draft');
-    cy.get('#edit-body-0-value')
-      .typeCkeditor('Example body copy');
+    cy.meSetCKEditor5Value('body', 'Example body copy');
 
     //
     // Save the internal_update and exit.

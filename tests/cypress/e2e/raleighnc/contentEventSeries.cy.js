@@ -58,8 +58,7 @@ describe('Event Series content type', () => {
     // Populate ME content
     //
     cy.meAddComponent('stories_text');
-    cy.get('.layout-paragraphs-component-form [data-drupal-selector="edit-field-stories-text-formatted-0-value"]')
-      .typeCkeditor('Example text');
+    cy.meSetCKEditor5Value('field-stories-text-formatted', 'Example text');
     cy.meSaveComponent().then((component) => {
       cy.wrap(component).should('contain', 'Example text');
     });

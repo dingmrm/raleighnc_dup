@@ -52,14 +52,13 @@ describe('Alert Update content type', () => {
     cy.corPopulateCoreService();
 
     cy.get('#edit-field-alert-0-target-id')
-      .type('ALERTS: (75905)');
+      .type('Severe Weather (60406)');
 
     //
     // Populate ME content
     //
     cy.meAddComponent('stories_text');
-    cy.get('.layout-paragraphs-component-form [data-drupal-selector="edit-field-stories-text-formatted-0-value"]')
-      .typeCkeditor('Example text');
+    cy.meSetCKEditor5Value('field-stories-text-formatted', 'Example text');
     cy.meSaveComponent().then((component) => {
       cy.wrap(component).should('contain', 'Example text');
     });

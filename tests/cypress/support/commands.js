@@ -98,10 +98,6 @@ function stringifyOptions (options) {
 Cypress.Commands.add('drush', (command, args = [], options = {}) => {
   const drushCommand = `${command} ${stringifyArguments(args)} ${stringifyOptions(options)} -y`;
   const processResult = (result) => {
-    if (result.code !== 0) {
-      throw new Error(result.stderr);
-    }
-
     const output = result.stdout.trim() + '/n' + result.stderr.trim();
 
     const warning = output.match(/\[warning\] (.+)/);
@@ -118,7 +114,9 @@ Cypress.Commands.add('drush', (command, args = [], options = {}) => {
     };
   }
 
-  return cy.exec(`${Cypress.config('drushCommand')} ${drushCommand}`)
+  return cy.exec(`${Cypress.config('drushCommand')} ${drushCommand}`, {
+    failOnNonZeroExit: false,
+  })
     .then(processResult);
 });
 
@@ -200,8 +198,8 @@ Cypress.Commands.add(
  */
 Cypress.Commands.add('corPopulatePrimaryImage', (options) => {
   const image = {
-    search: 'dix-park-downtown-skyline',
-    src: 'dix-park-downtown-skyline',
+    search: 'raleigh-tamale-festival-dix-park',
+    src: 'raleigh-tamale-festival-dix-park',
     ...options
   };
 

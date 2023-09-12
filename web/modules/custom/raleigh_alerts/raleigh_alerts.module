@@ -57,6 +57,7 @@ function raleigh_alerts_get_alert() {
  */
 function raleigh_alerts_get_current_alert() {
   $alert_ids = \Drupal::entityQuery('config_pages')
+    ->accessCheck(FALSE)
     ->condition('type', 'sitewide_alert')
     ->sort('id', 'DESC')
     ->execute();

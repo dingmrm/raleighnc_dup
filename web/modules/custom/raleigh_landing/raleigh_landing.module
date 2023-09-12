@@ -244,7 +244,6 @@ function raleigh_landing_homepage_events() {
       ->condition('field_exclude_sitewide', '1', '<>');
     foreach ($event_type_ids as $event_type) {
       $event = $query
-        ->accessCheck(FALSE)
         ->condition('field_event_type', $event_type)
         ->condition($orCondition)
         ->execute();
@@ -254,7 +253,6 @@ function raleigh_landing_homepage_events() {
     }
     if ((6 - count($event_ids)) > 0) {
       $events = $query
-        ->accessCheck(FALSE)
         ->condition('field_event_type', $event_type)
         ->condition($orCondition)
         ->sort('field_date', 'ASC')

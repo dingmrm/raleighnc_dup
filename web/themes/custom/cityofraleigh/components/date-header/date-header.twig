@@ -41,13 +41,12 @@
       {{ starttime|date('g:ia')|cor_date }}
     {% else %}
     {# Different start and end times #}
-    {% spaceless %}
+   {% apply spaceless %}
       {{ starttime|date('g:ia')|cor_date -}}
       {% if endtime -%}
         – {{- endtime|date('g:ia')|cor_date }}
       {% endif %}
-    {% endspaceless %}
-
+    {% endapply %}
     {% endif %}
     </div>
   {% endif %}

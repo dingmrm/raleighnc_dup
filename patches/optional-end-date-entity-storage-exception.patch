@@ -10,7 +10,7 @@ index 3972ea5..86da660 100644
 +      try {
 +        $field_config->save();
 +      } catch (\Drupal\Core\Entity\EntityStorageException $e) {
-+        watchdog_exception('optional_end_date', $e);
++       \Drupal::logger('optional_end_date')->error('Unable to save field config for field @field_name', ['@field_name' => $field_name]);
 +      }
      }
    }

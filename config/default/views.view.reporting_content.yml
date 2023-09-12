@@ -1281,7 +1281,7 @@ display:
     display_plugin: data_export
     position: 2
     display_options:
-      title: 'My Department''s Content'
+      title: "My Department's Content"
       arguments: {  }
       style:
         type: data_export

@@ -12,7 +12,7 @@ field_name: field_climate_action_plan
 entity_type: node
 bundle: service
 label: 'Climate Action Plan'
-description: 'Please type and select: Raleigh''s Climate Plan in Action. This will reference this service to our Climate Action Plan content.'
+description: "Please type and select: Raleigh's Climate Plan in Action. This will reference this service to our Climate Action Plan content."
 required: false
 translatable: true
 default_value: {  }

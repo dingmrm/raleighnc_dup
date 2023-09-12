@@ -11,7 +11,7 @@ _core:
   default_config_hash: KYlsMl2NAUFr9t957u0QLjtUqjnveFTOP6sDVwF4fiY
 id: image
 label: Image
-description: 'Add images to the site''s image repository.'
+description: "Add images to the site's image repository."
 source: image
 queue_thumbnail_downloads: false
 new_revision: true

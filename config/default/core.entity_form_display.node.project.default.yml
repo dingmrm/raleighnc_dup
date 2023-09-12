@@ -134,7 +134,7 @@ content:
       match_operator: CONTAINS
       match_limit: 5
       size: 40
-      placeholder: 'Type and select: Raleigh''s Climate Plan in Action.'
+      placeholder: "Type and select: Raleigh's Climate Plan in Action."
     third_party_settings: {  }
   field_climate_plan_action:
     type: multiple_options_select

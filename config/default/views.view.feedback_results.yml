@@ -452,7 +452,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: '<a href=''{{ uri }}''>{{ uri }}</a>'
+            text: "<a href='{{ uri }}'>{{ uri }}</a>"
             make_link: false
             path: ''
             absolute: false

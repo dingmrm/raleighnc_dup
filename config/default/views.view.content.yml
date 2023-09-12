@@ -2084,7 +2084,7 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: display_link
-          label: 'My Department''s Content »'
+          label: "My Department's Content »"
           empty: false
           display_id: page_my_department
       display_extenders:
@@ -2107,7 +2107,7 @@ display:
     display_plugin: data_export
     position: 2
     display_options:
-      title: 'My Department''s Content Export'
+      title: "My Department's Content Export"
       fields:
         node_bulk_form:
           id: node_bulk_form
@@ -4812,7 +4812,7 @@ display:
     display_plugin: page
     position: 2
     display_options:
-      title: 'My Department''s Content'
+      title: "My Department's Content"
       fields:
         node_bulk_form:
           id: node_bulk_form

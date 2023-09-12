@@ -7,7 +7,15 @@ services:
       environment:
         DRUSH_OPTIONS_URI: "https://raleighnc.lndo.site"
         PHP_IDE_CONFIG: "serverName=appserver"
+        XDEBUG_SESSION_START: LANDO
         XDEBUG_MODE:
+  database:
+    type: mariadb:10.4
+    portforward: true
+    creds:
+      database: pantheon
+      username: pantheon
+      password: pantheon
 tooling:
   pull:
     description: Pull the database from dev.

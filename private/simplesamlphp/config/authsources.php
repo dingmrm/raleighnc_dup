@@ -60,7 +60,7 @@ $config = [
 	// Staging (https://staging.raleighnc.gov)
     'cor-sp-staging' => [
 		'saml:SP',
-		'entityID'             => 'https://staging.raleighnc.gov',
+		'entityID'             => 'https://staging.raleighnc.gov/simplesaml/module.php/saml/sp/metadata.php/cor-sp-staging',
 		'idp'                  => 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/',
 		'NameIDPolicy'         => null,
 		'redirect.sign'        => true,

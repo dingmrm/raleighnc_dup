@@ -19,7 +19,7 @@ use Drupal\views\ViewExecutable;
  * Implements hook_ENTITY_TYPE_update() for Node.
  */
 function raleigh_landing_node_update(EntityInterface $node) {
-  if (!in_array(\Drupal::routeMatch()->getRouteName(), ['entity.node.edit_form', 'mercury_editor.node_form'])) {
+  if (!in_array(\Drupal::routeMatch()->getRouteName(), ['entity.node.edit_form', 'mercury_editor.editor'])) {
     return;
   }
   if ((bool) $node->get('promote')->value) {

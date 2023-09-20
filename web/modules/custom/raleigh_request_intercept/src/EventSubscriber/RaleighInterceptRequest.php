@@ -10,7 +10,7 @@ use Symfony\Component\EventDispatcher\Event;
 
 class RaleighInterceptRequest implements EventSubscriberInterface {
 
-	public function checkRequest( $event ) {
+	public function checkRequest( Symfony\Component\HttpKernel\Event\RequestEvent $event ) {
 
 		// We only want to override some edit routes
 		if( \Drupal::routeMatch()->getRouteName() == 'entity.node.edit_form' ) {

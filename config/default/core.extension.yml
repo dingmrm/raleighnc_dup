@@ -4,7 +4,6 @@ module:
   addtocalendar: 0
   admin_toolbar: 0
   admin_toolbar_search: 0
-  adminimal_admin_toolbar: 0
   auditfiles: 0
   automated_cron: 0
   better_exposed_filters: 0
@@ -14,11 +13,8 @@ module:
   block_field: 0
   breakpoint: 0
   bulk_update_fields: 0
-  cache_control_override: 0
   captcha: 0
-  change_author_action: 0
   ckeditor: 0
-  color: 0
   components: 0
   config: 0
   config_direct_save: 0
@@ -45,7 +41,6 @@ module:
   dynamic_entity_reference: 0
   dynamic_page_cache: 0
   editor: 0
-  editor_file: 0
   embed: 0
   entity_browser: 0
   entity_browser_entity_form: 0
@@ -53,7 +48,6 @@ module:
   entity_extra_field: 0
   entity_extra_field_ui: 0
   entity_reference_revisions: 0
-  erl_layouts: 0
   field: 0
   field_group: 0
   field_ui: 0
@@ -117,7 +111,6 @@ module:
   pantheon_advanced_page_cache: 0
   path: 0
   path_alias: 0
-  path_redirect_import: 0
   protected_pages: 0
   purge: 0
   raleigh_alerts: 0
@@ -138,7 +131,6 @@ module:
   raleigh_stale_content: 0
   raleigh_views: 0
   raleigh_views_arg_order_sort: 0
-  rdf: 0
   redirect: 0
   redis: 0
   replicate: 0
@@ -165,7 +157,6 @@ module:
   svg_image: 0
   symfony_mailer: 0
   system: 0
-  system_status: 0
   tablefield: 0
   taxonomy: 0
   telephone: 0

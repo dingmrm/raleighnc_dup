@@ -6,14 +6,6 @@ dependencies:
     - filter.format.restricted_html
   module:
     - ckeditor
-    - editor_file
-third_party_settings:
-  editor_file:
-    status: true
-    scheme: public
-    directory: inline-files
-    extensions: txt
-    max_size: ''
 format: restricted_html
 editor: ckeditor
 settings:

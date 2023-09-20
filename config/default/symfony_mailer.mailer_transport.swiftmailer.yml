@@ -1,0 +1,18 @@
+uuid: ccac63a1-4074-44c7-81f0-dc27b7dad172
+langcode: en
+status: true
+dependencies: {  }
+id: swiftmailer
+label: Sendgrid
+plugin: smtp
+configuration:
+  user: apikey
+  pass: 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
+  host: smtp.sendgrid.net
+  port: 465
+  query:
+    verify_peer: true
+    local_domain: ''
+    restart_threshold: null
+    restart_threshold_sleep: null
+    ping_threshold: null

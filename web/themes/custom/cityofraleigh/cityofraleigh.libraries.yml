@@ -12,6 +12,7 @@ global:
     //customer.cludo.com/scripts/bundles/search-script.min.js : {type: external}
     js/cludo-search.js: {}
     js/events-default-date.js: {}
+    js/userway.js: {}
   dependencies:
     - core/jquery
 

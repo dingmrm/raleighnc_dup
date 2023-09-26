@@ -33,7 +33,7 @@ if( isset( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) && $_ENV[ 'PANTHEON_ENVIRONMENT' ] 
 	);
 
 } else if( isset( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) && $_ENV[ 'PANTHEON_ENVIRONMENT' ] == "dev" ) {    
-	$metadata[' https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/' ] = array (
+	$metadata['https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/' ] = array (
 		'entityid' => 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/',
 		'contacts' => array (),
 		'metadata-set' => 'saml20-idp-remote',
@@ -66,7 +66,7 @@ if( isset( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) && $_ENV[ 'PANTHEON_ENVIRONMENT' ] 
 	);
 
 } else if( isset( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) && $_ENV[ 'PANTHEON_ENVIRONMENT' ] == "test" ) {
-	$metadata[' https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/' ] = array (
+	$metadata['https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/' ] = array (
 		'entityid' => 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/',
 		'contacts' => array (),
 		'metadata-set' => 'saml20-idp-remote',

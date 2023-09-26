@@ -15,7 +15,7 @@ $config = [
 	// Development (https://beta-dev.raleighnc.gov)
 	'cor-sp' => [
 		'saml:SP',
-		'entityID'             => null,
+		'entityID'             => 'https://beta-dev.raleighnc.gov/simplesaml/module.php/saml/sp/metadata.php/cor-sp',
 		'idp'                  => 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/',
 		'NameIDPolicy'         => null,
 		'redirect.sign'        => true,
@@ -30,7 +30,7 @@ $config = [
 	// Test (https://beta-test.raleighnc.gov)
     'cor-sp-test' => [
 		'saml:SP',
-		'entityID'             => null,
+		'entityID'             => 'https://beta-test.raleighnc.gov/simplesaml/module.php/saml/sp/metadata.php/cor-sp-test',
 		'idp'                  => 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/',
 		'NameIDPolicy'         => null,
 		'redirect.sign'        => true,
@@ -45,7 +45,7 @@ $config = [
 	// Production (https://raleighnc.gov)
     'cor-sp-raleighnc' => [
        'saml:SP',
-       'entityID'             => null,
+       'entityID'             => 'https://raleighnc.gov/simplesaml/module.php/saml/sp/metadata.php/cor-sp-raleighnc',
        'idp'                  => 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/',
        'NameIDPolicy'         => null,
        'redirect.sign'        => true,
@@ -60,22 +60,7 @@ $config = [
 	// Staging (https://staging.raleighnc.gov)
     'cor-sp-staging' => [
 		'saml:SP',
-		'entityID'             => null,
-		'idp'                  => 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/',
-		'NameIDPolicy'         => null,
-		'redirect.sign'        => true,
-		'assertion.encryption' => false,
-		'sign.logout'          => true,
-		'privatekey' => 'saml.pem',
-		'certificate' => 'saml.crt',
-		'signature.algorithm' => 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha256',
-		'discoURL' => null,
-	],
-
-	// D10 (https://d10ready-raleighnc.pantheonsite.io)
-    'cor-sp-upgrade' => [
-		'saml:SP',
-		'entityID'             => null,
+		'entityID'             => 'https://staging.raleighnc.gov/simplesaml/module.php/saml/sp/metadata.php/cor-sp-staging',
 		'idp'                  => 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/',
 		'NameIDPolicy'         => null,
 		'redirect.sign'        => true,

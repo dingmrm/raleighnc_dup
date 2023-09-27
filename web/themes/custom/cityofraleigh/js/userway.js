@@ -16,7 +16,7 @@
 	/* s.setAttribute("data-mobile", true);*/
 	/* uncomment the following line to set custom trigger action for accessibility menu*/
 	s.setAttribute("data-trigger", "userwayWidget");
-	s.setAttribute("data-account", "dcxowoZDRx");
+	s.setAttribute("data-account", "HtqZ4DH6UN");
 	s.setAttribute("src", "https://cdn.userway.org/widget.js");
 	(d.body || d.head).appendChild(s);
 })(document)

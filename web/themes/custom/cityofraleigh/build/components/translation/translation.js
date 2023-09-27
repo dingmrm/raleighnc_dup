@@ -3,6 +3,7 @@ require=(function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof requ
 
 (function ($) {
 	$(document).ready(function () {
+		console.log('??');
 		$('#c-translation__button').trigger('userwayWidget');
 	});
 })(jQuery);

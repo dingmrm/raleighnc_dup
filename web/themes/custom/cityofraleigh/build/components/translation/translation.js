@@ -5,7 +5,6 @@ require=(function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof requ
 	$(document).ready(function () {
 		$('#c-translation__button').click(function (e) {
 			$('#userwayAccessibilityIcon').click();
-			$('.iwaw-lang-component .uwaw-option__drop-btn').click();
 		});
 	});
 })(jQuery);

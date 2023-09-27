@@ -564,7 +564,7 @@ translation:
     build/components/translation/translation.js: {}
   dependencies:
     - core/jquery
-    - cityofraleigh/a11yDialog
+#    - cityofraleigh/a11yDialog
 
 #internal comms
 internal-comms:

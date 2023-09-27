@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:wght@400;500;600;700&family=Rye&display=swap');
+
+body {
+	background: #F2F2F2;
+	color: rgb(51, 51, 51);
+	font-family: "Merriweather", serif;
+	font-size: 18px;
+	line-height: 36px;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	color: #01426A;
+	font-family: "Typold W05", sans-serif;
+	font-weight: bold;
+}
+
+h3 {
+	margin-top: 3rem;
+}
+
+ul.no-style {
+	list-style-type: none;
+}
+
+ul li {
+	margin-bottom: .5rem;
+}
+
+.body-wrapper {
+	background: #FFF;
+	width: 100%;
+	min-height: 100vh;
+}
+
+.content {
+	min-height: calc( 100vh - 55px - 73px );
+}
+
+.copyright {
+	font-size: 12px;
+	text-align: right;
+}
+
+.footer {
+	background: #417925;
+	color: #fff;
+	padding-top: .5rem;
+	padding-bottom: .5rem;
+}
+
+.footer-logo {
+	max-width: 125px;
+}
+
+.header {
+	padding-top: 15px;
+	padding-bottom: 12px;
+	border-bottom: 2px solid #F2F2F2;
+}
+
+.logo {
+	width: 6.66667rem;
+}

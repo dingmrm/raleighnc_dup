@@ -1440,7 +1440,7 @@ display:
             target_bundles:
               service_core: service_core
             sort:
-              field: _none
+              field: title
               direction: ASC
             auto_create: false
             auto_create_bundle: ''

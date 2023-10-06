@@ -18,30 +18,34 @@
   --size-header-height: 72px;
   --size-header-border: 2px; }
 
-.adminimal-admin-toolbar {
+.toolbar-horizontal {
   --size-toolbar-height: 78px; }
   @media screen and (min-width: 395px) and (max-width: 575px), screen and (min-width: 633px) and (max-width: 768px), screen and (min-width: 807px) {
-    .adminimal-admin-toolbar {
+    .toolbar-horizontal {
       --size-toolbar-height: 39px; } }
   @media screen and (min-width: 769px) and (max-width: 806px) {
-    .adminimal-admin-toolbar {
+    .toolbar-horizontal {
       --size-toolbar-height: 74px; } }
 
 .toolbar-horizontal.toolbar-tray-open {
   --size-toolbar-height: 79px; }
 
-body {
-  padding-top: 84px !important; }
-  body.adminimal-admin-toolbar {
-    margin-top: var(--size-toolbar-height, 0); }
-  body.no-transition {
+body.toolbar-horizontal {
+  margin-top: var(--size-toolbar-height, 0); }
+  body.toolbar-horizontal.toolbar-tray-open {
+    padding-top: 5px !important; }
+
+body.no-transition {
+  -webkit-transition: none !important;
+  -o-transition: none !important;
+  transition: none !important; }
+  body.no-transition * {
     -webkit-transition: none !important;
     -o-transition: none !important;
     transition: none !important; }
-    body.no-transition * {
-      -webkit-transition: none !important;
-      -o-transition: none !important;
-      transition: none !important; }
+
+body .dialog-off-canvas-main-canvas {
+  margin-top: var(--size-toolbar-height, 0); }
 
 .site__header {
   background-color: #fff;

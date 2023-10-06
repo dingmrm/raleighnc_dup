@@ -49,8 +49,9 @@ $toolbar-h--vertical: 39px;
   --size-header-border: 2px;
 }
 
-.adminimal-admin-toolbar {
-  --size-toolbar-height: 78px;
+//.adminimal-admin-toolbar {
+.toolbar-horizontal {
+	--size-toolbar-height: 78px;
 
   @media
     screen and (min-width: 395px) and (max-width: 575px),
@@ -71,17 +72,25 @@ $toolbar-h--vertical: 39px;
 
 body {
 //  padding-top: var(--size-toolbar-height, 0) !important;
-  padding-top: 84px !important;
+//  padding-top: 84px !important;
 
-  &.adminimal-admin-toolbar {
+  &.toolbar-horizontal {
     margin-top: var(--size-toolbar-height, 0);
-  }
+
+		&.toolbar-tray-open {
+			padding-top: 5px !important;
+		}
+	}
 
   &.no-transition {
     transition: none !important;
     * {
       transition: none !important;
     }
+  }
+
+  .dialog-off-canvas-main-canvas {
+	margin-top: var(--size-toolbar-height, 0 );
   }
 }
 

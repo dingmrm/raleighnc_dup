@@ -4,7 +4,7 @@ const critical = require('critical');
 // The domain to use as a source.
 const domain = 'https://staging-raleighnc.pantheonsite.io';
 // The relative directory in which to save the critical css assets.
-const distDirectory = '../../docroot/themes/custom/cityofraleigh/critical-css';
+const distDirectory = '../../web/themes/custom/cityofraleigh/critical-css';
 
 const pages = [
   {

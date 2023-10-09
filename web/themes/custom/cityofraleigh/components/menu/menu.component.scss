@@ -24,16 +24,10 @@
     display: flex;
     justify-content: flex-end;
     margin: 0;
-    margin-right: 5rem;
+    padding: 0 0 4px;
 
     .menu__item {
       transition: all $duration * 1.5 ease-in-out;
-
-      // margin-right: rem(84px);
-
-      // &:last-child {
-      //   margin-right: rem(60px);
-      // }
     }
 
     .menu__link {
@@ -82,7 +76,7 @@
         margin-right: rem(48px);
 
         &:last-child {
-          margin-right: rem(36px);
+          margin-right: 0;
         }
       }
 
@@ -94,6 +88,8 @@
 
   @include bp(x-large) {
     .menu--main {
+      padding: 0 0 8px;
+
       .menu__item {
         margin-right: rem(48px);
 
@@ -193,24 +189,6 @@
         border-left: 6px solid $green-dark;
       }
     }
-  }
-}
-
-.c-header__menu-main {
-  display: none;
-}
-
-.region--drawer-mobile {
-  margin-bottom: rem(30px);
-}
-
-@include bp(large) {
-  .c-header__menu-main {
-    display: block;
-  }
-
-  .region--drawer-mobile {
-    display: none;
   }
 }
 

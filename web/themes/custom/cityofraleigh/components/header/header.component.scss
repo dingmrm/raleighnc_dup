@@ -77,7 +77,7 @@ body {
   }
 
   .dialog-off-canvas-main-canvas {
-	margin-top: var(--size-toolbar-height, 0 );
+	  margin-top: var(--size-toolbar-height, 0 );
   }
 }
 
@@ -186,7 +186,7 @@ body {
   .c-header__menu-main {
     grid-area: menu;
     display: block;
-    justify-self: center;
+    justify-self: end;
   }
 
   .region--drawer-mobile {
@@ -201,10 +201,6 @@ body {
 @include bp(larger) {
   .c-header__grid {
     gap: 36px;
-  }
-
-  .c-header__menu-main {
-    justify-self: start;
   }
 }
 

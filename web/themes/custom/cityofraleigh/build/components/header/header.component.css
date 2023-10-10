@@ -131,7 +131,7 @@ body {
   .c-header__menu-main {
     grid-area: menu;
     display: block;
-    justify-self: center; }
+    justify-self: end; }
   .region--drawer-mobile {
     display: none; }
   .c-header__search-container {
@@ -139,9 +139,7 @@ body {
 
 @media (min-width: 71em) {
   .c-header__grid {
-    gap: 36px; }
-  .c-header__menu-main {
-    justify-self: start; } }
+    gap: 36px; } }
 
 .c-header__logo {
   -webkit-box-align: center;

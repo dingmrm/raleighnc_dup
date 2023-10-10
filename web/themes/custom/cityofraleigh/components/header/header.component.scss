@@ -325,8 +325,15 @@ body .uwy.userway_p1 .uai {
     padding: 0;
 
     input, textarea {
-        font-size: 0.77778rem !important;
-        padding: 0.66667rem 1rem !important;
+      font-size: 0.77778rem !important;
+      padding: 0.66667rem 1rem !important;
+    }
+  }
+
+  @include bp(x-large) {
+    input, textarea {
+      font-size: 0.77778rem !important;
+      padding: 1rem !important;
     }
   }
 }
@@ -410,13 +417,13 @@ body .uwy.userway_p1 .uai {
       width: 100%;
 
 	  .search-button {
-		color: #fff !important;
-		font-family: "Typold W05",sans-serif !important;
-		font-weight: 500 !important;
-		letter-spacing: .1em;
-		line-height: 1rem !important;
-		font-size: 0.83333rem !important;
-		width: auto;
+      color: #fff !important;
+      font-family: "Typold W05",sans-serif !important;
+      font-weight: 500 !important;
+      letter-spacing: .1em;
+      line-height: 1rem !important;
+      font-size: 0.83333rem !important;
+      width: auto;
 	  }
 
       @include bp(x-large) {
@@ -477,13 +484,6 @@ body .uwy.userway_p1 .uai {
       .is-scrolled & {
         margin-right: rem(30px);
       }
-    }
-  }
-
-  .c-header__translation {
-    opacity: 0;
-    @media (min-width: 37.5em) {
-      top: rem(-54px);
     }
   }
 }

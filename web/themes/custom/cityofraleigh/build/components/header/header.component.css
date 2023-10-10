@@ -244,6 +244,10 @@ body .uwy.userway_p1 .uai {
       .c-header__search-container input, .c-header__search-container textarea {
         font-size: 0.77778rem !important;
         padding: 0.66667rem 1rem !important; } }
+  @media (min-width: 87.5em) {
+    .c-header__search-container input, .c-header__search-container textarea {
+      font-size: 0.77778rem !important;
+      padding: 1rem !important; } }
 
 .search-hidden .c-header__site-navigation {
   flex-basis: 20%; }
@@ -354,12 +358,6 @@ body .uwy.userway_p1 .uai {
     margin-right: 1.66667rem; }
     .is-scrolled .site:not(.search-hidden) .c-header__search-container {
       margin-right: 1.66667rem; } }
-
-.site:not(.search-hidden) .c-header__translation {
-  opacity: 0; }
-  @media (min-width: 37.5em) {
-    .site:not(.search-hidden) .c-header__translation {
-      top: -3rem; } }
 
 .site__alert .site-alert-type--emergency {
   background-color: #CA3604; }

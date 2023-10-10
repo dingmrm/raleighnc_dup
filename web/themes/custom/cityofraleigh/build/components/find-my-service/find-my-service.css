@@ -22,16 +22,14 @@
     .find-service find-my-service .o-layout-h-inset {
       padding-left: 0;
       padding-right: 0; } }
-
-input,
-select {
-  font-size: 0.88889rem !important; }
-
-input[type="submit"],
-button {
-  font-family: "Typold W05", sans-serif !important;
-  color: #fff !important;
-  font-weight: 500 !important;
-  letter-spacing: .1em;
-  line-height: 1rem !important;
-  font-size: 0.83333rem !important; }
+  .find-service input,
+  .find-service select {
+    font-size: 0.88889rem !important; }
+  .find-service input[type="submit"],
+  .find-service button {
+    font-family: "Typold W05", sans-serif !important;
+    color: #fff !important;
+    font-weight: 500 !important;
+    letter-spacing: .1em;
+    line-height: 1rem !important;
+    font-size: 0.83333rem !important; }

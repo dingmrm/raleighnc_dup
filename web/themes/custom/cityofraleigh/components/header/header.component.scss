@@ -321,6 +321,11 @@ body .uwy.userway_p1 .uai {
   padding: rem(6px) 0;
   width: 100%;
 
+  @include bp(none medium) {
+    padding-top: 0.77778rem;
+    padding-right: 1rem;
+  }
+
   @include bp(large) {
     padding: 0;
 

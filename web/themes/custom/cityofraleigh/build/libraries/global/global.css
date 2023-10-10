@@ -444,8 +444,10 @@ dt {
 input,
 textarea {
   font-size: 0.88889rem;
+  background-color: #fff;
   border: 1px solid #999;
   border-top-color: #333;
+  border-radius: 0;
   max-width: 100%;
   padding: 0.5rem 0.66667rem;
   -webkit-transition: all .2s ease-out;
@@ -495,6 +497,9 @@ input[type="radio"] + label {
 
 input::-webkit-datetime-edit {
   height: 1.285714286em; }
+
+input[type="search"] {
+  -webkit-appearance: none; }
 
 input[type="submit"],
 button {

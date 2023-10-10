@@ -40,8 +40,10 @@ $toolbar-h--vertical: 39px;
   --size-header-border: 2px;
 }
 
-.adminimal-admin-toolbar {
-  --size-toolbar-height: 78px;
+//.adminimal-admin-toolbar {
+.toolbar-horizontal,
+.toolbar-vertical {
+	--size-toolbar-height: 78px;
 
   @media
     screen and (min-width: 395px) and (max-width: 575px),
@@ -72,6 +74,10 @@ body {
     * {
       transition: none !important;
     }
+  }
+
+  .dialog-off-canvas-main-canvas {
+	margin-top: var(--size-toolbar-height, 0 );
   }
 }
 

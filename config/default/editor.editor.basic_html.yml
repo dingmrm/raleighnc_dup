@@ -15,6 +15,7 @@ settings:
       - italic
       - strikethrough
       - underline
+      - removeFormat
       - '|'
       - link
       - '|'
@@ -27,12 +28,11 @@ settings:
       - '|'
       - heading
       - '|'
-      - sourceEditing
-      - '|'
       - code
       - superscript
       - subscript
-      - codeBlock
+      - '|'
+      - sourceEditing
   plugins:
     ckeditor5_heading:
       enabled_headings:
@@ -42,6 +42,9 @@ settings:
         - heading4
         - heading5
         - heading6
+    ckeditor5_list:
+      reversed: false
+      startIndex: true
     ckeditor5_sourceEditing:
       allowed_tags:
         - '<cite>'
@@ -59,9 +62,6 @@ settings:
         - '<h4 id>'
         - '<h5 id>'
         - '<h6 id>'
-    ckeditor5_list:
-      reversed: false
-      startIndex: true
     linkit_extension:
       linkit_enabled: true
       linkit_profile: basic

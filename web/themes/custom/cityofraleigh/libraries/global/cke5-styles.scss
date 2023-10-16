@@ -23,4 +23,8 @@
   @import "scss/media";
   @import "scss/theme";
   @import "scss/utilities";
+
+  li > .ck-list-bogus-paragraph {
+    display: inline-block;
+  }
 }

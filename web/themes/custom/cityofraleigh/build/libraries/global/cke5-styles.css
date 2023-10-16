@@ -1816,3 +1816,6 @@
 
 .ck-content .u-tt-upper {
   text-transform: uppercase; }
+
+.ck-content li > .ck-list-bogus-paragraph {
+  display: inline-block; }

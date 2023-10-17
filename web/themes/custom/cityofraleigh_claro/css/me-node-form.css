@@ -9,3 +9,11 @@
 .me-node-form .field--widget-moderation-state-default .form-wrapper > * + * {
   margin-top: .75rem;
 }
+
+.me-node-form .claro-details--accordion-item .claro-details__summary {
+  padding-right: 2.5rem;
+}
+
+.me-node-form .claro-autocomplete .form-element {
+  padding-right: 2em;
+}

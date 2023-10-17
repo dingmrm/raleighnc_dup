@@ -24,6 +24,11 @@
   @import "scss/theme";
   @import "scss/utilities";
 
+  @include fs(body);
+  background-color: #fff;
+  color: var(--color-text);
+  font-family: $ff-body;
+
   li > .ck-list-bogus-paragraph {
     display: inline-block;
   }

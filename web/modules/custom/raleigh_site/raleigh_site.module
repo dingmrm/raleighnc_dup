@@ -360,6 +360,12 @@ function raleigh_site_page_attachments_alter(array &$attachments) {
     'title' => t('Raleigh NC'),
   ];
 
+  // COR-1414: Add a script to maintain mercury-dialog widths when switching
+  //  between text input formats
+  if (\Drupal::routeMatch()->getRouteName() == 'mercury_editor.editor') {
+    $attachments['#attached']['library'][] = 'raleigh_site/mercury_editor_text_resize';
+  }
+
   return $attachments;
 }
 

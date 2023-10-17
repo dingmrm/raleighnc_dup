@@ -2,3 +2,7 @@ layout_paragraphs_component_form:
   css:
     theme:
       css/layout-paragraphs-component-form.css: {}
+
+mercury_editor_text_resize:
+  js:
+    js/mercury-dialog.text-resize.js: {}

@@ -6370,47 +6370,20 @@
         },
         {
             "name": "drupal/mercury_editor",
-            "version": "dev-2.1.x",
+            "version": "2.1.x-dev",
             "source": {
                 "type": "git",
-                "url": "https://git.drupalcode.org/project/mercury_editor.git",
-                "reference": "9342d7ddde6d058f4b8900d89beb0ab4e393016e"
+                "url": "https://git.drupal.org/project/mercury_editor.git",
+                "reference": "2b644f949b38717064661dc0d223fd1b9364ec52"
             },
             "require": {
-                "drupal/core": "^9 || ^10",
                 "drupal/layout_paragraphs": "^2",
                 "drupal/style_options": "1.0.x-dev@dev"
             },
-            "require-dev": {
-                "drupal/layout_paragraphs": "*"
-            },
+            "default-branch": true,
             "type": "drupal-module",
-            "extra": {
-                "branch-alias": {
-                    "dev-2.1.x": "2.1.x-dev"
-                },
-                "drupal": {
-                    "version": "2.1.0-alpha8+3-dev",
-                    "datestamp": "1694208332",
-                    "security-coverage": {
-                        "status": "not-covered",
-                        "message": "Dev releases are not covered by Drupal security advisories."
-                    }
-                }
-            },
-            "notification-url": "https://packages.drupal.org/8/downloads",
             "license": [
                 "GPL-2.0+"
-            ],
-            "authors": [
-                {
-                    "name": "justin2pin",
-                    "homepage": "https://www.drupal.org/user/278450"
-                },
-                {
-                    "name": "pixelwhip",
-                    "homepage": "https://www.drupal.org/user/275292"
-                }
             ],
             "description": "Mercury Editor",
             "homepage": "https://drupal.org/project/mercury_editor",
@@ -6418,9 +6391,10 @@
                 "Drupal"
             ],
             "support": {
-                "source": "https://git.drupalcode.org/project/mercury_editor",
-                "issues": "https://www.drupal.org/project/issues/mercury_editor"
-            }
+                "issues": "https://www.drupal.org/project/issues/mercury_editor",
+                "source": "https://git.drupalcode.org/project/mercury_editor"
+            },
+            "time": "2023-09-21T15:53:28+00:00"
         },
         {
             "name": "drupal/mercury_editor_content_lock",
@@ -17867,5 +17841,5 @@
     "platform-overrides": {
         "php": "8.1"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.3.0"
 }

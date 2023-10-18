@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - core.entity_form_mode.paragraph.fixed_position
     - field.field.node.event.field_add_to_calendar
     - field.field.node.event.field_audience
     - field.field.node.event.field_boards_commissions_or_comm
@@ -34,7 +33,6 @@ dependencies:
     - content_moderation
     - datetime_range
     - field_group
-    - inline_entity_form
     - layout_paragraphs
     - link
     - metatag
@@ -208,17 +206,16 @@ content:
       display_label: true
     third_party_settings: {  }
   field_image_primary:
-    type: inline_entity_form_simple
+    type: entity_reference_paragraphs
     weight: 4
     region: content
     settings:
-      form_mode: fixed_position
-      override_labels: false
-      label_singular: ''
-      label_plural: ''
-      collapsible: false
-      collapsed: false
-      revision: false
+      title: Image
+      title_plural: Images
+      edit_mode: open
+      add_mode: button
+      form_display_mode: fixed_position
+      default_paragraph_type: _none
     third_party_settings: {  }
   field_link_registration:
     type: link_default

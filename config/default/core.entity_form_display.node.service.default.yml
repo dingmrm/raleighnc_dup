@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - core.entity_form_mode.paragraph.fixed_position
     - field.field.node.service.field_climate_action_plan
     - field.field.node.service.field_climate_plan_action
     - field.field.node.service.field_contact
@@ -28,10 +27,10 @@ dependencies:
     - content_moderation
     - dynamic_entity_reference
     - field_group
-    - inline_entity_form
     - layout_paragraphs
     - metatag
     - multiple_selects
+    - paragraphs
     - path
     - scheduler
     - scheduler_content_moderation_integration
@@ -163,17 +162,16 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_image_primary:
-    type: inline_entity_form_simple
+    type: entity_reference_paragraphs
     weight: 8
     region: content
     settings:
-      form_mode: fixed_position
-      override_labels: false
-      label_singular: ''
-      label_plural: ''
-      collapsible: false
-      collapsed: false
-      revision: false
+      title: Image
+      title_plural: Images
+      edit_mode: open
+      add_mode: button
+      form_display_mode: fixed_position
+      default_paragraph_type: _none
     third_party_settings: {  }
   field_lead_organizational_unit:
     type: entity_reference_autocomplete

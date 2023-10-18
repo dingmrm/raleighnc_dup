@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - core.entity_form_mode.paragraph.fixed_position
     - field.field.node.support_pages.body
     - field.field.node.support_pages.field_boards_commissions_or_comm
     - field.field.node.support_pages.field_contact
@@ -23,9 +22,9 @@ dependencies:
   module:
     - content_moderation
     - field_group
-    - inline_entity_form
     - layout_paragraphs
     - metatag
+    - paragraphs
     - path
     - scheduler
     - scheduler_content_moderation_integration
@@ -109,17 +108,16 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_image_primary:
-    type: inline_entity_form_simple
+    type: entity_reference_paragraphs
     weight: 4
     region: content
     settings:
-      form_mode: fixed_position
-      override_labels: false
-      label_singular: ''
-      label_plural: ''
-      collapsible: false
-      collapsed: false
-      revision: false
+      title: Image
+      title_plural: Images
+      edit_mode: open
+      add_mode: button
+      form_display_mode: fixed_position
+      default_paragraph_type: _none
     third_party_settings: {  }
   field_metatags:
     type: metatag_firehose

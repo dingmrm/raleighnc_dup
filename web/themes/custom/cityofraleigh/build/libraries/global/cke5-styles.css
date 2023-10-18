@@ -1502,6 +1502,8 @@
   .ck-content .paragraph__image {
     margin-bottom: 1.66667rem;
     margin-top: 1.66667rem; }
+  .ck-content .paragraph--type--stories-image[data-align="center"] img {
+    width: 100%; }
   @media (min-width: 48em) {
     .ck-content .page-content .paragraph.paragraph[data-align="end"], .ck-content .page-content .paragraph.paragraph[data-align="start"],
     .ck-content .page-content .paragraph [data-align="end"],
@@ -1510,7 +1512,9 @@
       margin-bottom: 7.69231%;
       max-width: 50%;
       max-width: calc(50% - 1.66667rem);
-      max-width: 46.15385%; }
+      max-width: 46.15385%;
+      width: 100%;
+      z-index: 2; }
       .ck-content .page-content .paragraph.paragraph[data-align="end"].paragraph--type--stories-web-video, .ck-content .page-content .paragraph.paragraph[data-align="start"].paragraph--type--stories-web-video,
       .ck-content .page-content .paragraph [data-align="end"].paragraph--type--stories-web-video,
       .ck-content .page-content .paragraph [data-align="start"].paragraph--type--stories-web-video {
@@ -1526,6 +1530,10 @@
       float: left;
       margin-right: 3.33333rem;
       margin-right: 7.69231%; }
+      .ck-content .page-content .paragraph.paragraph[data-align="start"] + .js-lpb-component > .lpb-controls,
+      .ck-content .page-content .paragraph [data-align="start"] + .js-lpb-component > .lpb-controls {
+        left: auto;
+        right: 0; }
     .ck-content .page-content .paragraph.paragraph[data-align="center"],
     .ck-content .page-content .paragraph [data-align="center"] {
       clear: both; }

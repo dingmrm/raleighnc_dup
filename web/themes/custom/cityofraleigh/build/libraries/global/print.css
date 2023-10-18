@@ -815,6 +815,9 @@ a.skip-link.visually-hidden:active {
 .field__label {
   font-weight: bold; }
 
+.lp-builder {
+  padding-bottom: 20px; }
+
 .l--constrained {
   -webkit-box-sizing: content-box;
           box-sizing: content-box;

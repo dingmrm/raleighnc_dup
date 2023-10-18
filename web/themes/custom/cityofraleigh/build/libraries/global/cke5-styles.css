@@ -720,6 +720,8 @@
     display: none; }
   .ck-content .field__label {
     font-weight: bold; }
+  .ck-content .lp-builder {
+    padding-bottom: 20px; }
   .ck-content .l--constrained {
     -webkit-box-sizing: content-box;
             box-sizing: content-box;

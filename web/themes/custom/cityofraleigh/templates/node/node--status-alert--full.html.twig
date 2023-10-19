@@ -5,7 +5,6 @@
 {% set news_by_relation = drupal_view_result('news_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) %}
 {% set events_by_relation = drupal_view_result('events_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) %}
 {% set projects_by_relation = drupal_view_result('projects_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) %}
-{% set status_alerts_by_relation = drupal_view_result('status_alerts_by_relation', 'by_service', node.id()) %}
 
 {%
   set classes = [

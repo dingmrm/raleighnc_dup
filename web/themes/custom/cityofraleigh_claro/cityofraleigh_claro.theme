@@ -50,6 +50,16 @@ function cityofraleigh_claro_form_alter( &$form, \Drupal\Core\Form\FormStateInte
     }
 
     //
+    // COR-1389: Display entity id if it exists.
+    //
+    $entity = $form_state->getFormObject()->getEntity();
+    if ($entity->id()) {
+      $form['entity_id'] = [
+        '#markup' => $entity->id(),
+      ];
+    }
+
+    //
     // Add xmlsitemap form to Mercury Editor
     //
     if (\Drupal::moduleHandler()->moduleExists('xmlsitemap')) {

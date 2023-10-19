@@ -17,3 +17,26 @@
 .me-node-form .claro-autocomplete .form-element {
   padding-right: 2em;
 }
+
+.me-node-form__header {
+  align-items: baseline;
+}
+
+.me-node-form__header dl {
+  font-size: .75rem;
+  margin-bottom: 0;
+}
+
+.me-node-form__header dt {
+  font-weight: 600;
+  display: inline;
+}
+
+.me-node-form__header dt:after {
+  content: ":";
+}
+
+.me-node-form__header dd {
+  display: inline;
+  margin-left: 0;
+}

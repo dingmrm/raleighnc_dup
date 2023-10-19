@@ -18,6 +18,9 @@
   padding-right: 2em;
 }
 
+/**
+ * Entity ID
+ */
 .me-node-form__header {
   align-items: baseline;
 }
@@ -39,4 +42,20 @@
 .me-node-form__header dd {
   display: inline;
   margin-left: 0;
+}
+
+/**
+ * Prevent the dropdown button on classic paragraphs from getting clipped
+ */
+.me-node-form .paragraphs-dropbutton-wrapper {
+  position: sticky;
+  right: 0;
+}
+
+.me-node-form .paragraph-type-top {
+  align-items: baseline;
+}
+
+.me-node-form .paragraph-type-title {
+  font-weight: 600;
 }

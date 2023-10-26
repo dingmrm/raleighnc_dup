@@ -158,6 +158,7 @@ module:
   style_options: 0
   svg_image: 0
   symfony_mailer: 0
+  syslog: 0
   system: 0
   tablefield: 0
   taxonomy: 0

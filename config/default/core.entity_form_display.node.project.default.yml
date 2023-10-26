@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - core.entity_form_mode.paragraph.fixed_position
     - field.field.node.project.field_associated_events
     - field.field.node.project.field_climate_action_plan
     - field.field.node.project.field_climate_plan_action
@@ -42,14 +41,11 @@ dependencies:
     - datetime
     - dynamic_entity_reference
     - field_group
-    - inline_entity_form
-    - layout_paragraphs
     - metatag
     - multiple_selects
     - paragraphs
     - path
     - scheduler
-    - scheduler_content_moderation_integration
     - text
 third_party_settings:
   field_group:
@@ -80,7 +76,7 @@ third_party_settings:
       label: 'Org Unit (Deprecated)'
       region: content
       parent_name: ''
-      weight: 34
+      weight: 35
       format_type: details
       format_settings:
         classes: ''
@@ -134,7 +130,7 @@ content:
       match_operator: CONTAINS
       match_limit: 5
       size: 40
-      placeholder: "Type and select: Raleigh's Climate Plan in Action."
+      placeholder: 'Type and select: Raleigh''s Climate Plan in Action.'
     third_party_settings: {  }
   field_climate_plan_action:
     type: multiple_options_select
@@ -152,14 +148,16 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_content_primary:
-    type: layout_paragraphs
+    type: entity_reference_paragraphs
     weight: 24
     region: content
     settings:
-      preview_view_mode: default
-      nesting_depth: 0
-      require_layouts: 0
-      empty_message: ''
+      title: 'project details'
+      title_plural: 'project details'
+      edit_mode: open
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: _none
     third_party_settings: {  }
   field_core_service:
     type: entity_reference_autocomplete
@@ -212,17 +210,16 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_image_primary:
-    type: inline_entity_form_simple
+    type: entity_reference_paragraphs
     weight: 2
     region: content
     settings:
-      form_mode: fixed_position
-      override_labels: false
-      label_singular: ''
-      label_plural: ''
-      collapsible: false
-      collapsed: false
-      revision: false
+      title: image
+      title_plural: images
+      edit_mode: open
+      add_mode: button
+      form_display_mode: fixed_position
+      default_paragraph_type: _none
     third_party_settings: {  }
   field_is_master_project:
     type: boolean_checkbox
@@ -279,6 +276,14 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_project_mailing_list_id:
+    type: string_textfield
+    weight: 30
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_project_mailing_list_name:
     type: string_textfield
     weight: 29
     region: content
@@ -349,8 +354,8 @@ content:
     weight: 23
     region: content
     settings:
-      title: 'Video Feature'
-      title_plural: 'Video Features'
+      title: 'video feature'
+      title_plural: 'video features'
       edit_mode: closed
       add_mode: button
       form_display_mode: fixed_position
@@ -377,18 +382,13 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 52
+    weight: 31
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: scheduler_moderation
-    weight: 53
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  scheduler_settings:
-    weight: 50
+    type: options_select
+    weight: 33
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -419,13 +419,13 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 54
+    weight: 32
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: scheduler_moderation
-    weight: 55
+    type: options_select
+    weight: 34
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -435,8 +435,8 @@ content:
     settings: {  }
     third_party_settings: {  }
 hidden:
-  field_project_mailing_list_name: true
   field_responsible_department: true
   field_service_unit: true
   promote: true
+  scheduler_settings: true
   sticky: true

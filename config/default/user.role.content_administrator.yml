@@ -33,7 +33,6 @@ dependencies:
     - workflows.workflow.editor_workflow
     - workflows.workflow.editorial_workflow
   module:
-    - auditfiles
     - bulk_update_fields
     - config_pages
     - contact
@@ -61,7 +60,6 @@ weight: -6
 is_admin: false
 permissions:
   - 'access administration pages'
-  - 'access audit files reports'
   - 'access department_entity_reference entity browser pages'
   - 'access draggableviews'
   - 'access files overview'

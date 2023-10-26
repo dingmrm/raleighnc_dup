@@ -12,7 +12,7 @@ field_name: field_engage_url
 entity_type: node
 bundle: service_core
 label: 'Engage Raleigh URL'
-description: 'Fully qualified external url to this service''s page on engage.raleighnc.gov. e.g. <em>http://engage.raleighnc.gov/parks</em>'
+description: "Fully qualified external url to this service's page on engage.raleighnc.gov. e.g. <em>http://engage.raleighnc.gov/parks</em>"
 required: false
 translatable: false
 default_value: {  }

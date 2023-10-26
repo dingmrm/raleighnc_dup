@@ -22,10 +22,12 @@ dependencies:
   module:
     - content_moderation
     - field_group
+    - layout_paragraphs
     - metatag
     - paragraphs
     - path
     - scheduler
+    - scheduler_content_moderation_integration
     - text
 third_party_settings:
   field_group:
@@ -66,22 +68,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_content_primary:
-    type: paragraphs
+    type: layout_paragraphs
     weight: 20
     region: content
     settings:
-      title: Paragraph
-      title_plural: Paragraphs
-      edit_mode: open
-      closed_mode: summary
-      autocollapse: none
-      closed_mode_threshold: 0
-      add_mode: dropdown
-      form_display_mode: default
-      default_paragraph_type: ''
-      features:
-        collapse_edit_all: collapse_edit_all
-        duplicate: duplicate
+      preview_view_mode: default
+      nesting_depth: 0
+      require_layouts: 0
+      empty_message: ''
     third_party_settings: {  }
   field_core_service:
     type: entity_reference_autocomplete
@@ -114,23 +108,16 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_image_primary:
-    type: paragraphs
+    type: entity_reference_paragraphs
     weight: 4
     region: content
     settings:
-      title: Paragraph
-      title_plural: Paragraphs
+      title: Image
+      title_plural: Images
       edit_mode: open
-      closed_mode: summary
-      autocollapse: none
-      closed_mode_threshold: 0
-      add_mode: dropdown
+      add_mode: button
       form_display_mode: fixed_position
-      default_paragraph_type: stories_image
-      features:
-        add_above: '0'
-        collapse_edit_all: collapse_edit_all
-        duplicate: duplicate
+      default_paragraph_type: _none
     third_party_settings: {  }
   field_metatags:
     type: metatag_firehose
@@ -200,13 +187,18 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 11
+    weight: 52
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: options_select
-    weight: 21
+    type: scheduler_moderation
+    weight: 53
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 50
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -244,13 +236,13 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 12
+    weight: 54
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: options_select
-    weight: 22
+    type: scheduler_moderation
+    weight: 55
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -263,4 +255,3 @@ hidden:
   body: true
   field_boards_commissions_or_comm: true
   field_support_mailing_list_name: true
-  scheduler_settings: true

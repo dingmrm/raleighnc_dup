@@ -48,6 +48,11 @@ hidden:
   created: true
   field_file_alt_text: true
   path: true
+  publish_on: true
+  publish_state: true
   replace_file: true
+  scheduler_settings: true
   status: true
   uid: true
+  unpublish_on: true
+  unpublish_state: true

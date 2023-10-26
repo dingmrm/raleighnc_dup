@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - core.entity_form_mode.paragraph.fixed_position
     - field.field.node.project.field_associated_events
     - field.field.node.project.field_climate_action_plan
     - field.field.node.project.field_climate_plan_action
@@ -41,11 +42,14 @@ dependencies:
     - datetime
     - dynamic_entity_reference
     - field_group
+    - inline_entity_form
+    - layout_paragraphs
     - metatag
     - multiple_selects
     - paragraphs
     - path
     - scheduler
+    - scheduler_content_moderation_integration
     - text
 third_party_settings:
   field_group:
@@ -130,7 +134,7 @@ content:
       match_operator: CONTAINS
       match_limit: 5
       size: 40
-      placeholder: 'Type and select: Raleigh''s Climate Plan in Action.'
+      placeholder: "Type and select: Raleigh's Climate Plan in Action."
     third_party_settings: {  }
   field_climate_plan_action:
     type: multiple_options_select
@@ -148,16 +152,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_content_primary:
-    type: entity_reference_paragraphs
+    type: layout_paragraphs
     weight: 24
     region: content
     settings:
-      title: 'project details'
-      title_plural: 'project details'
-      edit_mode: open
-      add_mode: dropdown
-      form_display_mode: default
-      default_paragraph_type: _none
+      preview_view_mode: default
+      nesting_depth: 0
+      require_layouts: 0
+      empty_message: ''
     third_party_settings: {  }
   field_core_service:
     type: entity_reference_autocomplete
@@ -210,16 +212,17 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_image_primary:
-    type: entity_reference_paragraphs
+    type: inline_entity_form_simple
     weight: 2
     region: content
     settings:
-      title: image
-      title_plural: images
-      edit_mode: open
-      add_mode: button
-      form_display_mode: fixed_position
-      default_paragraph_type: _none
+      form_mode: fixed_position
+      override_labels: false
+      label_singular: ''
+      label_plural: ''
+      collapsible: false
+      collapsed: false
+      revision: false
     third_party_settings: {  }
   field_is_master_project:
     type: boolean_checkbox
@@ -346,8 +349,8 @@ content:
     weight: 23
     region: content
     settings:
-      title: 'video feature'
-      title_plural: 'video features'
+      title: 'Video Feature'
+      title_plural: 'Video Features'
       edit_mode: closed
       add_mode: button
       form_display_mode: fixed_position
@@ -374,13 +377,18 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 30
+    weight: 52
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: options_select
-    weight: 32
+    type: scheduler_moderation
+    weight: 53
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 50
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -411,13 +419,13 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 31
+    weight: 54
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: options_select
-    weight: 33
+    type: scheduler_moderation
+    weight: 55
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -431,5 +439,4 @@ hidden:
   field_responsible_department: true
   field_service_unit: true
   promote: true
-  scheduler_settings: true
   sticky: true

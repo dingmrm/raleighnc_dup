@@ -4,7 +4,6 @@ module:
   addtocalendar: 0
   admin_toolbar: 0
   admin_toolbar_search: 0
-  auditfiles: 0
   automated_cron: 0
   better_exposed_filters: 0
   blazy: 0
@@ -14,7 +13,7 @@ module:
   breakpoint: 0
   bulk_update_fields: 0
   captcha: 0
-  ckeditor: 0
+  ckeditor5: 0
   components: 0
   config: 0
   config_direct_save: 0
@@ -96,6 +95,8 @@ module:
   metatag_twitter_cards: 0
   metatag_views: 0
   migrate: 0
+  migrate_source_csv: 0
+  migrate_tools: 0
   moderated_content_bulk_publish: 0
   module_filter: 0
   multiple_selects: 0
@@ -156,7 +157,10 @@ module:
   stories_media: 0
   style_options: 0
   svg_image: 0
+<<<<<<< HEAD
   symfony_mailer: 0
+=======
+>>>>>>> staging
   system: 0
   tablefield: 0
   taxonomy: 0

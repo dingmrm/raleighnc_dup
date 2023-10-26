@@ -81,6 +81,12 @@
   margin-top: rem(30px);
 }
 
+.paragraph--type--stories-image[data-align="center"] {
+  img {
+    width: 100%;
+  }
+}
+
 @include bp(medium) {
   .page-content .paragraph {
     &.paragraph[data-align="end"],
@@ -92,6 +98,9 @@
       max-width: 50%;
       max-width: calc(50% - #{rem(30px)});
       max-width: percentage(6 / 13);
+      width: 100%;
+      // Ensure controls are not covered by next element.
+      z-index: 2;
 
       &.paragraph--type--stories-web-video {
         width: percentage(6 / 13);
@@ -111,6 +120,12 @@
       float: left;
       margin-right: rem(60px);
       margin-right: percentage(1 / 13);
+
+      // Ensure controls on the next element are not covered by this element.
+      & + .js-lpb-component > .lpb-controls {
+        left: auto;
+        right: 0;
+      }
     }
 
     &.paragraph[data-align="center"],

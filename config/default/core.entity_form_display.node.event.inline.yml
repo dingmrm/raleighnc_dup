@@ -184,11 +184,6 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  scheduler_settings:
-    weight: 16
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   title:
     type: string_textfield
     weight: 0
@@ -219,6 +214,7 @@ hidden:
   path: true
   promote: true
   publish_on: true
+  scheduler_settings: true
   status: true
   sticky: true
   uid: true

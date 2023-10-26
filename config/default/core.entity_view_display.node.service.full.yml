@@ -24,7 +24,6 @@ dependencies:
     - field.field.node.service.field_text_intro
     - node.type.service
   module:
-    - dynamic_entity_reference
     - entity_reference_revisions
     - raleigh_fieldformatter
     - text
@@ -39,13 +38,13 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
-  field_climate_action_plan:
-    type: dynamic_entity_reference_label
+  field_climate_plan_action:
+    type: entity_reference_label
     label: above
     settings:
       link: true
     third_party_settings: {  }
-    weight: 13
+    weight: 12
     region: content
   field_contact:
     type: regex_pattern_field
@@ -54,7 +53,7 @@ content:
       regex_pattern_text: ''
       regex_replacement_text: ''
     third_party_settings: {  }
-    weight: 14
+    weight: 13
     region: content
   field_content_primary:
     type: entity_reference_revisions_entity_view
@@ -149,7 +148,7 @@ content:
     weight: 4
     region: content
 hidden:
-  field_climate_plan_action: true
+  field_climate_action_plan: true
   field_lead_organizational_unit: true
   field_metatags: true
   field_organizational_unit: true

@@ -724,7 +724,7 @@ display:
             title_enable: false
             title: All
           title_enable: true
-          title: 'Projects: {{ drupal_field(''title'', ''node'',  arguments.field_core_service_target_id_reference)|render|striptags }}'
+          title: "Projects: {{ drupal_field('title', 'node',  arguments.field_core_service_target_id_reference)|render|striptags }}"
           default_argument_type: node
           default_argument_options: {  }
           default_argument_skip_url: false

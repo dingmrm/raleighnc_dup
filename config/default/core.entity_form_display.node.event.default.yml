@@ -33,12 +33,14 @@ dependencies:
     - content_moderation
     - datetime_range
     - field_group
+    - layout_paragraphs
     - link
     - metatag
     - multiple_selects
     - paragraphs
     - path
     - scheduler
+    - scheduler_content_moderation_integration
     - text
 third_party_settings:
   field_group:
@@ -117,16 +119,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_content_primary:
-    type: entity_reference_paragraphs
+    type: layout_paragraphs
     weight: 25
     region: content
     settings:
-      title: content
-      title_plural: content
-      edit_mode: open
-      add_mode: dropdown
-      form_display_mode: default
-      default_paragraph_type: _none
+      preview_view_mode: default
+      nesting_depth: 0
+      require_layouts: 0
+      empty_message: ''
     third_party_settings: {  }
   field_core_service:
     type: entity_reference_autocomplete
@@ -210,8 +210,8 @@ content:
     weight: 4
     region: content
     settings:
-      title: image
-      title_plural: images
+      title: Image
+      title_plural: Images
       edit_mode: open
       add_mode: button
       form_display_mode: fixed_position
@@ -291,13 +291,18 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 27
+    weight: 52
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: options_select
-    weight: 29
+    type: scheduler_moderation
+    weight: 53
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 50
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -328,13 +333,13 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 28
+    weight: 54
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: options_select
-    weight: 30
+    type: scheduler_moderation
+    weight: 55
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -346,5 +351,4 @@ content:
 hidden:
   field_event_mailing_list_name: true
   promote: true
-  scheduler_settings: true
   sticky: true

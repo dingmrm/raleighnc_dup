@@ -2,3 +2,8 @@ me_node_form:
   css:
     theme:
       css/me-node-form.css: {}
+
+ckeditor5:
+  css:
+    theme:
+      css/ckeditor5.css: {}

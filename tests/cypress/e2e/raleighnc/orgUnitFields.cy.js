@@ -86,20 +86,20 @@ describe('Organizational Unit Fields', () => {
 
       // Department
       cy.get('#field-department-values.field-multiple-table').should('exist');
-      if (bundle.requiredDepartment) {        
+      if (bundle.requiredDepartment) {
         cy.get('#edit-field-department-0-target-id.form-autocomplete')
           .should('have.attr', 'required');
       } else {
         cy.get('#edit-field-department-0-target-id.form-autocomplete')
           .should('exist');
       }
-      cy.get('#field-department-values > thead > tr > .field-label > .label')
+      cy.get('#field-department-values > thead > tr > .field-label > .form-item__label')
         .contains('Department');
 
       // Division or Service Unit
       cy.get('#field-division-or-service-unit-values.field-multiple-table').should('exist');
       cy.get('#edit-field-division-or-service-unit-0-target-id.form-autocomplete').should('exist');
-      cy.get('#field-division-or-service-unit-values > thead > tr > .field-label > .label')
+      cy.get('#field-division-or-service-unit-values > thead > tr > .field-label > .form-item__label')
         .contains('Division or Service Unit');
 
       // Core Service
@@ -111,7 +111,7 @@ describe('Organizational Unit Fields', () => {
         cy.get('#edit-field-core-service-0-target-id.form-autocomplete')
           .should('exist');
       }
-      cy.get('#field-core-service-values > thead > tr > .field-label > .label')
+      cy.get('#field-core-service-values > thead > tr > .field-label > .form-item__label')
         .contains('Core Service');
     });
   });
@@ -134,13 +134,13 @@ describe('Organizational Unit Fields', () => {
     cy.get('#field-department-values.field-multiple-table').should('exist');
     cy.get('#edit-field-department-0-target-id.form-autocomplete')
       .should('have.attr', 'required');
-    cy.get('#field-department-values > thead > tr > .field-label > .label')
+    cy.get('#field-department-values > thead > tr > .field-label > .form-item__label')
       .contains('Department');
 
     // Division or Service Unit
     cy.get('#field-division-or-service-unit-values.field-multiple-table').should('exist');
     cy.get('#edit-field-division-or-service-unit-0-target-id.form-autocomplete').should('exist');
-    cy.get('#field-division-or-service-unit-values > thead > tr > .field-label > .label')
+    cy.get('#field-division-or-service-unit-values > thead > tr > .field-label > .form-item__label')
       .contains('Division or Service Unit');
     });
   });
@@ -151,19 +151,19 @@ describe('Organizational Unit Fields', () => {
     cy.wrap([
       'organizational_unit',
     ]).as('bundles');
-  
+
     // Loop over the bundles and check that the three fields are multi-value autocomplete fields.
     cy.get('@bundles').each((bundle) => {
       cy.visit(`/node/add/${bundle}`);
 
       cy.get('#edit-group-organization > summary')
         .contains('Organization');
-      
+
       // Department
       cy.get('#field-organizational-unit-values.field-multiple-table').should('exist');
       cy.get('#edit-field-organizational-unit-0-target-id.form-autocomplete')
         .should('not.have.attr', 'required');
-      cy.get('#field-organizational-unit-values > thead > tr > .field-label > .label')
+      cy.get('#field-organizational-unit-values > thead > tr > .field-label > .form-item__label')
         .contains('Department');
 
       // Organization Unit Type
@@ -174,4 +174,3 @@ describe('Organizational Unit Fields', () => {
     });
   });
 });
-

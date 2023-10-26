@@ -17,3 +17,9 @@
 .field__label {
   font-weight: bold;
 }
+
+// Ensure the layout paragraphs builders has enough space at
+// the bottom so the add buton does not get clipped off.
+.lp-builder {
+  padding-bottom: 20px;
+}

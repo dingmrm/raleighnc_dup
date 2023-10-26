@@ -1,0 +1,35 @@
+//
+// @file
+// CKEditor5 Styles - Primary Import Document
+//
+// This file outputs to cke5-styles.css, which prefixes all styles with .ck-content
+// which effectively scopes all the global styles to the CKEditor5 WYSIWYG.
+//
+
+// Import Partials
+@import "_partials";
+
+.ck-content {
+  // Browser Normalize
+  @import "scss/normalize";
+
+  // The Base
+  @import "scss/base";
+  @import "scss/field";
+  @import "scss/layout";
+  @import "scss/list";
+  @import "scss/wysiwyg";
+  @import "scss/form";
+  @import "scss/media";
+  @import "scss/theme";
+  @import "scss/utilities";
+
+  @include fs(body);
+  background-color: #fff;
+  color: var(--color-text);
+  font-family: $ff-body;
+
+  li > .ck-list-bogus-paragraph {
+    display: inline-block;
+  }
+}

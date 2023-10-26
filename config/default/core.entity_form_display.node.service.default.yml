@@ -27,11 +27,13 @@ dependencies:
     - content_moderation
     - dynamic_entity_reference
     - field_group
+    - layout_paragraphs
     - metatag
     - multiple_selects
     - paragraphs
     - path
     - scheduler
+    - scheduler_content_moderation_integration
     - text
 third_party_settings:
   field_group:
@@ -89,7 +91,7 @@ content:
       match_operator: CONTAINS
       match_limit: 5
       size: 40
-      placeholder: 'Type and select: Raleigh''s Climate Plan in Action'
+      placeholder: "Type and select: Raleigh's Climate Plan in Action"
     third_party_settings: {  }
   field_climate_plan_action:
     type: multiple_options_select
@@ -107,16 +109,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_content_primary:
-    type: entity_reference_paragraphs
+    type: layout_paragraphs
     weight: 9
     region: content
     settings:
-      title: content
-      title_plural: content
-      edit_mode: open
-      add_mode: dropdown
-      form_display_mode: default
-      default_paragraph_type: _none
+      preview_view_mode: default
+      nesting_depth: 0
+      require_layouts: 0
+      empty_message: ''
     third_party_settings: {  }
   field_core_service:
     type: entity_reference_autocomplete
@@ -162,23 +162,16 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_image_primary:
-    type: paragraphs
+    type: entity_reference_paragraphs
     weight: 8
     region: content
     settings:
-      title: image
-      title_plural: images
+      title: Image
+      title_plural: Images
       edit_mode: open
-      closed_mode: summary
-      autocollapse: none
-      closed_mode_threshold: 0
       add_mode: button
       form_display_mode: fixed_position
-      default_paragraph_type: stories_image
-      features:
-        add_above: '0'
-        collapse_edit_all: '0'
-        duplicate: '0'
+      default_paragraph_type: _none
     third_party_settings: {  }
   field_lead_organizational_unit:
     type: entity_reference_autocomplete
@@ -266,13 +259,18 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 21
+    weight: 52
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: options_select
-    weight: 23
+    type: scheduler_moderation
+    weight: 53
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 50
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -303,13 +301,13 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 22
+    weight: 54
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: options_select
-    weight: 24
+    type: scheduler_moderation
+    weight: 55
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -320,5 +318,4 @@ content:
     third_party_settings: {  }
 hidden:
   field_mailing_list_name: true
-  scheduler_settings: true
   sticky: true

@@ -4,6 +4,9 @@ description: 'Claro overrides for City of Raleigh'
 core_version_requirement: ^8 || ^9 || ^10
 base theme: claro
 
+libraries:
+  - cityofraleigh_claro/ckeditor5
+
 libraries-extend:
   mercury_editor/node_form:
     - cityofraleigh_claro/me_node_form

@@ -6,7 +6,8 @@
 {% set news_by_relation = drupal_view_result('news_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) %}
 {% set events_by_relation = drupal_view_result('events_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) %}
 {% set projects_by_relation = drupal_view_result('projects_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) %}
-{% set status_alerts_by_relation = drupal_view_result('status_alerts_by_relation', 'by_service', node.id()) %}
+{% set nid = node.id() %}
+{% set status_alerts_by_relation = nid ? drupal_view_result('status_alerts_by_relation', 'by_service', nid) : null %}
 
 <article{{ attributes }}>
   <div class="o-layout-sidebar-after o-layout-section">
@@ -37,8 +38,8 @@
             %}
           </div>
           {{ title_suffix }}
-          {% if drupal_view_result('status_alerts_by_relation', 'by_service', node.id()) %}
-            {{ drupal_view('status_alerts_by_relation', 'by_service', node.id()) }}
+          {% if status_alerts_by_relation %}
+            {{ drupal_view('status_alerts_by_relation', 'by_service', nid) }}
           {% endif %}
         </div>
       </header>
@@ -62,7 +63,7 @@
           <hr />
         {% endif %}
         {{ content.field_text_intro }}
-        {{ content.field_content_primary|field_value }}
+        {{ content.field_content_primary }}
         {{ drupal_region('midcontent') }}
       </div>
     </div>
@@ -133,11 +134,11 @@
           <dd class="c-term-list__value">{{ content.field_division_or_service_unit|field_value }}</dd>
         </dl>
       {% endif %}
-      {% if content.field_climate_action_plan|field_value %}
+      {% if content.field_climate_plan_action|field_value %}
         <div class="c-climate-plan">
           <h4 class="climate-plan-h4">This service supports</h4>
           <img src="/sites/default/files/2023-03/ccap-web.png" />
-          {{ content.field_climate_action_plan|field_value }}
+          {{ content.field_climate_plan_action|field_value }}
         </div>
       {% endif %}
     </div>

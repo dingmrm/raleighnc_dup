@@ -5,14 +5,14 @@ author:
     submit_for_approval: 1
     reject: 0
     publish: 0
-    archive: 0
+    archive: 1
   editor_workflow:
     create_new_draft: 0
     submit_for_review: 0
     submit_for_approval: 0
     reject: 0
     publish: 0
-    archive: 0
+    archive: 1
   content_administrator_workflow:
     create_new_draft: 0
     submit_for_review: 0
@@ -34,7 +34,7 @@ editor:
     submit_for_approval: 1
     reject: 0
     publish: 0
-    archive: 0
+    archive: 1
   content_administrator_workflow:
     create_new_draft: 0
     submit_for_review: 0

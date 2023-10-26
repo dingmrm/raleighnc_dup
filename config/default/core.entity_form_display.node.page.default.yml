@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - core.entity_form_mode.paragraph.fixed_position
     - field.field.node.page.field_content_erl
     - field.field.node.page.field_core_service
     - field.field.node.page.field_department
@@ -14,11 +15,12 @@ dependencies:
   module:
     - content_moderation
     - field_group
+    - inline_entity_form
     - layout_paragraphs
     - metatag
-    - paragraphs
     - path
     - scheduler
+    - scheduler_content_moderation_integration
 third_party_settings:
   field_group:
     group_organization:
@@ -92,16 +94,17 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_image_primary:
-    type: entity_reference_paragraphs
+    type: inline_entity_form_simple
     weight: 7
     region: content
     settings:
-      title: Image
-      title_plural: Images
-      edit_mode: open
-      add_mode: dropdown
-      form_display_mode: fixed_position
-      default_paragraph_type: stories_image
+      form_mode: fixed_position
+      override_labels: false
+      label_singular: ''
+      label_plural: ''
+      collapsible: false
+      collapsed: false
+      revision: false
     third_party_settings: {  }
   field_metatags:
     type: metatag_firehose
@@ -132,13 +135,18 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 12
+    weight: 52
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: options_select
-    weight: 14
+    type: scheduler_moderation
+    weight: 53
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 50
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -169,13 +177,13 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 13
+    weight: 54
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: options_select
-    weight: 15
+    type: scheduler_moderation
+    weight: 55
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -186,5 +194,4 @@ content:
     third_party_settings: {  }
 hidden:
   promote: true
-  scheduler_settings: true
   sticky: true

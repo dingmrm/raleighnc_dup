@@ -30,6 +30,7 @@ dependencies:
     - inline_entity_form
     - path
     - scheduler
+    - scheduler_content_moderation_integration
     - telephone
     - text
 third_party_settings:
@@ -47,8 +48,9 @@ third_party_settings:
       format_type: details
       format_settings:
         classes: ''
+        show_empty_fields: false
         id: ''
-        open: false
+        open: true
         description: "For Department Directory Select Department and Service Unit\r\nFor Boards, Commissions and Committee Directory Select Department and Boards, Commissions and Committee but DON'T SELECT SERVICE UNIT"
         required_fields: true
     group_boards_commissions:
@@ -236,13 +238,18 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 19
+    weight: 52
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: options_select
-    weight: 21
+    type: scheduler_moderation
+    weight: 53
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 50
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -280,13 +287,13 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 20
+    weight: 54
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: options_select
-    weight: 22
+    type: scheduler_moderation
+    weight: 55
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -298,4 +305,3 @@ content:
 hidden:
   field_directory_machine_imported: true
   field_no_translation: true
-  scheduler_settings: true

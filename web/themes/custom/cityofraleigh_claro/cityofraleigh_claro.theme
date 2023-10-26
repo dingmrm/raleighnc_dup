@@ -43,6 +43,20 @@ function cityofraleigh_claro_form_alter( &$form, \Drupal\Core\Form\FormStateInte
       $form['options']['#type'] = 'details';
       $form['options']['#accordion_item'] = TRUE;
       $form['options']['#weight'] = 10;
+
+      if (isset($form['field_featured'])) {
+        $form['field_featured']['#group'] = 'options';
+      }
+    }
+
+    //
+    // COR-1389: Display entity id if it exists.
+    //
+    $entity = $form_state->getFormObject()->getEntity();
+    if ($entity->id()) {
+      $form['entity_id'] = [
+        '#markup' => $entity->id(),
+      ];
     }
 
     //

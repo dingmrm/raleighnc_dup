@@ -185,6 +185,7 @@ html {
 
 body {
   font-size: 1rem;
+  background-color: #fff;
   color: var(--color-text);
   font-family: "Merriweather", serif; }
   @media (min-width: 37.5em) {
@@ -813,6 +814,9 @@ a.skip-link.visually-hidden:active {
 
 .field__label {
   font-weight: bold; }
+
+.lp-builder {
+  padding-bottom: 20px; }
 
 .l--constrained {
   -webkit-box-sizing: content-box;
@@ -1678,6 +1682,9 @@ table.ui-datepicker-calendar {
   margin-bottom: 1.66667rem;
   margin-top: 1.66667rem; }
 
+.paragraph--type--stories-image[data-align="center"] img {
+  width: 100%; }
+
 @media (min-width: 48em) {
   .page-content .paragraph.paragraph[data-align="end"], .page-content .paragraph.paragraph[data-align="start"],
   .page-content .paragraph [data-align="end"],
@@ -1686,7 +1693,9 @@ table.ui-datepicker-calendar {
     margin-bottom: 7.69231%;
     max-width: 50%;
     max-width: calc(50% - 1.66667rem);
-    max-width: 46.15385%; }
+    max-width: 46.15385%;
+    width: 100%;
+    z-index: 2; }
     .page-content .paragraph.paragraph[data-align="end"].paragraph--type--stories-web-video, .page-content .paragraph.paragraph[data-align="start"].paragraph--type--stories-web-video,
     .page-content .paragraph [data-align="end"].paragraph--type--stories-web-video,
     .page-content .paragraph [data-align="start"].paragraph--type--stories-web-video {
@@ -1702,6 +1711,10 @@ table.ui-datepicker-calendar {
     float: left;
     margin-right: 3.33333rem;
     margin-right: 7.69231%; }
+    .page-content .paragraph.paragraph[data-align="start"] + .js-lpb-component > .lpb-controls,
+    .page-content .paragraph [data-align="start"] + .js-lpb-component > .lpb-controls {
+      left: auto;
+      right: 0; }
   .page-content .paragraph.paragraph[data-align="center"],
   .page-content .paragraph [data-align="center"] {
     clear: both; }

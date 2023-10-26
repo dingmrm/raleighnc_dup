@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - core.entity_form_mode.paragraph.fixed_position
     - field.field.node.alert.field_alert_type
     - field.field.node.alert.field_associated_events
     - field.field.node.alert.field_contact
@@ -26,10 +27,12 @@ dependencies:
   module:
     - content_moderation
     - field_group
+    - inline_entity_form
+    - layout_paragraphs
     - metatag
-    - paragraphs
     - path
     - scheduler
+    - scheduler_content_moderation_integration
     - text
 third_party_settings:
   field_group:
@@ -101,16 +104,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_content_primary:
-    type: entity_reference_paragraphs
+    type: layout_paragraphs
     weight: 8
     region: content
     settings:
-      title: Paragraph
-      title_plural: Paragraphs
-      edit_mode: open
-      add_mode: dropdown
-      form_display_mode: default
-      default_paragraph_type: ''
+      preview_view_mode: default
+      nesting_depth: 0
+      require_layouts: 0
+      empty_message: ''
     third_party_settings: {  }
   field_core_service:
     type: entity_reference_autocomplete
@@ -158,16 +159,17 @@ content:
       display_label: true
     third_party_settings: {  }
   field_image_primary:
-    type: entity_reference_paragraphs
+    type: inline_entity_form_simple
     weight: 5
     region: content
     settings:
-      title: image
-      title_plural: images
-      edit_mode: open
-      add_mode: dropdown
-      form_display_mode: fixed_position
-      default_paragraph_type: _none
+      form_mode: fixed_position
+      override_labels: false
+      label_singular: ''
+      label_plural: ''
+      collapsible: false
+      collapsed: false
+      revision: false
     third_party_settings: {  }
   field_metatags:
     type: metatag_firehose
@@ -267,13 +269,18 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 20
+    weight: 52
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: options_select
-    weight: 24
+    type: scheduler_moderation
+    weight: 53
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 50
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -294,13 +301,13 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 21
+    weight: 54
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: options_select
-    weight: 25
+    type: scheduler_moderation
+    weight: 55
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -310,6 +317,5 @@ content:
     settings: {  }
     third_party_settings: {  }
 hidden:
-  scheduler_settings: true
   sticky: true
   uid: true

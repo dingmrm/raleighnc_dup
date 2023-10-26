@@ -479,6 +479,15 @@ display:
             date_format: short
             custom_date_format: ''
             timezone: ''
+            tooltip:
+              date_format: ''
+              custom_date_format: ''
+            time_diff:
+              enabled: false
+              future_format: '@interval hence'
+              past_format: '@interval ago'
+              granularity: 2
+              refresh: 60
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -1256,7 +1265,7 @@ display:
           group_type: group
           admin_label: author
           plugin_id: standard
-          required: true
+          required: false
       show_admin_links: false
       display_extenders: {  }
     cache_metadata:
@@ -1281,7 +1290,7 @@ display:
     display_plugin: data_export
     position: 2
     display_options:
-      title: 'My Department''s Content'
+      title: "My Department's Content"
       arguments: {  }
       style:
         type: data_export
@@ -1313,7 +1322,7 @@ display:
           group_type: group
           admin_label: author
           plugin_id: standard
-          required: true
+          required: false
       display_description: ''
       display_extenders:
         metatag_display_extender:

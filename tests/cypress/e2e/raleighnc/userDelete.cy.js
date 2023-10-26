@@ -1,4 +1,5 @@
 /// <reference types="cypress" />
+import 'cypress-mercury-editor';
 
 context('User Delete', () => {
   beforeEach(() => {
@@ -29,23 +30,28 @@ context('User Delete', () => {
 
     // Create Alert
     cy.visit('/node/add/alert');
-    cy.get('[data-drupal-selector="edit-title-0-value"]')
-      .type('Test Alert')
+    cy.corPopulateTitle('Test Alert')
       .should('have.value', 'Test Alert');
     cy.get('[data-drupal-selector="edit-field-alert-type"]')
       .select('Announcement')
       .should('have.value', '11');
-    cy.get('[data-drupal-selector="edit-field-department-0-target-id"]')
-      .type('"Parks, Recreation and Cultural Resources (33921)"')
-      .should('have.value', '"Parks, Recreation and Cultural Resources (33921)"');
-    cy.get('[data-drupal-selector="edit-revision-log-0-value"]')
-      .type('Initial Draft')
-      .should('have.value', 'Initial Draft');
-    cy.get('#edit-submit').click();
+    cy.corPopulateRevisionLog('Initial Draft');
+    cy.corPopulatePrimaryImage();
+    cy.corPopulateDepartment();
+    cy.corPopulateServiceUnit();
+    cy.corPopulateCoreService();
+
+    //
+    // Save the page and exit.
+    //
+    cy.meSavePage();
+    cy.get('.messages-list').should('contain', 'Alert has been updated.');
+    cy.meExitEditor();
+
     cy.get('.c-page-header__title').contains('Test Alert');
     // Store the NID
     cy.get('#block-cityofraleigh-content > article')
-      .invoke('attr', 'data-history-node-id')
+      .invoke('attr', 'data-me-edit-screen-entity-id')
       .as('nid')
 
     cy.get('@nid').then(nid => {

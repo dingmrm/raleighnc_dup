@@ -1,7 +1,7 @@
 name: raleighnc
 recipe: pantheon
 config:
-  framework: drupal8
+  framework: drupal9
   site: raleighnc
   id: 9cc139c2-b787-4c65-b5dd-35fe5d3f25c8
   xdebug: true

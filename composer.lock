@@ -1726,11 +1726,7 @@
                 "shasum": "0fe020fecab6a1f6d877f2e622fb9f916ada52bb"
             },
             "require": {
-<<<<<<< HEAD
-                "drupal/core": "^9.3 || ^10",
-=======
                 "drupal/core": "^8 || ^9 || ^10",
->>>>>>> staging
                 "drupal/seven": "~1.0"
             },
             "type": "drupal-theme",
@@ -6377,41 +6373,15 @@
             "version": "2.1.x-dev",
             "source": {
                 "type": "git",
-<<<<<<< HEAD
-                "url": "https://git.drupalcode.org/project/mercury_editor.git",
-                "reference": "14eda2f9f16b08948f2ae4fc6ff48dd3f86ebdf6"
-=======
                 "url": "https://git.drupal.org/project/mercury_editor.git",
                 "reference": "2b644f949b38717064661dc0d223fd1b9364ec52"
->>>>>>> staging
             },
             "require": {
                 "drupal/layout_paragraphs": "^2",
                 "drupal/style_options": "1.0.x-dev@dev"
             },
-<<<<<<< HEAD
-            "require-dev": {
-                "drupal/layout_paragraphs": "*"
-            },
-            "type": "drupal-module",
-            "extra": {
-                "branch-alias": {
-                    "dev-2.1.x": "2.1.x-dev"
-                },
-                "drupal": {
-                    "version": "2.1.0-alpha8+4-dev",
-                    "datestamp": "1694549097",
-                    "security-coverage": {
-                        "status": "not-covered",
-                        "message": "Dev releases are not covered by Drupal security advisories."
-                    }
-                }
-            },
-            "notification-url": "https://packages.drupal.org/8/downloads",
-=======
             "default-branch": true,
             "type": "drupal-module",
->>>>>>> staging
             "license": [
                 "GPL-2.0+"
             ],

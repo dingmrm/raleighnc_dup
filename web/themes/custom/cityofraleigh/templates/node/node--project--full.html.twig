@@ -7,6 +7,8 @@
 {% import '@cityofraleigh-components/icons/icon.twig' as icon %}
 
 {% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
+{% set nid = node.id() %}
+{% set status_alerts_by_relation = nid ? drupal_view_result('status_alerts_by_relation', 'by_projects', nid) : null %}
 
 <article{{ attributes.addClass('page-node-type-project') }}>
   {% if content.field_image_primary|field_value %}
@@ -40,8 +42,8 @@
           </div>
           {{ title_suffix }}
         </div>
-        {% if drupal_view_result('status_alerts_by_relation', 'by_projects', node.id()) %}
-            {{ drupal_view('status_alerts_by_relation', 'by_projects', node.id()) }}
+        {% if status_alerts_by_relation %}
+          {{ drupal_view('status_alerts_by_relation', 'by_projects', nid) }}
         {% endif %}
       </header>
       <div class="page-content o-layout-h-offset-content">

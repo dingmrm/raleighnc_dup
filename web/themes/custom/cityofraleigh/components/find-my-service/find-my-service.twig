@@ -1,6 +1,6 @@
 {{ attach_library('cityofraleigh/find-my-service') }}
 
-<div class="find-service t-sky o-layout-v-inset--tight o-layout-h-inset clearfix">
+<div {{attributes.addClass(['find-service', 't-sky', 'o-layout-v-inset--tight', 'o-layout-h-inset', 'clearfix'])}}>
   {% if heading %}
     <h3 class="esri-search__label">{{ heading }}</h3>
   {% endif %}
@@ -14,7 +14,7 @@
     <div class="esri-search__description">{{ formatted }}</div>
   {% endif %}
 
-  <find-my-service 
+  <find-my-service
 
     {% if display_council %}
       council=""

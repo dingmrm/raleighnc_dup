@@ -1,24 +1,29 @@
 {{ attach_library('cityofraleigh/header') }}
-
+{% set url = url('<current>') %}
+{% set has_search = '/site-search' not in url|render|render %}
 <header class="site__header c-header o-layout-h-inset--asym" role="banner">
-  <div class="c-header__logo">
-    {%
-      include '@cityofraleigh-components/logo/logo.twig' with {
-      svg_source: logo_svg,
-      alt: site_name ~ ' logo'
-      } only
-    %}
-  </div>
-
-  <div class="c-header__site-navigation">
+  <div class="c-header__grid">
+    <div class="c-header__logo">
+      {%
+        include '@cityofraleigh-components/logo/logo.twig' with {
+        svg_source: logo_svg,
+        alt: site_name ~ ' logo'
+        } only
+      %}
+    </div>
     <div class="c-header__menu-main">
       {{ header.cityofraleigh_main_menu }}
     </div>
-    <div class="c-header__search">
-    {%
-      include '@cityofraleigh-components/search/search.twig'
-    %}
-    </div>
+    {% if has_search %}
+      <button class="c-header__search-button js-header-search-button" type='button' aria-expanded="false" aria-label="open-search" aria-controls="header-search-container" aria-haspopup="true">
+        <span class="visually-hidden">{{"Search"|t}}</span>
+      </button>
+      <div class='c-header__search-container' id="header-search-container" aria-expanded='false' role="region" aria-label="{{"Search Form"|t}}">
+        {%
+          include '@cityofraleigh-components/search/search.twig'
+        %}
+      </div>
+    {% endif %}
     <div class="c-header__translation">
       {% include '@cityofraleigh-components/translation/translation.twig' %}
     </div>

@@ -314,7 +314,7 @@ header:
       build/components/header/header.component.css: {}
   js:
     build/components/header/header.js: {}
-    build/components/search/search.js: {}
+    build/components/header/header-search.js: {}
 
 # Hero
 hero:
@@ -488,20 +488,6 @@ section-header:
   css:
     component:
       build/components/section-header/section-header.component.css: {}
-
-# Search Form
-search-form:
-  css:
-    component:
-      build/components/search-form/search-form.component.css: {}
-
-# Search Page
-search:
-  css:
-    component:
-      build/components/search/search.css: {}
-  js:
-    build/components/search/search.js: {}
 
 # Search Page
 search-page:

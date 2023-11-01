@@ -1,5 +1,34 @@
+/** Cludo generates it's own markup when refreshing lists so we need to target styles based on that */
+#cludo-search-form {
+  /* Needed to limit the width of the autocomplete results */
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+#search-button,
+#cludo-search-form #search-button {
+  flex: none;
+  padding: 0.66667rem 2rem !important;
+  width: auto;
+}
+
+#cludo-search-form input {
+  width: 100%;
+  flex: auto;
+}
+
+@media (max-width: 512px){
+  #search-button,
+  #cludo-search-form  #search-button {
+    padding: 0.66667rem .5rem !important;
+  }
+}
+
 #search_autocomplete{
- position: absolute;
+  position: absolute;
+  top: 100%;
 }
 
 .search_autocomplete li[role="option"] {
@@ -19,97 +48,16 @@
   outline-color: -webkit-focus-ring-color;
 }
 
-#c-search-form{
-  margin-right:60px
-}
-
-.c-search-form__button{
-  position: absolute;
-  top:0;
-  right: 2rem;
-}
-@media (max-width:469px){
-  #search-button{
-    width:15rem;
-    margin:0 auto;
-    display: block;
-  }
-  .search-input{
-    width:15rem;
-    display: block;
-    margin: 0 auto;
-  }
-}
-
-#cludo-search-form  #search-button{
-  padding: 0.66667rem 1rem !important;
-}
-
-
-
-#cludo-search-form input{
-  width:70%;
-  display: inline-block;
-  float:left;
-}
-@media (max-width:1175px){
-  #cludo-search-form .search-input{
-    width: 60%;
-  }
-}
-@media (max-width: 37.5em) {
-  #cludo-search-form .search-input{
-    width: 50%;
-  }
-  #cludo-search-form {}
-  #cludo-search-form .search-input,
-  #cludo-search-form .search-button {
-    position: relative;
-    top: -10px;
-  }
-  #cludo-search-form .search-button {
-    width: 6rem;
-    line-height: 0.8rem;
-  }
-  .site:not(.search-hidden) .c-search-form__button {
-    right: 63px;
-    top: -53px;
-  }
-}
-
-#search-page-form #cludo-search-form button{
-  padding:1rem 2rem !important;
-}
-
-.c-search-form__container{
-  display:block;
-  margin-right:0 !important;
-}
-
-@media (max-width:1175px){
-  #cludo-search-form input{
-    width:70%;
-  }
-}
- @media (max-width:550px){
-  #cludo-search-form input{
-    width:14rem;
-    float:left;
-    display:inline;
-  }
-
-  #cludo-search-form button{
-    display:inline;
-    width:15.45rem;
-  }
- }
-
-
-div#search-page-form{
-  display: block;
+#search-page-form {
   width: 100%;
-  float:right;
   margin-bottom:3rem;
+}
+
+@media (max-width: 719px) {
+  #search-page-form {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
 }
 
 .search-results-item p {
@@ -118,7 +66,6 @@ div#search-page-form{
   overflow:hidden;
   -webkit-box-orient:vertical;
 }
-
 
 #cludo-search-results .cludo-r, .cludo-search-results .cludo-r {
     width: 100%;

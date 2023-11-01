@@ -356,8 +356,10 @@ input {
 input,
 textarea {
   @include fs(input);
+  background-color: #fff;
   border: 1px solid $clr-field-border;
   border-top-color: $black-midnight-80;
+  border-radius: 0;
   max-width: 100%;
   padding: rem(9px) rem(12px);
   transition: all .2s ease-out;
@@ -417,6 +419,10 @@ input[type="radio"] + label {
 // Match height to other inputs.
 input::-webkit-datetime-edit {
   height: 1.285714286em; // (18/14)px
+}
+
+input[type="search"] {
+  -webkit-appearance: none;
 }
 
 input[type="submit"],

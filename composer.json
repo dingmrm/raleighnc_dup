@@ -270,6 +270,9 @@
           "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch"
 		},
+		"drupal/critical_css": {
+			"Issue #3394895: Critical CSS breaks AJAX Dialogs (popups) in D10": "https://www.drupal.org/files/issues/2023-10-18/critical_css_ajax_dialog_fix_3394895.patch"
+		},
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"
         },

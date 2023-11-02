@@ -189,7 +189,6 @@ function raleigh_site_entity_field_access($operation, \Drupal\Core\Field\FieldDe
 
     $admin_fields = [
       'promote',
-      'field_featured',
     ];
     if (in_array($field_definition->getName(), $admin_fields)) {
       return AccessResult::forbiddenIf(!$is_core_service_admin);

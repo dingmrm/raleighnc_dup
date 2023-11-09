@@ -560,7 +560,7 @@ display:
           minTime: '00:00:00'
           maxTime: '23:59:59'
           nav_links: 1
-          timeFormat: 'h(:mm)a'
+          timeFormat: 'h:mm a'
           allowEventOverlap: 1
           updateAllowed: 0
           updateConfirm: 0
@@ -568,6 +568,7 @@ display:
           languageSelector: 0
           dialogWindow: 0
           openEntityInNewTab: 1
+          dialogModal: 0
           createEventLink: 0
           eventLimit: '2'
           slotDuration: '00:30:00'

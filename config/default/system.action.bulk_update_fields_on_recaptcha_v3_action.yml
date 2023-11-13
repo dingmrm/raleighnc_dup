@@ -1,0 +1,11 @@
+uuid: 9e74a0c6-73ce-4e78-95b7-c24f7b10805a
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_recaptcha_v3_action
+label: 'Bulk Update reCAPTCHA v3 action Fields'
+type: recaptcha_v3_action
+plugin: bulk_update_fields_action_base
+configuration: {  }

@@ -1,0 +1,11 @@
+_core:
+  default_config_hash: ByOVf1cU9r5NkZ4ieBJ7k9sUid6jb03ojMN1gjJ0-OU
+site_key: 6Leips0ZAAAAACL0Hfn5u4LnrL8a0zIku1FrZSBd
+secret_key: 6Leips0ZAAAAAIMT3pu4P4sTMg0G-j1yH3D3r0Li
+verify_hostname: false
+use_globally: false
+widget:
+  theme: light
+  type: image
+  size: ''
+  noscript: false

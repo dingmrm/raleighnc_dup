@@ -8,12 +8,12 @@
   ]
 %}
 {% block paragraph %}
-  <div id="events-embed" {{ attributes.addClass(classes).removeAttribute('data-align') }}>
+  <div {{ attributes.addClass(classes).removeAttribute('data-align') }}>
     {% block content %}
     {% if events_list %}
     {{ attach_library('cityofraleigh/atabs') }}
     {{ attach_library('cityofraleigh/fullcalendar') }}
-    <div class="fullcalendar">
+    <div class="fullcalendar" id="events-embed">
       <div class="fullcalendar__heading">
         {% if content.field_heading|field_value is not empty %}
           {% include '@cityofraleigh-components/section-header/section-header.twig' with {

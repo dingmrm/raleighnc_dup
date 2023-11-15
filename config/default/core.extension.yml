@@ -117,6 +117,7 @@ module:
   protected_pages: 0
   purge: 0
   raleigh_alerts: 0
+  raleigh_archive: 0
   raleigh_dashboard: 0
   raleigh_directory: 0
   raleigh_events: 0

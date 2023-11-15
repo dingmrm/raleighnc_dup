@@ -1,0 +1,29 @@
+uuid: 52b8f8d9-e2ca-44f9-ac62-d188dd121038
+langcode: en
+status: true
+dependencies:
+  module:
+    - raleigh_archive
+title: 'Default cron handler'
+id: raleigh_archive_cron
+weight: 0
+module: raleigh_archive
+callback: raleigh_archive_cron
+scheduler:
+  id: simple
+  configuration:
+    rules:
+      - '*/15+@ * * * *'
+launcher:
+  id: serial
+  configuration:
+    timeouts:
+      lock_timeout: 3600
+    launcher:
+      thread: 0
+logger:
+  id: database
+  configuration:
+    method: '3'
+    expire: 1209600
+    retain: 1000

@@ -3,5 +3,5 @@ langcode: en
 status: true
 dependencies: {  }
 formId: webform_submission_nicole_s_test_webform_add_form
-captchaType: default
+captchaType: recaptcha_v3/web_form
 label: webform_submission_nicole_s_test_webform_add_form

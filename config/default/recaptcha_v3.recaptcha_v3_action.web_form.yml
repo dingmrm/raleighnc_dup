@@ -1,0 +1,8 @@
+uuid: 41ebae49-397f-43cd-9b5e-9e0c9f941972
+langcode: en
+status: true
+dependencies: {  }
+id: web_form
+label: 'Web form'
+threshold: 0.5
+challenge: default

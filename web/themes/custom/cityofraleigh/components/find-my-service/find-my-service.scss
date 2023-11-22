@@ -1,7 +1,7 @@
 @import '_partials';
 
 // Reset form styles to match the rest of the site
-// All the !important decleartions in this file
+// All the !important declartions in this file
 // are needed for now to override
 // styles injected by the ESRI widget.
 .find-service {
@@ -37,22 +37,22 @@
 			.o-layout-h-inset {
 				padding-left: 0;
 				padding-right: 0;
-			}		
+			}
 		}
 	}
-}
 
-input,
-select  {
-	font-size: 0.88889rem !important;
-}
+	input,
+	select  {
+		font-size: 0.88889rem !important;
+	}
 
-input[type="submit"],
-button {
-	font-family: $ff-sans !important;
-	color: #fff !important;
-	font-weight: 500 !important;
-	letter-spacing: .1em;
-	line-height: 1rem !important;
-	font-size: 0.83333rem !important;
+	input[type="submit"],
+	button {
+		font-family: $ff-sans !important;
+		color: #fff !important;
+		font-weight: 500 !important;
+		letter-spacing: .1em;
+		line-height: 1rem !important;
+		font-size: 0.83333rem !important;
+	}
 }

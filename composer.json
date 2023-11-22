@@ -102,7 +102,7 @@
     "drupal/core-composer-scaffold": "^10",
     "drupal/core-project-message": "^10",
     "drupal/core-recommended": "^10",
-    "drupal/critical_css": "^1.17",
+    "drupal/critical_css": "^1.19",
     "drupal/csv_serialization": "^2.0 || ^3.0",
     "drupal/ctools": "^3.2",
     "drupal/custom_meta": "^2.0",
@@ -271,6 +271,9 @@
           "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2023-05-25/2977362.patch",
           "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch"
+		},
+		"drupal/critical_css": {
+			"Issue #3394895: Critical CSS breaks AJAX Dialogs (popups) in D10": "https://www.drupal.org/files/issues/2023-10-18/critical_css_ajax_dialog_fix_3394895.patch"
 		},
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"

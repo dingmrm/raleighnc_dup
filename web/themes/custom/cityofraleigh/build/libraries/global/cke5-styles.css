@@ -142,7 +142,8 @@
     -webkit-box-sizing: border-box;
             box-sizing: border-box; }
   .ck-content html {
-    font-size: 112.5%; }
+    font-size: 112.5%;
+    scroll-padding-top: calc(var(--drupal-displace-offset-top, 0px) + var(--header-height, 90px) + 2rem) !important; }
   .ck-content :root {
     --color-text: #333;
     --link-color-text: #008099;
@@ -386,8 +387,10 @@
   .ck-content input,
   .ck-content textarea {
     font-size: 0.88889rem;
+    background-color: #fff;
     border: 1px solid #999;
     border-top-color: #333;
+    border-radius: 0;
     max-width: 100%;
     padding: 0.5rem 0.66667rem;
     -webkit-transition: all .2s ease-out;
@@ -432,6 +435,8 @@
     margin-left: 2.5em; }
   .ck-content input::-webkit-datetime-edit {
     height: 1.285714286em; }
+  .ck-content input[type="search"] {
+    -webkit-appearance: none; }
   .ck-content input[type="submit"],
   .ck-content button {
     background-color: #417925;

@@ -107,14 +107,12 @@ function raleigh_events_preprocess_paragraph(array &$variables) {
       $tags = array_column($paragraph->field_event_tags->getValue(), 'target_id');
       $types = array_column($paragraph->field_event_types->getValue(), 'target_id');
       $places = array_column($paragraph->field_event_places->getValue(), 'target_id');
-      if (views_get_view_result('events_embed', 'list_embed', (!empty($tags) ? implode('+', $tags) : 'all'), (!empty($types) ? implode('+', $types) : 'all'), (!empty($places) ? implode('+', $places) : 'all'))) {
-        /** @var \Drupal\Core\Render\RendererInterface $renderer */
-        $renderer = \Drupal::service('renderer');
-        $list_view = views_embed_view('events_embed', 'list_embed', (!empty($tags) ? implode('+', $tags) : 'all'), (!empty($types) ? implode('+', $types) : 'all'), (!empty($places) ? implode('+', $places) : 'all'));
-        $calendar_view = views_embed_view('events_embed', 'calendar_embed', (!empty($tags) ? implode('+', $tags) : 'all'), (!empty($types) ? implode('+', $types) : 'all'), (!empty($places) ? implode('+', $places) : 'all'));
-        $variables['events_list'] = $renderer->render($list_view);
-        $variables['events_calendar'] = $renderer->render($calendar_view);
-      }
+      /** @var \Drupal\Core\Render\RendererInterface $renderer */
+      $renderer = \Drupal::service('renderer');
+      $list_view = views_embed_view('events_embed', 'list_embed', (!empty($tags) ? implode('+', $tags) : 'all'), (!empty($types) ? implode('+', $types) : 'all'), (!empty($places) ? implode('+', $places) : 'all'));
+      $calendar_view = views_embed_view('events_embed', 'calendar_embed', (!empty($tags) ? implode('+', $tags) : 'all'), (!empty($types) ? implode('+', $types) : 'all'), (!empty($places) ? implode('+', $places) : 'all'));
+      $variables['events_list'] = $renderer->render($list_view);
+      $variables['events_calendar'] = $renderer->render($calendar_view);
       break;
   }
 }

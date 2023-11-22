@@ -1,14 +1,5 @@
 @import "_partials";
 
-// .js-prevent-scroll {
-//   @include bp(none large) {
-//     height: 100%;
-//     overflow: hidden;
-//     position: fixed;
-//     width: 100%;
-//   }
-// }
-
 $header-h--small: 72px;
 $header-h--small--scrolled: 72px;
 $header-h--medium: 108px;
@@ -50,7 +41,8 @@ $toolbar-h--vertical: 39px;
 }
 
 //.adminimal-admin-toolbar {
-.toolbar-horizontal {
+.toolbar-horizontal,
+.toolbar-vertical {
 	--size-toolbar-height: 78px;
 
   @media
@@ -71,16 +63,11 @@ $toolbar-h--vertical: 39px;
 }
 
 body {
-//  padding-top: var(--size-toolbar-height, 0) !important;
-//  padding-top: 84px !important;
+  padding-top: 84px !important;
 
-  &.toolbar-horizontal {
-    margin-top: var(--size-toolbar-height, 0);
-
-		&.toolbar-tray-open {
-			padding-top: 5px !important;
-		}
-	}
+  &.adminimal-admin-toolbar {
+    margin-top: var(--size-toolbar-height, 0px);
+  }
 
   &.no-transition {
     transition: none !important;
@@ -90,7 +77,7 @@ body {
   }
 
   .dialog-off-canvas-main-canvas {
-	margin-top: var(--size-toolbar-height, 0 );
+	  margin-top: var(--size-toolbar-height, 0 );
   }
 }
 
@@ -122,11 +109,12 @@ body {
     width: 100%;
   }
 
-  // .is-scrolled & {
-  //   &:before {
-  //     height: $header-border-h--small;
-  //   }
-  // }
+  @include bp(none medium) {
+    // Need the extra specificity to override the .o-layout-h-inset--asym.
+    &.site__header {
+      padding-right: rem(12px);
+    }
+  }
 
   @include bp(medium) {
     padding-bottom: 12px;
@@ -134,15 +122,86 @@ body {
 
     .is-scrolled & {
       padding-bottom: 12px;
-      // padding-top: (12px + $header-border-h--medium);
     }
   }
+
   @include bp(large) {
     flex-wrap: nowrap;
   }
-  // @include bp(x-large) {
-  //   padding: (12px + $header-border-h--x-large) 0 12px;
-  // }
+}
+
+.c-header__grid {
+  display: grid;
+  grid-template-columns: auto 1fr 46px;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "logo search-button translation"
+    "search search search";
+  gap: 0 20px;
+  justify-content: end;
+  align-content: center;
+  align-items: center;
+  width: 100%;
+
+  > * {
+    position: static !important;
+  }
+}
+
+.c-header__logo {
+  grid-area: logo;
+  justify-self: start;
+}
+
+.c-header__search-button {
+  grid-area: search-button;
+  justify-self: end;
+}
+
+.c-header__search-container {
+  grid-area: search;
+  justify-self: stretch;
+}
+
+.c-header__search-translation {
+  grid-area: translation;
+}
+
+.c-header__menu-main {
+  display: none;
+}
+
+.region--drawer-mobile {
+  margin-bottom: rem(30px);
+}
+
+
+@include bp(large) {
+  .c-header__grid {
+    grid-template-columns: auto 1fr auto 46px;
+    grid-template-rows: auto;
+    grid-template-areas: "logo menu search-button translation";
+  }
+
+  .c-header__menu-main {
+    grid-area: menu;
+    display: block;
+    justify-self: end;
+  }
+
+  .region--drawer-mobile {
+    display: none;
+  }
+
+  .c-header__search-container {
+    grid-area: menu;
+  }
+}
+
+@include bp(larger) {
+  .c-header__grid {
+    gap: 36px;
+  }
 }
 
 .c-header__logo {
@@ -151,7 +210,7 @@ body {
   justify-content: flex-start;
   padding: 0;
   width: rem(116px);
-  margin-left: rem(48px);
+  margin-left: rem(36px);
 
   .logo {
     width: rem(116px);
@@ -160,10 +219,10 @@ body {
   a,
   img {
     display: initial;
+  }
 
-    .search-hidden & {
-      margin-top: 0;
-    }
+  @include bp(medium) {
+    margin-left: rem(48px);
   }
 }
 
@@ -176,27 +235,10 @@ body {
   position: relative;
   width: 100%;
 
-  .search-hidden & {
-    flex-basis: 20%;
-    .c-header__search {
-      right: rem(100px);
-      top: 0;
-    }
-  }
-
   @include bp(large) {
     align-items: center;
     flex-basis: 70%;
     padding: 0;
-  }
-  .c-header__search, .c-header__translation {
-    position: absolute;
-  }
-
-
-  .c-header__translation {
-    right: 1rem;
-    top: 0;
   }
 
   .c-header__translation {
@@ -204,13 +246,11 @@ body {
       position: absolute;
       top: 0;
       left: 0;
+
       @media (max-width: 48em) {
         left: rem(-20px);
       }
-      /*@media (max-width: 37.5em) {
-        left: -6rem;
-        top: rem(-48px);
-      }*/
+
       span {
         position: absolute;
         left: rem(-7px);
@@ -222,125 +262,95 @@ body {
   }
 }
 
+.c-header__search-button {
+  background: inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#01426A" d="M23.5,22.1154923 L22.1154923,23.5 L15.9857433,17.370251 C14.298083,18.7513086 12.1407789,19.5798958 9.78994789,19.5798958 C4.38310897,19.5798958 2.50466314e-13,15.1967868 2.50466314e-13,9.78994789 C2.50466314e-13,4.38310897 4.38310897,1.42108547e-14 9.78994789,1.42108547e-14 C15.1967868,1.42108547e-14 19.5798958,4.38310897 19.5798958,9.78994789 C19.5798958,12.1407789 18.7513086,14.298083 17.370251,15.9857433 L23.5,22.1154923 Z M9.78994789,17.6219062 C14.115419,17.6219062 17.6219062,14.115419 17.6219062,9.78994789 C17.6219062,5.46447676 14.115419,1.95798958 9.78994789,1.95798958 C5.46447676,1.95798958 1.95798958,5.46447676 1.95798958,9.78994789 C1.95798958,14.115419 5.46447676,17.6219062 9.78994789,17.6219062 Z M9.23484038,13.6670098 L8.96037245,15.6056667 C7.20155589,15.3566599 5.65995204,14.3217519 4.75290697,12.8132555 L6.43091284,11.8042859 C7.03628074,12.8110665 8.06447673,13.501314 9.23484038,13.6670098 Z M6.46915461,7.71333373 L4.81026647,6.67323118 C5.87703152,4.97181827 7.74349996,3.91597916 9.78994789,3.91597916 C11.8363958,3.91597916 13.7028643,4.97181827 14.7696293,6.67323118 L13.1107412,7.71333373 C12.3984272,6.57724462 11.1552054,5.87396874 9.78994789,5.87396874 C8.4246904,5.87396874 7.18146857,6.57724462 6.46915461,7.71333373 Z" /></svg>') $blue-sky no-repeat center center;
+  border: 0;
+  border-radius: 50%;
+  height: 48px;
+  padding: .6777rem;
+  vertical-align: middle;
+  color: $blue-twilight;
+  width: 48px;
 
-
-.c-search-form {
-  align-items: center;
-  display: flex;
-  flex-wrap: nowrap;
-  position: relative;
-
-  &__label {
-    flex-basis: 100%;
-    letter-spacing: rem(2px);
-    line-height: 22px;
-    padding-bottom: 2px;
-    padding-right: rem(18px);
-    margin-top: 0;
-
-
-    @include bp(large) {
-      flex-basis: auto;
-      flex-grow: 0;
-      margin: 0;
-    }
-
-    @include bp(x-large) {
-      position: relative;
-      left: auto;
-      bottom: auto;
-      flex-basis: auto;
-      flex-grow: 0;
-      margin: 0;
-
-      .is-scrolled & {
-        position: relative;
-        left: auto;
-        bottom: auto;
-        flex-basis: auto;
-        flex-grow: 0;
-        margin: 0;
-      }
-    }
+  &:focus,
+  &:hover {
+    background-color: #ADD5E4;
+    box-shadow: none;
   }
 
-  &__input {
-    flex: 1 1 80%;
-
-    @include bp(large) {
-      flex: 1 0 auto;
-    }
+  @include bp(x-large) {
+    padding-bottom: 0;
   }
 
-  &__submit[type="submit"] {
-    flex: 1 1 20%;
-
-    @include bp(large) {
-      flex: 0 0 auto;
-    }
-  }
-
-  &__input,
-  &__submit[type="submit"] {
-    line-height: 22px;
-    padding: 12px 18px;
-    transition: none;
-    visibility: hidden;
-  }
-
-  &__button {
-    align-self: flex-end;
-    background: inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#01426A" d="M23.5,22.1154923 L22.1154923,23.5 L15.9857433,17.370251 C14.298083,18.7513086 12.1407789,19.5798958 9.78994789,19.5798958 C4.38310897,19.5798958 2.50466314e-13,15.1967868 2.50466314e-13,9.78994789 C2.50466314e-13,4.38310897 4.38310897,1.42108547e-14 9.78994789,1.42108547e-14 C15.1967868,1.42108547e-14 19.5798958,4.38310897 19.5798958,9.78994789 C19.5798958,12.1407789 18.7513086,14.298083 17.370251,15.9857433 L23.5,22.1154923 Z M9.78994789,17.6219062 C14.115419,17.6219062 17.6219062,14.115419 17.6219062,9.78994789 C17.6219062,5.46447676 14.115419,1.95798958 9.78994789,1.95798958 C5.46447676,1.95798958 1.95798958,5.46447676 1.95798958,9.78994789 C1.95798958,14.115419 5.46447676,17.6219062 9.78994789,17.6219062 Z M9.23484038,13.6670098 L8.96037245,15.6056667 C7.20155589,15.3566599 5.65995204,14.3217519 4.75290697,12.8132555 L6.43091284,11.8042859 C7.03628074,12.8110665 8.06447673,13.501314 9.23484038,13.6670098 Z M6.46915461,7.71333373 L4.81026647,6.67323118 C5.87703152,4.97181827 7.74349996,3.91597916 9.78994789,3.91597916 C11.8363958,3.91597916 13.7028643,4.97181827 14.7696293,6.67323118 L13.1107412,7.71333373 C12.3984272,6.57724462 11.1552054,5.87396874 9.78994789,5.87396874 C8.4246904,5.87396874 7.18146857,6.57724462 6.46915461,7.71333373 Z" /></svg>') $blue-sky no-repeat center center;
-    border: 0;
-    border-radius: 50%;
-    height: 48px;
-    padding: .6777rem;
-    vertical-align: middle;
-    color: $blue-twilight;
-    width: 48px;
+  span {
     position: absolute;
-    left: -0.6rem;
-    top: 2.6rem;
-
-    &:focus,
-    &:hover {
-      background-color: #ADD5E4;
-      box-shadow: none;
-    }
-
-    @include bp(x-large) {
-      padding-bottom: 0;
-    }
-    span {
-      position: absolute;
-      left: rem(1px);
-      top: rem(45px);
-      font-size: 0.6rem;
-      letter-spacing: normal;
-    }
+    left: rem(1px);
+    top: rem(45px);
+    font-size: 0.6rem;
+    letter-spacing: normal;
   }
 }
 
-.c-search-form__container {
+// When the userway widget is in the top right position (.userway_p1),
+// we need to nudge it down to align with the search button.
+body .uwy.userway_p1 .uai {
+  top: calc(17px + var(--size-toolbar-height, 0px)) !important;
+  left: calc(100vw - 12px) !important;
+
+  @include bp(medium) {
+    top: calc(20px  + var(--size-toolbar-height, 0px)) !important;
+    left: calc(100vw - 2.66667rem) !important;
+  }
+
+  @include bp(x-large) {
+    left: calc(100vw - 6.66667rem) !important;
+  }
+}
+
+// Hide the translation button if the userway widget is in the header.
+// Otherwise they overlap.
+.userway_p1 ~ .dialog-off-canvas-main-canvas .c-header__translation {
+  display: none !important;
+}
+
+.c-header__search-container {
   align-items: center;
   display: flex;
   flex-grow: 1;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: stretch;
   opacity: 1;
-  padding: rem(24px) 0 rem(12px);
+  padding: rem(6px) 0;
+  width: 100%;
 
+  @include bp(none medium) {
+    padding-top: 0.77778rem;
+    padding-right: 1rem;
+  }
 
   @include bp(large) {
     padding: 0;
 
     input, textarea {
-        font-size: 0.77778rem !important;
-        padding: 0.66667rem 1rem !important;
+      font-size: 0.77778rem !important;
+      padding: 0.66667rem 1rem !important;
     }
   }
 
-  .search-hidden & {
+  @include bp(x-large) {
+    input, textarea {
+      font-size: 0.77778rem !important;
+      padding: 1rem !important;
+    }
+  }
+}
+
+.search-hidden {
+  .c-header__site-navigation {
+    flex-basis: 20%;
+  }
+
+  .c-header__search-container {
     opacity: 0;
 
     > * {
@@ -350,10 +360,20 @@ body {
       opacity: 0;
     }
   }
+
+  .c-header__search {
+    right: rem(100px);
+    top: 0;
+  }
+}
+
+.site:not(.search-hidden) {
+  .c-header__menu-main {
+    display: none;
+  }
 }
 
 .c-translation__container .c-translation__button {
-  //background: inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="#01426a" fill-rule="evenodd" d="M16.6182 18h2.764l-1.382-2.764L16.6182 18zm6.276 2.553c.247.494.047 1.094-.447 1.342-.143.071-.296.105-.446.105-.367 0-.72-.202-.896-.553L20.3822 20h-4.764l-.724 1.447c-.247.494-.846.696-1.341.448-.495-.248-.695-.848-.448-1.342l4-8c.339-.678 1.45-.678 1.789 0l4 8zM6 7.8935c.322-.551.588-1.187.777-1.894H5.223c.189.707.455 1.343.777 1.894zm4-3.894c.552 0 1 .448 1 1 0 .553-.448 1-1 1H8.833c-.288 1.315-.797 2.482-1.462 3.431.505.354 1.054.569 1.629.569.552 0 1 .448 1 1 0 .553-.448 1-1 1-1.082 0-2.108-.397-3-1.098-.892.701-1.918 1.098-3 1.098-.552 0-1-.447-1-1 0-.552.448-1 1-1 .575 0 1.124-.215 1.629-.569-.665-.949-1.174-2.116-1.462-3.431H2c-.552 0-1-.447-1-1 0-.552.448-1 1-1h3v-1c0-.552.448-1 1-1s1 .448 1 1v1h3zM10 18.5c.276 0 .5.224.5.5s-.224.5-.5.5H6c-.276 0-.5-.224-.5-.5v-3.793l-1.146 1.147c-.196.195-.512.195-.708 0-.195-.196-.195-.512 0-.708l2-2c.196-.195.512-.195.708 0l2 2c.195.196.195.512 0 .708-.098.097-.226.146-.354.146-.128 0-.256-.049-.354-.146L6.5 15.207V18.5H10zm4-13c-.276 0-.5-.224-.5-.5s.224-.5.5-.5h4c.276 0 .5.224.5.5v3.793l1.146-1.147c.196-.195.512-.195.708 0 .195.196.195.512 0 .708l-2 2c-.098.097-.226.146-.354.146-.128 0-.256-.049-.354-.146l-2-2c-.195-.196-.195-.512 0-.708.196-.195.512-.195.708 0L17.5 8.793V5.5H14z"></path></svg>');
   background: inline-svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="enable-background:new 0 0 24 24" xml:space="preserve"><path d="M16.6 18h2.8L18 15.2 16.6 18zm6.3 2.6c.2.5 0 1.1-.4 1.3-.2.1-.3.1-.5.1-.4 0-.7-.2-.9-.6l-.7-1.4h-4.8l-.7 1.4c-.2.5-.8.7-1.3.4s-.7-.8-.4-1.3l4-8c.3-.7 1.5-.7 1.8 0-.1.1 3.9 8.1 3.9 8.1zM6 7.9c.3-.6.6-1.2.8-1.9H5.2c.2.7.5 1.3.8 1.9zM10 4c.6 0 1 .4 1 1s-.4 1-1 1H8.8C8.5 7.3 8 8.5 7.4 9.4c.5.4 1 .6 1.6.6.6 0 1 .4 1 1s-.4 1-1 1c-1.1 0-2.1-.4-3-1.1-.9.7-1.9 1.1-3 1.1-.6 0-1-.4-1-1s.4-1 1-1 1.1-.2 1.6-.6C4 8.5 3.5 7.3 3.2 6H2c-.6 0-1-.4-1-1s.4-1 1-1h3V3c0-.6.4-1 1-1s1 .4 1 1v1h3zM19.3 8c-.2 0-.4-.1-.4-.3 0 0-1.2-2.6-2.7-3.2-1.5-.6-4 .4-4 .4-.2.1-.2.2 0 .2 0 0 1.1 0 1.8.3 1.3.5 2.5 2.4 2.5 2.4.1.1 0 .3-.1.3h-.8c-.2 0-.2.1-.1.2l2.2 1.9c.1.1.3.1.5 0l2.2-1.9c0-.2-.1-.3-.2-.3h-.9zM4.2 15.9c.2 0 .4.1.4.3 0 0 1.2 2.6 2.7 3.2 1.5.6 4-.4 4-.4.2-.1.1-.1 0-.1 0 0-1.1 0-1.8-.3-1.3-.5-2.5-2.4-2.5-2.4-.1-.1 0-.3.1-.3H8c.2 0 .2-.1.1-.2l-2.2-1.9c-.1-.1-.3-.1-.5 0l-2.2 1.9c-.1.1-.1.2.1.2h.9z"/></svg>');
   border: 0;
   border-radius: 50%;
@@ -362,9 +382,6 @@ body {
   vertical-align: middle;
   color: $blue-twilight;
   width: 48px;
-  position: absolute;
-  left: -0.6rem;
-  top: 2.6rem;
   background-repeat: no-repeat;
   &:focus,
   &:hover {
@@ -407,13 +424,13 @@ body {
       width: 100%;
 
 	  .search-button {
-		color: #fff !important;
-		font-family: "Typold W05",sans-serif !important;
-		font-weight: 500 !important;
-		letter-spacing: .1em;
-		line-height: 1rem !important;
-		font-size: 0.83333rem !important;
-		width: auto;
+      color: #fff !important;
+      font-family: "Typold W05",sans-serif !important;
+      font-weight: 500 !important;
+      letter-spacing: .1em;
+      line-height: 1rem !important;
+      font-size: 0.83333rem !important;
+      width: auto;
 	  }
 
       @include bp(x-large) {
@@ -436,15 +453,7 @@ body {
 
   .c-search-form__button {
     background: inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><polygon fill="#01426A" points="10.586 12 2.808 4.222 4.222 2.808 12 10.586 19.778 2.808 21.192 4.222 13.414 12 21.192 19.778 19.778 21.192 12 13.414 4.222 21.192 2.808 19.778"/></svg>') $blue-sky no-repeat center center;
-    right: 3.5rem;
-    left: auto;
-    top: -5px;
-    @include bp(none large) {
-      position: absolute;
-      right: 0;
-      top: -48px;
-      left: auto;
-    }
+
     span {
       position: absolute;
       font-size: .6rem;
@@ -458,7 +467,7 @@ body {
     visibility: visible;
   }
 
-  .c-search-form__container {
+  .c-header__search-container {
 
     @include bp(large) {
       margin-right: rem(36px);
@@ -482,13 +491,6 @@ body {
       .is-scrolled & {
         margin-right: rem(30px);
       }
-    }
-  }
-
-  .c-header__translation {
-    opacity: 0;
-    @media (min-width: 37.5em) {
-      top: rem(-54px);
     }
   }
 }
@@ -708,7 +710,7 @@ body,
 .adminimal-admin-toolbar,
 .path-mercury-editor-preview {
 	.site__main {
-		overflow: hidden; 
+		overflow: hidden;
 	}
 }
 
@@ -772,7 +774,6 @@ body,
 
   .c-header__logo {
     margin-left: 0;
-    margin-right: rem(40px);
     width: rem(120px);
 
     .logo {

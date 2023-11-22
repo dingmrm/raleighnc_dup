@@ -1,49 +1,117 @@
-(function ($) {
+(function ($, Drupal, once) {
 
-  $(document).ready(function () {
+  Drupal.behaviors.fullcalendarTabs = {
+    attach: function (context, settings) {
+      // Add attributes from fullcalendar_view paragraph.
+      $(".js-drupal-fullcalendar").attr("calendar-view-index", "0");
+      $(".js-drupal-fullcalendar").attr("calendar-view-name", "events_embed");
 
-    var widget = '[data-atabs]';
-    var els = document.querySelectorAll(widget);
+      // Add the views embed id to the exposed filter's form action.
+      // So the page will scroll to the calendar when the form is submitted.
+      const embed_id = 'events-embed';
+      var forms = context.querySelectorAll(`#${embed_id} .views-exposed-form`);
+      forms.forEach(function (form) {
+        let action = form.getAttribute('action');
+        if (action.indexOf(embed_id) === -1) {
+          form.setAttribute('action', `${action}#${embed_id}`);
+        }
 
-    // Generate all Tab Widget instances
-    for (var i = 0; i < els.length; i++) {
-      var nTabs = new ARIAtabs(els[i]);
-    }
-
-    //add attributes fro fullcalendar_view paragraph
-    $(".js-drupal-fullcalendar").attr("calendar-view-index", "0");
-    $(".js-drupal-fullcalendar").attr("calendar-view-name", "events_embed");
-  
-    // setInterval function from fullcalendar_view.js uses ajax workaround.
-    // document.ready event does not work with BigPipe.
-    // The workaround is to check the document state
-    // every 100 milliseconds until it is completed.
-    // @see https://www.drupal.org/project/drupal/issues/2794099#comment-13274828
-    var checkReadyState = setInterval(function() {
-      if (
-          document.readyState === "complete" &&
-          $('.js-drupal-fullcalendar').length > 0
-          ) {
-                // Get all elements with the fc-time class
-          const timeElements = document.querySelectorAll('.fc-time');
-          // For each fc-time class look at the inner text and remove the :00 from the end if it exists.
-          timeElements.forEach(function(timeElement) {
-          var time = timeElement.innerText;
-          if (time.indexOf(":00") > -1) {
-            timeElement.innerText = time.replace(":00", "");
-          }
-
-          // Replace text am with a.m. and pm with p.m. in the fc-time class.
-          var time = timeElement.innerText;
-          if (time.indexOf("am") > -1) {
-            timeElement.innerText = time.replace("am", "a.m.");
-          }
-          if (time.indexOf("pm") > -1) {
-            timeElement.innerText = time.replace("pm", "p.m.");
-          }
+        // Add a hidden p description to the select as a described by element to
+        // let the user know that selecting a value will automatically submit the form.
+        const select = form.querySelector('select[name="topic_event_type"]');
+        if (select) {
+          const p = document.createElement('p');
+          p.setAttribute('hidden', '');
+          p.setAttribute('id', 'topic_event_type-description');
+          p.innerHTML = 'Selecting a value will automatically submit the form.';
+          select.parentNode.insertBefore(p, select);
+          select.setAttribute('aria-describedby', 'topic_event_type-description');
+        }
       });
+
+      // Initialize ARIA tabs.
+      var widget = '[data-atabs]';
+      var els = context.querySelectorAll(widget);
+
+      els.forEach(function (el) {
+        new ARIAtabs(el);
+
+        // Store active tab in storage. This is used to persist the active tab when filtering.
+        const buttons = el.querySelectorAll('.js-fullcalendar-tab-button');
+        buttons.forEach(function (button) {
+          button.addEventListener('click', function (event) {
+            // Save the data-fullcalendar-tab value to localStorage
+            if (tab) {
+              localStorage.setItem('Drupal.fullcalendarTabs.activeTab', button.getAttribute('data-fullcalendar-tab'));
+            }
+          });
+        });
+
+        // If localStorage has data-fullcalendar-tab value, set the active tab.
+        const tab = localStorage.getItem('Drupal.fullcalendarTabs.activeTab');
+        if (tab && el.querySelector(`[data-fullcalendar-tab="${tab}"]`)) {
+          el.querySelectorAll('section[data-fullcalendar-tab]').forEach(function (panel) {
+            if (panel.getAttribute('data-fullcalendar-tab') === tab) {
+              panel.setAttribute('aria-selected', 'true');
+              panel.setAttribute('tabindex', '0');
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('aria-selected', 'false');
+              panel.setAttribute('tabindex', '-1');
+              panel.setAttribute('hidden', '');
+            }
+          });
+          el.querySelectorAll('button[data-fullcalendar-tab]').forEach(function (panel) {
+            const tabElement = panel.closest('[role="tab"]');
+            if (panel.getAttribute('data-fullcalendar-tab') === tab) {
+              tabElement.setAttribute('aria-selected', 'true');
+              tabElement.setAttribute('tabindex', '0');
+            } else {
+              tabElement.setAttribute('aria-selected', 'false');
+              tabElement.setAttribute('tabindex', '-1');
+            }
+          });
+        }
+      });
+    }
+  };
+
+  /**
+   * Format the time in the fullcalendar event listing.
+   *
+   * @param {HTMLElement} element
+   */
+  function updateFullCalendarTimeFormat(element) {
+    let time = element.innerText;
+    time = time.replace(":00", "");
+    time = time.replace("am", "a.m.");
+    time = time.replace("pm", "p.m.");
+    if (element.innerText !== time) {
+      element.innerText = time;
+    }
+  }
+
+  /**
+   *  Add a mutation observer to the document that watches for any node insertions
+   */
+  const observer = new MutationObserver(function (mutations) {
+    mutations.forEach(function (mutation) {
+      if (mutation.addedNodes && mutation.addedNodes.length > 0) {
+        mutation.addedNodes.forEach(function (node) {
+          if (node.nodeType !== Node.ELEMENT_NODE) {
+            return;
+          }
+
+          const times = once('formatTime', '.fc-time', node);
+          times.forEach(updateFullCalendarTimeFormat);
+        });
       }
-    }, 100);
+    });
   });
 
-})(jQuery);
+  observer.observe(document, {
+    childList: true,
+    subtree: true
+  });
+
+})(jQuery, Drupal, once);

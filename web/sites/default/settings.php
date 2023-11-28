@@ -1,14 +1,16 @@
 <?php
 
-if (isset($_SERVER['PANTHEON_ENVIRONMENT']) &&
-  $_SERVER['PANTHEON_ENVIRONMENT'] !== 'test' && $_SERVER['PANTHEON_ENVIRONMENT'] !== 'live') {
-  if ($_SERVER['HTTP_HOST'] == 'dev-raleighnc.pantheonsite.io' ) {
-//    header('HTTP/1.0 301 Moved Permanently');
-//    header('Location: https://beta-dev.raleighnc.gov '. $_SERVER['REQUEST_URI']);
-	header('Location: https://beta-dev.raleighnc.gov' . $_SERVER['REQUEST_URI'], true, 307);
-
-	exit();
-  }
+if (isset($_SERVER['PANTHEON_ENVIRONMENT']) && $_SERVER['PANTHEON_ENVIRONMENT'] !== 'live') {
+	if ($_SERVER['HTTP_HOST'] == 'dev-raleighnc.pantheonsite.io' ) {
+		header('Location: https://beta-dev.raleighnc.gov' . $_SERVER['REQUEST_URI'], true, 307);
+		exit();
+	} else if ($_SERVER['HTTP_HOST'] == 'test-raleighnc.pantheonsite.io' ) {
+		header('Location: https://beta-test.raleighnc.gov' . $_SERVER['REQUEST_URI'], true, 307);
+		exit();
+	} else if ($_SERVER['HTTP_HOST'] == 'staging-raleighnc.pantheonsite.io' ) {
+		header('Location: https://staging.raleighnc.gov' . $_SERVER['REQUEST_URI'], true, 307);
+		exit();
+	}
 }
 
 
@@ -29,7 +31,6 @@ $settings['container_yamls'][] = __DIR__ . '/services.yml';
 include __DIR__ . "/settings.pantheon.php";
 
 $settings['hash_salt'] = file_get_contents(dirname(DRUPAL_ROOT) . '/salt.txt');
-$settings['simplesamlphp_dir'] = 'simplesamlphp';
 
 /**
  * Define the configuration directory.
@@ -117,4 +118,10 @@ if (file_exists($site_settings)) {
 $local_settings = __DIR__ . "/settings.local.php";
 if (file_exists($local_settings)) {
   include $local_settings;
+}
+
+// Automatically generated include for settings managed by ddev.
+$ddev_settings = dirname(__FILE__) . '/settings.ddev.php';
+if (getenv('IS_DDEV_PROJECT') == 'true' && is_readable($ddev_settings)) {
+  require $ddev_settings;
 }

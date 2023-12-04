@@ -31,13 +31,11 @@ set classes = [
       </div>
     </div>
   </div>
-  {% if drupal_view_result('homepage_messages', 'block') %}
   <div class="c-homepage__messages-outer">
     <div class="c-homepage__messages-inner">
     {{ drupal_view('homepage_messages', 'block') }}
     </div>
   </div>
-  {% endif %}
   {% if not config_pages.field_online_services.isEmpty()  %}
   <div class="o-layout--section c-homepage__services">
     {% include '@cityofraleigh-components/section-header/section-header.twig' with {

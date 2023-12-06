@@ -1,10 +1,10 @@
 _core:
-  default_config_hash: '-sSRM-dyMqtGza-vmSkK4aU7vdYzqMFFokm26l4uW3M'
+  default_config_hash: 7OOJLLpvkRuOtolyTZmBo_TrEtN7kkc2FxK28g-agcI
 form_ids: 'user_pass,user_register_form'
-site_key: 6Leips0ZAAAAACL0Hfn5u4LnrL8a0zIku1FrZSBd
-secret_key: 6Leips0ZAAAAAIMT3pu4P4sTMg0G-j1yH3D3r0Li
-site_key_v3: 6LcXGr0ZAAAAAAy11zQ_-_m4UQGhw8W5UyrPmADj
-secret_key_v3: 6LcXGr0ZAAAAANhsz8Ydv1M3vtLInyTXIR5DLqct
+site_key: ''
+secret_key: ''
+site_key_v3: ''
+secret_key_v3: ''
 recaptcha_type: v2
 v3_score: 80
 recaptcha_use_globally: false

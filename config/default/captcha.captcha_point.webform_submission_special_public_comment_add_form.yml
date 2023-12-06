@@ -1,0 +1,7 @@
+uuid: eeb5810d-9fad-434e-a454-24ce4b83eff1
+langcode: en
+status: true
+dependencies: {  }
+formId: webform_submission_special_public_comment_add_form
+captchaType: default
+label: webform_submission_special_public_comment_add_form

@@ -294,6 +294,36 @@ function raleigh_site_post_update_populate_support_type_vocabulary() {
   \Drupal::entityTypeManager()->getStorage('taxonomy_term')->resetCache();
 }
 
+
+/**
+ * Create default topic_event type taxonomy terms.
+ */
+function raleigh_site_post_update_populate_topic_event_type_vocabulary() {
+  $terms = [
+    'Training & resources',
+    'Public affairs, annual meetings & expos',
+    'Grant & funding application dates',
+    'Vendor or foot traffic opportunities',
+    'Networking events',
+  ];
+
+  // Loop through the terms and create them.
+  foreach ($terms as $name) {
+    $term = Term::create([
+      'name' => $name,
+      'vid' => 'topic_event_type',
+      'description' => [
+        'value' => '',
+        'format' => 'basic_html',
+      ],
+    ]);
+    $term->save();
+  }
+
+  // Clear the cache for the taxonomy terms.
+  \Drupal::entityTypeManager()->getStorage('taxonomy_term')->resetCache();
+}
+
 /**
  * Set default values of field_social_links on certain nodes.
  */

@@ -176,7 +176,8 @@ th {
           box-sizing: border-box; }
 
 html {
-  font-size: 112.5%; }
+  font-size: 112.5%;
+  scroll-padding-top: calc(var(--drupal-displace-offset-top, 0px) + var(--header-height, 90px) + 2rem) !important; }
 
 :root {
   --color-text: #333;

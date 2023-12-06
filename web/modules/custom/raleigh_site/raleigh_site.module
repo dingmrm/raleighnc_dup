@@ -145,30 +145,56 @@ function raleigh_site_entity_bundle_field_info_alter(&$fields, \Drupal\Core\Enti
  * Implements hook_entity_field_access().
  */
 function raleigh_site_entity_field_access($operation, \Drupal\Core\Field\FieldDefinitionInterface $field_definition, \Drupal\Core\Session\AccountInterface $account, \Drupal\Core\Field\FieldItemListInterface $items = NULL) {
+
+
+  if ($field_definition->getTargetEntityTypeId() !== 'node') {
+    return AccessResult::neutral();
+  }
+
   /**
    * COR-1124: Allow editors to edit only a subset of fields on Core Services.
    */
-  $core_service_admin_roles = [
-    'administrator',
-    'content_administrator'
-  ];
-  $is_core_service_admin = !empty(array_intersect($account->getRoles(), $core_service_admin_roles));
-  $non_admin_fields = [
-    'field_department',
-    'field_contact',
-    "field_featured_news",
-    "field_featured_services",
-    "field_social_media",
-    'field_text_intro',
-    'revision_log',
-    'moderation_state'
-  ];
-  if ($field_definition->getTargetEntityTypeId() === 'node' && $field_definition->getTargetBundle() === 'service_core'  && $operation == 'edit') {
+  if ($field_definition->getTargetBundle() === 'service_core'  && $operation == 'edit') {
+    $core_service_admin_roles = [
+      'administrator',
+      'content_administrator'
+    ];
+    $is_core_service_admin = !empty(array_intersect($account->getRoles(), $core_service_admin_roles));
+
+    $non_admin_fields = [
+      'field_department',
+      'field_contact',
+      "field_featured_news",
+      "field_featured_services",
+      "field_social_media",
+      'field_text_intro',
+      'revision_log',
+      'moderation_state'
+    ];
     if (in_array($field_definition->getName(), $non_admin_fields)) {
       return AccessResult::allowedIfHasPermission($account, 'edit any service_core content');
     }
     return AccessResult::forbiddenIf(!$is_core_service_admin);
   }
+
+  /**
+   * COR-1401: Allow only administrators to promote Services.
+   */
+  if ($field_definition->getTargetBundle() === 'service'  && $operation == 'edit') {
+    $service_admin_roles = [
+      'administrator',
+      'content_administrator'
+    ];
+    $is_core_service_admin = !empty(array_intersect($account->getRoles(), $service_admin_roles));
+
+    $admin_fields = [
+      'promote',
+    ];
+    if (in_array($field_definition->getName(), $admin_fields)) {
+      return AccessResult::forbiddenIf(!$is_core_service_admin);
+    }
+  }
+
   return AccessResult::neutral();
 }
 

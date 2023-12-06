@@ -1,4 +1,4 @@
-{% 
+{%
   set classes = [
     'paragraph',
     'paragraph--type--' ~ paragraph.bundle|clean_class,
@@ -8,12 +8,12 @@
   ]
 %}
 {% block paragraph %}
-  <div{{ attributes.addClass(classes).removeAttribute('data-align') }}>
+  <div {{ attributes.addClass(classes).removeAttribute('data-align') }}>
     {% block content %}
     {% if events_list %}
     {{ attach_library('cityofraleigh/atabs') }}
     {{ attach_library('cityofraleigh/fullcalendar') }}
-    <div class="fullcalendar">
+    <div class="fullcalendar" id="events-embed">
       <div class="fullcalendar__heading">
         {% if content.field_heading|field_value is not empty %}
           {% include '@cityofraleigh-components/section-header/section-header.twig' with {
@@ -22,12 +22,12 @@
           } %}
         {% endif %}
         <div data-atabs class="fullcalendar__tabs">
-          <section data-atabs-panel="default" class="fullcalendar__panel">
-            <h3 data-atabs-heading><button class="fullcalendar__tab-link fullcalendar__tab-link--icon fullcalendar__tab-link--icon-list-view" aria-expanded="true" aria-label="Events list">List view</button></h3>
+          <section data-atabs-panel="default" class="fullcalendar__panel" data-fullcalendar-tab="list">
+            <h3 data-atabs-heading><button class="fullcalendar__tab-link fullcalendar__tab-link--icon fullcalendar__tab-link--icon-list-view js-fullcalendar-tab-button" aria-label="Events list" data-fullcalendar-tab="list">List view</button></h3>
             {{ events_list }}
           </section>
-          <section data-atabs-panel class="fullcalendar__panel">
-            <h3 data-atabs-heading><button class="fullcalendar__tab-link fullcalendar__tab-link--icon fullcalendar__tab-link--icon-calendar-view" aria-expanded="false" aria-label="Events calendar">Calendar view</button></h3>
+          <section data-atabs-panel class="fullcalendar__panel" data-fullcalendar-tab="calendar">
+            <h3 data-atabs-heading><button class="fullcalendar__tab-link fullcalendar__tab-link--icon fullcalendar__tab-link--icon-calendar-view js-fullcalendar-tab-button" aria-label="Events calendar" data-fullcalendar-tab="calendar">Calendar view</button></h3>
             {{ events_calendar }}
           </section>
         </div>

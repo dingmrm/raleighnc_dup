@@ -306,6 +306,10 @@ fullcalendar:
       build/components/fullcalendar/fullcalendar.component.css: {}
   js:
     build/components/fullcalendar/fullcalendar.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/once
 
 # Header
 header:

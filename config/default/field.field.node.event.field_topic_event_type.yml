@@ -1,0 +1,29 @@
+uuid: 0958dbb1-96bc-411b-95e2-22439710d367
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_topic_event_type
+    - node.type.event
+    - taxonomy.vocabulary.topic_event_type
+id: node.event.field_topic_event_type
+field_name: field_topic_event_type
+entity_type: node
+bundle: event
+label: 'Topic Event Type'
+description: 'Allows user to filter events by type when viewing the events calendar on a topic page.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      topic_event_type: topic_event_type
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

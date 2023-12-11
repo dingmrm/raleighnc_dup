@@ -1,0 +1,23 @@
+uuid: 627b7e73-d976-45c3-8166-be8173373867
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_homepage_message
+    - node.type.news
+id: node.news.field_homepage_message
+field_name: field_homepage_message
+entity_type: node
+bundle: news
+label: 'Homepage Message'
+description: 'For displaying this alert on the homepage underneath the banner image.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

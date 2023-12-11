@@ -12,6 +12,7 @@ dependencies:
     - field.field.node.news.field_department
     - field.field.node.news.field_division_or_service_unit
     - field.field.node.news.field_featured
+    - field.field.node.news.field_homepage_message
     - field.field.node.news.field_image_primary
     - field.field.node.news.field_metatags
     - field.field.node.news.field_news_document
@@ -157,6 +158,13 @@ content:
     settings:
       display_label: true
     third_party_settings: {  }
+  field_homepage_message:
+    type: boolean_checkbox
+    weight: 24
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_image_primary:
     type: inline_entity_form_simple
     weight: 4
@@ -274,18 +282,18 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 25
+    weight: 26
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
     type: scheduler_moderation
-    weight: 26
+    weight: 27
     region: content
     settings: {  }
     third_party_settings: {  }
   scheduler_settings:
-    weight: 24
+    weight: 25
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -316,13 +324,13 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 27
+    weight: 28
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
     type: scheduler_moderation
-    weight: 28
+    weight: 29
     region: content
     settings: {  }
     third_party_settings: {  }

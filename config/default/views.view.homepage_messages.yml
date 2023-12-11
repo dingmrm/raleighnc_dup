@@ -4,6 +4,8 @@ status: true
 dependencies:
   config:
     - node.type.alert
+    - node.type.news
+    - node.type.page
   module:
     - node
     - user
@@ -154,6 +156,8 @@ display:
           operator: in
           value:
             alert: alert
+            news: news
+            page: page
           group: 1
           exposed: false
           expose:

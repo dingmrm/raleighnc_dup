@@ -13,6 +13,16 @@
       "pathMappings": {
         "/app/": "${workspaceFolder}/",
       }
+    },
+    {
+      "name": "DDEV XDebug",
+      "type": "php",
+      "request": "launch",
+      "port": 9003,
+      "log": false,
+      "pathMappings": {
+        "/var/www/html/": "${workspaceFolder}/",
+      }
     }
   ]
 }

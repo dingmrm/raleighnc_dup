@@ -218,8 +218,9 @@
       margin-top: 0;
     }
     .c-homepage__messages-inner {
-      background-color: $green-forest;
-      padding: rem(30px);
+//      background-color: $green-forest;
+     background-color: #DCECF0;
+	  padding: rem(30px);
       margin-left: -40%;
       margin-right: -40%;
       overflow: hidden;
@@ -236,7 +237,8 @@
         left: 21%;
         a {
           @include link--arrow;
-          color: $white;
+		  color: #003A5D;
+		  //color: $white;
           text-decoration: none;
           &:hover {
             text-decoration: underline;

@@ -198,7 +198,8 @@
     padding: 1.66667rem;
     margin-left: -40%;
     margin-right: -40%;
-    overflow: hidden; }
+    overflow: hidden;
+    max-width: 1360px; }
     @media (min-width: 101.25em) {
       .c-homepage__messages-outer .c-homepage__messages-inner {
         margin-right: -45%; } }

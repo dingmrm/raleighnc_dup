@@ -68,12 +68,10 @@ function raleigh_places_form_alter(&$form, FormStateInterface $form_state, $form
  */
 function raleigh_places_replace_place_address(&$form, FormStateInterface $form_state) {
   $response = new AjaxResponse();
-
   // Get the ajax triggering element.
   $triggering_element = $form_state->getTriggeringElement();
   // Get the index of paragraph from parent field.
   $key = $triggering_element['#field_parents'][1];
-
   // Set values from subform and return values for ajax response.
   if ($place_paragraph = $form_state->getValue('field_location')) {
     if (isset($place_paragraph[$key]['subform']['field_place_address_override'])) {
@@ -81,7 +79,6 @@ function raleigh_places_replace_place_address(&$form, FormStateInterface $form_s
       $place_field = $place_paragraph[$key]['subform']['field_place'];
       $address_input = 'input[name="field_location[' . $key . '][subform][field_place_address][0][address]';
     }
-   
   }
   elseif ($place_paragraph = $form_state->getValue('field_associated_events')) {
     $address_override = $place_paragraph[$key]['form']['inline_entity_form']['field_location'][0]['subform']['field_place_address_override']['value'];

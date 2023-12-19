@@ -79,7 +79,6 @@ function raleigh_places_replace_place_address(&$form, FormStateInterface $form_s
       $place_field = $place_paragraph[$key]['subform']['field_place'];
       $address_input = 'input[name="field_location[' . $key . '][subform][field_place_address][0][address]';
     }
-   
   }
   elseif ($place_paragraph = $form_state->getValue('field_associated_events')) {
     $address_override = $place_paragraph[$key]['form']['inline_entity_form']['field_location'][0]['subform']['field_place_address_override']['value'];

@@ -216,6 +216,7 @@
         text-decoration: none;
         text-transform: uppercase;
         color: #003A5D;
+        font-weight: 400;
         text-decoration: none; }
         @media (min-width: 37.5em) {
           .c-homepage__messages-outer .c-homepage__messages-inner .views-element-container a {

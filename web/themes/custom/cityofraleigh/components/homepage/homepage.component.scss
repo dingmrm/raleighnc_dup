@@ -239,6 +239,7 @@
         a {
           @include link--arrow;
 		  color: #003A5D;
+		  font-weight: 400;
 		  //color: $white;
           text-decoration: none;
           &:hover {

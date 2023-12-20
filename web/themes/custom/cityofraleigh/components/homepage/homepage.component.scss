@@ -218,8 +218,9 @@
       margin-top: 0;
     }
     .c-homepage__messages-inner {
-      background-color: $green-forest;
-      padding: rem(30px);
+//      background-color: $green-forest;
+     background-color: #DCECF0;
+	  padding: rem(30px);
       margin-left: -40%;
       margin-right: -40%;
       overflow: hidden;
@@ -234,9 +235,12 @@
         //left: calc(100vw/2 - 1418px/2);
         // Magic number to counteract full-width background.
         left: 21%;
+		max-width: 1360px;
         a {
           @include link--arrow;
-          color: $white;
+		  color: #003A5D;
+		  font-weight: 400;
+		  //color: $white;
           text-decoration: none;
           &:hover {
             text-decoration: underline;

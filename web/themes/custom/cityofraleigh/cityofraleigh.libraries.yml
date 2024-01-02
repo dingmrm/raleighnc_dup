@@ -561,3 +561,9 @@ internal-comms:
   css:
     theme:
       libraries/internal-comms/internal-comms.css: {}
+
+#Site alert
+site-alert:
+  css:
+    component:
+      build/components/site-alert/site-alert.component.css: {}

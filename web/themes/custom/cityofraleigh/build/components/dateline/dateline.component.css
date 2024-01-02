@@ -47,3 +47,24 @@
         margin: 0;
         position: absolute;
         top: 0.55556rem; } }
+
+.c-page-header__dateline-alert {
+  display: -webkit-box;
+  display: flex;
+  flex-wrap: wrap; }
+  .c-page-header__dateline-alert .c-dateline {
+    font-family: "Typold W05", sans-serif;
+    font-size: 0.83333rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-align: left;
+    text-transform: capitalize;
+    color: #333;
+    margin-right: 1.11111rem; }
+    @media (min-width: 37.5em) {
+      .c-page-header__dateline-alert .c-dateline {
+        font-size: 0.83333rem; } }
+    .c-page-header__dateline-alert .c-dateline:last-of-type {
+      font-weight: 400; }
+      .c-page-header__dateline-alert .c-dateline:last-of-type:after {
+        display: none; }

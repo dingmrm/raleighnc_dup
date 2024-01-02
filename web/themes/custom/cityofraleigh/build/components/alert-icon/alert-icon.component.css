@@ -3,7 +3,7 @@
   .c-alert-icon--teaser .c-alert-icon__inner {
     background-color: #fff;
     float: right;
-    height: 1.66667rem;
+    height: 0.94444rem;
     margin-top: -1.66667rem;
     padding: 0.27778rem 0 0.05556rem 0.27778rem; }
   .c-alert-icon--float {
@@ -27,9 +27,9 @@
       .c-alert-icon--float .c-alert-icon__icon .icon {
         padding: 0.94444rem; }
       .c-alert-icon--float .c-alert-icon__icon svg {
-        height: 1.33333rem;
+        height: 0.94444rem;
         padding: 0;
-        width: 1.33333rem; }
+        width: 0.94444rem; }
     .c-alert-icon--float .alert-type--default {
       padding-right: 0; }
       .c-alert-icon--float .alert-type--default::after {
@@ -56,39 +56,25 @@
       font-size: 0.77778rem; } }
 
 .c-alert-icon__icon {
-  background-color: #FED141;
-  border-radius: 0.83333rem; }
+  background-color: #000; }
   .c-alert-icon__icon .icon {
     padding-left: 0.33333rem;
     padding-top: 0.22222rem; }
 
 .alert-type--default {
   display: -webkit-box;
-  display: flex;
-  padding-right: 0.83333rem; }
+  display: flex; }
   @media (min-width: 62em) {
     .alert-type--default {
-      padding-right: 0; }
-      .alert-type--default::after {
-        content: '';
-        background-color: #fff;
-        height: 0.11111rem;
-        margin: 10px 20px;
-        width: 2.33333rem; } }
-
-.alert-type--announcement::after {
-  background-color: #000; }
+      padding-right: 0; } }
 
 .alert-type--announcement .c-alert-icon svg {
   fill: #000; }
 
 .alert-type--teaser .c-alert-icon__icon,
 .alert-type--teaser-small .c-alert-icon__icon {
-  height: 1.33333rem;
-  width: 1.33333rem; }
-
-.alert-type--emergency .c-alert-icon__icon {
-  background-color: #CA3604; }
+  height: 0.94444rem;
+  width: 0.94444rem; }
 
 .alert-type--emergency .c-alert-icon path {
   fill: #fff; }

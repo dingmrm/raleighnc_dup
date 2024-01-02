@@ -53,3 +53,26 @@
     }
   }
 }
+
+// Alert overrides
+.c-page-header__dateline-alert {
+  display: flex;
+  flex-wrap: wrap;
+  
+  .c-dateline {
+    font-family: $ff-sans;
+    @include fs("label");
+    font-weight: $fw-bold;
+    letter-spacing: 0;
+    text-align: left;
+    text-transform: capitalize;
+    color: $black-midnight-80;
+    margin-right: rem(20px);
+    &:last-of-type {
+      font-weight: $fw-regular;
+      &:after {
+        display: none;
+      }
+    }
+  }
+}

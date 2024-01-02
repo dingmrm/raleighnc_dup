@@ -6,7 +6,7 @@
   &--teaser .c-alert-icon__inner {
     background-color: $white;
     float: right;
-    height: rem(30px);
+    height: rem(17px);
     margin-top: rem(-30px);
     padding: rem(5px) 0 rem(1px) rem(5px);
   }
@@ -38,9 +38,9 @@
       }
 
       svg {
-        height: rem(24px);
+        height: rem(17px);
         padding: 0;
-        width: rem(24px);
+        width: rem(17px);
       }
     }
 
@@ -72,8 +72,9 @@
 }
 
 .c-alert-icon__icon {
-  background-color: $yellow-warm;
-  border-radius: rem(15px);
+  // background-color: $yellow-warm;
+  // border-radius: rem(15px);
+  background-color: $black;
 
   .icon {
     padding-left: rem(6px);
@@ -83,25 +84,25 @@
 
 .alert-type--default {
   display: flex;
-  padding-right: rem(15px);
+  // padding-right: rem(15px);
 
   @include bp(large) {
     padding-right: 0;
 
-    &::after {
-      content: '';
-      background-color: $white;
-      height: rem(2px);
-      margin: 10px 20px;
-      width: rem(42px);
-    }
+    // &::after {
+    //   content: '';
+    //   background-color: $white;
+    //   height: rem(2px);
+    //   margin: 10px 20px;
+    //   width: rem(42px);
+    // }
   }
 }
 
 .alert-type--announcement {
-  &::after {
-    background-color: $black;
-  }
+  // &::after {
+  //   background-color: $black;
+  // }
 
   .c-alert-icon svg {
     fill: $black;
@@ -111,13 +112,13 @@
 .alert-type--teaser,
 .alert-type--teaser-small {
   .c-alert-icon__icon {
-    height: rem(24px);
-    width: rem(24px);
+    height: rem(17px);
+    width: rem(17px);
   }
 }
 
 .alert-type--emergency .c-alert-icon__icon {
-  background-color: $red-foundational;
+  // background-color: $red-foundational;
 }
 
 .alert-type--emergency .c-alert-icon path {

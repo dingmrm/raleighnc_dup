@@ -106,6 +106,7 @@
     "drupal/csv_serialization": "^2.0 || ^3.0",
     "drupal/ctools": "^3.2",
     "drupal/custom_meta": "^2.0",
+    "drupal/date_all_day": "^2.0",
     "drupal/date_popup": "^1.1",
     "drupal/draggableviews": "^2",
     "drupal/dropzonejs": "^2.5",
@@ -316,7 +317,9 @@
       "composer/installers": true,
       "simplesamlphp/composer-module-installer": true,
       "mglaman/composer-drupal-lenient": true,
-      "drupal/core-project-message": true
+      "drupal/core-project-message": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "phpstan/extension-installer": true
     }
   },
   "scripts": {

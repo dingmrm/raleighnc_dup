@@ -4,7 +4,7 @@
     margin-bottom: 1.66667rem; }
     @media (min-width: 62em) {
       .c-page-header:not(:last-child) {
-        margin-bottom: 3.33333rem; } }
+        margin-bottom: 2.22222rem; } }
   .page-node-type-project .c-page-header, .page-node-type-service-core .c-page-header {
     background: #fff;
     padding-top: 6.66667%; }

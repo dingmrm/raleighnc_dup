@@ -5,6 +5,7 @@
 
 {% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
 
+
 <article{{ attributes }}>
   <div class="o-layout-sidebar-after o-layout-section">
     <div class="o-layout-sidebar-after__primary">
@@ -23,10 +24,12 @@
           {% if content.field_subtitle|field_value %}
           <p class="c-page-header__subtitle">{{ content.field_subtitle|field_value }}</p>
           {% endif %}
-          <div class="c-page-header__dateline">
+          <div class="c-page-header__dateline c-page-header__dateline-alert">
             {%
-              include '@cityofraleigh-components/dateline/dateline.twig' with {
-                text: node.getCreatedTime()|date('M j, Y'),
+              include '@cityofraleigh-components/dateline/alert-dateline.twig' with {
+                text: node.getCreatedTime()|date('n/j/Y'),
+                changed: node.getChangedTime()|date('n/j/Y'),
+                is_news: is_news,
                 modifiers: ['ruled'],
             }
             %}

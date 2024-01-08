@@ -19,11 +19,10 @@
         </div>
         {% endif %}
         <div class="o-layout-h-offset-content">
-          <div class="c-page-header__dateline c-page-header__dateline-alert">
+        <div class="c-page-header__dateline">
             {%
-              include '@cityofraleigh-components/dateline/alert-dateline.twig' with {
-                text: node.getCreatedTime()|date('n/j/Y'),
-                changed: node.getChangedTime()|date('n/j/Y'),
+              include '@cityofraleigh-components/dateline/dateline.twig' with {
+                text: node.getCreatedTime()|date('M j, Y'),
                 modifiers: ['ruled'],
             }
             %}

@@ -52,6 +52,20 @@
   display: -webkit-box;
   display: flex;
   flex-wrap: wrap; }
+  .c-page-header__dateline-alert p:first-of-type {
+    font-family: "Typold W05", sans-serif;
+    font-size: 0.66667rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.27778rem;
+    margin-right: 0.55556rem;
+    padding-bottom: 0.83333rem; }
+    @media (min-width: 37.5em) {
+      .c-page-header__dateline-alert p:first-of-type {
+        font-size: 0.66667rem; } }
+    .c-page-header__dateline-alert p:first-of-type:after {
+      background-color: #999; }
   .c-page-header__dateline-alert .c-dateline {
     font-family: "Typold W05", sans-serif;
     font-size: 0.83333rem;

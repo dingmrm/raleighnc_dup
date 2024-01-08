@@ -1,5 +1,9 @@
 {% import '@cityofraleigh-components/component.twig' as component %}
 {{ attach_library('cityofraleigh/dateline') }}
 
-<p {{ component.attributes('c-dateline', modifiers, attr) }}><span>Published</span> {{text}}</p>
-<p {{ component.attributes('c-dateline', modifiers, attr) }}><span>Updated</span> {{changed}}</p>
+{% if is_news == 'true' %}
+  <p {{ component.attributes('c-dateline', modifiers, attr) }}>News</p>
+{% endif %}
+
+<p {{ component.attributes('c-dateline') }}><span>Published</span> {{text}}</p>
+<p {{ component.attributes('c-dateline') }}><span>Updated</span> {{changed}}</p>

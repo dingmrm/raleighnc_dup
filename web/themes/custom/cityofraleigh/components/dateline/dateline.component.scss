@@ -58,6 +58,20 @@
 .c-page-header__dateline-alert {
   display: flex;
   flex-wrap: wrap;
+
+  p:first-of-type {
+    font-family: $ff-sans;
+    @include fs(meta);
+    font-weight: $fw-bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: rem(5px);
+    margin-right: rem(10px);
+    padding-bottom: rem(15px);
+    &:after {
+      background-color: $black-midnight-40;
+    }
+  }
   
   .c-dateline {
     font-family: $ff-sans;

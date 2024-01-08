@@ -65,7 +65,14 @@ function raleigh_events_preprocess_node(array &$variables) {
       $variables['event_start_date'] = $date->format('M j');
       $variables['event_start_time'] = $date->format('g:i A');
       $variables['event_start_timestamp'] = $date->format('U');
-      $variables['event_all_day'] = $node->field_date->all_day;
+      // Set all day event flag.
+      $nid = $node->id();
+      $query = \Drupal::database()->select('node__field_date', 'nfd');
+      $query->addField('nfd', 'field_date_all_day', 'all_day');
+      $query->condition('nfd.entity_id', $nid);
+      $result = $query->execute()->fetchAssoc();
+      $variables['event_all_day'] = $result['all_day'];
+      // Handle multiple day events.
       if ($node->field_date->end_value && $end_date = new DrupalDateTime($node->field_date->end_value, 'UTC')) {
         $end_date->setTimezone(new DateTimeZone($timezone));
         if ($end_date->format('M j Y') != $date->format('M j Y')) {
@@ -82,7 +89,6 @@ function raleigh_events_preprocess_node(array &$variables) {
           }
         }
       }
-
       // Add "Past Event" status if applicable.
       if ($variables['view_mode'] === 'full' && !$node->field_date->isEmpty()) {
         // The end date is optional. Use the start date as a fallback.

@@ -19,20 +19,22 @@
         </div>
         {% endif %}
         <div class="o-layout-h-offset-content">
-        <div class="c-page-header__dateline">
-            {%
-              include '@cityofraleigh-components/dateline/dateline.twig' with {
-                text: node.getCreatedTime()|date('M j, Y'),
-                modifiers: ['ruled'],
-            }
-            %}
-          </div>
           {{ title_prefix }}
           <h1 class="c-page-header__title">{{ label }}</h1>
           {% if content.field_subtitle %}
           <p class="c-page-header__subtitle">{{ content.field_subtitle|field_value }}</p>
           {% endif %}
           {{ title_suffix }}
+          
+          <div class="c-page-header__dateline c-page-header__dateline-alert">
+            {%
+              include '@cityofraleigh-components/dateline/alert-dateline.twig' with {
+                text: node.getCreatedTime()|date('n/j/Y'),
+                changed: node.getChangedTime()|date('n/j/Y'),
+                modifiers: ['ruled'],
+            }
+            %}
+          </div>
         </div>
       </header>
 

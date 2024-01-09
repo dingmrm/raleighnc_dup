@@ -59,16 +59,24 @@
   display: flex;
   flex-wrap: wrap;
 
-  p:first-of-type {
+  .c-dateline-label {
     font-family: $ff-sans;
     @include fs(meta);
     font-weight: $fw-bold;
     letter-spacing: 2px;
     text-transform: uppercase;
-    margin-top: rem(5px);
+    margin-top: rem(2px);
     margin-right: rem(10px);
     padding-bottom: rem(15px);
+    position: relative;
     &:after {
+      content: "";
+      display: block;
+      bottom: 0;
+      height: 2px;
+      left: 0;
+      position: absolute;
+      width: rem(60px);
       background-color: $black-midnight-40;
     }
   }

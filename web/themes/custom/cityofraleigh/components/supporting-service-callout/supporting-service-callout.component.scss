@@ -1,0 +1,43 @@
+@import "_partials";
+
+.c-supportingservice-callout {
+  background: yellow;
+  margin-top: rem(30px);
+
+  h2 {
+    // color: $white;
+    // @include fs(intro);
+    // margin-bottom: $sp-normal;
+  }
+
+  &__image {
+    margin-bottom: $sp-normal;
+  }
+
+  &__description  {
+    margin-bottom: $sp-normal;
+    p {
+      font-size: rem(15px);
+      line-height: 1.2;
+      font-family: $ff-serif;
+      font-style: italic;
+      margin-bottom: $sp-tight;
+    }
+  }
+
+  ul.c-supporting-service__list {
+    margin: 0 0 $sp-loose;
+    padding: 0;
+    list-style-type: none;
+  }
+  li {
+    margin-bottom: $sp-normal;
+  }
+  a {
+    font-size: rem(14px);
+  }
+
+  .o-layout-v-inset--top--tight a {
+    text-transform: uppercase;
+  }
+}

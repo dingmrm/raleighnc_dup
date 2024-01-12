@@ -561,3 +561,9 @@ internal-comms:
   css:
     theme:
       libraries/internal-comms/internal-comms.css: {}
+
+# Supporting service callout
+supporting-service-callout:
+  css:
+    component:
+      build/components/supporting-service-callout/supporting-service-callout.component.css: {}

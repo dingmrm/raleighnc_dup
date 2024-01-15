@@ -561,3 +561,9 @@ internal-comms:
   css:
     theme:
       libraries/internal-comms/internal-comms.css: {}
+
+# Content status
+content-status:
+  css:
+    theme:
+      build/components/content-status/content-status.component.css: {}

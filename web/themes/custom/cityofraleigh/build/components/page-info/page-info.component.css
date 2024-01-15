@@ -72,20 +72,3 @@
     position: absolute;
     top: 3px;
     width: 24px; }
-
-.c-page-created-banner {
-  display: inline-block;
-  padding: 5px 15px 5px 10px;
-  background: #E0EFF4;
-  border-left: 2px solid #008099;
-  font-family: "Typold W05", sans-serif;
-  font-size: 0.83333rem;
-  font-weight: 700;
-  line-height: 18px;
-  margin-top: 1.66667rem; }
-  @media (min-width: 37.5em) {
-    .c-page-created-banner {
-      font-size: 0.83333rem; } }
-  @media (min-width: 62em) {
-    .c-page-created-banner {
-      margin-top: 3.33333rem; } }

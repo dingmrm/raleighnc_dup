@@ -4,12 +4,6 @@
   background: yellow;
   margin-top: rem(30px);
 
-  h2 {
-    // color: $white;
-    // @include fs(intro);
-    // margin-bottom: $sp-normal;
-  }
-
   &__image {
     margin-bottom: $sp-normal;
   }
@@ -22,10 +16,11 @@
       font-family: $ff-serif;
       font-style: italic;
       margin-bottom: $sp-tight;
+      text-wrap: pretty;
     }
   }
 
-  ul.c-supporting-service__list {
+  ul.c-supportingservice-callout__list {
     margin: 0 0 $sp-loose;
     padding: 0;
     list-style-type: none;
@@ -39,5 +34,6 @@
 
   .o-layout-v-inset--top--tight a {
     text-transform: uppercase;
+    font-weight: $fw-bold;
   }
 }

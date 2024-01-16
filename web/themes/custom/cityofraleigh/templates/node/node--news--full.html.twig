@@ -26,10 +26,10 @@
           {% endif %}
           <div class="c-page-header__dateline c-page-header__dateline-alert">
             {%
-              include '@cityofraleigh-components/dateline/alert-dateline.twig' with {
-                text: node.getCreatedTime()|date('n/j/Y'),
-                changed: node.getChangedTime()|date('n/j/Y'),
-                is_news: is_news,
+              include '@cityofraleigh-components/dateline/dateline.twig' with {
+                date__label: 'News'|t,
+                published: node.getCreatedTime()|date('n/j/Y'),
+                updated: node.getChangedTime()|date('n/j/Y'),
                 modifiers: ['ruled'],
             }
             %}

@@ -147,11 +147,12 @@
     font-size: 0.66667rem;
     letter-spacing: 0px;
     text-transform: none;
-    color: #000; }
+    color: #000;
+    font-weight: 400; }
     @media (min-width: 37.5em) {
       .site__alert .site-alert .c-dateline {
         font-size: 0.66667rem; } }
-    .site__alert .site-alert .c-dateline:first-of-type {
+    .site__alert .site-alert .c-dateline__published {
       margin-right: 0.22222rem; }
-      .site__alert .site-alert .c-dateline:first-of-type:after {
+      .site__alert .site-alert .c-dateline__published:after {
         content: ";"; }

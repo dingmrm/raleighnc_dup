@@ -3,13 +3,16 @@
 .c-dateline {
   @include fs(label);
   @include lh(1);
-  color: $black-midnight-60;
+  color: $black-midnight-80;
   font-family: $ff-sans;
   font-weight: $fw-medium;
-  letter-spacing: (2 / 15) + em;
   margin: 0;
   position: relative;
-  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  @include bp(default) {
+    flex-direction: row;
+  }
 }
 
 .c-dateline--small {
@@ -30,71 +33,20 @@
   }
 }
 
-.c-dateline--alert {
-  padding-bottom: rem(20px);
 
-  @include bp(large) {
-    padding-bottom: rem(35px);
-  }
-
-  &::before {
-    background-color: $red-foundational;
-    display: block;
-    content: "";
-    height: 2px;
-    margin: rem(40px) 0 rem(10px);
-    width: rem(50px);
-
-    @include bp(medium) {
-      left: rem(-80px);
-      margin: 0;
-      position: absolute;
-      top: rem(10px);
-    }
-  }
+.c-dateline__label {
+  @include fs(meta);
+  font-weight: $fw-bold;
+  margin-right: rem(10px);
+  text-transform: uppercase;
+  letter-spacing: (2 / 15) + em;
+  line-height: 28px;
 }
 
-// Alert overrides
-.c-page-header__dateline-alert {
-  display: flex;
-  flex-wrap: wrap;
+.c-dateline__published {
+  margin-right: rem(10px);
+}
 
-  .c-dateline-label {
-    font-family: $ff-sans;
-    @include fs(meta);
-    font-weight: $fw-bold;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-top: rem(2px);
-    margin-right: rem(10px);
-    padding-bottom: rem(15px);
-    position: relative;
-    &:after {
-      content: "";
-      display: block;
-      bottom: 0;
-      height: 2px;
-      left: 0;
-      position: absolute;
-      width: rem(60px);
-      background-color: $black-midnight-40;
-    }
-  }
-  
-  .c-dateline {
-    font-family: $ff-sans;
-    @include fs("label");
-    font-weight: $fw-bold;
-    letter-spacing: 0;
-    text-align: left;
-    text-transform: capitalize;
-    color: $black-midnight-80;
-    margin-right: rem(20px);
-    &:last-of-type {
-      font-weight: $fw-regular;
-      &:after {
-        display: none;
-      }
-    }
-  }
+.c-dateline__updated {
+  font-weight: $fw-regular;
 }

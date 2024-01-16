@@ -511,22 +511,6 @@ function cityofraleigh_preprocess_node(array &$variables) {
       $variables['link_list'] = $link_list;
       break;
   }
-
-  // If node type is news set variable to display label in dateline component.
-  if ($variables['node']) {
-    // Get the content type of the node.
-    $content_type = $variables['node']->getType();
-
-    // Check if the content type is "article".
-    if ($content_type == 'news') {
-      // Set a variable for the content type.
-      $variables['is_news'] = TRUE;
-    }
-    else {
-      // Set a variable for other content types.
-      $variables['is_news'] = FALSE;
-    }
-  }
 }
 
 /**

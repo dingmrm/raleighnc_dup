@@ -1,8 +1,8 @@
 {{ attach_library('cityofraleigh/site-alert') }}
 
 {% set alert_type = content.field_alert_type.0['#taxonomy_term'].label() %}
-{% set text = node.getCreatedTime()|date('n/j/Y') ~ ' at ' ~ node.getCreatedTime()|date('g a T')|cor_date %}
-{% set changed = node.getChangedTime()|date('n/j/Y') ~ ' at ' ~ node.getChangedTime()|date('g a T')|cor_date %}
+{% set published = node.getCreatedTime()|date('n/j/Y') ~ ' at ' ~ node.getCreatedTime()|date('g a T')|cor_date %}
+{% set updated = node.getChangedTime()|date('n/j/Y') ~ ' at ' ~ node.getChangedTime()|date('g a T')|cor_date %}
 
 {%
   set classes = [
@@ -34,9 +34,9 @@
           {% endif %}
           <div class="c-teaser__dateline">
             {% 
-              include '@cityofraleigh-components/dateline/alert-dateline.twig' with {
-                text: text,
-                changed: changed
+              include '@cityofraleigh-components/dateline/dateline.twig' with {
+                published: published,
+                updated: updated
               } only
             %}
           </div>

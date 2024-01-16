@@ -567,3 +567,9 @@ site-alert:
   css:
     component:
       build/components/site-alert/site-alert.component.css: {}
+      
+# Supporting service callout
+supporting-service-callout:
+  css:
+    component:
+      build/components/supporting-service-callout/supporting-service-callout.component.css: {}

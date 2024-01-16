@@ -32,11 +32,13 @@ dependencies:
     - field.field.node.project.field_responsible_department
     - field.field.node.project.field_service_unit
     - field.field.node.project.field_subtitle
+    - field.field.node.project.field_supporting_service_callout
     - field.field.node.project.field_text_intro
     - field.field.node.project.field_video_feature
     - node.type.project
     - workflows.workflow.author_workflow
   module:
+    - block_field
     - content_moderation
     - datetime
     - dynamic_entity_reference
@@ -340,6 +342,15 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_supporting_service_callout:
+    type: block_field_default
+    weight: 10
+    region: content
+    settings:
+      plugin_id: ''
+      settings: {  }
+      configuration_form: full
     third_party_settings: {  }
   field_text_intro:
     type: text_textarea

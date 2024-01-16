@@ -1,0 +1,38 @@
+@import "_partials";
+
+.c-supportingservice-callout {
+  margin-top: rem(30px);
+
+  &__image {
+    margin-bottom: $sp-normal;
+  }
+
+  &__description  {
+    margin-bottom: $sp-normal;
+    p {
+      font-size: rem(15px);
+      line-height: 1.2;
+      font-family: $ff-serif;
+      font-style: italic;
+      margin-bottom: $sp-tight;
+      text-wrap: pretty;
+    }
+  }
+
+  ul.c-supportingservice-callout__list {
+    margin: 0 0 $sp-loose;
+    padding: 0;
+    list-style-type: none;
+  }
+  li {
+    margin-bottom: $sp-normal;
+  }
+  a {
+    font-size: rem(14px);
+  }
+
+  .o-layout-v-inset--top--tight a {
+    text-transform: uppercase;
+    font-weight: $fw-bold;
+  }
+}

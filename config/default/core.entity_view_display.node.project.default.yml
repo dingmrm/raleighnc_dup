@@ -32,10 +32,12 @@ dependencies:
     - field.field.node.project.field_responsible_department
     - field.field.node.project.field_service_unit
     - field.field.node.project.field_subtitle
+    - field.field.node.project.field_supporting_service_callout
     - field.field.node.project.field_text_intro
     - field.field.node.project.field_video_feature
     - node.type.project
   module:
+    - block_field
     - datetime
     - entity_reference_revisions
     - metatag
@@ -280,6 +282,13 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_supporting_service_callout:
+    type: block_field
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 12
     region: content
   field_text_intro:
     type: text_default

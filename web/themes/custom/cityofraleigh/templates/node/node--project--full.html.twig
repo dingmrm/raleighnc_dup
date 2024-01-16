@@ -115,6 +115,11 @@
         {{ icon.inline('information') }}
         {{ content.field_contact|field_value }}
       </div>
+
+      {% if content.field_supporting_service_callout|field_value %}
+        {{ content.field_supporting_service_callout }}
+      {% endif %}
+
       {% if content.field_department|field_value %}
       <dl class="c-term-list">
         <dt class="c-term-list__label">{{ "Lead Department:"|t }}</dt>

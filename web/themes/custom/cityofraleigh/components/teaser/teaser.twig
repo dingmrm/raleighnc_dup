@@ -1,7 +1,6 @@
 {% import '@cityofraleigh-components/component.twig' as component %}
 {% import '@cityofraleigh-components/icons/icon.twig' as icon %}
 {{ attach_library('cityofraleigh/teaser') }}
-{{ attach_library('cityofraleigh/site-alert') }}
 
 {% set modifiers = modifiers|default([])|merge([(image or fallback) ? 'has-image' : 'no-image']) %}
 

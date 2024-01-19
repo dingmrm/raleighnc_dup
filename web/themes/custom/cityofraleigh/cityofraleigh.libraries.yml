@@ -501,6 +501,12 @@ search-page:
   js:
     build/components/search-page/search-page.js: {}
 
+#Site alert
+site-alert:
+  css:
+    component:
+      build/components/site-alert/site-alert.component.css: {}
+
 # Slideshow
 slideshow:
   version: VERSION
@@ -525,6 +531,13 @@ subscription-form:
   css:
     component:
       build/components/subscription-form/subscription-form.component.css: {}
+
+# Supporting service callout
+supporting-service-callout:
+  css:
+    component:
+      build/components/supporting-service-callout/supporting-service-callout.component.css: {}
+
 
 # Tabs
 tabs:
@@ -562,14 +575,4 @@ internal-comms:
     theme:
       libraries/internal-comms/internal-comms.css: {}
 
-#Site alert
-site-alert:
-  css:
-    component:
-      build/components/site-alert/site-alert.component.css: {}
-      
-# Supporting service callout
-supporting-service-callout:
-  css:
-    component:
-      build/components/supporting-service-callout/supporting-service-callout.component.css: {}
+

@@ -1,6 +1,5 @@
 {{ attach_library('cityofraleigh/page-header') }}
 {{ attach_library('cityofraleigh/page-info') }}
-{{ attach_library('cityofraleigh/content-status') }}
 {% import '@cityofraleigh-components/icons/icon.twig' as icon %}
 {% set related_content = content.field_related_content|field_value is not empty %}
 
@@ -38,14 +37,18 @@
               include '@cityofraleigh-components/dateline/dateline.twig' with {
                 text: node.getCreatedTime()|date('M j, Y'),
                 modifiers: ['ruled'],
-            }
+              }
             %}
           </div>
 
           {# Check if the time difference is more than one year (31536000 seconds) #}
           {% if time_difference > 31536000 %}
             {# Content is more than one year old #}
-            <div class="c-content-status">This news article is more than a year old.</div>
+            {%
+              include '@cityofraleigh-components/content-status/content-status.twig' with {
+                text: 'This news article is more than a year old.'|t
+              }
+            %}
           {% endif %}
           
           {{ title_suffix }}

@@ -25,14 +25,14 @@
           <p class="c-page-header__subtitle">{{ content.field_subtitle|field_value }}</p>
           {% endif %}
           {{ title_suffix }}
-          
+
           <div class="c-page-header__dateline c-page-header__dateline-alert">
             {%
-              include '@cityofraleigh-components/dateline/alert-dateline.twig' with {
-                text: node.getCreatedTime()|date('n/j/Y'),
-                changed: node.getChangedTime()|date('n/j/Y'),
+              include '@cityofraleigh-components/dateline/dateline.twig' with {
+                published: node.getCreatedTime()|date('n/j/Y'),
+                updated: node.getChangedTime()|date('n/j/Y'),
                 modifiers: ['ruled'],
-            }
+            } only
             %}
           </div>
         </div>

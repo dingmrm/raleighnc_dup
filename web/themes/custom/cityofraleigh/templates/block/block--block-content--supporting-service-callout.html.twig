@@ -3,7 +3,7 @@
 
 <div class="c-supporting-service-callout o-layout-inset--tight t-forest">
   {% if content.field_title %}
-    {% include '@cityofraleigh-components/section-header/section-header.twig' 
+    {% include '@cityofraleigh-components/section-header/section-header.twig'
       with {
         text: content.field_title,
         modifiers: ['secondary', 'tight']
@@ -27,11 +27,7 @@
   {% endif %}
   {% if content.field_link|field_value %}
     <footer class="o-layout-v-inset--top--tight">
-      {% include '@cityofraleigh-components/more-link/more-link.twig' with {
-          text: content.field_link.0['#title'],
-          url: content.field_link.0['#url'].toString(),
-        }
-      %}
+      {{ content.field_link }}
     </footer>
   {% endif %}
 </div>

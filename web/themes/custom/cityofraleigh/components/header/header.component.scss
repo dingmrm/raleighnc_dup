@@ -86,7 +86,7 @@ body {
   box-shadow: 0 2px 0 rgba($black-midnight, .05);
   display: flex;
   flex-wrap: wrap;
-  min-height: $header-h--small;
+  min-height: rem(83px);
   justify-content: space-between;
   padding: calc(12px + var(--size-header-border)) 0 12px;
   position: fixed;

@@ -3,10 +3,16 @@
   z-index: 11;
   padding: 2.22222rem 0; }
 
+.site__alert .alert-type--default::after {
+  display: none; }
+
 .site__alert .site-alert-type--emergency {
   background-color: #CA3604; }
   .site__alert .site-alert-type--emergency .c-dateline {
     color: #fff; }
+
+.site__alert .c-alert-icon__icon {
+  background-color: #000; }
 
 .site__alert .site-alert__icon {
   position: absolute;

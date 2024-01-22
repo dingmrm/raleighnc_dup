@@ -38,9 +38,9 @@
       }
 
       svg {
-        height: rem(17px);
+        height: rem(24px);
         padding: 0;
-        width: rem(17px);
+        width: rem(24px);
       }
     }
 
@@ -72,9 +72,9 @@
 }
 
 .c-alert-icon__icon {
-  // background-color: $yellow-warm;
-  // border-radius: rem(15px);
-  background-color: $black;
+  background-color: $yellow-warm;
+  border-radius: rem(15px);
+  // background-color: $black;
 
   .icon {
     padding-left: rem(6px);
@@ -89,20 +89,20 @@
   @include bp(large) {
     padding-right: 0;
 
-    // &::after {
-    //   content: '';
-    //   background-color: $white;
-    //   height: rem(2px);
-    //   margin: 10px 20px;
-    //   width: rem(42px);
-    // }
+    &::after {
+      content: '';
+      background-color: $white;
+      height: rem(2px);
+      margin: 10px 20px;
+      width: rem(42px);
+    }
   }
 }
 
 .alert-type--announcement {
-  // &::after {
-  //   background-color: $black;
-  // }
+  &::after {
+    background-color: $black;
+  }
 
   .c-alert-icon svg {
     fill: $black;
@@ -112,13 +112,13 @@
 .alert-type--teaser,
 .alert-type--teaser-small {
   .c-alert-icon__icon {
-    height: rem(17px);
-    width: rem(17px);
+    height: rem(24px);
+    width: rem(24px);
   }
 }
 
 .alert-type--emergency .c-alert-icon__icon {
-  // background-color: $red-foundational;
+  background-color: $red-foundational;
 }
 
 .alert-type--emergency .c-alert-icon path {

@@ -11,12 +11,22 @@
     padding: rem(40px) 0;
   }
   
+  .alert-type--default::after {
+    display: none;
+  }
+
   .site-alert-type--emergency {
     background-color: $red-foundational;
 
     .c-dateline {
       color: $white;
     }
+  }
+
+
+
+  .c-alert-icon__icon {
+    background-color: $black;
   }
 
   .site-alert__icon {

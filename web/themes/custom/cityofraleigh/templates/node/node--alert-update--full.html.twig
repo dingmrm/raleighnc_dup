@@ -7,7 +7,7 @@
             include '@cityofraleigh-components/dateline/dateline.twig' with {
             text: node.getCreatedTime()|date('M j, Y • g:iA'),
             modifiers: ['alert'],
-          }
+          } only
           %}
         </div>
         {{ title_prefix }}

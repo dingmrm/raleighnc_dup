@@ -43,7 +43,7 @@
               include '@cityofraleigh-components/dateline/dateline.twig' with {
                 text: 'Updated: '|t ~ node.getChangedTime()|date('M j, Y - h:i a'),
                 modifiers: ['ruled'],
-            }
+            } only
             %}
           </div>
           {{ title_suffix }}

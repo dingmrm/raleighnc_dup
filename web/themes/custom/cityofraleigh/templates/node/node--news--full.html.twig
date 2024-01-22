@@ -27,11 +27,11 @@
           <div class="c-page-header__dateline c-page-header__dateline-alert">
             {%
               include '@cityofraleigh-components/dateline/dateline.twig' with {
-                date__label: 'News'|t,
+                label: 'News'|t,
                 published: node.getCreatedTime()|date('n/j/Y'),
                 updated: node.getChangedTime()|date('n/j/Y'),
                 modifiers: ['ruled'],
-            }
+              } only
             %}
           </div>
           {{ title_suffix }}

@@ -37,7 +37,8 @@
           justify-content: center;
   margin-bottom: 0.83333rem;
   margin-left: 0.83333rem;
-  width: 5rem; }
+  width: 5rem;
+  position: relative; }
   @media (min-width: 48em) {
     .c-page-header__icon {
       margin-left: 6.66667%; } }

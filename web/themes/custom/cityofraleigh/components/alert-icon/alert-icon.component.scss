@@ -16,13 +16,9 @@
     border-radius: rem(40px);
     padding: rem(5px);
     position: absolute;
-    left: rem(80px);
-    top: -10%;
+    left: rem(60px);
+    top: rem(-40px);
     z-index: 1;
-
-    @include bp(medium) {
-      left: 15%;
-    }
 
     @include bp(large) {
       left: auto;

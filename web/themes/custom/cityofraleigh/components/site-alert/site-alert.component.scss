@@ -151,9 +151,6 @@
   }
 
   .c-dateline__published {
-    margin-right: rem(4px);
-    &:after {
-    content: ";";
-    }
+    margin-right: rem(8px);
   }
 }

@@ -48,7 +48,6 @@
       </header>
       <div class="page-content o-layout-h-offset-content">
         {{ content.field_text_intro }}
-        {{ drupal_breakpoint()}}
         {% if node.field_is_master_project.value and not node.field_related_projects.is_empty %}
         <section class="c-details">
           {% include '@cityofraleigh-components/section-header/section-header.twig' with {

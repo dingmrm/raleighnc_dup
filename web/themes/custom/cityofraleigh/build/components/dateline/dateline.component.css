@@ -51,5 +51,6 @@
 .c-dateline__published {
   margin-right: 0.55556rem; }
 
+.c-dateline__text,
 .c-dateline__updated {
   font-weight: 400; }

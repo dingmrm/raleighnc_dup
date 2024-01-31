@@ -4,8 +4,6 @@ status: true
 dependencies:
   config:
     - node.type.alert
-    - node.type.news
-    - node.type.page
   module:
     - node
     - user
@@ -156,8 +154,6 @@ display:
           operator: in
           value:
             alert: alert
-            news: news
-            page: page
           group: 1
           exposed: false
           expose:
@@ -239,7 +235,20 @@ display:
           replica: false
           query_tags: {  }
       relationships: {  }
-      header: {  }
+      header:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: true
+          content:
+            value: '<a href="/top-issues"><strong>Our top issues:</strong> affordable housing, the new alternative response program, and more.</a>'
+            format: full_html
+          tokenize: false
       footer: {  }
       display_extenders: {  }
     cache_metadata:

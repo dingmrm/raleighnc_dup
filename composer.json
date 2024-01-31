@@ -275,18 +275,11 @@
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch",
           "Issue #3400359: External fonts cannot be loaded via add_css ajax command": "https://git.drupalcode.org/project/drupal/-/merge_requests/5389.patch"		   
 		},
-		"drupal/critical_css": {
-			"Issue #3394895: Critical CSS breaks AJAX Dialogs (popups) in D10": "https://www.drupal.org/files/issues/2023-10-18/critical_css_ajax_dialog_fix_3394895.patch"
-		},
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"
         },
         "drupal/linkit": {
-          "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2022-08-16/linkit-2877535-link-shown-after-autocomplete-is-bare-41.patch"
-        },
-        "drupal/honeypot": {
-          "Issue #2943526: Honey Pot missing Primary Key": "https://www.drupal.org/files/issues/2018-07-31/honeypot-fix_missing_primary_key-8.x-2943526-6.patch",
-          "Issue Drupal Core (8.8.4) Update Forces Honeypot to Recall Hook_Update_N": "https://www.drupal.org/files/issues/2020-04-01/update_hook-3121331-4.patch"
+          "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2023-10-05/linkit-2877535-64.patch"
         },
         "drupal/node_revisions_autoclean": {
           "Drupal 9 Readiness": "./patches/node_revisions_autoclean_d9.patch"

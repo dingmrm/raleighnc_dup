@@ -10,6 +10,7 @@ use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\date_all_day\Utility\DateRangeAllDayHelper;
 
 /**
  * Implements hook_help().
@@ -65,7 +66,10 @@ function raleigh_events_preprocess_node(array &$variables) {
       $variables['event_start_date'] = $date->format('M j');
       $variables['event_start_time'] = $date->format('g:i A');
       $variables['event_start_timestamp'] = $date->format('U');
-      $variables['event_all_day'] = $node->field_date->all_day;
+      // Set all day event flag.
+      $field_date = $node->field_date->first();
+      $variables['event_all_day'] =  DateRangeAllDayHelper::isAllDay($field_date);
+      // Handle multiple day events.
       if ($node->field_date->end_value && $end_date = new DrupalDateTime($node->field_date->end_value, 'UTC')) {
         $end_date->setTimezone(new DateTimeZone($timezone));
         if ($end_date->format('M j Y') != $date->format('M j Y')) {
@@ -82,7 +86,6 @@ function raleigh_events_preprocess_node(array &$variables) {
           }
         }
       }
-
       // Add "Past Event" status if applicable.
       if ($variables['view_mode'] === 'full' && !$node->field_date->isEmpty()) {
         // The end date is optional. Use the start date as a fallback.

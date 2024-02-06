@@ -31,7 +31,7 @@
               include '@cityofraleigh-components/dateline/dateline.twig' with {
                 text: 'Updated: '|t ~ node.getChangedTime()|date('M j, Y'),
                 modifiers: ['ruled'],
-            }
+            } only
             %}
           </div>
           {% if status_alerts_by_relation %}

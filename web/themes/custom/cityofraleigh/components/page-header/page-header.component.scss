@@ -17,7 +17,7 @@
     margin-bottom: rem(30px);
 
     @include bp(large) {
-      margin-bottom: rem(60px);
+      margin-bottom: rem(40px);
     }
   }
 
@@ -63,6 +63,7 @@
   margin-bottom: rem(15px);
   margin-left: rem(15px);
   width: rem(90px);
+  position: relative;
 
   @include bp(medium) {
     margin-left: percentage(1 / 15);

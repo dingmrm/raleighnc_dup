@@ -3,13 +3,16 @@
 .c-dateline {
   @include fs(label);
   @include lh(1);
-  color: $black-midnight-60;
+  color: $black-midnight-80;
   font-family: $ff-sans;
   font-weight: $fw-medium;
-  letter-spacing: (2 / 15) + em;
   margin: 0;
   position: relative;
-  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  @include bp(default) {
+    flex-direction: row;
+  }
 }
 
 .c-dateline--small {
@@ -30,26 +33,20 @@
   }
 }
 
-.c-dateline--alert {
-  padding-bottom: rem(20px);
 
-  @include bp(large) {
-    padding-bottom: rem(35px);
-  }
+.c-dateline__label {
+  @include fs(meta);
+  font-weight: $fw-bold;
+  margin-right: rem(10px);
+  text-transform: uppercase;
+  letter-spacing: (2 / 15) + em;
+  line-height: 28px;
+}
 
-  &::before {
-    background-color: $red-foundational;
-    display: block;
-    content: "";
-    height: 2px;
-    margin: rem(40px) 0 rem(10px);
-    width: rem(50px);
-
-    @include bp(medium) {
-      left: rem(-80px);
-      margin: 0;
-      position: absolute;
-      top: rem(10px);
-    }
-  }
+.c-dateline__published {
+  margin-right: rem(10px);
+}
+.c-dateline__text,
+.c-dateline__updated {
+  font-weight: $fw-regular;
 }

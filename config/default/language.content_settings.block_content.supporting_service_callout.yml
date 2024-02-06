@@ -1,0 +1,11 @@
+uuid: 76b965fe-ccd0-4e52-8e5d-ba79d70c103c
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.supporting_service_callout
+id: block_content.supporting_service_callout
+target_entity_type_id: block_content
+target_bundle: supporting_service_callout
+default_langcode: site_default
+language_alterable: false

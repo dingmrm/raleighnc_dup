@@ -9,7 +9,7 @@
   .c-supporting-service-callout a {
     font-size: 0.77778rem; }
   .c-supporting-service-callout .o-layout-v-inset--top--tight a {
-    text-transform: uppercase;
+    text-transform: capitalize;
     font-weight: 700; }
 
 .c-supporting-service-callout__image {

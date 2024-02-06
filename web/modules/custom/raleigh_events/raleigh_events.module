@@ -110,10 +110,28 @@ function raleigh_events_preprocess_paragraph(array &$variables) {
       $tags = array_column($paragraph->field_event_tags->getValue(), 'target_id');
       $types = array_column($paragraph->field_event_types->getValue(), 'target_id');
       $places = array_column($paragraph->field_event_places->getValue(), 'target_id');
+      // $filters are passed as arguments just as a way to communicate with the view.
+      // They shouldn't affect the view query directly. They will be refenced in
+      // raleigh_events_views_pre_view() to dynamically alter the available exposed filters.
+      $filters = array_column($paragraph->field_topic_filters->getValue(), 'target_id');
       /** @var \Drupal\Core\Render\RendererInterface $renderer */
       $renderer = \Drupal::service('renderer');
-      $list_view = views_embed_view('events_embed', 'list_embed', (!empty($tags) ? implode('+', $tags) : 'all'), (!empty($types) ? implode('+', $types) : 'all'), (!empty($places) ? implode('+', $places) : 'all'));
-      $calendar_view = views_embed_view('events_embed', 'calendar_embed', (!empty($tags) ? implode('+', $tags) : 'all'), (!empty($types) ? implode('+', $types) : 'all'), (!empty($places) ? implode('+', $places) : 'all'));
+      $list_view = views_embed_view(
+        'events_embed',
+        'list_embed',
+        (!empty($tags) ? implode('+', $tags) : 'all'),
+        (!empty($types) ? implode('+', $types) : 'all'),
+        (!empty($places) ? implode('+', $places) : 'all'),
+        (!empty($filters) ? implode('+', $filters) : 'all')
+      );
+      $calendar_view = views_embed_view(
+        'events_embed',
+        'calendar_embed',
+        (!empty($tags) ? implode('+', $tags) : 'all'),
+        (!empty($types) ? implode('+', $types) : 'all'),
+        (!empty($places) ? implode('+', $places) : 'all'),
+        (!empty($filters) ? implode('+', $filters) : 'all')
+      );
       $variables['events_list'] = $renderer->render($list_view);
       $variables['events_calendar'] = $renderer->render($calendar_view);
       break;
@@ -169,6 +187,45 @@ function raleigh_events_form_views_exposed_form_alter(&$form, FormStateInterface
       '#size' => NULL,
       '#default_value' => 'all',
     ];
+  }
+}
+
+/**
+ * Implements hook_views_pre_view().
+ */
+function raleigh_events_views_pre_view(\Drupal\views\ViewExecutable $view, $display_id, array &$args) {
+
+  // COR-1300: Allow content authors to select which exposed filters are available
+  // to end users on the events embed views.
+  $events_embed_displays = [
+    'list_embed',
+    'calendar_embed',
+  ];
+  if ($view->id() == 'events_embed' && in_array($display_id, $events_embed_displays)) {
+    if (!empty($args)) {
+      // Get the filter values from the arguments.
+      // These arguments come from the events_embed paragraph.
+      // See raleigh_events_preprocess_paragraph().
+      // The last argument is the filter values, we pop it off the array
+      // so it won't directly affect the query.
+      $filter_values = array_pop($args);
+      $filters = $view->getDisplay()->getOption('filters');
+      $filter = $filters['field_topic_event_type_target_id_reference'];
+      if (!empty($filter)) {
+        // If the filter values are 'all', meaning none have been selected
+        // remove the exposed filter from the view.
+        if ($filter_values == 'all') {
+          unset($filters['field_topic_event_type_target_id_reference']);
+        } else {
+          $values = explode('+', $filter_values);
+          $result = array_combine($values, array_map('intval', $values));
+          $filters['field_topic_event_type_target_id_reference']['value'] = $result;
+        }
+
+        // Set the modified filter configuration back to the view.
+        $view->getDisplay()->overrideOption('filters', $filters);
+      }
+    }
   }
 }
 

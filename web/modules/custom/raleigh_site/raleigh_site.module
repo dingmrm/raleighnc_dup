@@ -495,6 +495,28 @@ function raleigh_site_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $
       ],
     ];
   }
+
+  // Forms using home page message field.
+  $homepage_node_forms = [
+    'node_news_mercury_editor_form',
+    'node_news_form',
+    'node_news_edit_form',
+    'node_page_mercury_editor_form',
+    'node_page_form',
+    'node_page_edit_form',
+    'node_alert_mercury_editor_form',
+    'node_alert_form',
+    'node_alert_edit_form',
+  ];
+  if (in_array($form_id, $homepage_node_forms) && isset($form['field_homepage_message']) ) {
+    // Only allow admins to edit the homepage message field.
+    $current_user = \Drupal::currentUser();
+    $roles = $current_user->getRoles();
+    $is_admin = in_array('administrator', $roles);
+    $form['field_homepage_message']['#access'] = $is_admin;
+    
+  }
+
 }
 
 /**
@@ -510,4 +532,6 @@ function raleigh_site_form_layout_paragraphs_component_form_alter(&$form, FormSt
   if ($form['#paragraph']->bundle() == 'stories_slideshow' && isset($form['field_stories_slideshow']['widget']['0'])) {
     $form['field_stories_slideshow']['widget']['0']['#type'] = 'container';
   }
+
 }
+

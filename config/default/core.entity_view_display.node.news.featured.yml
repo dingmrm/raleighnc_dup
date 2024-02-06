@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.news.field_department
     - field.field.node.news.field_division_or_service_unit
     - field.field.node.news.field_featured
+    - field.field.node.news.field_homepage_message
     - field.field.node.news.field_image_primary
     - field.field.node.news.field_metatags
     - field.field.node.news.field_news_document
@@ -43,6 +44,7 @@ hidden:
   field_department: true
   field_division_or_service_unit: true
   field_featured: true
+  field_homepage_message: true
   field_image_primary: true
   field_metatags: true
   field_news_document: true

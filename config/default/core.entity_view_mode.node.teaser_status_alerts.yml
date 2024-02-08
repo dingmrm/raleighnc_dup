@@ -6,5 +6,6 @@ dependencies:
     - node
 id: node.teaser_status_alerts
 label: 'Teaser Status Alerts'
+description: ''
 targetEntityType: node
 cache: true

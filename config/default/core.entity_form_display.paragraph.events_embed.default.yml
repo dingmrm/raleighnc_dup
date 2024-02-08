@@ -7,7 +7,6 @@ dependencies:
     - field.field.paragraph.events_embed.field_event_tags
     - field.field.paragraph.events_embed.field_event_types
     - field.field.paragraph.events_embed.field_heading
-    - field.field.paragraph.events_embed.field_topic_filters
     - paragraphs.paragraphs_type.events_embed
   module:
     - multiple_selects
@@ -47,12 +46,6 @@ content:
     settings:
       size: 60
       placeholder: ''
-    third_party_settings: {  }
-  field_topic_filters:
-    type: options_buttons
-    weight: 4
-    region: content
-    settings: {  }
     third_party_settings: {  }
 hidden:
   created: true

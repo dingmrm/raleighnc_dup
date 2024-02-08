@@ -1,11 +1,11 @@
 _core:
   default_config_hash: 7OOJLLpvkRuOtolyTZmBo_TrEtN7kkc2FxK28g-agcI
 form_ids: 'user_pass,user_register_form'
-site_key: ''
-secret_key: ''
-site_key_v3: ''
-secret_key_v3: ''
-recaptcha_type: v2
+site_key: 6Leips0ZAAAAACL0Hfn5u4LnrL8a0zIku1FrZSBd
+secret_key: ' 6Leips0ZAAAAAIMT3pu4P4sTMg0G-j1yH3D3r0Li'
+site_key_v3: 6Le81YIjAAAAAEGo3Fx11vN6DI96NaOrqAeCESjb
+secret_key_v3: 6Le81YIjAAAAAI76d8LYXjO-psXFLTj6PuOY_cIe
+recaptcha_type: v3
 v3_score: 80
 recaptcha_use_globally: false
 hide_badge_v3: false

@@ -181,6 +181,12 @@ code-legend:
     component:
       build/components/code-legend/code-legend.component.css: {}
 
+# Content status
+content-status:
+  css:
+    theme:
+      build/components/content-status/content-status.component.css: {}
+
 # Council Home Teaser
 council-home-teaser:
   css:
@@ -574,5 +580,4 @@ internal-comms:
   css:
     theme:
       libraries/internal-comms/internal-comms.css: {}
-
 

@@ -160,7 +160,7 @@ content:
     third_party_settings: {  }
   field_homepage_message:
     type: boolean_checkbox
-    weight: 25
+    weight: 24
     region: content
     settings:
       display_label: true
@@ -293,7 +293,7 @@ content:
     settings: {  }
     third_party_settings: {  }
   scheduler_settings:
-    weight: 24
+    weight: 25
     region: content
     settings: {  }
     third_party_settings: {  }

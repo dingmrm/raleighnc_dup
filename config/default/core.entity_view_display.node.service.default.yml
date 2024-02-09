@@ -134,6 +134,7 @@ hidden:
   field_organizational_unit: true
   field_service_type: true
   field_subtitle: true
+  field_supporting_service_callout: true
   field_text_intro: true
   langcode: true
   links: true

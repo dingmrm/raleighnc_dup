@@ -6,6 +6,5 @@ dependencies:
     - paragraphs
 id: paragraph.full
 label: 'Full content'
-description: ''
 targetEntityType: paragraph
 cache: true

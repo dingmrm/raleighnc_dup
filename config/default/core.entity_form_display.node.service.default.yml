@@ -318,4 +318,5 @@ content:
     third_party_settings: {  }
 hidden:
   field_mailing_list_name: true
+  field_supporting_service_callout: true
   sticky: true

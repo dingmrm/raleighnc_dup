@@ -311,4 +311,5 @@ content:
 hidden:
   field_climate_action_plan: true
   field_exclude_sitewide: true
+  field_supporting_service_callout: true
   langcode: true

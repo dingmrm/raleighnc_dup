@@ -6,6 +6,5 @@ dependencies:
     - media
 id: media.inline
 label: Inline
-description: ''
 targetEntityType: media
 cache: true

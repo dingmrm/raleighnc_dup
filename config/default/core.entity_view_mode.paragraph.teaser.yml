@@ -6,6 +6,5 @@ dependencies:
     - paragraphs
 id: paragraph.teaser
 label: Teaser
-description: ''
 targetEntityType: paragraph
 cache: true

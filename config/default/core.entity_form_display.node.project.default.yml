@@ -445,6 +445,7 @@ content:
 hidden:
   field_responsible_department: true
   field_service_unit: true
+  field_supporting_service_callout: true
   promote: true
   scheduler_settings: true
   sticky: true

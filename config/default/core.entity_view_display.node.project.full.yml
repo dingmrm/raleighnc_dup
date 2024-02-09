@@ -243,7 +243,7 @@ content:
     region: content
   field_supporting_service_callout:
     type: block_field
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 26
@@ -278,5 +278,4 @@ hidden:
   field_project_funding: true
   field_responsible_department: true
   field_service_unit: true
-  field_supporting_service_callout: true
   langcode: true

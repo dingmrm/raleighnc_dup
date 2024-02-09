@@ -6,6 +6,5 @@ dependencies:
     - media
 id: media.primary_wide
 label: 'Primary - Wide'
-description: ''
 targetEntityType: media
 cache: true

@@ -278,4 +278,5 @@ hidden:
   field_project_funding: true
   field_responsible_department: true
   field_service_unit: true
+  field_supporting_service_callout: true
   langcode: true

@@ -6,6 +6,5 @@ dependencies:
     - media
 id: media.16_9
 label: 'Aspect Ratio: 16:9'
-description: ''
 targetEntityType: media
 cache: true

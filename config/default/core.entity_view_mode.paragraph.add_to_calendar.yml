@@ -6,6 +6,5 @@ dependencies:
     - paragraphs
 id: paragraph.add_to_calendar
 label: 'Add to Calendar'
-description: ''
 targetEntityType: paragraph
 cache: true

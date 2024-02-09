@@ -6,6 +6,5 @@ dependencies:
     - node
 id: node.icon
 label: Icon
-description: ''
 targetEntityType: node
 cache: true

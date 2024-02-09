@@ -8,6 +8,5 @@ _core:
   default_config_hash: bZFlWA81CwrLM4x-rWj02W6UFUG8DdR6bxMqM9YE1fs
 id: media.stories_eb_selection
 label: 'EB Selection'
-description: ''
 targetEntityType: media
 cache: true

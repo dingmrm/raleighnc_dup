@@ -6,6 +6,5 @@ dependencies:
     - paragraphs
 id: paragraph.featured_large
 label: 'Featured Large'
-description: ''
 targetEntityType: paragraph
 cache: true

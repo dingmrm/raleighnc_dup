@@ -97,6 +97,7 @@ hidden:
   field_responsible_department: true
   field_service_unit: true
   field_subtitle: true
+  field_supporting_service_callout: true
   field_text_intro: true
   field_video_feature: true
   langcode: true

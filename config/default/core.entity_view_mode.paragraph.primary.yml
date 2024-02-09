@@ -6,6 +6,5 @@ dependencies:
     - paragraphs
 id: paragraph.primary
 label: Primary
-description: ''
 targetEntityType: paragraph
 cache: true

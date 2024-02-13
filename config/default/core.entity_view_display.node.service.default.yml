@@ -20,9 +20,11 @@ dependencies:
     - field.field.node.service.field_organizational_unit
     - field.field.node.service.field_service_type
     - field.field.node.service.field_subtitle
+    - field.field.node.service.field_supporting_service_callout
     - field.field.node.service.field_text_intro
     - node.type.service
   module:
+    - block_field
     - entity_reference_revisions
     - metatag
     - text
@@ -126,6 +128,13 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 3
+    region: content
+  field_supporting_service_callout:
+    type: block_field
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 12
     region: content
 hidden:
   field_climate_action_plan: true

@@ -1,0 +1,29 @@
+uuid: 86819c79-e6a7-401c-af2b-c82b2397a73a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_topic_filters
+    - paragraphs.paragraphs_type.events_embed
+    - taxonomy.vocabulary.topic_event_type
+id: paragraph.events_embed.field_topic_filters
+field_name: field_topic_filters
+entity_type: paragraph
+bundle: events_embed
+label: Filters
+description: 'Selected <i>Topic Event Type</i> terms will be available as filters to the end user – allowing them to further filter the displayed events. If no terms are selected, the filters will be hidden from the end-user.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      topic_event_type: topic_event_type
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

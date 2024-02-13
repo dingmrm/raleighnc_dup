@@ -1,0 +1,7 @@
+{% for item in items %}
+  {% include '@cityofraleigh-components/more-link/more-link.twig' with {
+      text: item.content['#title'],
+      url: item.content['#url'].toString(),
+    }
+  %}
+{% endfor %}

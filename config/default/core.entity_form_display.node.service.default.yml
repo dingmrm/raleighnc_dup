@@ -20,10 +20,12 @@ dependencies:
     - field.field.node.service.field_organizational_unit
     - field.field.node.service.field_service_type
     - field.field.node.service.field_subtitle
+    - field.field.node.service.field_supporting_service_callout
     - field.field.node.service.field_text_intro
     - node.type.service
     - workflows.workflow.author_workflow
   module:
+    - block_field
     - content_moderation
     - dynamic_entity_reference
     - field_group
@@ -223,6 +225,15 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_supporting_service_callout:
+    type: block_field_default
+    weight: 26
+    region: content
+    settings:
+      plugin_id: ''
+      settings: {  }
+      configuration_form: full
+    third_party_settings: {  }
   field_text_intro:
     type: text_textarea
     weight: 7
@@ -259,18 +270,18 @@ content:
     third_party_settings: {  }
   publish_on:
     type: datetime_timestamp_no_default
-    weight: 52
+    weight: 22
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
     type: scheduler_moderation
-    weight: 53
+    weight: 23
     region: content
     settings: {  }
     third_party_settings: {  }
   scheduler_settings:
-    weight: 50
+    weight: 21
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -301,13 +312,13 @@ content:
     third_party_settings: {  }
   unpublish_on:
     type: datetime_timestamp_no_default
-    weight: 54
+    weight: 24
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
     type: scheduler_moderation
-    weight: 55
+    weight: 25
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -318,4 +329,5 @@ content:
     third_party_settings: {  }
 hidden:
   field_mailing_list_name: true
+  field_supporting_service_callout: true
   sticky: true

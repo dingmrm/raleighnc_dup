@@ -39,3 +39,22 @@ dialog_settings:
     drupalAutoButtons: false
     dialogClass: lpb-dialog
     resizable: true
+bundles:
+  node:
+    alert: alert
+    alert_update: alert_update
+    blog_post: blog_post
+    directory_entry: directory_entry
+    event: event
+    event_series: event_series
+    internal_update: internal_update
+    news: news
+    organizational_unit: organizational_unit
+    page: page
+    place: place
+    project: project
+    service: service
+    service_core: service_core
+    status_alert: status_alert
+    support_pages: support_pages
+  taxonomy_term: {  }

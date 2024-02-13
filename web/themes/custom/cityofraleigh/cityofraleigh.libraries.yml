@@ -181,6 +181,12 @@ code-legend:
     component:
       build/components/code-legend/code-legend.component.css: {}
 
+# Content status
+content-status:
+  css:
+    theme:
+      build/components/content-status/content-status.component.css: {}
+
 # Council Home Teaser
 council-home-teaser:
   css:
@@ -501,6 +507,12 @@ search-page:
   js:
     build/components/search-page/search-page.js: {}
 
+#Site alert
+site-alert:
+  css:
+    component:
+      build/components/site-alert/site-alert.component.css: {}
+
 # Slideshow
 slideshow:
   version: VERSION
@@ -525,6 +537,13 @@ subscription-form:
   css:
     component:
       build/components/subscription-form/subscription-form.component.css: {}
+
+# Supporting service callout
+supporting-service-callout:
+  css:
+    component:
+      build/components/supporting-service-callout/supporting-service-callout.component.css: {}
+
 
 # Tabs
 tabs:
@@ -561,3 +580,4 @@ internal-comms:
   css:
     theme:
       libraries/internal-comms/internal-comms.css: {}
+

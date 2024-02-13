@@ -1,0 +1,26 @@
+.c-supporting-service-callout {
+  margin-top: 1.66667rem; }
+  .c-supporting-service-callout ul.c-supporting-service-callout__list {
+    margin: 0 0 36px;
+    padding: 0;
+    list-style-type: none; }
+  .c-supporting-service-callout li {
+    margin-bottom: 24px; }
+  .c-supporting-service-callout a {
+    font-size: 0.77778rem; }
+  .c-supporting-service-callout .o-layout-v-inset--top--tight a {
+    text-transform: capitalize;
+    font-weight: 700; }
+
+.c-supporting-service-callout__image {
+  margin-bottom: 24px; }
+
+.c-supporting-service-callout__description {
+  margin-bottom: 24px; }
+  .c-supporting-service-callout__description p {
+    font-size: 0.83333rem;
+    line-height: 1.2;
+    font-family: "Merriweather", serif;
+    font-style: italic;
+    margin-bottom: 12px;
+    text-wrap: pretty; }

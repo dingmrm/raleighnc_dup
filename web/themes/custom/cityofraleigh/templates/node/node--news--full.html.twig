@@ -5,6 +5,15 @@
 
 {% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
 
+{# Get the created date of the content entity #}
+{% set created_date = node.getCreatedTime() %}
+
+{# Get the current timestamp #}
+{% set current_date = "now"|date("U") %}
+
+{# Calculate the time difference in seconds #}
+{% set time_difference = current_date - created_date %}
+
 <article{{ attributes }}>
   <div class="o-layout-sidebar-after o-layout-section">
     <div class="o-layout-sidebar-after__primary">
@@ -23,14 +32,27 @@
           {% if content.field_subtitle|field_value %}
           <p class="c-page-header__subtitle">{{ content.field_subtitle|field_value }}</p>
           {% endif %}
-          <div class="c-page-header__dateline">
+          <div class="c-page-header__dateline c-page-header__dateline-alert">
             {%
               include '@cityofraleigh-components/dateline/dateline.twig' with {
-                text: node.getCreatedTime()|date('M j, Y'),
+                label: 'News'|t,
+                published: node.getCreatedTime()|date('n/j/Y'),
+                updated: node.getChangedTime()|date('n/j/Y'),
                 modifiers: ['ruled'],
-            }
+              } only
             %}
           </div>
+
+          {# Check if the time difference is more than one year (31536000 seconds) #}
+          {% if time_difference > 31536000 %}
+            {# Content is more than one year old #}
+            {%
+              include '@cityofraleigh-components/content-status/content-status.twig' with {
+                text: 'This news article is more than a year old.'|t
+              }
+            %}
+          {% endif %}
+          
           {{ title_suffix }}
         </div>
       </header>

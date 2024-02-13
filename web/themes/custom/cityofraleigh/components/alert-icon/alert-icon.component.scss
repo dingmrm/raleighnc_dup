@@ -6,7 +6,7 @@
   &--teaser .c-alert-icon__inner {
     background-color: $white;
     float: right;
-    height: rem(30px);
+    height: rem(17px);
     margin-top: rem(-30px);
     padding: rem(5px) 0 rem(1px) rem(5px);
   }
@@ -16,13 +16,9 @@
     border-radius: rem(40px);
     padding: rem(5px);
     position: absolute;
-    left: rem(80px);
-    top: -10%;
+    left: rem(60px);
+    top: rem(-40px);
     z-index: 1;
-
-    @include bp(medium) {
-      left: 15%;
-    }
 
     @include bp(large) {
       left: auto;
@@ -74,6 +70,7 @@
 .c-alert-icon__icon {
   background-color: $yellow-warm;
   border-radius: rem(15px);
+  // background-color: $black;
 
   .icon {
     padding-left: rem(6px);
@@ -83,7 +80,7 @@
 
 .alert-type--default {
   display: flex;
-  padding-right: rem(15px);
+  // padding-right: rem(15px);
 
   @include bp(large) {
     padding-right: 0;

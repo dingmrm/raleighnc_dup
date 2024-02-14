@@ -13,7 +13,8 @@
     font-weight: 700; }
 
 .c-supporting-service-callout__image {
-  margin-bottom: 24px; }
+  margin-bottom: 24px;
+  max-width: 250px; }
 
 .c-supporting-service-callout__description {
   margin-bottom: 24px; }

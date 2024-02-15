@@ -16,39 +16,12 @@ function raleigh_archive_help($route_name, RouteMatchInterface $route_match) {
  * Implements hook_cron().
  */
 function raleigh_archive_cron() {
-  // Get the current date and time.
-  $current_time = \Drupal::time()->getRequestTime();
+  // Archive content.
+  $archiveContent = \Drupal::service('raleigh_archive.archive_content');
+  $archiveContent->archiveContent();
+}
 
-  // Calculate the timestamp for 5 years ago.
-  $five_years_ago = strtotime('-5 years', $current_time);
-
-  $query = \Drupal::entityQuery('node')
-  ->accessCheck(FALSE)
-  ->condition('type', 'news') // Adjust 'news' to your content type.
-  ->condition('created', $five_years_ago, '<=');
-  // Execute the query.
-  $nids = $query->execute();
-  
-  foreach ($nids as $nid) {
-    // Load the node.
-    $node = \Drupal\node\Entity\Node::load($nid);
-
-    // Check if the node exists and has moderation enabled.
-    if ($node && $node->hasField('moderation_state')) {
-      // Get the current moderation state.
-      $currentModerationState = $node->get('moderation_state')->value;
-
-      // Check if the current moderation state is not already "archived".
-      if ($currentModerationState != 'archived') {
-        // Set the moderation state to "archived".
-        $node->set('moderation_state', 'archived');
-
-        // Save the node.
-        $node->save();
-
-        \Drupal::logger('raleigh_archive')->notice('Node with ID @nid has been archived.', ['@nid' => $nid]);
-      }
-    }
-  }
-
+function raleigh_archive_query_moderation_tag_alter(Drupal\Core\Database\Query\AlterableInterface $query) {
+  $query->addJoin('LEFT', 'content_moderation_state_field_revision', 'md', 'md.content_entity_revision_id = base_table.vid');
+  $query->condition('md.moderation_state', 'archived', '<>');
 }

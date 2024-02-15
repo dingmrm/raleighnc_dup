@@ -190,13 +190,13 @@
 .c-homepage__messages-outer {
   position: relative;
   margin-top: 1rem;
-  background-color: #046A38;
+  background-color: #DCECF0;
   padding: 1.66667rem 0; }
   .c-homepage__messages-outer:after, .c-homepage__messages-outer:before {
     content: "";
     display: block;
     position: absolute;
-    background-color: #046A38;
+    background-color: #DCECF0;
     height: 100%;
     width: 50%;
     top: 0;
@@ -218,7 +218,7 @@
   .c-homepage__messages-outer .c-homepage__messages-inner .views-row .views-field-field-text-teaser .field-content,
   .c-homepage__messages-outer .c-homepage__messages-inner .views-field-field-multiple-alert-content p {
     font-size: 0.77778rem;
-    color: #fff; }
+    color: #003A5D; }
     @media (min-width: 37.5em) {
       .c-homepage__messages-outer .c-homepage__messages-inner .views-row .views-field-field-text-teaser .field-content,
       .c-homepage__messages-outer .c-homepage__messages-inner .views-field-field-multiple-alert-content p {
@@ -235,7 +235,7 @@
       text-decoration: none;
       text-transform: uppercase;
       color: #fff;
-      color: #fff;
+      color: #003A5D;
       display: block;
       font-weight: 400;
       margin-bottom: 0.33333rem;

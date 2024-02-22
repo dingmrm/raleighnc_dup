@@ -13,14 +13,18 @@
     font-weight: 700; }
 
 .c-supporting-service-callout__image {
-  margin-bottom: 24px; }
+  margin-bottom: 24px;
+  max-width: 250px; }
 
 .c-supporting-service-callout__description {
   margin-bottom: 24px; }
   .c-supporting-service-callout__description p {
-    font-size: 0.83333rem;
+    font-size: 0.66667rem;
     line-height: 1.2;
     font-family: "Merriweather", serif;
     font-style: italic;
     margin-bottom: 12px;
     text-wrap: pretty; }
+    @media (min-width: 37.5em) {
+      .c-supporting-service-callout__description p {
+        font-size: 0.66667rem; } }

@@ -23,12 +23,13 @@
 
 .c-supporting-service-callout__image {
   margin-bottom: $sp-normal;
+  max-width: 250px;
 }
 
 .c-supporting-service-callout__description {
   margin-bottom: $sp-normal;
   p {
-    font-size: rem(15px);
+    @include fs(meta);
     line-height: 1.2;
     font-family: $ff-serif;
     font-style: italic;

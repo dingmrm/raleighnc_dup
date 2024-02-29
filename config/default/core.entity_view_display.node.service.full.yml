@@ -144,7 +144,7 @@ content:
     region: content
   field_supporting_service_callout:
     type: block_field
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 13
@@ -162,6 +162,5 @@ hidden:
   field_metatags: true
   field_organizational_unit: true
   field_service_type: true
-  field_supporting_service_callout: true
   langcode: true
   links: true

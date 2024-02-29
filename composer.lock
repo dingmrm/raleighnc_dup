@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3befc04973bf7658e4a9b25eb95f4c08",
+    "content-hash": "053c1ed438d0bb3d49219220ee6aa9fa",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -6528,18 +6528,17 @@
         },
         {
             "name": "drupal/mercury_editor",
-            "version": "2.1.x-dev",
+            "version": "2.1.0-alpha15",
             "source": {
                 "type": "git",
                 "url": "https://git.drupal.org/project/mercury_editor.git",
-                "reference": "7c1de1f7ed91fffeb6f8d97f273c5126360b0cf5"
+                "reference": "7819630f96bf3272e319cacad0374f9d9c0415c0"
             },
             "require": {
                 "drupal/layout_paragraphs": "^2",
                 "drupal/style_options": "1.0.x-dev@dev",
                 "php": ">=8.1"
             },
-            "default-branch": true,
             "type": "drupal-module",
             "license": [
                 "GPL-2.0+"
@@ -6553,7 +6552,7 @@
                 "issues": "https://www.drupal.org/project/issues/mercury_editor",
                 "source": "https://git.drupalcode.org/project/mercury_editor"
             },
-            "time": "2024-02-15T02:05:26+00:00"
+            "time": "2024-02-20T18:10:18+00:00"
         },
         {
             "name": "drupal/mercury_editor_content_lock",
@@ -18354,7 +18353,6 @@
         "drupal/gin_toolbar": 5,
         "drupal/inline_entity_form": 5,
         "drupal/linkchecker": 15,
-        "drupal/mercury_editor": 20,
         "drupal/mercury_editor_content_lock": 15,
         "drupal/node_revision_delete": 10,
         "drupal/optional_end_date": 10,

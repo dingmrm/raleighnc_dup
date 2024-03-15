@@ -1,7 +1,7 @@
 _core:
   default_config_hash: ae8AQLsAFXvfcLPmE4YUBcxThAqf7psqRTHzhccslls
-site_key: 6Leips0ZAAAAACL0Hfn5u4LnrL8a0zIku1FrZSBd
-secret_key: 6Leips0ZAAAAAIMT3pu4P4sTMg0G-j1yH3D3r0Li
+site_key: 6Le81YIjAAAAAEGo3Fx11vN6DI96NaOrqAeCESjb
+secret_key: 6Le81YIjAAAAAI76d8LYXjO-psXFLTj6PuOY_cIe
 hide_badge: false
 verify_hostname: false
 default_challenge: captcha/Math

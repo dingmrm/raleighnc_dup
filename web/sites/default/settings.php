@@ -125,3 +125,6 @@ $ddev_settings = dirname(__FILE__) . '/settings.ddev.php';
 if (getenv('IS_DDEV_PROJECT') == 'true' && is_readable($ddev_settings)) {
   require $ddev_settings;
 }
+
+// Setting maintenance theme incase of failure
+$settings['maintenance_theme'] = 'cityofraleigh_maintenance';

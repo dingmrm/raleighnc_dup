@@ -273,7 +273,8 @@
           "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2023-05-25/2977362.patch",
           "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch",
-          "Issue #3400359: External fonts cannot be loaded via add_css ajax command": "https://git.drupalcode.org/project/drupal/-/merge_requests/5389.patch"		   
+          "Issue #3400359: External fonts cannot be loaded via add_css ajax command": "https://git.drupalcode.org/project/drupal/-/merge_requests/5389.patch",
+          "Issue #2720109: maintenance-page--offline.html.twig is not picked up when system is offline": "https://www.drupal.org/files/issues/2024-01-18/2720109-145.maintenance-page.patch"
 		},
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"

@@ -11,7 +11,7 @@ body {
   top: var(--page-status-offset, 79px);
   transition: all $duration * 1.5 ease-in-out;
   width: 100%;
-  z-index: 2;
+  z-index: 12;
 
   &.page-status-draft {
     background: #A6C141;

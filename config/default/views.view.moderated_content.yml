@@ -1506,7 +1506,7 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-          destination: true
+          destination: false
       filters:
         latest_revision:
           id: latest_revision

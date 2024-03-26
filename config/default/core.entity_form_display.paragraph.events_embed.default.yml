@@ -49,4 +49,5 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
+  field_topic_filters: true
   status: true

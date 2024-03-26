@@ -21,9 +21,11 @@ dependencies:
     - field.field.node.service.field_organizational_unit
     - field.field.node.service.field_service_type
     - field.field.node.service.field_subtitle
+    - field.field.node.service.field_supporting_service_callout
     - field.field.node.service.field_text_intro
     - node.type.service
   module:
+    - block_field
     - entity_reference_revisions
     - raleigh_fieldformatter
     - text
@@ -53,7 +55,7 @@ content:
       regex_pattern_text: ''
       regex_replacement_text: ''
     third_party_settings: {  }
-    weight: 13
+    weight: 14
     region: content
   field_content_primary:
     type: entity_reference_revisions_entity_view
@@ -140,6 +142,13 @@ content:
     third_party_settings: {  }
     weight: 3
     region: content
+  field_supporting_service_callout:
+    type: block_field
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 13
+    region: content
   field_text_intro:
     type: text_default
     label: hidden
@@ -153,5 +162,6 @@ hidden:
   field_metatags: true
   field_organizational_unit: true
   field_service_type: true
+  field_supporting_service_callout: true
   langcode: true
   links: true

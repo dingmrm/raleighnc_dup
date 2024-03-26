@@ -145,7 +145,7 @@
     "drupal/media_entity_slideshow": "^2.5",
     "drupal/media_library_edit": "^3.0",
     "drupal/memcache": "^2.1",
-    "drupal/mercury_editor": "2.1.x-dev",
+    "drupal/mercury_editor": "^2.1",
     "drupal/mercury_editor_content_lock": "^1.0@alpha",
     "drupal/metatag": "^1.11",
     "drupal/migrate_source_csv": "^3.5",
@@ -217,7 +217,7 @@
     "microsoft/microsoft-graph": "^1.97",
     "pantheon-systems/drupal-integrations": "^9",
     "simplesamlphp/composer-module-installer": "^1.1",
-    "simplesamlphp/simplesamlphp": "dev-simplesamlphp-2.1"
+    "simplesamlphp/simplesamlphp": "^2.2"
   },
   "conflict": {
           "drupal/drupal": "*"
@@ -270,25 +270,30 @@
         },
         "drupal/core": {
           "Issue #2429699: Generalize TaxonomyIndexTid filter to be available for all entity reference fields": "https://www.drupal.org/files/issues/2022-07-25/drupal-views-entity-reference-filter-2429699-491.patch",
-          "Issue #2940605: Can only intentionally re-render an entity with references 20 times": "https://www.drupal.org/files/issues/2019-12-04/drupal-entity_re-rendering_limited-2940605-19.patch",
-          "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2023-05-25/2977362.patch",
+          "Issue #2720109: maintenance-page--offline.html.twig is not picked up when system is offline": "https://www.drupal.org/files/issues/2024-01-18/2720109-145.maintenance-page.patch",
           "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch",
           "Issue #3400359: External fonts cannot be loaded via add_css ajax command": "https://git.drupalcode.org/project/drupal/-/merge_requests/5389.patch",
-          "Issue #2720109: maintenance-page--offline.html.twig is not picked up when system is offline": "https://www.drupal.org/files/issues/2024-01-18/2720109-145.maintenance-page.patch"
-		},
+          "Issue #2720109: maintenance-page--offline.html.twig is not picked up when system is offline": "https://www.drupal.org/files/issues/2024-01-18/2720109-145.maintenance-page.patch",
+          "Issue #2940605: Can only intentionally re-render an entity with references 20 times": "https://www.drupal.org/files/issues/2019-12-04/drupal-entity_re-rendering_limited-2940605-19.patch",
+		      "Issue #2950869: Entity queries querying the latest revision very slow with lots of revisions:": "https://git.drupalcode.org/project/drupal/-/merge_requests/3289/diffs.patch",
+          "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2023-05-25/2977362.patch"
+		    },
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"
         },
         "drupal/linkit": {
           "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2023-10-05/linkit-2877535-64.patch"
         },
+        "drupal/mercury_editor": {
+          "Issue #3423097: Unable to save on mobile devices": "https://git.drupalcode.org/project/mercury_editor/-/merge_requests/43.patch"
+        },
         "drupal/node_revisions_autoclean": {
           "Drupal 9 Readiness": "./patches/node_revisions_autoclean_d9.patch"
         },
         "drupal/simplesamlphp_auth": {
 		      "Issue #2124117: Unable to masquerade when logging in via SAML": "https://www.drupal.org/files/issues/2022-06-16/2124117-21.patch"
-		  },
+		    },
         "drupal/video_embed_field": {
           "Issue #2913598: Provide title attribute in iframe tag for accessibility": "https://www.drupal.org/files/issues/2019-09-19/video_embed_field-title_attribute-2913598-29.patch"
         }

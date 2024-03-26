@@ -95,7 +95,7 @@ require=(function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof requ
   }
 
   /**
-   *  Add a mutation observer to the document that watches for any node
+   *  Add a mutation observer to the document that watches for any node insertions
    */
   var observer = new MutationObserver(function (mutations) {
     mutations.forEach(function (mutation) {

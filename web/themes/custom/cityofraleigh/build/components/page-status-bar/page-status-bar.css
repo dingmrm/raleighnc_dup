@@ -10,7 +10,7 @@ body {
   -o-transition: all 0.3s ease-in-out;
   transition: all 0.3s ease-in-out;
   width: 100%;
-  z-index: 2; }
+  z-index: 12; }
   .page-status.page-status-draft {
     background: #A6C141;
     color: black; }

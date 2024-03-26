@@ -6638,15 +6638,15 @@
         },
         {
             "name": "drupal/mercury_editor",
-            "version": "2.1.0-alpha15",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupal.org/project/mercury_editor.git",
-                "reference": "7819630f96bf3272e319cacad0374f9d9c0415c0"
+                "reference": "4ba50e1927706edcbb7f5f4c540db519a2f19ab5"
             },
             "require": {
                 "drupal/layout_paragraphs": "^2",
-                "drupal/style_options": "1.0.x-dev@dev",
+                "drupal/style_options": "^1",
                 "php": ">=8.1"
             },
             "type": "drupal-module",
@@ -6662,7 +6662,7 @@
                 "issues": "https://www.drupal.org/project/issues/mercury_editor",
                 "source": "https://git.drupalcode.org/project/mercury_editor"
             },
-            "time": "2024-02-20T18:10:18+00:00"
+            "time": "2024-03-14T23:38:08+00:00"
         },
         {
             "name": "drupal/mercury_editor_content_lock",
@@ -9575,26 +9575,29 @@
         },
         {
             "name": "drupal/style_options",
-            "version": "dev-1.0.x",
+            "version": "1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/style_options.git",
-                "reference": "12011efe2eab0cf7c110af63700452c6dac3b0ca"
+                "reference": "1.0.1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/style_options-1.0.1.zip",
+                "reference": "1.0.1",
+                "shasum": "cb835afc97f47611101c94405a4d2e0addfbc150"
             },
             "require": {
                 "drupal/core": "^9 || ^10"
             },
             "type": "drupal-module",
             "extra": {
-                "branch-alias": {
-                    "dev-1.0.x": "1.0.x-dev"
-                },
                 "drupal": {
-                    "version": "1.0.0-alpha3+3-dev",
-                    "datestamp": "1690956154",
+                    "version": "1.0.1",
+                    "datestamp": "1710191073",
                     "security-coverage": {
-                        "status": "not-covered",
-                        "message": "Dev releases are not covered by Drupal security advisories."
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
                     }
                 }
             },
@@ -18151,5 +18154,5 @@
     "platform-overrides": {
         "php": "8.1"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.3.0"
 }

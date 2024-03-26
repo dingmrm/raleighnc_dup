@@ -81,6 +81,7 @@ module:
   link: 0
   linkchecker: 0
   linkit: 0
+  maintenance200: 0
   masquerade: 0
   maxlength: 0
   media: 0

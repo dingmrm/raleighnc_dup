@@ -6,5 +6,6 @@ dependencies:
     - node
 id: node.aside
 label: Aside
+description: ''
 targetEntityType: node
 cache: true

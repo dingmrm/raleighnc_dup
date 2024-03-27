@@ -6,5 +6,6 @@ dependencies:
     - taxonomy
 id: taxonomy_term.teaser_small
 label: 'Teaser Small'
+description: ''
 targetEntityType: taxonomy_term
 cache: true

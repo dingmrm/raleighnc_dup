@@ -1,0 +1,25 @@
+uuid: ae0acb3d-cc2f-4f3a-83e6-053e286800dc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_supporting_service_callout
+    - node.type.service
+  module:
+    - block_field
+id: node.service.field_supporting_service_callout
+field_name: field_supporting_service_callout
+entity_type: node
+bundle: service
+label: 'Supporting Service Callout'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  selection: blocks
+  selection_settings:
+    plugin_ids:
+      'block_content:d4df6565-57e4-41ac-80f3-d87d3cb9906e': 'block_content:d4df6565-57e4-41ac-80f3-d87d3cb9906e'
+field_type: block_field

@@ -34,7 +34,7 @@
               include '@cityofraleigh-components/dateline/dateline.twig' with {
                 text: 'Updated: '|t ~ node.getChangedTime()|date('M j, Y'),
                 modifiers: ['ruled'],
-            }
+            } only
             %}
           </div>
           {{ title_suffix }}
@@ -43,7 +43,6 @@
           {% endif %}
         </div>
       </header>
-
       <div class="page-content o-layout-h-offset-content">
         {% if link_list %}
           <hr />
@@ -106,6 +105,10 @@
           }
           %}
         </div>
+      {% endif %}
+      
+      {% if content.field_supporting_service_callout|field_value %}
+        {{ content.field_supporting_service_callout }}
       {% endif %}
 
       {% if drupal_view_result('support_by_relation', 'by_service', node.id()) %}

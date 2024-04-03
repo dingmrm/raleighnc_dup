@@ -107,6 +107,7 @@
     "drupal/csv_serialization": "^2.0 || ^3.0",
     "drupal/ctools": "^3.2",
     "drupal/custom_meta": "^2.0",
+    "drupal/date_all_day": "^2.0",
     "drupal/date_popup": "^1.1",
     "drupal/draggableviews": "^2",
     "drupal/dropzonejs": "^2.5",
@@ -143,7 +144,7 @@
     "drupal/media_entity_slideshow": "^2.5",
     "drupal/media_library_edit": "^3.0",
     "drupal/memcache": "^2.1",
-    "drupal/mercury_editor": "2.1.x-dev",
+    "drupal/mercury_editor": "^2.1",
     "drupal/mercury_editor_content_lock": "^1.0@alpha",
     "drupal/metatag": "^1.11",
     "drupal/migrate_source_csv": "^3.5",
@@ -215,7 +216,7 @@
     "microsoft/microsoft-graph": "^1.97",
     "pantheon-systems/drupal-integrations": "^9",
     "simplesamlphp/composer-module-installer": "^1.1",
-    "simplesamlphp/simplesamlphp": "dev-simplesamlphp-2.1"
+    "simplesamlphp/simplesamlphp": "^2.2"
   },
   "conflict": {
           "drupal/drupal": "*"
@@ -272,20 +273,16 @@
           "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2023-05-25/2977362.patch",
           "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch",
-          "Issue #3400359: External fonts cannot be loaded via add_css ajax command": "https://git.drupalcode.org/project/drupal/-/merge_requests/5389.patch"		   
-		},
-		"drupal/critical_css": {
-			"Issue #3394895: Critical CSS breaks AJAX Dialogs (popups) in D10": "https://www.drupal.org/files/issues/2023-10-18/critical_css_ajax_dialog_fix_3394895.patch"
+		  "Issue #2950869: Entity queries querying the latest revision very slow with lots of revisions:": "https://git.drupalcode.org/project/drupal/-/merge_requests/3289/diffs.patch"
 		},
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"
         },
         "drupal/linkit": {
-          "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2022-08-16/linkit-2877535-link-shown-after-autocomplete-is-bare-41.patch"
+          "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2023-10-05/linkit-2877535-64.patch"
         },
-        "drupal/honeypot": {
-          "Issue #2943526: Honey Pot missing Primary Key": "https://www.drupal.org/files/issues/2018-07-31/honeypot-fix_missing_primary_key-8.x-2943526-6.patch",
-          "Issue Drupal Core (8.8.4) Update Forces Honeypot to Recall Hook_Update_N": "https://www.drupal.org/files/issues/2020-04-01/update_hook-3121331-4.patch"
+        "drupal/mercury_editor": {
+          "Issue #3423097: Unable to save on mobile devices": "https://git.drupalcode.org/project/mercury_editor/-/merge_requests/43.patch"
         },
         "drupal/node_revisions_autoclean": {
           "Drupal 9 Readiness": "./patches/node_revisions_autoclean_d9.patch"
@@ -317,7 +314,9 @@
       "composer/installers": true,
       "simplesamlphp/composer-module-installer": true,
       "mglaman/composer-drupal-lenient": true,
-      "drupal/core-project-message": true
+      "drupal/core-project-message": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "phpstan/extension-installer": true
     }
   },
   "scripts": {

@@ -32,7 +32,7 @@ dependencies:
   module:
     - addtocalendar
     - content_moderation
-    - datetime_range
+    - date_all_day
     - field_group
     - layout_paragraphs
     - link
@@ -140,7 +140,7 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_date:
-    type: daterange_default
+    type: daterange_all_day
     weight: 3
     region: content
     settings: {  }

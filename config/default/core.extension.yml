@@ -11,6 +11,7 @@ module:
   block_content: 0
   block_field: 0
   breakpoint: 0
+  bulk_author_update: 0
   bulk_update_fields: 0
   captcha: 0
   ckeditor5: 0
@@ -31,6 +32,7 @@ module:
   csv_serialization: 0
   ctools: 0
   custom_meta: 0
+  date_all_day: 0
   date_popup: 0
   datetime: 0
   datetime_range: 0
@@ -128,7 +130,6 @@ module:
   raleigh_notranslate: 0
   raleigh_petition_council: 0
   raleigh_places: 0
-  raleigh_request_intercept: 0
   raleigh_revision_log_required: 0
   raleigh_share: 0
   raleigh_site: 0

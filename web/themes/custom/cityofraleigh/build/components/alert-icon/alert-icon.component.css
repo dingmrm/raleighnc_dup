@@ -3,7 +3,7 @@
   .c-alert-icon--teaser .c-alert-icon__inner {
     background-color: #fff;
     float: right;
-    height: 1.66667rem;
+    height: 0.94444rem;
     margin-top: -1.66667rem;
     padding: 0.27778rem 0 0.05556rem 0.27778rem; }
   .c-alert-icon--float {
@@ -11,12 +11,9 @@
     border-radius: 2.22222rem;
     padding: 0.27778rem;
     position: absolute;
-    left: 4.44444rem;
-    top: -10%;
+    left: 3.33333rem;
+    top: -2.22222rem;
     z-index: 1; }
-    @media (min-width: 48em) {
-      .c-alert-icon--float {
-        left: 15%; } }
     @media (min-width: 62em) {
       .c-alert-icon--float {
         left: auto;
@@ -64,8 +61,7 @@
 
 .alert-type--default {
   display: -webkit-box;
-  display: flex;
-  padding-right: 0.83333rem; }
+  display: flex; }
   @media (min-width: 62em) {
     .alert-type--default {
       padding-right: 0; }

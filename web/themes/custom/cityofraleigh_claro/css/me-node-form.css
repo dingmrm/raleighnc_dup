@@ -18,6 +18,10 @@
   padding-right: 2em;
 }
 
+.me-node-form .field-multiple-table .form-select {
+  max-width: calc(var(--me-dialog-dock-width) - 247px);
+}
+
 /**
  * Entity ID
  */

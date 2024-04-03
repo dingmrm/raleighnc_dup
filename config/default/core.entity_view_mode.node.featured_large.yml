@@ -6,5 +6,6 @@ dependencies:
     - node
 id: node.featured_large
 label: 'Featured Large'
+description: ''
 targetEntityType: node
 cache: true

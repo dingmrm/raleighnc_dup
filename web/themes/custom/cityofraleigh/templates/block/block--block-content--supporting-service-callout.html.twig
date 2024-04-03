@@ -1,0 +1,33 @@
+{{ attach_library('cityofraleigh/page-info') }}
+{{ attach_library('cityofraleigh/supporting-service-callout') }}
+
+<div class="c-supporting-service-callout o-layout-inset--tight t-forest">
+  {% if content.field_title %}
+    {% include '@cityofraleigh-components/section-header/section-header.twig'
+      with {
+        text: content.field_title,
+        modifiers: ['secondary', 'tight']
+      }
+    %}
+  {% endif %}
+  {% if content.field_logo|field_value %}
+    <div class="c-supporting-service-callout__image">
+      {{ content.field_logo }}
+    </div>
+  {% endif %}
+  {% if content.field_related_content|field_value %}
+    <ul class="c-supporting-service-callout__list">
+      {{ content.field_related_content }}
+    </ul>
+  {% endif %}
+  {% if content.field_description|field_value %}
+    <div class="c-supporting-service-callout__description">
+      {{ content.field_description|field_value }}
+    </div>
+  {% endif %}
+  {% if content.field_link|field_value %}
+    <footer class="o-layout-v-inset--top--tight">
+      {{ content.field_link }}
+    </footer>
+  {% endif %}
+</div>

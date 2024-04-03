@@ -15,8 +15,8 @@ $databases['default']['default']['database'] = "db";
 $databases['default']['default']['username'] = "db";
 $databases['default']['default']['password'] = "db";
 $databases['default']['default']['host'] = $host;
-$databases['default']['default']['driver'] = $driver;
 $databases['default']['default']['port'] = $port;
+$databases['default']['default']['driver'] = $driver;
 
 $settings['hash_salt'] = '9b55068b42facfe90349de71c05bbbf7b49bf4ea2632cfcdaec78f12f695a945';
 

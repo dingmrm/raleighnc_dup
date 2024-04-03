@@ -37,7 +37,7 @@
               include '@cityofraleigh-components/dateline/dateline.twig' with {
                 text: 'Updated: '|t ~ node.getChangedTime()|date('M j, Y'),
                 modifiers: ['ruled'],
-            }
+            } only
             %}
           </div>
           {{ title_suffix }}
@@ -48,7 +48,6 @@
       </header>
       <div class="page-content o-layout-h-offset-content">
         {{ content.field_text_intro }}
-        {{ drupal_breakpoint()}}
         {% if node.field_is_master_project.value and not node.field_related_projects.is_empty %}
         <section class="c-details">
           {% include '@cityofraleigh-components/section-header/section-header.twig' with {
@@ -115,6 +114,11 @@
         {{ icon.inline('information') }}
         {{ content.field_contact|field_value }}
       </div>
+
+      {% if content.field_supporting_service_callout|field_value %}
+        {{ content.field_supporting_service_callout }}
+      {% endif %}
+
       {% if content.field_department|field_value %}
       <dl class="c-term-list">
         <dt class="c-term-list__label">{{ "Lead Department:"|t }}</dt>

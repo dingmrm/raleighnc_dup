@@ -14,6 +14,7 @@ dependencies:
     - field.field.node.project.field_date_initiation
     - field.field.node.project.field_department
     - field.field.node.project.field_division_or_service_unit
+    - field.field.node.project.field_exclude_sitewide
     - field.field.node.project.field_gis_map
     - field.field.node.project.field_image_primary
     - field.field.node.project.field_is_master_project
@@ -69,6 +70,7 @@ hidden:
   field_date_initiation: true
   field_department: true
   field_division_or_service_unit: true
+  field_exclude_sitewide: true
   field_gis_map: true
   field_is_master_project: true
   field_metatags: true
@@ -87,6 +89,7 @@ hidden:
   field_responsible_department: true
   field_service_unit: true
   field_subtitle: true
+  field_supporting_service_callout: true
   field_text_intro: true
   field_video_feature: true
   langcode: true

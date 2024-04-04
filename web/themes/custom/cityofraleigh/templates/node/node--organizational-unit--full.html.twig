@@ -89,6 +89,37 @@
     </div>
   </div>
 
+  {# View for services by core service. #}
+  {% if not node.field_featured_services.isEmpty() %}
+      <div class="o-layout-subsection">
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: 'Featured Services'|t,
+        link: {
+          text: 'All @name Services'|t({'@name': short_name}),
+          url: '/core-service/' ~ node.id() ~ '/services/',
+        },
+        modifiers: ['ruled']
+      } %}
+      <a href="#find-my-service" class="visually-hidden focusable skip-link">{{'Skip online services'|t}}</a>
+      {{ content.field_featured_services }}
+      </div>
+    {% endif %}
+
+    {% if drupal_view_result('services_by_relation', 'by_core_service', node.id()) %}
+    <div class="o-layout-subsection p-core-service__services">
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: 'Services'|t,
+        link: {
+          text: 'All @name Services'|t({'@name': short_name}),
+          url: '/organizational-unit/' ~ node.id() ~ '/services/',
+        },
+        modifiers: ['ruled']
+      } %}
+      {{ drupal_view('services_by_relation', 'by_core_service', node.id()) }}
+     </div>
+    {% endif %}
+  </div>
+
   {% if drupal_view_result('services_by_relation', 'by_department', node.id()) %}
     {% set view_title = content.field_organizational_unit_type|field_value[0]['#plain_text'] ~ ' Services' %}
     <div class="o-layout-subsection">
@@ -99,7 +130,7 @@
       {{ drupal_view('services_by_relation', 'by_department', node.id()) }}
     </div>
   {% endif %}
-
+  
   <div class="o-layout-sidebar-after o-layout-section">
     <div class="o-layout-sidebar-after__primary">
       <div class="page-content o-layout-h-offset-content">

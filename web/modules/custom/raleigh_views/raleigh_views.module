@@ -174,7 +174,7 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
     }
   }
 
-  if ($view->id() == 'services_by_relation') {
+  if ($view->id() == 'services_by_relation' || $view->id() == 'services') {
     switch ($display_id) {
       case 'by_department':
         // For a given org unit, we want to show all services that have been:
@@ -197,6 +197,29 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
             $args[0] = 'all';
 		     }
         }
+        break;
+
+        case 'page_by_organizational_unit':
+          // START HERE NEXT TIME GREG!!!
+
+           // For a given org unit, we want to show all services that have been:
+          //   1. Tagged this org unit directly with field_department
+          //   2. Tagged a child org unit with field_department that has tagged this org unit with field_organization_unit
+          //   3. Tagged a child org unit with field_division_or_service_unit that has tagged this org unit with field_organization_unit
+
+        if (isset($args[0])) {
+          // Attempt to load the node we are currently on
+          $node = \Drupal\node\Entity\Node::load($args[0]);
+
+          // Check if we actually loaded a node and it's an org unit.
+          if ($node && $node->bundle() == 'organizational_unit') {
+            $unit_children = raleigh_views_org_unit_children($args[0]);
+            $children_services = raleigh_views_org_unit_children_services($unit_children);
+            $args[1] = implode('+', $children_services);
+
+            // Skip the first contextual filter since we are using the second one
+            // to pass in service nids directly.
+            $args[0] = 'all';
         break;
     }
   }

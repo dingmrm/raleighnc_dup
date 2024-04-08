@@ -8,6 +8,12 @@
 
 {% set department_label = department.label|length > 20 ? department.label|truncate(20) ~ '...' : department.label %}
 {% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
+
+{% if node.label|length > 20 %}
+  {% set short_name = node.label|truncate(20) ~ '...' %}
+{% else %}
+  {% set short_name = node.label %}
+{% endif %}
 <article{{ attributes }}>
   <div class="o-layout-sidebar-after o-layout-section">
     <div class="o-layout-sidebar-after__primary">

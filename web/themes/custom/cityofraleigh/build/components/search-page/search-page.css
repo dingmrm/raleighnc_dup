@@ -125,6 +125,11 @@
       -webkit-box-direction: normal;
               flex-direction: column;
       overflow: hidden; }
+      #cludo-search-results .search-results > ul .search-results-item > a[href^="https://data.raleighnc.gov/datasets"] > h2 {
+        margin-left: 40px; }
+        @media (min-width: 48em) {
+          #cludo-search-results .search-results > ul .search-results-item > a[href^="https://data.raleighnc.gov/datasets"] > h2 {
+            margin-left: 0; } }
       #cludo-search-results .search-results > ul .search-results-item > a[href^="https://data.raleighnc.gov/datasets"]:before {
         content: "";
         display: inline-block;
@@ -145,11 +150,7 @@
       -o-text-overflow: ellipsis;
          text-overflow: ellipsis;
       text-decoration: underline;
-      font-size: 1rem;
-      margin-left: 30px; }
-      @media (min-width: 48em) {
-        #cludo-search-results .search-results > ul .search-results-item h2 {
-          margin-left: 0; } }
+      font-size: 1rem; }
       #cludo-search-results .search-results > ul .search-results-item h2:hover {
         color: #01426A; }
     #cludo-search-results .search-results > ul .search-results-item p {

@@ -165,6 +165,12 @@
         overflow: hidden;
         
         &[href^="https://data.raleighnc.gov/datasets"] {
+         > h2 {
+            margin-left: 40px;
+            @include bp(medium) {
+              margin-left: 0;
+            }
+          }
           &:before {
             content: "";
             display: inline-block;
@@ -191,10 +197,6 @@
         text-overflow: ellipsis;
         text-decoration: underline;
         font-size: 1rem;
-        margin-left: 30px;
-        @include bp(medium) {
-          margin-left: 0;
-        }
 
         &:hover {
           color: $blue-twilight;

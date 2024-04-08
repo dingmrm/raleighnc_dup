@@ -100,10 +100,6 @@
       <div class="o-layout-subsection">
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {
         text: 'Featured Services'|t,
-        link: {
-          text: 'All @name Services'|t({'@name': short_name}),
-          url: '/organizational-unit/' ~ node.id() ~ '/services/',
-        },
         modifiers: ['ruled']
       } %}
       <a href="#find-my-service" class="visually-hidden focusable skip-link">{{'Skip online services'|t}}</a>

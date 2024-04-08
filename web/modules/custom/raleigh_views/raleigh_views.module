@@ -200,8 +200,6 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
         break;
 
         case 'page_by_organizational_unit':
-          // START HERE NEXT TIME GREG!!!
-
            // For a given org unit, we want to show all services that have been:
           //   1. Tagged this org unit directly with field_department
           //   2. Tagged a child org unit with field_department that has tagged this org unit with field_organization_unit
@@ -220,6 +218,8 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
             // Skip the first contextual filter since we are using the second one
             // to pass in service nids directly.
             $args[0] = 'all';
+          }
+        }
         break;
     }
   }

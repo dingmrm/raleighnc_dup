@@ -443,9 +443,11 @@ display:
         relationships: false
         sorts: false
         arguments: false
+        header: false
       relationships: {  }
       group_by: false
       display_description: ''
+      header: {  }
       display_extenders:
         metatag_display_extender: {  }
     cache_metadata:

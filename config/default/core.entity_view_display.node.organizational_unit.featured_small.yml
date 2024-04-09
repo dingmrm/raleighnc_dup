@@ -1,0 +1,53 @@
+uuid: a05af157-4da1-4e64-91a9-d64dfee62a95
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.featured_small
+    - field.field.node.organizational_unit.field_address_primary
+    - field.field.node.organizational_unit.field_content_primary
+    - field.field.node.organizational_unit.field_distribution_lists
+    - field.field.node.organizational_unit.field_featured_services
+    - field.field.node.organizational_unit.field_image_primary
+    - field.field.node.organizational_unit.field_metatags
+    - field.field.node.organizational_unit.field_organizational_unit
+    - field.field.node.organizational_unit.field_organizational_unit_type
+    - field.field.node.organizational_unit.field_ou_mailing_list_id
+    - field.field.node.organizational_unit.field_ou_mailing_list_name
+    - field.field.node.organizational_unit.field_phone_primary
+    - field.field.node.organizational_unit.field_subtitle
+    - field.field.node.organizational_unit.field_text_intro
+    - node.type.organizational_unit
+  module:
+    - user
+id: node.organizational_unit.featured_small
+targetEntityType: node
+bundle: organizational_unit
+mode: featured_small
+content:
+  field_featured_services:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: featured_small
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  content_moderation_control: true
+  field_address_primary: true
+  field_content_primary: true
+  field_distribution_lists: true
+  field_image_primary: true
+  field_metatags: true
+  field_organizational_unit: true
+  field_organizational_unit_type: true
+  field_ou_mailing_list_id: true
+  field_ou_mailing_list_name: true
+  field_phone_primary: true
+  field_subtitle: true
+  field_text_intro: true
+  langcode: true
+  links: true
+  share: true

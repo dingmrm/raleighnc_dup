@@ -92,7 +92,7 @@ function querySearchCloud(query,pageNumber,resultsPerPage,modified,filter){
         // contentType : "application/json; charset=utf-8",
         body: JSON.stringify(dataObject)
     };
-    return fetch("https://api-us1.cludo.com/api/v3/10000540/10001333/search",options)
+    return fetch("https://api-us1.cludo.com/api/v3/10000540/10002203/search",options)
         .then(function(response){
             return response.json();
         }).then(function(data){

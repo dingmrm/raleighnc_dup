@@ -1,0 +1,71 @@
+{{ attach_library('cityofraleigh/maintenance-page') }}
+
+<div class="body-wrapper">
+  <div class="grid-container fluid">
+    <header class="header small-12 cell" role="banner">
+
+      {% if logo %}
+        <div class="logo">
+          <a href="{{ front_page }}" title="{{ 'Home'|t }}" rel="home">
+            <img src="{{ logo }}" alt="{{ 'Home'|t }}"/>
+          </a>
+        </div>
+      {% endif %}
+
+      {% if site_name or site_slogan %}
+        {% if site_slogan %}
+          <div>{{ site_slogan }}</div>
+        {% endif %}
+      {% endif %}
+
+    </header>
+
+    <main role="main">
+
+      <div class="content small-12 cell">
+        <h1>City of Raleigh Maintenance</h1>
+
+        {% if page.content %}
+          <p>{{ page.content }}</p>
+        {% endif %}
+        
+        <p>For general inquiries, please contact the Communications Department at 919-996-3000. You may also direct message us on <a href="https://twitter.com/RaleighGov" target="_blank">Twitter</a> or <a href="https://www.facebook.com/CityofRaleigh" target="_blank">Facebook</a>.</p>
+        
+        <p>For questions specifically related to Public Utilities or Solid Waste Services, please call <a href="tel:919-996-3245">919-996-3245</a>.</p>
+        
+        <h3>For Public Safety concerns, please contact the following:</h3>
+        
+        <ul class="no-style">
+          <li>Non-emergency Fire: <a href="tel:919-996-6115">919-996-6115</a></li>
+          <li>Non-emergency Police: <a href="tel:919-996-6115">919-831-6311</a></li>
+          <li>Emergency: 9-1-1</li>
+        </ul>
+
+        <h3>Department-specific Contact Information:</h3>
+        
+        <ul class="no-style">
+          <li>Engineering Services: <a href="tel:919-996-6115">919-996-5575</a></li>
+          <li>General Transportation questions: <a href="tel:919-996-3030">919-996-3030</a></li>
+          <li>Route schedules, trip planning: Visit GoRaleigh, or call GoRaleigh Customer Center: <a href="tel:919-485-7433">919-485-RIDE (7433)</a></li>
+          <li>Parks, Recreation and Cultural Resources: <a href="tel:919-996-6640">919-996-6640</a></li>
+          <li>Planning and Development: email ds.help@raleighnc.gov, or call Planning and Development Customer Service Center at <a href="tel:919-996-2500">919-996-2500</a></li>
+          <li>Public Utilities, Solid Waste, Stormwater Utility Services: <a href="tel:919-996-3245">919-996-3245</a></li>
+          <li>Raleigh Convention Center/ Duke Energy Center for Performing Arts/ RedHat Complex: <a href="tel:919-996-8500">919-996-8500</a></li>
+        </ul>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer class="footer small-12 cell">
+  <div class="grid-x grid-padding-x">
+    <div class="footer-logo small-6 cell">
+      <img src="/{{ directory }}/images/logo-footer.svg" alt="{{ 'Home'|t }}"/>
+    </div>
+
+    <div class="copyright auto cell align-self-middle">
+      Copyright &copy; 2024 City of Raleigh
+    </div>
+  </div>
+</footer>

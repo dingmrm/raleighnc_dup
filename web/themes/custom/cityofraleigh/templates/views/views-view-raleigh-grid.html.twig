@@ -19,12 +19,10 @@
   {% if title %}
 
   {% if title == "Featured Services" or title == "Services" %}
-   <div class="o-layout-subsection p-core-service__services">
     {% include '@cityofraleigh-components/section-header/section-header.twig' with {
       text: title,
       modifiers: ['ruled']
     } %}
-    </div>
   {% else %}
     <h3>{{ title }}</h3>
   {% endif %}

@@ -164,7 +164,7 @@
         flex-direction: column;
         overflow: hidden;
         
-        &[href^="https://data.raleighnc.gov/datasets"] {
+        &[href^="https://data.raleighnc.gov"] {
          > h2 {
             margin-left: 40px;
             @include bp(medium) {

@@ -63,7 +63,7 @@ body {
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 5; }
+  z-index: 600; }
   .site__header > * {
     min-height: 2.55556rem; }
   .site__header:before {

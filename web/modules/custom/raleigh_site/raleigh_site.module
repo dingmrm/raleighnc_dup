@@ -133,7 +133,7 @@ function raleigh_site_content_moderation_notification_mail_data_alter(EntityInte
  * Implements hook_entity_bundle_field_info_alter().
  */
 function raleigh_site_entity_bundle_field_info_alter(&$fields, \Drupal\Core\Entity\EntityTypeInterface $entity_type, $bundle) {
-  if (($entity_type->id() === 'node') && ($bundle === 'service_core') && ($bundle === 'organizational_unit') ) {
+  if (($entity_type->id() === 'node') && (($bundle === 'service_core') || ($bundle === 'organizational_unit')) ) {
     if (isset($fields['field_featured_services'])) {
       // Use the ID as defined in the annotation of the constraint definition
       $fields['field_featured_services']->addConstraint('AllOrNothing', []);

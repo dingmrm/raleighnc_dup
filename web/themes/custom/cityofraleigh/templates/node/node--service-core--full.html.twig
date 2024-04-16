@@ -134,12 +134,17 @@
         {% endif %}
       </div>
     </div>
-    {% if drupal_view_result('services', 'featured_services_block', node.id()) %}
-    <div class="o-layout-subsection p-core-service__services">
-      {{ drupal_view('services', 'featured_services_block', node.id()) }}
-     </div>
-    {% endif %}
 
+    {% if not node.field_featured_services.isEmpty() %}
+      <div class="o-layout-subsection">
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: 'Featured Services'|t,
+        modifiers: ['ruled']
+      } %}
+      <a href="#find-my-service" class="visually-hidden focusable skip-link">{{'Skip online services'|t}}</a>
+      {{ content.field_featured_services }}
+      </div>
+    {% endif %}
     {% if drupal_view_result('services_by_relation', 'by_core_service', node.id()) %}
     <div class="o-layout-subsection p-core-service__services">
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {

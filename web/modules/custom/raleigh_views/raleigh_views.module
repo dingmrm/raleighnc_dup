@@ -48,7 +48,7 @@ function raleigh_views_preprocess_views_view_raleigh_grid(&$variables) {
   $node = \Drupal::routeMatch()->getParameter('node');
 
   // See if we can load the field_featured_services field from the current page.
-  if ($node !== null) {
+  if ($node !== null && $node->hasField('field_featured_services')) {
     $featured_services = $node->get('field_featured_services')->getValue();
     $featured_services = array_column($featured_services, 'target_id');
     $variables['featured_services'] = $featured_services;
@@ -64,7 +64,7 @@ function raleigh_views_preprocess_views_view_raleigh_grid(&$variables) {
     $variables['title'] = 'Featured Services';
   }else if ($current_display == 'page_by_organizational_unit' || $current_display == 'page_by_core_service') {
     $variables['title'] = 'Services';
-  } 
+  }
 
   if (!empty($options['classes'])) {
     $variables['attributes'] = new Attribute(['class' => explode(" ", $options['classes'])]);
@@ -141,7 +141,10 @@ function raleigh_views_views_query_alter(ViewExecutable $view, Sql $query) {
   $id = $view->id();
   $display = $view->current_display;
 
-  if ($id == 'services_by_relation' && in_array($display, ["by_core_service", "by_department"])) {
+  if (
+    $id == 'services_by_relation' && in_array($display, ["by_core_service", "by_department"])
+    || $id == 'services' && in_array($display, ['page_by_organizational_unit', 'page_by_core_service'])
+  ) {
 	// Exclude any services that are referenced by the Core Service's field_featured_services field.
     $subquery = \Drupal::database()->select('node__field_featured_services', 'featured');
     $subquery->addField('featured', 'field_featured_services_target_id', 'target_id');

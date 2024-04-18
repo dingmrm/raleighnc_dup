@@ -13,9 +13,7 @@
 {% set has_featured_news = content.field_featured_news|field_value is not empty %}
 {% set has_image_primary = content.field_image_primary|field_value is not empty %}
 
-{% if node.label|length > 20 %}
-  {% set short_name = node.label|truncate(20) ~ '...' %}
-{% else %}
+{% if node.label %}
   {% set short_name = node.label %}
 {% endif %}
 
@@ -147,10 +145,6 @@
     <div class="page-footer o-layout-subsection o-layout-single-column">
       {% set url = '/news?department=All&service=' ~ '' ~ node.id() %}
       {% set linktext = 'All ' ~ label|render ~ ' News' %}
-      {% if node.label|length > 20 %}
-        {% set short = node.label|truncate(20) ~ '...' %}
-        {% set linktext = 'All ' ~ short|render ~ ' News' %}
-      {% endif %}
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {
         text: 'News'|t,
         link: {
@@ -174,10 +168,6 @@
     <div class="o-layout-subsection o-layout-single-column p-core-service__events">
       {% set eurl = '/events?service=' ~ '' ~ node.id() ~ '' ~ '&type=All&department=All' %}
       {% set elinktext = 'All ' ~ label|render ~ ' Events' %}
-      {% if node.label|length > 20 %}
-        {% set short = node.label|truncate(20) ~ '...' %}
-        {% set elinktext = 'All ' ~ short|render ~ ' Events' %}
-      {% endif %}
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {
         text: 'Events'|t,
         link: {

@@ -542,7 +542,7 @@ body .uwy.userway_p1 .uai {
   top: calc(var(--size-toolbar-height) + ((var(--size-header-border) + var(--size-header-height)) / 2));
   transform: translateY(-50%);
   width: rem(42px);
-  z-index: 22;
+  z-index: 99;
 
   span {
     color: $blue-twilight;

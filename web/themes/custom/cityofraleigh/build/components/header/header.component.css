@@ -411,7 +411,7 @@ body .uwy.userway_p1 .uai {
       -ms-transform: translateY(-50%);
           transform: translateY(-50%);
   width: 2.33333rem;
-  z-index: 22; }
+  z-index: 99; }
   .nav-trigger span {
     color: #01426A; }
 

@@ -1,0 +1,25 @@
+uuid: 60e8a1f3-ff61-4919-b0a7-345ea46fb691
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_services
+    - node.type.organizational_unit
+id: node.organizational_unit.field_featured_services
+field_name: field_featured_services
+entity_type: node
+bundle: organizational_unit
+label: 'Featured Services'
+description: 'You must choose 6 featured services or none at all.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: views
+  handler_settings:
+    view:
+      view_name: services
+      display_name: services_entity_reference
+      arguments: {  }
+field_type: entity_reference

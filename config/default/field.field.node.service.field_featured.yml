@@ -9,7 +9,7 @@ id: node.service.field_featured
 field_name: field_featured
 entity_type: node
 bundle: service
-label: 'Feature on related Core Service page and Department org unit page'
+label: 'DEPRECATED: Feature on related Core Service page and Department org unit page'
 description: ''
 required: false
 translatable: false

@@ -8,6 +8,12 @@
 
 {% set department_label = department.label|length > 20 ? department.label|truncate(20) ~ '...' : department.label %}
 {% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
+
+{% if node.label|length > 20 %}
+  {% set short_name = node.label|truncate(20) ~ '...' %}
+{% else %}
+  {% set short_name = node.label %}
+{% endif %}
 <article{{ attributes }}>
   <div class="o-layout-sidebar-after o-layout-section">
     <div class="o-layout-sidebar-after__primary">
@@ -89,17 +95,35 @@
     </div>
   </div>
 
+  {# View for services by core service. #}
+    {% if not node.field_featured_services.isEmpty() %}
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: 'Featured Services'|t,
+        modifiers: ['ruled']
+      } %}
+      <a href="#find-my-service" class="visually-hidden focusable skip-link">{{'Skip online services'|t}}</a>
+      {{ content.field_featured_services }}
+    {% endif %}
+  {# {% if drupal_view_result('services', 'featured_services_block', node.id()) %}
+    <div class="o-layout-subsection p-core-service__services">
+      {{ drupal_view('services', 'featured_services_block', node.id()) }}
+     </div>
+  {% endif %} #}
   {% if drupal_view_result('services_by_relation', 'by_department', node.id()) %}
     {% set view_title = content.field_organizational_unit_type|field_value[0]['#plain_text'] ~ ' Services' %}
     <div class="o-layout-subsection">
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {
         text: 'Services'|t,
+              link: {
+          text: 'All @name Services'|t({'@name': short_name}),
+          url: '/organizational-unit/' ~ node.id() ~ '/services/',
+        },
         modifiers: ['ruled']
       } %}
       {{ drupal_view('services_by_relation', 'by_department', node.id()) }}
     </div>
   {% endif %}
-
+  
   <div class="o-layout-sidebar-after o-layout-section">
     <div class="o-layout-sidebar-after__primary">
       <div class="page-content o-layout-h-offset-content">

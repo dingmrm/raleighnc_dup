@@ -68,7 +68,7 @@
       left: 0;
       position: absolute;
       width: 3.33333rem; }
-  @media (min-width: 37.5em) {
+  @media (min-width: 48em) {
     .c-section-header--ruled {
       -webkit-box-align: center;
               align-items: center;

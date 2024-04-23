@@ -1,0 +1,12 @@
+name: City of Raleigh - Maintenance
+type: theme
+description: 'Maintenance theme for City of Raleigh'
+core: 8.x
+core_version_requirement: ">=8"
+base theme: stable9
+
+libraries:
+  - cityofraleigh_maintenance/global
+
+regions:
+  content: Content

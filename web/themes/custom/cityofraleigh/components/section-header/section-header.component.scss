@@ -55,7 +55,7 @@
     }
   }
 
-  @include bp(small) {
+  @include bp(medium) {
     align-items: center;
     display: flex;
     justify-content: space-between;

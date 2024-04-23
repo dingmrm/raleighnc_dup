@@ -13,9 +13,7 @@
 {% set has_featured_news = content.field_featured_news|field_value is not empty %}
 {% set has_image_primary = content.field_image_primary|field_value is not empty %}
 
-{% if node.label|length > 20 %}
-  {% set short_name = node.label|truncate(20) ~ '...' %}
-{% else %}
+{% if node.label %}
   {% set short_name = node.label %}
 {% endif %}
 
@@ -98,43 +96,6 @@
     </div>
   </div>
 
-  <div class="o-layout--section o-layout-v-inset o-layout-h-bleed t-sky">
-    <div class="o-layout-twocolumn-halves--ruled">
-      <div class="l__primary">
-        {% if content.field_core_svc_mailing_list_id|field_value %}
-          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
-            topicid: content.field_core_svc_mailing_list_id|field_value,
-            topicname: 'Email'|t,
-            heading: 'Subscribe to @core_service'|t({'@core_service': node.label}),
-            modifiers: ['inline']
-          } %}
-        {% else %}
-          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
-            topicname: 'Email'|t,
-            heading: 'Subscribe to @core_service'|t({'@core_service': node.label}),
-            modifiers: ['inline']
-          } %}
-        {% endif %}
-      </div>
-      <div class="l__secondary">
-        {% if not node.field_engage_url.isEmpty() %}
-          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
-            text: 'Visit @core_service Engage Portal'|t({'@core_service': node.label}),
-            modifiers: ['secondary', 'tight'],
-          } %}
-          {% for item in node.field_engage_url %}
-            <a href="{{ item.uri }}" target="_blank">{{'Engagement opportunities for all @core_service projects and programs'|t({'@core_service': node.label})}}</a>
-          {% endfor %}
-        {% else %}
-          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
-            text: 'Visit Engage Portal'|t,
-            modifiers: ['secondary', 'tight'],
-          } %}
-          <a href="https://engage.raleighnc.gov/" target="_blank">{{'Engagement opportunities for all city projects and programs'|t}}</a>
-        {% endif %}
-      </div>
-    </div>
-
     {% if not node.field_featured_services.isEmpty() %}
       <div class="o-layout-subsection">
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {
@@ -184,10 +145,6 @@
     <div class="page-footer o-layout-subsection o-layout-single-column">
       {% set url = '/news?department=All&service=' ~ '' ~ node.id() %}
       {% set linktext = 'All ' ~ label|render ~ ' News' %}
-      {% if node.label|length > 20 %}
-        {% set short = node.label|truncate(20) ~ '...' %}
-        {% set linktext = 'All ' ~ short|render ~ ' News' %}
-      {% endif %}
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {
         text: 'News'|t,
         link: {
@@ -211,10 +168,6 @@
     <div class="o-layout-subsection o-layout-single-column p-core-service__events">
       {% set eurl = '/events?service=' ~ '' ~ node.id() ~ '' ~ '&type=All&department=All' %}
       {% set elinktext = 'All ' ~ label|render ~ ' Events' %}
-      {% if node.label|length > 20 %}
-        {% set short = node.label|truncate(20) ~ '...' %}
-        {% set elinktext = 'All ' ~ short|render ~ ' Events' %}
-      {% endif %}
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {
         text: 'Events'|t,
         link: {
@@ -282,7 +235,43 @@
     </div>
 
     <div class="o-layout-h-bleed o-layout-v-inset t-sky">
-      <div class="o-layout-h-offset-content">
+      <div class="o-layout-twocolumn-halves--ruled o-layout-h-offset-content">
+        <div class="l__primary">
+          {% if content.field_core_svc_mailing_list_id|field_value %}
+            {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+              topicid: content.field_core_svc_mailing_list_id|field_value,
+              topicname: 'Email'|t,
+              heading: 'Subscribe to @core_service'|t({'@core_service': node.label}),
+              modifiers: ['inline']
+            } %}
+          {% else %}
+            {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+              topicname: 'Email'|t,
+              heading: 'Subscribe to @core_service'|t({'@core_service': node.label}),
+              modifiers: ['inline']
+            } %}
+          {% endif %}
+        </div>
+        <div class="l__secondary">
+          {% if not node.field_engage_url.isEmpty() %}
+            {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+              text: 'Visit @core_service Engage Portal'|t({'@core_service': node.label}),
+              modifiers: ['secondary', 'tight'],
+            } %}
+            {% for item in node.field_engage_url %}
+              <a href="{{ item.uri }}" target="_blank">{{'Engagement opportunities for all @core_service projects and programs'|t({'@core_service': node.label})}}</a>
+            {% endfor %}
+          {% else %}
+            {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+              text: 'Visit Engage Portal'|t,
+              modifiers: ['secondary', 'tight'],
+            } %}
+            <a href="https://engage.raleighnc.gov/" target="_blank">{{'Engagement opportunities for all city projects and programs'|t}}</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="o-layout-h-offset-content o-layout-subsection c-section-header--ruled">
         {{ drupal_region('postcontent') }}
       </div>
     </div>

@@ -17,7 +17,14 @@
 #}
 <div>
   {% if title %}
-    <h3>{{ title }}</h3>
+    {% if title == "Featured Services" or title == "Services" %}
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: title,
+        modifiers: ['ruled']
+      } %}
+    {% else %}
+      <h3>{{ title }}</h3>
+    {% endif %}
   {% endif %}
 
   <ol {{ attributes.addClass(('o-layout-grid o-layout-grid--' ~ options.columns)) }}>

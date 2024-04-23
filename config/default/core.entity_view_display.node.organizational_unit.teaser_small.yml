@@ -7,6 +7,7 @@ dependencies:
     - field.field.node.organizational_unit.field_address_primary
     - field.field.node.organizational_unit.field_content_primary
     - field.field.node.organizational_unit.field_distribution_lists
+    - field.field.node.organizational_unit.field_featured_services
     - field.field.node.organizational_unit.field_image_primary
     - field.field.node.organizational_unit.field_metatags
     - field.field.node.organizational_unit.field_organizational_unit
@@ -33,6 +34,7 @@ hidden:
   field_address_primary: true
   field_content_primary: true
   field_distribution_lists: true
+  field_featured_services: true
   field_image_primary: true
   field_metatags: true
   field_organizational_unit: true

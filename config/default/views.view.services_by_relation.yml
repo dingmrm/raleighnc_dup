@@ -112,19 +112,6 @@ display:
         options: {  }
       empty: {  }
       sorts:
-        field_featured_value:
-          id: field_featured_value
-          table: node__field_featured
-          field: field_featured_value
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: standard
-          order: DESC
-          expose:
-            label: ''
-            field_identifier: field_featured_value
-          exposed: false
         title:
           id: title
           table: node_field_data
@@ -364,6 +351,22 @@ display:
     display_plugin: embed
     position: 2
     display_options:
+      sorts:
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: title
+          plugin_id: standard
+          order: ASC
+          expose:
+            label: ''
+            field_identifier: title
+          exposed: false
       arguments:
         field_department_target_id:
           id: field_department_target_id
@@ -438,10 +441,13 @@ display:
       defaults:
         group_by: false
         relationships: false
+        sorts: false
         arguments: false
+        header: false
       relationships: {  }
       group_by: false
       display_description: ''
+      header: {  }
       display_extenders:
         metatag_display_extender: {  }
     cache_metadata:

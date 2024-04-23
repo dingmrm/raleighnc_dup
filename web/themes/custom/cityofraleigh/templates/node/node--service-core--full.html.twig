@@ -100,17 +100,12 @@
       <div class="o-layout-subsection">
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {
         text: 'Featured Services'|t,
-        link: {
-          text: 'All @name Services'|t({'@name': short_name}),
-          url: '/core-service/' ~ node.id() ~ '/services/',
-        },
         modifiers: ['ruled']
       } %}
       <a href="#find-my-service" class="visually-hidden focusable skip-link">{{'Skip online services'|t}}</a>
       {{ content.field_featured_services }}
       </div>
     {% endif %}
-
     {% if drupal_view_result('services_by_relation', 'by_core_service', node.id()) %}
     <div class="o-layout-subsection p-core-service__services">
       {% include '@cityofraleigh-components/section-header/section-header.twig' with {

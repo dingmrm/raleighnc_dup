@@ -3,7 +3,7 @@ var CludoSearch;
 (function () {
   var cludoSettings = {
     customerId: 10000540,
-    engineId: 10002203,
+    engineId: 10001333,
     enableRelatedSearches: true,
     searchUrl: '/site-search',
     language: 'en',

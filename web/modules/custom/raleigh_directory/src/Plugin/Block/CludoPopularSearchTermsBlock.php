@@ -34,7 +34,7 @@ class CludoPopularSearchTermsBlock extends BlockBase implements ContainerFactory
    *
    * @var string
    */
-  protected static $url = 'https://api-us1.cludo.com/api/v3/10000540/10002203/statistics/ClickCounts';
+  protected static $url = 'https://api-us1.cludo.com/api/v3/10000540/10001333/statistics/ClickCounts';
 
   /**
    * Cludo basic auth header.

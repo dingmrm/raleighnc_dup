@@ -840,6 +840,9 @@ a.skip-link.visually-hidden:active {
 .page-content .paragraph:not(:first-child) {
   margin-top: 3.33333rem; }
 
+.page-content .paragraph iframe {
+  max-width: 100%; }
+
 .o-layout-constrained {
   margin-left: auto;
   margin-right: auto;

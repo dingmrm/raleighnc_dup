@@ -29,15 +29,17 @@
       margin-left: -40%;
       margin-right: -40%;
       overflow: hidden;
-      max-height: 600px;
+      max-height: 150px;
 
       @include bp(small) {
         margin-left: -25%;
         margin-right: -25%;
+        max-height: 300px;
       }
       @include bp(medium) {
         margin-left: rem(-96px);
         margin-right: rem(-96px);
+        max-height: 360px;
       }
 
       @include bp(x-large) {
@@ -49,6 +51,7 @@
         // margin-right: calc(-100vw / 2 + #{$w-full} / 2);
         margin-left: calc(-100vw / 2 + #{$w-max}/2);
         margin-right: calc(-100vw / 2 + #{$w-max}/2);
+        max-height: 480px;
       }
 
       img {
@@ -70,11 +73,35 @@
     // }
 
     &__content {
+      position: relative;
+
+      &:after,
+      &:before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: -10px;
+        left: 0;
+        right: 0;
+        bottom: -20px;
+        background: $blue-twilight;
+        z-index: 1;
+        margin-left: calc(50% - 50vw);
+      }
+      &:before {
+        margin-right: calc(50% - 50vw);
+      }
+
       @include bp(small) {
         bottom: 0;
         padding-bottom: rem(20px);
         position: absolute;
         left: 0;
+        
+        &:after,
+        &:before {
+          display: none;
+        }
       }
 
       @include bp(medium) {
@@ -183,14 +210,16 @@
 
 
     &__title {
+      color: $white;
       font-family: $ff-heading;
       font-weight: $fw-medium;
       @include lh(-1);
       margin-top: rem(10px);
       margin-bottom: 0;
+      position: relative;
+      z-index: 2;
 
       @include bp(small) {
-        color: $white;
         margin-top: 1em;
         text-shadow: 0 1px 3px rgba($blue-twilight, .25);
       }
@@ -199,12 +228,14 @@
     &__subtitle {
       @include fs(h3);
       @include lh(-2);
+      color: $blue-sky;
       font-family: $ff-heading;
       font-weight: $fw-medium;
       margin-top: rem(10px);
+      position: relative;
+      z-index: 2;
 
       @include bp(small) {
-        color: $blue-sky;
         text-shadow: 0 1px 3px rgba($blue-twilight, .25);
       }
     }

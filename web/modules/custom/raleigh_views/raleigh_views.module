@@ -64,22 +64,6 @@ function raleigh_views_preprocess_views_view_directory_list(&$variables) {
   template_preprocess_views_view_unformatted($variables);
 }
 
-// if(!is_null($node)){ //this breaks when the $node var is null so let's check to see if it's null first RESJ 20201205
-
-function raleigh_views_preprocess_views_view_status_alerts_places($node) {
-  $nid = $node->id();
-  $query = \Drupal::entityQuery('node')
-    ->accessCheck(FALSE)
-    ->condition('type', 'status_alert')
-    ->condition('field_place_affected', $nid)
-    ->condition('status', 1)
-    ->sort('created', 'DESC')
-    ->range(0, 1)
-    ->execute();
-
-  return $query;
-}
-
 function raleigh_views_preprocess_views_view_status_alerts_projects($node) {
   $nid = $node->id();
   $query = \Drupal::entityQuery('node')
@@ -225,17 +209,6 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
           }
           if($node !== null) {
             $nids = raleigh_views_preprocess_views_view_status_alerts_services($node);
-            $view->args[0] = implode('+', $nids);
-          }
-          break;
-        case 'by_place':
-          $nids = [];
-          $node = \Drupal::routeMatch()->getParameter('node');
-          if(is_string($node)){
-            $node = \Drupal::routeMatch()->getParameter('node_preview');
-          }
-          if($node !== null) {
-            $nids = raleigh_views_preprocess_views_view_status_alerts_places($node);
             $view->args[0] = implode('+', $nids);
           }
           break;

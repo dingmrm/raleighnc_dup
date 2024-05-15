@@ -11,6 +11,9 @@
       <p class="c-footer__copyright--text">{{ 'Copyright © @date City of Raleigh'|t({'@date': "now"|date("Y")}) }}</p>
     </div>
   </div>
+  <div class="c-footer__frequently-called-numbers">
+    {% include '@cityofraleigh-components/frequently-called-numbers/frequently-called-numbers.twig' %}
+  </div>
   <div class="c-footer__social">
     <h2 class="visually-hidden">{{ 'City of Raleigh\/s social media accounts'|t }}</h2>
     {{ drupal_menu('social-accounts') }}

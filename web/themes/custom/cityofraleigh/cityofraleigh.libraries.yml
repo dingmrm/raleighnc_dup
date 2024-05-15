@@ -291,6 +291,12 @@ find-my-service:
 #  //cdn.jsdelivr.net/npm/raleigh-map-components-dev/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
   build/components/find-my-service/find-my-service.js: { defer: true }
 
+#Frequently Called Numbers
+frequently-called-numbers:
+  css:
+    component:
+      build/components/frequently-called-numbers/frequently-called-numbers.component.css: {}
+
 # List Link
 list-link:
   css:

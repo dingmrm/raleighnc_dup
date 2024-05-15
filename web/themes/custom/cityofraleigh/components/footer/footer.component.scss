@@ -110,10 +110,26 @@
   }
 }
 
+// Frequently called numbers
+.c-footer__frequently-called-numbers {
+  min-width: rem(285px);
+  margin-top: rem(18px);
+  margin-right: rem(60px);
+
+  @include bp(x-large) {
+    margin-top: 0;
+  }
+
+  .c-frequently-called-numbers a {
+    padding: rem(18px);
+  }
+}
+
 // Social Menu
 
 .c-footer__social {
   margin-top: rem(30px);
+  min-width: rem(185px);
   width: 100%;
 }
 

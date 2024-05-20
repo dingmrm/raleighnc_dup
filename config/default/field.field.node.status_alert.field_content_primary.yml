@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.storage.node.field_content_primary
     - node.type.status_alert
+    - paragraphs.paragraphs_type.grid_boxes
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.stories_image
@@ -32,13 +33,14 @@ settings:
     target_bundles:
       map: map
       stories_image: stories_image
-      table_search: table_search
-      table: table
       stories_table: stories_table
       stories_text: stories_text
       stories_web_video: stories_web_video
       text_and_image: text_and_image
       key_links: key_links
+      table: table
+      table_search: table_search
+      grid_boxes: grid_boxes
     negate: 0
     target_bundles_drag_drop:
       accolade:
@@ -68,6 +70,9 @@ settings:
       findmyservice:
         weight: -61
         enabled: false
+      grid_boxes:
+        weight: 74
+        enabled: true
       hours:
         weight: -65
         enabled: false
@@ -136,6 +141,12 @@ settings:
         enabled: false
       stories_web_video:
         weight: -41
+        enabled: true
+      table:
+        weight: 70
+        enabled: true
+      table_search:
+        weight: 71
         enabled: true
       text_and_image:
         weight: -40

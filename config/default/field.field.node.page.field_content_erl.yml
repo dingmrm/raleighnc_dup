@@ -7,6 +7,7 @@ dependencies:
     - node.type.page
     - paragraphs.paragraphs_type.erl_section
     - paragraphs.paragraphs_type.file
+    - paragraphs.paragraphs_type.grid_boxes
     - paragraphs.paragraphs_type.hours
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.social_media_embed
@@ -55,6 +56,7 @@ settings:
       table_search: table_search
       table: table
       text_and_image: text_and_image
+      grid_boxes: grid_boxes
     negate: 0
     target_bundles_drag_drop:
       accolade:
@@ -84,9 +86,18 @@ settings:
       findmyservice:
         weight: -39
         enabled: false
+      grid_boxes:
+        weight: 74
+        enabled: true
       hours:
         weight: -52
         enabled: true
+      key_link:
+        weight: 48
+        enabled: false
+      key_links:
+        weight: 49
+        enabled: false
       map:
         weight: -61
         enabled: true

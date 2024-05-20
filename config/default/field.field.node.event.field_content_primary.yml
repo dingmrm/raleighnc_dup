@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.storage.node.field_content_primary
     - node.type.event
+    - paragraphs.paragraphs_type.grid_boxes
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.social_media_embed
@@ -51,6 +52,7 @@ settings:
       table_search: table_search
       table: table
       key_links: key_links
+      grid_boxes: grid_boxes
     negate: 0
     target_bundles_drag_drop:
       accolade:
@@ -80,6 +82,9 @@ settings:
       findmyservice:
         weight: -50
         enabled: false
+      grid_boxes:
+        weight: 74
+        enabled: true
       hours:
         weight: -63
         enabled: false

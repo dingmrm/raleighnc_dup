@@ -395,13 +395,18 @@
 
 @include bp(x-large) {
   .menu--social-accounts {
-    justify-content: center;
+    justify-content: flex-end;
 
     .menu__item {
+      
       &:last-child {
         margin-left: 0;
-        margin-top: rem(18px);
-        width: 100%;
+        margin-top: rem(9px);
+        width: auto;
+        text-align: left;
+        a {
+          display: inline-block;
+        }
       }
     }
   }

@@ -51,6 +51,7 @@
   
   @include bp(x-large) {
     flex: 1;
+    margin-right: rem(30px);
   }
 }
 
@@ -133,8 +134,10 @@
 
 .c-footer__social {
   margin-top: rem(30px);
-  min-width: rem(185px);
-  width: 100%;
+  min-width: rem(165px);
+  @include bp(x-large) {
+    max-width: rem(165px);
+  }
 }
 
 @include bp(medium) {

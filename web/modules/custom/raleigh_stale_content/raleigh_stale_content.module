@@ -69,8 +69,6 @@ function raleigh_stale_content_cron() {
     $notification_emails = array_merge($author_notify, $sme_notify);
 
     $host = \Drupal::request()->getSchemeAndHttpHost();
-
-    //CORWebTeam@raleighnc.gov
     
     foreach ($notification_emails as $email_address => $nodes) {
       /** @var MailManagerInterface $mail_manager */

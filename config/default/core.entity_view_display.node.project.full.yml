@@ -33,6 +33,7 @@ dependencies:
     - field.field.node.project.field_related_projects
     - field.field.node.project.field_responsible_department
     - field.field.node.project.field_service_unit
+    - field.field.node.project.field_subject_matter_expert
     - field.field.node.project.field_subtitle
     - field.field.node.project.field_supporting_service_callout
     - field.field.node.project.field_text_intro
@@ -278,4 +279,5 @@ hidden:
   field_project_funding: true
   field_responsible_department: true
   field_service_unit: true
+  field_subject_matter_expert: true
   langcode: true

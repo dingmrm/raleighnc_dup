@@ -24,6 +24,7 @@ dependencies:
     - field.field.node.event.field_location
     - field.field.node.event.field_metatags
     - field.field.node.event.field_organizational_unit
+    - field.field.node.event.field_subject_matter_expert
     - field.field.node.event.field_text_intro
     - field.field.node.event.field_topic_event_type
     - field.field.node.event.field_virtual_event
@@ -255,6 +256,14 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_subject_matter_expert:
+    type: email_default
+    weight: 56
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
     third_party_settings: {  }
   field_text_intro:
     type: text_textarea

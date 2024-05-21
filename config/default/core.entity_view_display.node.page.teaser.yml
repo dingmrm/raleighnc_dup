@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.page.field_homepage_message
     - field.field.node.page.field_image_primary
     - field.field.node.page.field_metatags
+    - field.field.node.page.field_subject_matter_expert
     - node.type.page
   module:
     - user
@@ -37,4 +38,5 @@ hidden:
   field_homepage_message: true
   field_image_primary: true
   field_metatags: true
+  field_subject_matter_expert: true
   langcode: true

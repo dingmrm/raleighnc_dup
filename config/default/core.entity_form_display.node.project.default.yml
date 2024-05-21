@@ -32,6 +32,7 @@ dependencies:
     - field.field.node.project.field_related_projects
     - field.field.node.project.field_responsible_department
     - field.field.node.project.field_service_unit
+    - field.field.node.project.field_subject_matter_expert
     - field.field.node.project.field_subtitle
     - field.field.node.project.field_supporting_service_callout
     - field.field.node.project.field_text_intro
@@ -342,6 +343,14 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_subject_matter_expert:
+    type: email_default
+    weight: 56
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
     third_party_settings: {  }
   field_subtitle:
     type: string_textfield

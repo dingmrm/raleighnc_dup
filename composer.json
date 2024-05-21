@@ -169,7 +169,7 @@
     "drupal/redis": "^1.7",
     "drupal/replicate": "^1.2",
     "drupal/replicate_ui": "^1.1",
-    "drupal/reroute_email": "^2.1",
+    "drupal/reroute_email": "^2.3@RC",
     "drupal/restui": "^1.21",
     "drupal/revision_log_default": "^1.1",
     "drupal/robotstxt": "^1.4",
@@ -319,7 +319,8 @@
       "mglaman/composer-drupal-lenient": true,
       "drupal/core-project-message": true,
       "dealerdirect/phpcodesniffer-composer-installer": true,
-      "phpstan/extension-installer": true
+      "phpstan/extension-installer": true,
+      "topfloor/composer-cleanup-vcs-dirs": true
     }
   },
   "scripts": {

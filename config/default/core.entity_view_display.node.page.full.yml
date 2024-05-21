@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.page.field_homepage_message
     - field.field.node.page.field_image_primary
     - field.field.node.page.field_metatags
+    - field.field.node.page.field_subject_matter_expert
     - node.type.page
   module:
     - entity_reference_revisions
@@ -52,5 +53,6 @@ hidden:
   field_division_or_service_unit: true
   field_homepage_message: true
   field_metatags: true
+  field_subject_matter_expert: true
   langcode: true
   links: true

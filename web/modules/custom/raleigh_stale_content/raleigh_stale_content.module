@@ -1,7 +1,7 @@
 <?php
 
 use Drupal\Core\Mail\MailManagerInterface;
-
+use Drupal\Component\Render\FormattableMarkup;
 /**
  * Implements hook_mail().
  */
@@ -10,9 +10,14 @@ function raleigh_stale_content_mail($key, &$message, $params) {
     'langcode' => $message['langcode'],
   );
   if ($key === 'raleigh_stale_content') {
+    $message['headers']['Content-Type'] = 'text/html; charset=UTF-8; format=flowed; delsp=yes';
     $message['from'] = \Drupal::config('system.site')->get('mail');
     $message['subject'] = $params['subject'];
-    $message['body'][] = $params['message'];
+
+    // nicole.benes@raleighnc.gov - solution recommended at https://drupal.stackexchange.com/questions/295818/how-to-send-system-mails-in-html-format-with-swift-mailer
+    $body = new FormattableMarkup( $params[ 'message' ], [] );
+
+    $message['body'][] = $body;
   }
 }
 
@@ -23,15 +28,23 @@ function raleigh_stale_content_cron() {
   $last_job_time = _raleigh_stale_content_get_last_job_time();
   if ($last_job_time < strtotime('-1 week')
     && _raleigh_stale_content_is_production()) {
-    //Org units, Place, Project, Service, Core Service, Support
+
     $bundles = [
-      'organizational_units',
+      'alert',
+      'service_core',
+      'directory_entry',
+      'event',
+      'event_series',
+      'news',
+      'organizational_unit',
+      'page',
       'place',
       'project',
       'service',
-      'service_core',
+      'status_alert',
       'support_pages',
     ];
+
     $query = \Drupal::entityQuery('node')
       ->accessCheck(FALSE)
       ->condition('status', 1)
@@ -39,32 +52,75 @@ function raleigh_stale_content_cron() {
       ->condition('changed', strtotime('-6 months'), '<=')
       ->sort('uid', 'ASC');
     $nids = $query->execute();
-    if (!empty($nids)) {
-      $notification_emails = [];
-      $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
+    
+    $author_notify = _send_email_notifications($nids, "author");
+
+      $query = \Drupal::entityQuery('node')
+      ->accessCheck(TRUE)
+      ->condition('status', 1)
+      ->condition('changed', strtotime('-6 months'), '<=')
+      ->condition('field_subject_matter_expert', NULL, 'IS NOT NULL')
+      ->sort('uid', 'ASC');
+    $nids = $query->execute();
+
+    $sme_notify = _send_email_notifications($nids, "field_subject_matter_expert");
+
+    // Check to see if email key is the same in author as sme_notify and merge the arrays
+    $notification_emails = array_merge($author_notify, $sme_notify);
+
+    $host = \Drupal::request()->getSchemeAndHttpHost();
+
+    //CORWebTeam@raleighnc.gov
+    
+    foreach ($notification_emails as $email_address => $nodes) {
+      /** @var MailManagerInterface $mail_manager */
+      $mail_manager = \Drupal::service('plugin.manager.mail');
+      $params['subject'] = t('City of Raleigh: Stale Content Review');
+      $params['message'] = _raleigh_stale_content_get_email_text();
+      $params[ 'message' ] .= '<ul style="font-size: 16px;">';
       foreach ($nodes as $node) {
+        $params['message'] .= '<li>' . $node['title'] . ': ' . $host . $node['url'] . '</li>';
+      }
+      $params[ 'message' ] .= '</ul>';
+
+      $mail_manager->mail('raleigh_stale_content', 'raleigh_stale_content', $email_address, 'en', $params, "communications@raleighnc.gov", TRUE);
+      
+    }
+
+    // Save the last time the cron job was run.
+    $config = \Drupal::configFactory()->getEditable('raleigh_stale_content.settings');
+    $config->set('last_job_time', time());
+    $config->save();
+  }
+}
+
+function _send_email_notifications($nids, string $email_notify = "author") {
+
+  $notification_emails = [];
+  if (!empty($nids)) {
+    $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
+    foreach ($nodes as $node) {
+      if($email_notify == "field_subject_matter_expert") {
+        $email_to = $node->get('field_subject_matter_expert')->getValue();
+        foreach ($email_to as $expert) {
+          $notification_emails[$expert['value']][] = [
+            'title' => $node->getTitle(),
+            'url' => $node->toUrl()->toString(),
+          ];
+        }
+      }
+      else {
+        $email_to = $node->getOwner()->getEmail();
         $notification_emails[$node->getOwner()->getEmail()][] = [
           'title' => $node->getTitle(),
           'url' => $node->toUrl()->toString(),
         ];
       }
-      $host = \Drupal::request()->getSchemeAndHttpHost();
-      foreach ($notification_emails as $email_address => $nodes) {
-        /** @var MailManagerInterface $mail_manager */
-        $mail_manager = \Drupal::service('plugin.manager.mail');
-        $params['subject'] = t('City of Raleigh: Stale Content Review');
-        $params['message'] = _raleigh_stale_content_get_email_text();
-        foreach ($nodes as $node) {
-          $params['message'] .= '
-' . $node['title'] . ': ' . $host . $node['url'];
-        }
-        $mail_manager->mail('raleigh_stale_content', 'raleigh_stale_content', $email_address, 'en', $params, "communications@raleighnc.gov", TRUE);
-      }
-      $config = \Drupal::configFactory()->getEditable('raleigh_stale_content.settings');
-      $config->set('last_job_time', time());
-      $config->save();
     }
   }
+
+  return $notification_emails;
+
 }
 
 /**
@@ -73,14 +129,14 @@ function raleigh_stale_content_cron() {
  * @return \Drupal\Core\StringTranslation\TranslatableMarkup
  */
 function _raleigh_stale_content_get_email_text() {
-  return t('As a web content owner of pages on RaleighNC.gov , it is your
-    responsibility to keep your content current, readable, accessible, and
-    optimized for search engines. Below is a list of pages where you are listed
-    as the Original Author, and they have not been reviewed in over 6 months.
-    Please review each page and make updates where necessary, explaining the
-    changes you made in the Revision Notes. If you review it and no changes are
-    necessary, please add a note stating the page was reviewed yet no changes
-    were made, then publish it. Thank you!');
+  return t('<p style="font-size: 16px;"> You have been identified as a Subject Matter Expert or are the 
+  Original Author/Editor for content on the <a href="https://raleighnc.gov/" target="_blank" >raleighnc.gov</a> pages listed below. 
+  It is your responsibility to ensure the content is current and up-to-date. 
+  You are receiving this email because no changes have been made to these pages in over 6 months.</p>
+  <p style="font-size: 16px;">Please review the pages and provide any changes using the 
+  <a href="https://raleighnc.service-now.com/sp?id=sc_cat_item&sys_id=fbc25bbf13c4e20054ddb53a6144b041" target="_blank">raleighnc.gov Add/Change Request portal</a>. 
+  If no changes are necessary, please use the request portal to notify us of this. We can update the page without making any changes so that you will not be notified weekly that the content is older than 6 months.</p>
+  ');
 }
 
 
@@ -99,5 +155,12 @@ function _raleigh_stale_content_get_last_job_time() {
  * @return bool
  */
 function _raleigh_stale_content_is_production() {
-  return \Drupal::request()->getHost() === 'raleighnc.gov';
+
+  $domains = [
+    'raleighnc.gov',
+    'raleighnc.ddev.site',
+    'cor-1532-raleighnc.pantheonsite.io',
+  ];
+
+  return in_array(\Drupal::request()->getHost(), $domains);
 }

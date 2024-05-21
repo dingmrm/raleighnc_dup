@@ -19,6 +19,7 @@ dependencies:
     - field.field.node.service.field_metatags
     - field.field.node.service.field_organizational_unit
     - field.field.node.service.field_service_type
+    - field.field.node.service.field_subject_matter_expert
     - field.field.node.service.field_subtitle
     - field.field.node.service.field_supporting_service_callout
     - field.field.node.service.field_text_intro
@@ -209,6 +210,14 @@ content:
     weight: 2
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_subject_matter_expert:
+    type: email_default
+    weight: 56
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
     third_party_settings: {  }
   field_subtitle:
     type: string_textfield

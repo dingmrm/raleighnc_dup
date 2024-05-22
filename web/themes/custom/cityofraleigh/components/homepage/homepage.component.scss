@@ -24,12 +24,11 @@
     }
 
     &__image {
-      margin-left: rem(-15px);
-      margin-right: rem(-15px);
-      margin-left: -40%;
-      margin-right: -40%;
       overflow: hidden;
       max-height: 150px;
+      margin-left: calc(-1* var(--space-offset-left));
+      margin-right: calc(-1* var(--space-offset-right));
+      max-height: 180px;
 
       @include bp(small) {
         margin-left: -25%;

@@ -1,9 +1,7 @@
 uuid: 4f441758-01b0-4c74-92d8-78a8c9ce23ca
 langcode: en
 status: true
-dependencies:
-  module:
-    - reroute_email_symfony_mailer
+dependencies: {  }
 _core:
   default_config_hash: oUtf135g-IPzmggtfsOOX5ZINxbSe5Kno64BN2NUKn0
 id: _
@@ -15,5 +13,3 @@ configuration:
     swiftmailer: false
   email_theme:
     theme: _active_fallback
-  reroute_email:
-    use_global: true

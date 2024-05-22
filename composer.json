@@ -217,7 +217,8 @@
     "microsoft/microsoft-graph": "^1.97",
     "pantheon-systems/drupal-integrations": "^9",
     "simplesamlphp/composer-module-installer": "^1.1",
-    "simplesamlphp/simplesamlphp": "^2.2"
+    "simplesamlphp/simplesamlphp": "^2.2",
+    "topfloor/composer-cleanup-vcs-dirs": "^1.1"
   },
   "conflict": {
           "drupal/drupal": "*"
@@ -319,7 +320,8 @@
       "mglaman/composer-drupal-lenient": true,
       "drupal/core-project-message": true,
       "dealerdirect/phpcodesniffer-composer-installer": true,
-      "phpstan/extension-installer": true
+      "phpstan/extension-installer": true,
+      "topfloor/composer-cleanup-vcs-dirs": true
     }
   },
   "scripts": {

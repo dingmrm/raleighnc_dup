@@ -134,6 +134,8 @@ function _raleigh_stale_content_get_email_text() {
   <p style="font-size: 16px;">Please review the pages and provide any changes using the 
   <a href="https://raleighnc.service-now.com/sp?id=sc_cat_item&sys_id=fbc25bbf13c4e20054ddb53a6144b041" target="_blank">raleighnc.gov Add/Change Request portal</a>. 
   If no changes are necessary, please use the request portal to notify us of this. We can update the page without making any changes so that you will not be notified weekly that the content is older than 6 months.</p>
+  <p style="font-size: 16px;">Thank you ~ <br>
+  The Communications and IT Web Team </p>
   ');
 }
 

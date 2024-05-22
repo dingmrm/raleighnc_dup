@@ -7,7 +7,7 @@ name: Pantheon Deploy Staging
 on:
   push:
     branches:
-      - feature/staging
+      - staging
 env:
   GIT_COMMIT_MESSAGE: 'Github Actions Build'
   PANTHEON_MULTIDEV: 'staging'

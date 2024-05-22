@@ -154,5 +154,8 @@ web/themes/custom/cityofraleigh/node_modules
 ######################
 node_modules
 
-# Pantheon says these need to be ignored #
-#########################################
+# Custom theme build artifacts #
+################################
+web/themes/custom/*/build
+web/themes/custom/*/components/*/*.css
+web/themes/custom/*/components/*/*.js

@@ -2,9 +2,21 @@ api_version: 1
 web_docroot: true
 php_version: 8.1
 drush_version: 10
+build_step: false
 enforce_https: transitional
 protected_web_paths:
 - /autodiscover/autodiscover.xml
 - /AutoDiscover/autodiscover.xml
 - /xmlrpc.php
 - /undefined
+workflows:
+  deploy:
+    after:
+      - type: webphp
+        description: "Invoke the processes after code has been deployed."
+        script: private/scripts/afterDeploy.php
+  sync_code:
+    after:
+      - type: webphp
+        description: "Invoke the processes after code has been pushed."
+        script: private/scripts/afterSync.php

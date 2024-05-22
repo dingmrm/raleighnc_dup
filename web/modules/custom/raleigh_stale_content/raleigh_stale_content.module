@@ -156,8 +156,7 @@ function _raleigh_stale_content_get_last_job_time() {
 function _raleigh_stale_content_is_production() {
 
   $domains = [
-    'raleighnc.gov',
-    'cor-1532-raleighnc.pantheonsite.io'
+    'raleighnc.gov'
   ];
 
   return in_array(\Drupal::request()->getHost(), $domains);

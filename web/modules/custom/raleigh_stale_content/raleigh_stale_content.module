@@ -25,8 +25,8 @@ function raleigh_stale_content_mail($key, &$message, $params) {
  */
 function raleigh_stale_content_cron() {
   $last_job_time = _raleigh_stale_content_get_last_job_time();
-  // if ($last_job_time < strtotime('-1 week')
-  //   && _raleigh_stale_content_is_production()) {
+  if ($last_job_time < strtotime('-1 week')
+    && _raleigh_stale_content_is_production()) {
 
     $bundles = [
       'alert',
@@ -80,11 +80,8 @@ function raleigh_stale_content_cron() {
       }
       $params[ 'message' ] .= '</ul>';
 
-      if($email_address == "CORWebTeam@raleighnc.gov") {
-        $mail_manager->mail('raleigh_stale_content', 'raleigh_stale_content', "greg@aten.io", 'en', $params, "communications@raleighnc.gov", TRUE);
-      }
-  
-
+      $mail_manager->mail('raleigh_stale_content', 'raleigh_stale_content', $email_address, 'en', $params, "communications@raleighnc.gov", TRUE);
+      
     }
 
     // Save the last time the cron job was run.
@@ -92,7 +89,7 @@ function raleigh_stale_content_cron() {
     $config->set('last_job_time', time());
     $config->save();
   }
-// }
+}
 
 function _send_email_notifications($nids, string $email_notify = "author") {
 
@@ -159,7 +156,8 @@ function _raleigh_stale_content_get_last_job_time() {
 function _raleigh_stale_content_is_production() {
 
   $domains = [
-    'raleighnc.gov'
+    'raleighnc.gov',
+    'cor-1532-raleighnc.pantheonsite.io'
   ];
 
   return in_array(\Drupal::request()->getHost(), $domains);

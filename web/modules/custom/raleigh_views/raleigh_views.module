@@ -173,6 +173,9 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
           $children_services = raleigh_views_org_unit_children_services($unit_children);
           $args[1] = implode('+', $children_services);
         }
+		// This is required for services to show up on organizational unit pages which are service units
+		// Removed by accident in COR-1455, restoring on 2024-04-25 benesn
+		$args[0] = 'all';		
       }
     }
   }

@@ -157,5 +157,3 @@ node_modules
 # Custom theme build artifacts #
 ################################
 web/themes/custom/*/build
-web/themes/custom/*/components/*/*.css
-web/themes/custom/*/components/*/*.js

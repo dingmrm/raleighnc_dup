@@ -139,13 +139,13 @@ gulp.task('js', function(cb) {
     gutil.log(msg);
   });
 
-  // Initial Bundle
-  bundle();
-
   function bundle() {
-    b.bundle()
+    return b.bundle()
       .pipe(source('common.js'))
       .pipe(gulp.dest(options.commonDir))
       .pipe(browserSync.stream({once: true}));
   }
+
+  // Initial Bundle
+  return bundle();
 });

@@ -25,6 +25,7 @@ dependencies:
     - field.field.node.event.field_location
     - field.field.node.event.field_metatags
     - field.field.node.event.field_organizational_unit
+    - field.field.node.event.field_subject_matter_expert
     - field.field.node.event.field_text_intro
     - field.field.node.event.field_topic_event_type
     - field.field.node.event.field_virtual_event
@@ -210,6 +211,7 @@ hidden:
   field_exclude_sitewide: true
   field_featured: true
   field_metatags: true
+  field_subject_matter_expert: true
   field_topic_event_type: true
   field_virtual_event: true
   moderation_state: true

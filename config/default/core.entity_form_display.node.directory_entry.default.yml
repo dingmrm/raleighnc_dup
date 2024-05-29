@@ -19,6 +19,7 @@ dependencies:
     - field.field.node.directory_entry.field_division_or_service_unit
     - field.field.node.directory_entry.field_no_translation
     - field.field.node.directory_entry.field_position
+    - field.field.node.directory_entry.field_subject_matter_expert
     - field.field.node.directory_entry.field_terms_serving
     - node.type.directory_entry
     - workflows.workflow.author_workflow
@@ -202,6 +203,14 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_subject_matter_expert:
+    type: email_default
+    weight: 56
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
     third_party_settings: {  }
   field_terms_serving:
     type: number

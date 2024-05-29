@@ -32,6 +32,7 @@ dependencies:
     - field.field.node.project.field_related_projects
     - field.field.node.project.field_responsible_department
     - field.field.node.project.field_service_unit
+    - field.field.node.project.field_subject_matter_expert
     - field.field.node.project.field_subtitle
     - field.field.node.project.field_supporting_service_callout
     - field.field.node.project.field_text_intro
@@ -312,5 +313,6 @@ content:
 hidden:
   field_climate_action_plan: true
   field_exclude_sitewide: true
+  field_subject_matter_expert: true
   field_supporting_service_callout: true
   langcode: true

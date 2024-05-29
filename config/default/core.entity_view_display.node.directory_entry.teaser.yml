@@ -19,6 +19,7 @@ dependencies:
     - field.field.node.directory_entry.field_division_or_service_unit
     - field.field.node.directory_entry.field_no_translation
     - field.field.node.directory_entry.field_position
+    - field.field.node.directory_entry.field_subject_matter_expert
     - field.field.node.directory_entry.field_terms_serving
     - node.type.directory_entry
   module:
@@ -67,5 +68,6 @@ hidden:
   field_division_or_service_unit: true
   field_no_translation: true
   field_position: true
+  field_subject_matter_expert: true
   field_terms_serving: true
   langcode: true

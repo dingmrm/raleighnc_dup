@@ -33,7 +33,9 @@ dependencies:
     - field.field.node.project.field_related_projects
     - field.field.node.project.field_responsible_department
     - field.field.node.project.field_service_unit
+    - field.field.node.project.field_subject_matter_expert
     - field.field.node.project.field_subtitle
+    - field.field.node.project.field_supporting_service_callout
     - field.field.node.project.field_text_intro
     - field.field.node.project.field_video_feature
     - node.type.project
@@ -96,6 +98,7 @@ hidden:
   field_related_projects: true
   field_responsible_department: true
   field_service_unit: true
+  field_subject_matter_expert: true
   field_subtitle: true
   field_supporting_service_callout: true
   field_text_intro: true

@@ -8355,17 +8355,17 @@
         },
         {
             "name": "drupal/reroute_email",
-            "version": "2.2.1",
+            "version": "2.3.0-rc1",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/reroute_email.git",
-                "reference": "2.2.1"
+                "reference": "2.3.0-rc1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/reroute_email-2.2.1.zip",
-                "reference": "2.2.1",
-                "shasum": "4dd10cf981fb184cf075399a52dd24cfb2c2605e"
+                "url": "https://ftp.drupal.org/files/projects/reroute_email-2.3.0-rc1.zip",
+                "reference": "2.3.0-rc1",
+                "shasum": "dabdd8df11c245275eb51d650866fe5b0679962d"
             },
             "require": {
                 "drupal/core": "^9.4 || ^10"
@@ -8373,11 +8373,11 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "2.2.1",
-                    "datestamp": "1696270478",
+                    "version": "2.3.0-rc1",
+                    "datestamp": "1702129802",
                     "security-coverage": {
-                        "status": "covered",
-                        "message": "Covered by Drupal's security advisory policy"
+                        "status": "not-covered",
+                        "message": "RC releases are not covered by Drupal security advisories."
                     }
                 }
             },
@@ -18176,6 +18176,7 @@
         "drupal/mercury_editor_content_lock": 15,
         "drupal/node_revision_delete": 10,
         "drupal/optional_end_date": 10,
+        "drupal/reroute_email": 5,
         "drupal/scanner": 5,
         "drupal/scheduler_content_moderation_integration": 10,
         "drupal/simple_block": 10,

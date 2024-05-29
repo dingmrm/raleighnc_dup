@@ -18,6 +18,7 @@ dependencies:
     - field.field.node.place.field_places_mailing_list_id
     - field.field.node.place.field_services
     - field.field.node.place.field_show_static_map
+    - field.field.node.place.field_subject_matter_expert
     - field.field.node.place.field_subtitle
     - field.field.node.place.field_text_intro
     - node.type.place
@@ -65,6 +66,7 @@ hidden:
   field_places_mailing_list_id: true
   field_services: true
   field_show_static_map: true
+  field_subject_matter_expert: true
   field_subtitle: true
   field_text_intro: true
   langcode: true

@@ -12,6 +12,7 @@ dependencies:
     - field.field.node.support_pages.field_division_or_service_unit
     - field.field.node.support_pages.field_image_primary
     - field.field.node.support_pages.field_metatags
+    - field.field.node.support_pages.field_subject_matter_expert
     - field.field.node.support_pages.field_subtitle
     - field.field.node.support_pages.field_support_mailing_list_id
     - field.field.node.support_pages.field_support_mailing_list_name
@@ -126,6 +127,14 @@ content:
     settings:
       sidebar: true
       use_details: true
+    third_party_settings: {  }
+  field_subject_matter_expert:
+    type: email_default
+    weight: 56
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
     third_party_settings: {  }
   field_subtitle:
     type: string_textfield

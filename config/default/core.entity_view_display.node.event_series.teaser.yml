@@ -13,6 +13,7 @@ dependencies:
     - field.field.node.event_series.field_event_ser_mailing_list_id
     - field.field.node.event_series.field_image_primary
     - field.field.node.event_series.field_metatags
+    - field.field.node.event_series.field_subject_matter_expert
     - field.field.node.event_series.field_telephone_number
     - field.field.node.event_series.field_text_intro
     - node.type.event_series
@@ -43,6 +44,7 @@ hidden:
   field_event_ser_mailing_list_id: true
   field_image_primary: true
   field_metatags: true
+  field_subject_matter_expert: true
   field_telephone_number: true
   field_text_intro: true
   langcode: true

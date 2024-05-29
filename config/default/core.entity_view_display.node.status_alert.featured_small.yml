@@ -19,6 +19,7 @@ dependencies:
     - field.field.node.status_alert.field_service_affected
     - field.field.node.status_alert.field_service_unit
     - field.field.node.status_alert.field_status_alert
+    - field.field.node.status_alert.field_subject_matter_expert
     - field.field.node.status_alert.field_subtitle
     - field.field.node.status_alert.field_text_intro
     - node.type.status_alert
@@ -148,5 +149,6 @@ hidden:
   field_mailing_list_id: true
   field_service_unit: true
   field_status_alert: true
+  field_subject_matter_expert: true
   langcode: true
   links: true

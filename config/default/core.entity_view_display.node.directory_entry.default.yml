@@ -18,6 +18,7 @@ dependencies:
     - field.field.node.directory_entry.field_division_or_service_unit
     - field.field.node.directory_entry.field_no_translation
     - field.field.node.directory_entry.field_position
+    - field.field.node.directory_entry.field_subject_matter_expert
     - field.field.node.directory_entry.field_terms_serving
     - node.type.directory_entry
   module:
@@ -172,4 +173,5 @@ content:
     region: content
 hidden:
   field_boards_commissions_or_comm: true
+  field_subject_matter_expert: true
   langcode: true

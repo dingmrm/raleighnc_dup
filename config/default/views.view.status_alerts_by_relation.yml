@@ -10,9 +10,8 @@ dependencies:
     - node.type.status_alert
     - taxonomy.vocabulary.alert_category
   content:
-    - 'taxonomy_term:alert_category:46d11bd5-9272-40a5-aba3-19bea75095e1'
-    - 'taxonomy_term:alert_category:c836c49e-cca3-4664-80f5-a18d975ebcd9'
-    - 'taxonomy_term:alert_category:dfea8326-b203-482d-b583-5045b4af2496'
+    - 'taxonomy_term:alert_category:496f44bb-be9e-4d97-912b-3b6c88cbb34e'
+    - 'taxonomy_term:status_alert:c3273c02-8b39-426c-9f4d-0fa2f92c6ad1'
   module:
     - node
     - raleigh_views
@@ -476,7 +475,6 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url
-        - user
         - 'user.node_grants:view'
         - user.permissions
       tags:
@@ -683,16 +681,15 @@ display:
     position: 1
     display_options:
       pager:
-        type: some
+        type: none
         options:
           offset: 0
-          items_per_page: 1
       arguments:
         nid:
           id: nid
           table: node_field_data
           field: nid
-          relationship: none
+          relationship: field_place_affected
           group_type: group
           admin_label: ''
           entity_type: node
@@ -817,7 +814,9 @@ display:
       use_ajax: true
       display_description: ''
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
     cache_metadata:
       max-age: -1
       contexts:

@@ -5,7 +5,7 @@ on:
     branches:
       - qa
       - main
-      - feature/staging
+      - staging
 
 env:
   GIT_COMMIT_MESSAGE: 'Github Actions Build'

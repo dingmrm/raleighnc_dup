@@ -20,6 +20,7 @@ dependencies:
     - field.field.node.news.field_organizational_unit
     - field.field.node.news.field_place
     - field.field.node.news.field_related_content
+    - field.field.node.news.field_subject_matter_expert
     - field.field.node.news.field_subtitle
     - field.field.node.news.field_text_intro
     - field.field.node.news.field_text_teaser
@@ -168,6 +169,7 @@ hidden:
   field_homepage_message: true
   field_metatags: true
   field_news_document: true
+  field_subject_matter_expert: true
   field_text_teaser: true
   langcode: true
   links: true

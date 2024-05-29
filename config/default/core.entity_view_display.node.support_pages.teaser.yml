@@ -13,6 +13,7 @@ dependencies:
     - field.field.node.support_pages.field_division_or_service_unit
     - field.field.node.support_pages.field_image_primary
     - field.field.node.support_pages.field_metatags
+    - field.field.node.support_pages.field_subject_matter_expert
     - field.field.node.support_pages.field_subtitle
     - field.field.node.support_pages.field_support_mailing_list_id
     - field.field.node.support_pages.field_support_mailing_list_name
@@ -54,6 +55,7 @@ hidden:
   field_division_or_service_unit: true
   field_image_primary: true
   field_metatags: true
+  field_subject_matter_expert: true
   field_subtitle: true
   field_support_mailing_list_id: true
   field_support_mailing_list_name: true

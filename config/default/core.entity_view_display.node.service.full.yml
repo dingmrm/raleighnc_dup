@@ -20,6 +20,7 @@ dependencies:
     - field.field.node.service.field_metatags
     - field.field.node.service.field_organizational_unit
     - field.field.node.service.field_service_type
+    - field.field.node.service.field_subject_matter_expert
     - field.field.node.service.field_subtitle
     - field.field.node.service.field_supporting_service_callout
     - field.field.node.service.field_text_intro
@@ -153,5 +154,6 @@ hidden:
   field_metatags: true
   field_organizational_unit: true
   field_service_type: true
+  field_subject_matter_expert: true
   langcode: true
   links: true

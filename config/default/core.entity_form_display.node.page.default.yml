@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.page.field_homepage_message
     - field.field.node.page.field_image_primary
     - field.field.node.page.field_metatags
+    - field.field.node.page.field_subject_matter_expert
     - node.type.page
     - workflows.workflow.content_administrator_workflow
   module:
@@ -121,6 +122,14 @@ content:
     settings:
       sidebar: true
       use_details: true
+    third_party_settings: {  }
+  field_subject_matter_expert:
+    type: email_default
+    weight: 56
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
     third_party_settings: {  }
   langcode:
     type: language_select

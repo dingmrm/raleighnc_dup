@@ -1,0 +1,19 @@
+uuid: 3b6d9235-da44-4225-ab6d-3e8d093496bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_subject_matter_expert
+    - node.type.status_alert
+id: node.status_alert.field_subject_matter_expert
+field_name: field_subject_matter_expert
+entity_type: node
+bundle: status_alert
+label: 'Subject Matter Expert'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

@@ -13,6 +13,7 @@ dependencies:
     - field.field.node.support_pages.field_division_or_service_unit
     - field.field.node.support_pages.field_image_primary
     - field.field.node.support_pages.field_metatags
+    - field.field.node.support_pages.field_subject_matter_expert
     - field.field.node.support_pages.field_subtitle
     - field.field.node.support_pages.field_support_mailing_list_id
     - field.field.node.support_pages.field_support_mailing_list_name
@@ -146,5 +147,6 @@ content:
     weight: 12
     region: content
 hidden:
+  field_subject_matter_expert: true
   field_support_type: true
   langcode: true

@@ -1,0 +1,19 @@
+uuid: 563af438-8132-4dc3-b7b3-2e4ee319dc01
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_subject_matter_expert
+    - node.type.directory_entry
+id: node.directory_entry.field_subject_matter_expert
+field_name: field_subject_matter_expert
+entity_type: node
+bundle: directory_entry
+label: 'Subject Matter Expert'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

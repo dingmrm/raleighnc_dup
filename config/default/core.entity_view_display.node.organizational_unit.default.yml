@@ -14,6 +14,7 @@ dependencies:
     - field.field.node.organizational_unit.field_ou_mailing_list_id
     - field.field.node.organizational_unit.field_ou_mailing_list_name
     - field.field.node.organizational_unit.field_phone_primary
+    - field.field.node.organizational_unit.field_subject_matter_expert
     - field.field.node.organizational_unit.field_subtitle
     - field.field.node.organizational_unit.field_text_intro
     - node.type.organizational_unit
@@ -143,5 +144,6 @@ content:
     weight: 1
     region: content
 hidden:
+  field_subject_matter_expert: true
   langcode: true
   share: true

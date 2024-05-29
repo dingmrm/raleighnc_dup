@@ -21,6 +21,7 @@ dependencies:
     - field.field.node.news.field_organizational_unit
     - field.field.node.news.field_place
     - field.field.node.news.field_related_content
+    - field.field.node.news.field_subject_matter_expert
     - field.field.node.news.field_subtitle
     - field.field.node.news.field_text_intro
     - field.field.node.news.field_text_teaser
@@ -229,6 +230,14 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_subject_matter_expert:
+    type: email_default
+    weight: 56
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
     third_party_settings: {  }
   field_subtitle:
     type: string_textfield

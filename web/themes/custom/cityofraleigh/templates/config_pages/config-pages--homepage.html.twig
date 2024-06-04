@@ -46,9 +46,13 @@ set classes = [
       },
       modifiers: ['primary']
     } %}
-    <a href="#find-my-service" class="visually-hidden focusable skip-link">Skip online services</a>
-      {{ content.field_online_services }}
-
+	
+	{% include '@cityofraleigh-components/find-my-service/find-my-service.twig' with {
+		display_council: true,
+		heading: 'Find Your Services'|t,
+		description: 'Use this tool to find your Council member, district, services, and schedules for any address within Raleigh.'|t
+		} 
+	%}
     <ol class="o-layout-grid o-layout-grid--6">
     {% for service in content.field_online_services['#items']['list'] %}
     <li class="o-layout-grid__item">

@@ -463,3 +463,25 @@ function raleigh_site_post_update_populate_social_links(&$sandbox) {
 
   $sandbox['#finished'] = min(($sandbox['current'] / $sandbox['total']), 1);
 }
+
+/**
+ * Disables the menu item Mision & Vision link in the footer menu.
+ */
+function raleigh_site_post_update_disable_mission_vision_footer_link() {
+  // Load the menu link by its id.
+  $menu_item_id = 156;
+  
+  /** @var \Drupal\menu_link_content\Entity\MenuLinkContent $menu_link */
+  $menu_link = \Drupal::entityTypeManager()->getStorage('menu_link_content')->load($menu_item_id);
+
+  // Check if the menu link exists.
+  if ($menu_link) {
+    // Disable the menu link.
+    $menu_link->set('enabled', FALSE);
+    $menu_link->save();
+  }
+  else {
+    // If the menu link does not exist, log a warning.
+    \Drupal::logger('raleigh_site')->warning('Menu link with id ' . $menu_item_id . ' does not exist.');
+  }
+}

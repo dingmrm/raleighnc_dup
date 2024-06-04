@@ -1,0 +1,27 @@
+@import "_partials";
+
+.c-frequently-called-numbers a:not([class]) {
+  align-items: center;
+  background: $blue-sky;
+  display: flex;
+  font-family: $ff-sans;
+  font-size: rem(16px);
+  font-weight: $fw-medium;
+  color: $blue-twilight;
+  padding: rem(18px) rem(36px);
+  text-decoration: none;
+  &:hover {
+    background: #ADD5E4;
+    color: $blue-twilight;
+  }
+}
+
+.c-frequently-called-numbers a:not([class]) .icon--information {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  margin-right: rem(8px);
+  height: rem(24px);
+  width: rem(24px);
+
+}

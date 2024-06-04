@@ -46,7 +46,9 @@ set classes = [
       },
       modifiers: ['primary']
     } %}
-	
+
+	{{ content.field_online_services }}
+
 	{% include '@cityofraleigh-components/find-my-service/find-my-service.twig' with {
 		display_council: true,
 		heading: 'Find Your Services'|t,

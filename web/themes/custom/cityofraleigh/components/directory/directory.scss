@@ -17,6 +17,14 @@
     font-size: .75rem;
   }
 
+  .c-info--phone{
+    font-style: italic;
+  }
+
+  .header-info-fcn {
+    padding-right: 0;
+  }
+
   .link {
     padding-bottom: 1rem;
   }
@@ -77,8 +85,13 @@
 .c-social-share {
   border-top: 1px solid $clr-border;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding-top: rem(18px);
+
+  @include bp(x-large) {
+    justify-content: flex-end;
+    padding-top: rem(36px);
+  }
 }
 
 .c-social-share__group {

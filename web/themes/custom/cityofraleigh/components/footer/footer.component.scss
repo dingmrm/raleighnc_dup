@@ -48,6 +48,11 @@
   display: flex;
   align-items: flex-start;
   flex-wrap: wrap;
+  
+  @include bp(x-large) {
+    flex: 1;
+    margin-right: rem(30px);
+  }
 }
 
 // Footer Menu
@@ -110,11 +115,29 @@
   }
 }
 
+// Frequently called numbers
+.c-footer__frequently-called-numbers {
+  min-width: rem(285px);
+  margin-top: rem(18px);
+  margin-right: rem(60px);
+
+  @include bp(x-large) {
+    margin-top: 0;
+  }
+
+  .c-frequently-called-numbers a {
+    padding: rem(18px);
+  }
+}
+
 // Social Menu
 
 .c-footer__social {
   margin-top: rem(30px);
-  width: 100%;
+  min-width: rem(165px);
+  @include bp(x-large) {
+    max-width: rem(165px);
+  }
 }
 
 @include bp(medium) {

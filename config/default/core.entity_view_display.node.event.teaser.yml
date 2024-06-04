@@ -24,6 +24,7 @@ dependencies:
     - field.field.node.event.field_link_registration
     - field.field.node.event.field_location
     - field.field.node.event.field_metatags
+    - field.field.node.event.field_ongoing
     - field.field.node.event.field_organizational_unit
     - field.field.node.event.field_subject_matter_expert
     - field.field.node.event.field_text_intro
@@ -91,6 +92,7 @@ hidden:
   field_featured: true
   field_image_primary: true
   field_metatags: true
+  field_ongoing: true
   field_organizational_unit: true
   field_subject_matter_expert: true
   field_text_intro: true

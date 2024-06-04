@@ -1,0 +1,18 @@
+uuid: 71e553f4-276c-4c41-8345-f5b86b92cfde
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_ongoing
+field_name: field_ongoing
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

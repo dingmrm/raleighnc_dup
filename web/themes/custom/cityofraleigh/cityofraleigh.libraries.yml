@@ -257,11 +257,23 @@ event-aside:
     component:
       build/components/event-aside/event-aside.component.css: {}
 
+# Event Listing
+event-listing:
+  css:
+    component:
+      build/components/event-listing/event-listing.component.css: {}
+
 # Event Teaser
 event-teaser:
   css:
     component:
       build/components/event-teaser/event-teaser.component.css: {}
+
+# Event View
+event-view:
+  css:
+    component:
+      build/components/event-view/event-view.component.css: {}
 
 # Featured
 featured:
@@ -393,6 +405,12 @@ more-link:
   css:
     component:
       build/components/more-link/more-link.component.css: {}
+
+# Ongoing events
+ongoing-events:
+  css:
+    component:
+      build/components/ongoing-events/ongoing-events.component.css: {}
 
 # Jump Link
 jump-link:

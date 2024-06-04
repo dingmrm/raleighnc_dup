@@ -1,0 +1,21 @@
+uuid: 99a154a7-93bb-4dd8-a004-027221f380ae
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ongoing
+    - node.type.event
+id: node.event.field_ongoing
+field_name: field_ongoing
+entity_type: node
+bundle: event
+label: Ongoing
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

@@ -1,0 +1,24 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/event-listing') }}
+
+<article {{ component.attributes('c-listing', modifiers, attr) }}>
+  <div class="c-event-listing__content">
+    <div class="c-event-listing__content-details">
+      <h3 class="c-event-listing__title">
+        {% if title_url %}
+          <a href="{{ title_url }}" class="c-event-listing__title-link">{{ label }}</a>
+        {% else %}
+        {{ label }}
+        {% endif %}
+      </h3>
+      <div class="c-event-listing__time">
+        {{ time }}
+      </div>
+      {% if type %}
+        <div class="c-event-listing__type">
+          {{ type }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</article>

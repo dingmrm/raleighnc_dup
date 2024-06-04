@@ -8,6 +8,7 @@ dependencies:
     - paragraphs.paragraphs_type.boards_commissions_or_committees
     - paragraphs.paragraphs_type.department_directory
     - paragraphs.paragraphs_type.events_embed
+    - paragraphs.paragraphs_type.findmyservice
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.stories_block
@@ -43,6 +44,7 @@ settings:
       stories_image: stories_image
       stories_slideshow: stories_slideshow
       events_embed: events_embed
+      findmyservice: findmyservice
       stories_link_list: stories_link_list
       map: map
       stories_quote: stories_quote
@@ -83,7 +85,7 @@ settings:
         enabled: false
       findmyservice:
         weight: -63
-        enabled: false
+        enabled: true
       hours:
         weight: -62
         enabled: false

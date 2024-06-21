@@ -115,6 +115,7 @@ module:
   pages_restriction: 0
   panels: 0
   pantheon_advanced_page_cache: 0
+  paragraphs_type_permissions: 0
   path: 0
   path_alias: 0
   protected_pages: 0

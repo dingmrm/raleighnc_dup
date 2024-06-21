@@ -323,6 +323,12 @@ fullcalendar:
     - core/drupal
     - core/once
 
+# Grid boxes
+grid-boxes:
+  css:
+    component:
+      build/components/grid-boxes/grid-boxes.component.css: {}
+
 # Header
 header:
   css:

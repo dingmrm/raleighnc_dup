@@ -9,6 +9,8 @@ dependencies:
     - paragraphs.paragraphs_type.department_directory
     - paragraphs.paragraphs_type.events_embed
     - paragraphs.paragraphs_type.findmyservice
+    - paragraphs.paragraphs_type.grid_boxes
+    - paragraphs.paragraphs_type.findmyservice
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.stories_block
@@ -57,6 +59,7 @@ settings:
       table_search: table_search
       table: table
       key_links: key_links
+      grid_boxes: grid_boxes
     negate: 0
     target_bundles_drag_drop:
       accolade:
@@ -85,6 +88,9 @@ settings:
         enabled: false
       findmyservice:
         weight: -63
+        enabled: true
+      grid_boxes:
+        weight: 74
         enabled: true
       hours:
         weight: -62

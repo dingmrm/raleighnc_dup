@@ -1,0 +1,10 @@
+uuid: 34ddf60f-818b-4874-8db5-4e6d9fe15580
+langcode: en
+status: true
+dependencies: {  }
+id: grid_boxes
+label: 'Grid boxes'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

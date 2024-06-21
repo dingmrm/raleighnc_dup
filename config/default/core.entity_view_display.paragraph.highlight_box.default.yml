@@ -1,0 +1,58 @@
+uuid: ff620f2f-0383-4425-8f08-259135cfe05e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.highlight_box.field_heading
+    - field.field.paragraph.highlight_box.field_key_link
+    - field.field.paragraph.highlight_box.field_no_header_text_body
+    - field.field.paragraph.highlight_box.field_stories_image
+    - paragraphs.paragraphs_type.highlight_box
+  module:
+    - blazy
+    - link
+    - text
+id: paragraph.highlight_box.default
+targetEntityType: paragraph
+bundle: highlight_box
+mode: default
+content:
+  field_heading:
+    type: blazy_title
+    label: hidden
+    settings:
+      delimiter: '|'
+      tag: small
+      break: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_key_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_no_header_text_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_stories_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

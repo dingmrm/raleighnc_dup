@@ -6,14 +6,13 @@ dependencies:
     - field.storage.node.field_content_primary
     - node.type.status_alert
     - paragraphs.paragraphs_type.grid_boxes
+    - paragraphs.paragraphs_type.highlight_box
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.stories_image
     - paragraphs.paragraphs_type.stories_table
     - paragraphs.paragraphs_type.stories_text
     - paragraphs.paragraphs_type.stories_web_video
-    - paragraphs.paragraphs_type.table
-    - paragraphs.paragraphs_type.table_search
     - paragraphs.paragraphs_type.text_and_image
   module:
     - entity_reference_revisions
@@ -38,9 +37,9 @@ settings:
       stories_web_video: stories_web_video
       text_and_image: text_and_image
       key_links: key_links
-      table: table
       table_search: table_search
       grid_boxes: grid_boxes
+      highlight_box: highlight_box
     negate: 0
     target_bundles_drag_drop:
       accolade:
@@ -71,6 +70,9 @@ settings:
         weight: -61
         enabled: false
       grid_boxes:
+        weight: 73
+        enabled: true
+      highlight_box:
         weight: 74
         enabled: true
       hours:
@@ -144,10 +146,10 @@ settings:
         enabled: true
       table:
         weight: 70
-        enabled: true
+        enabled: false
       table_search:
         weight: 71
-        enabled: true
+        enabled: false
       text_and_image:
         weight: -40
         enabled: true

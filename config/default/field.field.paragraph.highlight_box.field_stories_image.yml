@@ -1,0 +1,29 @@
+uuid: 869b9107-d068-42f6-b23e-d63cc9f96530
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_stories_image
+    - media.type.icon
+    - paragraphs.paragraphs_type.highlight_box
+id: paragraph.highlight_box.field_stories_image
+field_name: field_stories_image
+entity_type: paragraph
+bundle: highlight_box
+label: Image
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      icon: icon
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: icon
+field_type: entity_reference

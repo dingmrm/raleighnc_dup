@@ -9,6 +9,7 @@ dependencies:
     - paragraphs.paragraphs_type.events_embed
     - paragraphs.paragraphs_type.findmyservice
     - paragraphs.paragraphs_type.grid_boxes
+    - paragraphs.paragraphs_type.highlight_box
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.non_document_links
@@ -59,6 +60,7 @@ settings:
       non_document_links: non_document_links
       key_links: key_links
       grid_boxes: grid_boxes
+      highlight_box: highlight_box
     negate: 0
     target_bundles_drag_drop:
       accolade:
@@ -89,6 +91,9 @@ settings:
         weight: -63
         enabled: true
       grid_boxes:
+        weight: 73
+        enabled: true
+      highlight_box:
         weight: 74
         enabled: true
       hours:

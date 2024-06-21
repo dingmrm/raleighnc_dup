@@ -1,0 +1,78 @@
+@import "_partials";
+
+.c-highlight-box {
+  padding: rem(40px);
+}
+
+.c-highlight-box__image {
+  // Try to convert any svg to #01426a.
+  filter: grayscale(1) brightness(0) invert(50%) sepia(1) saturate(3100%) brightness(41%) hue-rotate(177deg);
+  margin: 0 0 rem(20px);
+  max-width: rem(48px);
+}
+
+.c-highlight-box{
+  h2:not([class]),
+  h3:not([class]) {
+    color: $black-midnight;
+    margin: 0 0 rem(20px);
+
+    &:not(:first-child) {
+      margin: 0 0 rem(20px);
+    }
+  }
+
+  h2:not([class]) {
+    @include fs(h3)
+  }
+
+  h3:not([class]) {
+    @include fs(body);
+  }
+}
+
+.c-highlight-box__body {
+  margin-bottom: rem(20px);
+}
+
+.c-highlight-box__body .field__item:not(:first-child):before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: rem(1px);
+  background: $black-midnight-20;
+  margin: rem(20px) 0;
+}
+
+.c-highlight-box__body p:not([class]) {
+  margin-top: 0;
+  margin: 0 0 rem(20px);
+
+  a {
+    font-weight: $fw-bold;
+  }
+}
+
+.c-highlight-box__body p:not([class]):not(first-child) {
+  margin-top: 0;
+  margin: 0 0 rem(20px);
+}
+
+.c-highlight-box__links .field__item {
+  margin-bottom: rem(10px);
+}
+
+.c-highlight-box__links a {
+  @include link--arrow-blue;
+  @include fs(body);
+  display: inline-block;
+  font-family: $ff-sans;
+  font-weight: $fw-bold;
+  text-transform: inherit;
+  letter-spacing: 0;
+  text-decoration: underline;
+  &:hover,
+  &:focus {
+    text-decoration: none;
+  }
+}

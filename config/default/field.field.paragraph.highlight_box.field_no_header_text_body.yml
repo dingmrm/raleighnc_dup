@@ -1,0 +1,32 @@
+uuid: ce54de48-73b3-437e-b64f-a5cba33e2b02
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_no_header_text_body
+    - filter.format.basic_html
+    - filter.format.email_html
+    - filter.format.full_html
+    - filter.format.raw_html
+    - filter.format.restricted_html
+    - paragraphs.paragraphs_type.highlight_box
+  module:
+    - text
+id: paragraph.highlight_box.field_no_header_text_body
+field_name: field_no_header_text_body
+entity_type: paragraph
+bundle: highlight_box
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - full_html
+    - basic_html
+    - restricted_html
+    - email_html
+    - raw_html
+field_type: text_long

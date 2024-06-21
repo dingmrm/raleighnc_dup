@@ -7,6 +7,7 @@ dependencies:
     - node.type.project
     - paragraphs.paragraphs_type.events_embed
     - paragraphs.paragraphs_type.grid_boxes
+    - paragraphs.paragraphs_type.highlight_box
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.social_media_embed
@@ -53,6 +54,7 @@ settings:
       table: table
       text_and_image: text_and_image
       video_gallery: video_gallery
+      highlight_box: highlight_box
       key_links: key_links
       grid_boxes: grid_boxes
     negate: 0
@@ -86,6 +88,9 @@ settings:
         enabled: false
       grid_boxes:
         weight: 74
+        enabled: true
+      highlight_box:
+        weight: 47
         enabled: true
       hours:
         weight: -49

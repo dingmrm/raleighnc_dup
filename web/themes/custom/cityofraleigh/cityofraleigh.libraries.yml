@@ -344,6 +344,12 @@ hero:
     component:
       build/components/hero/hero.component.css: {}
 
+# Highlight box
+highlight-box:
+  css:
+    component:
+      build/components/highlight-box/highlight-box.component.css: {}
+
 # Homepage
 homepage:
   css:

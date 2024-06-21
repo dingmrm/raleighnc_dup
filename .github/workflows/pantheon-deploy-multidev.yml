@@ -3,9 +3,8 @@ name: Pantheon Deploy Multi-Dev
 on:
   pull_request:
     branches:
-      - qa
       - main
-      - staging
+      - release
 
 env:
   GIT_COMMIT_MESSAGE: 'Github Actions Build'
@@ -14,7 +13,7 @@ env:
 
 jobs:
   setup-environment:
-    if: startsWith(github.head_ref, 'feature/')
+    if: startsWith(github.head_ref, 'feature/') || startsWith(github.head_ref, 'hotfix/')
     runs-on: ubuntu-latest
     steps:
       - name: Setup Pantheon Multidev Env Name
@@ -23,12 +22,12 @@ jobs:
           strategy: branch
           name: ${GITHUB_REF_HEAD#refs/heads/feature/}
   build-theme:
-    if: startsWith(github.head_ref, 'feature/')
+    if: startsWith(github.head_ref, 'feature/') || startsWith(github.head_ref, 'hotfix/')
     uses: CORaleigh/aten-actions/.github/workflows/build-theme.yml@main
     with:
       theme-path: ${{ vars.THEME_PATH }}
   deploy:
-    if: startsWith(github.head_ref, 'feature/')
+    if: startsWith(github.head_ref, 'feature/') || startsWith(github.head_ref, 'hotfix/')
     runs-on: ubuntu-latest
     needs: [build-theme]
 

@@ -8,14 +8,14 @@
 02. [Communication](#communication)
 03. [Repository](#repository)
 04. [Hosting](#hosting)
-02. [Configuration Workflow](#configuration-workflow)
-03. [Composer](#composer)
-04. [Local Development](#local-development)
-05. [Branching, Deployment & Workflow](#branching-deployment--workflow)
+05. [Configuration Workflow](#configuration-workflow)
+06. [Composer](#composer)
+07. [Local Development](#local-development)
+08. [Development Workflow](#development-workflow)
 09. [Automated Testing](#automated-testing)
 10. [Critical CSS](#critical-css)
-07. [XDebug](#xdebug)
-08. [Theme](#theme)
+11. [XDebug](#xdebug)
+12. [Theme](#theme)
 ---
 
 ## People & Roles in Project
@@ -106,69 +106,107 @@ take the time to understand where those changes are coming from and if they shou
 
 ## Development Workflow
 
-This project uses a feature branch workflow.
+This project uses a GitHub Actions deployment workflow. Code should be committed to the
+Github repo -- never commit directly to Pantheon.
+
+The theme assets are ignored from the source repo and are automatically built with the Github action and pushed to Pantheon. Because of this, you will need to build the theme assets locally after pulling. See the README.md file in the theme directories for more information.
+
+![COR Workflow](./COR-Workflow.png)
 
 ### Branches
+- `main`: The production ready branch. This corresponds to the `master` branch in the Pantheon repository.
+- `qa`: The branch for user acceptance testing. This corresponds to the `qa` branch in the Pantheon repository. `qa` is considered a throw-away branch and should be reset to `main` after every deployment to production.
+- `release/#.#.#`: The branch used for staging features approved for the next release. This corresponds to the `release` branch in the Pantheon repository. It is intended to be merged into `main` as part of the production release process.
+- `feature/[cor-###]`: Feature branches for development – named after the corresponding Jira ticket.  These branches should be forked from the active `release/#.#.#` branch and merged into the current release branch via pull requests once approved.
+- `hotfix/[cor-###]`: Branches for hotfixes – changes that must be released outside the normal release schedule. Also named after the corresponding Jira ticket. These branches should be forked from the `main` branch and merged into `main` via pull requests once approved.
 
-#### Master
+### Deployments
+Code pushed to `github/main` is automatically pushed to `pantheon/master`. These changes will then need to be manually moved from `dev` to `test` and `live` by Nicole Benes. Whenever code is deployed to a pantheon environment, `drush deploy` is run to automatically import configuration changes, run database updates and clear the cache.
 
-The `master` branch is the main branch for the project. It is the branch that is deployed to production. It is deployed on Pantheon from `dev` to `test` to the `live` environment.
+Aten developers should avoid merging code directly into `main` unless explicitly asked to do so.
 
-Aten developers should never merge code directly into `master` unless explicitly asked to do so. Nicole Bennes will merge code from `staging` into `master` for deployment to production.
+### Sprint Cycles
+Sprints happen at monthly intervals. All code should be reviewed and tested prior to deployment. The sprint cycle is as follows:
 
-In the rare event any code is committed or merged directly into `master` it MUST be immediately merged into `staging` as well. This is to ensure that the `staging` branch is always in sync with the `master` branch and will avoid losing configuration changes.
+#### Sprint Start
+1. Ensure `release` is up to date with `main`. This branch is used to stage approved features for the next release.
+    ```bash
+    terminus backup:create raleighnc.release --element=db
+    git checkout main
+    git pull
+    git checkout release
+    git pull
+    git rebase main
+    git push
+    ```
+3. Once the `release` branch is updated, the live database should be imported into the `release` environment on Pantheon.
+4. Create a new `qa` branch from `main`. This branch will be used for user acceptance testing.
+    ```bash
+    terminus backup:create raleighnc.qa --element=db
+    git checkout qa
+    git fetch origin
+    git reset --hard origin/main
+    git push origin qa --force
+    ```
+5. Once the `qa` branch is reset, the live database should be imported into the `qa` environment on Pantheon. Note that any demo content from unreleased features will be lost and need to be recreated.
 
-#### Staging
+#### Sprint Development
+All development should be done in feature branches. These branches should be forked from `release` branch.
 
-The `staging` branch is the main branch for QA and pre-deployment. No development should be done directly on `staging`. All development should be done in a [feature branch](#feature-branches) and merged into the `staging` branch for testing.
-
-`staging` should be considered a throw-away branch. It should be reset to `master` after every deployment to production. This is to ensure that the `staging` branch is always in sync with the `master` branch.
-
-To reset staging to master, run the following commands:
-
+```bash
+git checkout release
+lando drush deploy
+git checkout -b feature/cor-###
 ```
-git checkout staging
-git fetch origin
-git reset --hard origin/master
+
+1. If your local database is outdated (more than 24 hours), import a new one from production
+Once a feature is ready for testing...
+1. [Open a pull request](https://github.com/CORaleigh/raleighnc/compare) against `release`. Name the pull request after the Jira ticket number and title. This name will appear in the auto-generated release notes. Assign this pull request to the tech lead an update the Jira ticket with the link to the pull request. This will trigger a deployment to a new multi-dev on pantheon named `cor-###`.
+2. To make QA easier for the Raleigh team, this ticket should also be merged into `qa` for user acceptance testing. This does not require an additional pull request. Developers may merge the feature branch into `qa` directly.
+    ```bash
+    git checkout qa
+    git pull
+    git merge feature/cor-###
+    git push
+    ```
+2. Once deployed to the `qa` environment, visit the qa site, test the feature, create any test content needed then update the Jira ticket to indicate that the feature is ready for testing including any appropriate links or screenshots.
+3. Assign the Jira ticket to a team member for testing.
+4. Once the pull request is approved AND the Jira ticket is marked "Approved to go Live" by the client, the pull request may be merged into the `release` branch then the ticket should be assigned to Nicole Benes for deployment to production.
+5. Delete the feature branch after merging.
+6. Delete the multi-dev environment after the feature has been merged into release.
+
+#### Sprint End and Release
+1. Open a new pull request to merge the `release` branch into `main`.
+2. Once merged, [create a tag](https://github.com/CORaleigh/raleighnc/tags) in github for the release. Tags should be numbered with the next available minor number. For example, if the last tag was `1.0.0`, the next tag should be `1.1.0`.
+3. Once the tag is created, a `release` can be created in Github which will automatically generate release notes based on the merged pull requests.
+
+### Hotfixes
+Hotfixes are emergency changes that need to be deployed to production immediately. These should be done in a feature branch named after the Jira ticket with the `hotfix/` prefix. For example `hotfix/cor-123`. These branches should be created from the `main` branch and merged directly into `main` via pull request after review.
+
+```bash
+git checkout main
+lando drush deploy
+git checkout -b hotfix/cor-###
 ```
 
-After doing so, you should import the live databse into your local environment as well.
-
-Prior to merging `staging` into `master`, the `staging` branch should be reviewed to ensure all work included in the branch is ready for production. This includes reviewing the diff between `staging` and `master` to ensure that only the intended changes are included.
-
-Any work not ready for production should be removed from the `staging` branch before merging into `master`.
-
-#### Feature Branches
-
-All development should be done in a feature branch named after the Jira ticket number using all lowercase. For example issue `COR-123` should have an associated branch named `cor-123`. Feature branches must be created from the `master` branch, not `staging`.
-
-When createing a new feature branch, it is recommended to import the latest backup of the production database into your local environment. This will ensure that your local environment is up to date with the latest configuration changes.
-
-When a feature branch is ready for testing, you have two options.
-
-1. If there are no significant database updates, configuration changes or new modules added, the feature branch may be merged into `staging` for testing.
-2. If there are significant database updates, configuration changes or new modules added, it is recommended to create a feature specific multi-dev environment on Pantheon for testing.
-
-In either case, the Jira ticket should be updated to indicate that the feature is ready for testing. The ticket description should be updated with links to the Pantheon environment that is ready for testing and any deployment steps required when the feature is deployed to production. Any screenshots or screencasts should be included in the ticket as well. These screenshots and screencasts must be made on the Pantheon environment, not a local environment. This is to ensure that changes have been deployed completely.
-
-If the feature was reviewed in a multi-dev environment, the feature branch should be merged into `staging` after the review is complete. Review the feature one more time on `staging` before changing the ticket status to `ready to deploy` and re-assigning to Nicole.
-
-#### Hotfix/Non-Release Deployments
-
-Hotfixes are emergency changes that need to be deployed to production immediately. These should be done in a feature branch named after the Jira ticket with the `-hotfix` suffix. For example `cor-123-hotfix.` These branches should be created from the `master` branch and merged directly into `master` after review.
-
-Hotfix procedure:
-    1. Make sure your local environment does not have uncommitted changes
-    2. If your local database is outdated (more than 24 hours), import a new one from production
-    3. On the master branch `git checkout master`
-    4. VERY Important: Import configuration changes, run database updates etc. `drush deploy`
-    5. Create a feature branch based on the Jira ticket name `git checkout -b cor-###-hotfix`
-    6. Make necessary code changes. If changing configuration remember to export configuration `drush cex -y`
-        1. Review changes you've made with `git diff`
-    1. Commit changes to your feature branch `git add .` and `git commit -m "cor-###-hotfix: note about the change" and `git push`
-    2. Merge into staging branch for testing on Pantheon `git checkout staging` and `git merge cor-###`
-    3. After reviewing changes on staging reassign the ticket to a team member for testing.
-    4. Once approved, assign the ticket to Nicole Benes for deployment to production.
+Once a hotfix is ready for testing...
+1. [Open a pull request](https://github.com/CORaleigh/raleighnc/compare) against `main`.
+1.1. Name the pull request after the Jira ticket number and title.
+1.2. Assign this pull request to the tech lead an update the Jira ticket with the link to the pull request. This will trigger a deployment to a new multi-dev on pantheon named `cor-###`.
+2. To make QA easier for the Raleigh team, this hotfix should also be merged into `qa` for user acceptance testing. This does not require an additional pull request. Developers may merge the feature branch into `qa` directly.
+    ```bash
+    git checkout qa
+    git pull
+    git merge hotfix/cor-###
+    git push
+    ```
+2. Once deployed to the `qa` environment, visit the qa site, test the feature, create any test content needed then update the Jira ticket to indicate that the feature is ready for testing including any appropriate links or screenshots.
+3. Assign the Jira ticket to a team member for testing.
+4. Once the pull request is approved AND the Jira ticket is marked "Approved to go Live" by the client, the pull request may be merged into the `main` branch by Nicole Benes for deployment to production.
+5. Delete the hotfix branch after merging.
+6. Once merged, [create a tag](https://github.com/CORaleigh/raleighnc/tags) in github for the release. Hotfix tags should be numbered with the next available patch number. For example, if the last tag was `1.0.0`, the next tag should be `1.0.1`.
+7. Once the tag is created, a `release` can be created in Github which will automatically generate release notes based on
+8. Delete the multi-dev environment after the feature has been merged into `main`.
 
 ### Commit messages
 
@@ -180,19 +218,6 @@ COR-###: A full sentance description of the change.
 
 ### Node.js Version
 Various aspects of this project, including testing tools and custom themes use Node.js to run tests, compile CSS and JS, and more. The version of Node.js used is specified in the `.nvmrc` file in the root of the project. To use the correct version of Node.js, you will need to install [nvm](https://github.com/nvm-sh/nvm) and run `nvm use` in the root of the project and within the `docroot/themes/custom/raleigh` directory. Note: You may need to run `nvm install` the first time you run `nvm use` to install the correct version of Node.js.
-
-## Deployments / Configuration Management
-
-It is HIGHLY recommended that database updates and configuration imports happen automatically so it is never forgotten.
-
-@TODO: Add documentation regarding how to set up automatic deployments and configuration management on Pantheon. ie. The quicksilver scripts.
-
-1. Review configuration on production and make sure it is not out of sync `/admin/config/development/configuration`
-2. If it is you have a couple options
-    1. Export the single config(s) out of sync and make sure they are committed along with code being pushed
-    2. Grab a fresh database from production, import it into your local development environment then run a configuration export locally and commit the configuration changes to the master branch
-
-Note: In an ideal world, configuration would not be changed on production directly.
 
 ## Local Development
 

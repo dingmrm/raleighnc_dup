@@ -1,0 +1,127 @@
+uuid: 8006c094-9b62-49cf-a727-809f9c331ec2
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.listing
+    - field.field.node.event.field_add_to_calendar
+    - field.field.node.event.field_audience
+    - field.field.node.event.field_boards_commissions_or_comm
+    - field.field.node.event.field_contact
+    - field.field.node.event.field_content_primary
+    - field.field.node.event.field_core_service
+    - field.field.node.event.field_date
+    - field.field.node.event.field_department
+    - field.field.node.event.field_division_or_service_unit
+    - field.field.node.event.field_event_mailing_list_id
+    - field.field.node.event.field_event_mailing_list_name
+    - field.field.node.event.field_event_series
+    - field.field.node.event.field_event_topic_tags
+    - field.field.node.event.field_event_type
+    - field.field.node.event.field_exclude_sitewide
+    - field.field.node.event.field_featured
+    - field.field.node.event.field_image_primary
+    - field.field.node.event.field_link_registration
+    - field.field.node.event.field_location
+    - field.field.node.event.field_metatags
+    - field.field.node.event.field_ongoing
+    - field.field.node.event.field_organizational_unit
+    - field.field.node.event.field_text_intro
+    - field.field.node.event.field_topic_event_type
+    - field.field.node.event.field_virtual_event
+    - node.type.event
+  module:
+    - addtocalendar
+    - datetime_range
+    - user
+id: node.event.listing
+targetEntityType: node
+bundle: event
+mode: listing
+content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_date:
+    type: daterange_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: date_long_year
+      separator: '-'
+    third_party_settings:
+      addtocalendar:
+        addtocalendar_show: 0
+        addtocalendar_settings:
+          style: '0'
+          display_text: 'Add to Calendar'
+          atc_title:
+            field: token
+            tokenized: Title
+          atc_description:
+            field: token
+            tokenized: Description
+          atc_location:
+            field: token
+            tokenized: Location
+          atc_organizer:
+            field: token
+            tokenized: Raleighnc.gov
+          atc_organizer_email:
+            field: token
+            tokenized: james.alberque@raleighnc.gov
+          atc_date_end:
+            field: token
+            tokenized: ''
+          atc_privacy: public
+          data_secure: auto
+          data_calendars:
+            'Google Calendar': '0'
+            'Outlook Online': '0'
+            iCalendar: '0'
+            Outlook: '0'
+            'Yahoo! Calendar': '0'
+    weight: 2
+    region: content
+  field_event_type:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  field_add_to_calendar: true
+  field_audience: true
+  field_boards_commissions_or_comm: true
+  field_contact: true
+  field_content_primary: true
+  field_core_service: true
+  field_department: true
+  field_division_or_service_unit: true
+  field_event_mailing_list_id: true
+  field_event_mailing_list_name: true
+  field_event_series: true
+  field_event_topic_tags: true
+  field_exclude_sitewide: true
+  field_featured: true
+  field_image_primary: true
+  field_link_registration: true
+  field_location: true
+  field_metatags: true
+  field_ongoing: true
+  field_organizational_unit: true
+  field_subject_matter_expert: true
+  field_text_intro: true
+  field_topic_event_type: true
+  field_virtual_event: true
+  langcode: true
+  share: true

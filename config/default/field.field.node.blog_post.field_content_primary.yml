@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.storage.node.field_content_primary
     - node.type.blog_post
+    - paragraphs.paragraphs_type.highlight_box
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.social_media_embed
     - paragraphs.paragraphs_type.stories_image
@@ -41,6 +42,7 @@ settings:
       table_search: table_search
       table: table
       key_links: key_links
+      highlight_box: highlight_box
     negate: 0
     target_bundles_drag_drop:
       accolade:
@@ -70,6 +72,9 @@ settings:
       findmyservice:
         weight: -47
         enabled: false
+      highlight_box:
+        weight: 74
+        enabled: true
       hours:
         weight: -46
         enabled: false

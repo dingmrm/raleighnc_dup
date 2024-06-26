@@ -2,7 +2,7 @@
 {{ attach_library('cityofraleigh/addtocalendar') }}
 {{ attach_library('cityofraleigh/event-teaser') }}
 
-{% set time = starttime|date('g:ia • l') %}
+{% set time = starttime|date('g:i A • l') %}
 {% if event_state == 'multiple-same-month' %}
   {% if allday == false %}
     {% set time = starttime|date('M j') ~ '–' ~ endtime|date('j') ~ ' • ' ~  starttime|date('g:ia') ~ '–' ~ endtime|date('g:ia') ~ ' • ' ~ starttime|date('l') ~ '–' ~ endtime|date('l') %}
@@ -16,21 +16,8 @@
 {% endif %}
 
 <article {{ component.attributes('c-event-teaser', modifiers, attr) }}>
-  <div class="c-event-teaser__date">
-  {%
-    include '@cityofraleigh-components/date-header/date-header.twig' with {
-      starttime: starttime,
-      endtime: starttime,
-      state: state,
-      allday: allday,
-    }
-  %}
-  </div>
   <div class="c-event-teaser__content">
     <div class="c-event-teaser__content-details">
-      <div class="c-event-teaser__time">
-        {{ time|cor_date }}
-      </div>
       <h3 class="c-event-teaser__title">
         {% if title_url %}
           <a href="{{ title_url }}" class="c-event-teaser__title-link">{{ label }}</a>
@@ -38,6 +25,9 @@
         {{ label }}
         {% endif %}
       </h3>
+      <div class="c-event-teaser__time">
+        {{ time|cor_date }}
+      </div>
       {% if subtitle['#items'] is not empty %}
       <div class="c-event-teaser__subtitle">
         {{ subtitle }}

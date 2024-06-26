@@ -1,0 +1,22 @@
+@import "_partials";
+
+.c-ongoing-events ul:not([class]) {
+  margin: 0;
+  padding: 0;
+}
+
+.c-ongoing-events ul:not([class]) li {
+  border-bottom: 1px solid $black-midnight-20;
+  padding-bottom: rem(30px);
+  margin-bottom: rem(30px);
+
+  &:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  &:before {
+    display: none;
+  }
+}

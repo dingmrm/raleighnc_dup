@@ -23,6 +23,7 @@ dependencies:
     - field.field.node.event.field_link_registration
     - field.field.node.event.field_location
     - field.field.node.event.field_metatags
+    - field.field.node.event.field_ongoing
     - field.field.node.event.field_organizational_unit
     - field.field.node.event.field_subject_matter_expert
     - field.field.node.event.field_text_intro
@@ -216,6 +217,16 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 13
+    region: content
+  field_ongoing:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 25
     region: content
   field_organizational_unit:
     type: entity_reference_label

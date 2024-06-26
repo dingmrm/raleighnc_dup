@@ -1,0 +1,34 @@
+@import "_partials";
+
+.views-view--events .o-layout-sidebar-after {
+  margin-top: rem(60px);
+}
+
+.views-view--events .o-layout-sidebar-after__primary .views-element-container {
+  border-bottom: 1px solid #ccc;
+}
+
+.views-view--events .o-layout-sidebar-after__primary h2 {
+  color: $green-dark;
+  margin-bottom: rem(30px);
+
+}
+
+.views-view--events .o-layout-sidebar-after {
+  justify-content: inherit;
+}
+
+.views-view--events .o-layout-sidebar-after .o-layout-sidebar-after__primary {
+  flex-direction: column;
+  @include bp(large) {
+    margin-right: rem(60px);
+    width: 64%;
+  }
+}
+
+.views-view--events .o-layout-sidebar-after .o-layout-sidebar-after__secondary {
+  @include bp(large) {
+    padding-top: 0;
+    width: calc(36% - 60px);
+  }
+}

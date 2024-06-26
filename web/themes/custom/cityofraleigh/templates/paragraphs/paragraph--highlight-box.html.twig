@@ -1,0 +1,35 @@
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    'c-highlight-box',
+    't-sky'
+  ]
+%}
+
+{{ attach_library('cityofraleigh/highlight-box') }}
+
+{% block paragraph %}
+  <div{{ attributes.addClass(classes) }}>
+    {% block content %}
+      <div class="c-highlight-box__content">
+        
+        <div class="c-highlight-box__image">{{ content.field_stories_image|field_value }}</div>
+        
+        <h2>{{ content.field_heading|field_value }}</h2>
+        
+        <div class="c-highlight-box__body">
+          {{ content.field_no_header_text_body }}
+        </div>
+
+        <div class="c-highlight-box__links">
+          {{ content.field_key_link }}
+        </div>
+      
+      </div>
+    {% endblock content %}
+  </div>
+{% endblock paragraph %}
+

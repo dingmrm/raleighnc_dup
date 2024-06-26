@@ -1,0 +1,25 @@
+uuid: 94cc485d-9e74-4886-bf5c-26df30017c0c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.grid_boxes.field_key_link
+    - paragraphs.paragraphs_type.grid_boxes
+  module:
+    - link
+id: paragraph.grid_boxes.default
+targetEntityType: paragraph
+bundle: grid_boxes
+mode: default
+content:
+  field_key_link:
+    type: link_default
+    weight: 1
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

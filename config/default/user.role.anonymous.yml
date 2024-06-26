@@ -9,6 +9,7 @@ dependencies:
     - contact
     - filter
     - media
+    - paragraphs_type_permissions
     - rest
     - system
 _core:
@@ -24,3 +25,40 @@ permissions:
   - 'restful get ad_employee_directory_resource'
   - 'use text format restricted_html'
   - 'view media'
+  - 'view paragraph content accolade'
+  - 'view paragraph content address'
+  - 'view paragraph content boards_commissions_or_committees'
+  - 'view paragraph content department_directory'
+  - 'view paragraph content document_links'
+  - 'view paragraph content erl_section'
+  - 'view paragraph content events_embed'
+  - 'view paragraph content file'
+  - 'view paragraph content findmyservice'
+  - 'view paragraph content grid_boxes'
+  - 'view paragraph content hours'
+  - 'view paragraph content key_link'
+  - 'view paragraph content key_links'
+  - 'view paragraph content map'
+  - 'view paragraph content no_header_text'
+  - 'view paragraph content non_document_links'
+  - 'view paragraph content place'
+  - 'view paragraph content project_phase'
+  - 'view paragraph content sitewide_alert'
+  - 'view paragraph content social_media'
+  - 'view paragraph content social_media_embed'
+  - 'view paragraph content social_media_link'
+  - 'view paragraph content stories_block'
+  - 'view paragraph content stories_cta'
+  - 'view paragraph content stories_curated_content'
+  - 'view paragraph content stories_image'
+  - 'view paragraph content stories_link_list'
+  - 'view paragraph content stories_quote'
+  - 'view paragraph content stories_slideshow'
+  - 'view paragraph content stories_table'
+  - 'view paragraph content stories_text'
+  - 'view paragraph content stories_views'
+  - 'view paragraph content stories_web_video'
+  - 'view paragraph content table'
+  - 'view paragraph content table_search'
+  - 'view paragraph content text_and_image'
+  - 'view paragraph content video_gallery'

@@ -1,0 +1,10 @@
+uuid: 1f50ac35-f1a0-4710-bbb3-18e4a686d0b0
+langcode: en
+status: true
+dependencies: {  }
+id: highlight_box
+label: 'Highlight box'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

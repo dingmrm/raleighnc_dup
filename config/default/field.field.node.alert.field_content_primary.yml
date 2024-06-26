@@ -7,6 +7,8 @@ dependencies:
     - node.type.alert
     - paragraphs.paragraphs_type.events_embed
     - paragraphs.paragraphs_type.file
+    - paragraphs.paragraphs_type.grid_boxes
+    - paragraphs.paragraphs_type.highlight_box
     - paragraphs.paragraphs_type.hours
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
@@ -46,7 +48,6 @@ settings:
       events_embed: events_embed
       file: file
       hours: hours
-      key_links: key_links
       stories_link_list: stories_link_list
       map: map
       stories_quote: stories_quote
@@ -57,6 +58,9 @@ settings:
       stories_block: stories_block
       table_search: table_search
       table: table
+      key_links: key_links
+      grid_boxes: grid_boxes
+      highlight_box: highlight_box
     negate: 0
     target_bundles_drag_drop:
       accolade:
@@ -86,6 +90,12 @@ settings:
       findmyservice:
         weight: -63
         enabled: false
+      grid_boxes:
+        weight: 73
+        enabled: true
+      highlight_box:
+        weight: 74
+        enabled: true
       hours:
         weight: -62
         enabled: true

@@ -390,6 +390,14 @@ function raleigh_site_page_attachments_alter(array &$attachments) {
   //  between text input formats
   if (\Drupal::routeMatch()->getRouteName() == 'mercury_editor.editor') {
     $attachments['#attached']['library'][] = 'raleigh_site/mercury_editor_text_resize';
+
+    // COR-1519: Remove Siteimprove overlay from the page attachments on ME editor.
+    $site_improve_overlay = 'siteimprove/siteimprove.overlay_latest';
+    if (isset($attachments['#attached']['library']) && in_array($site_improve_overlay, $attachments['#attached']['library'])) {
+      $key = array_search($site_improve_overlay, $attachments['#attached']['library']);
+      unset($attachments['#attached']['library'][$key]);
+    }
+    
   }
 
   return $attachments;

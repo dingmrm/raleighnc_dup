@@ -5,11 +5,10 @@
 {% set attr = attr.addClass('js--block-link').setAttribute('data-href', block_url) %}
 {{ attach_library('cityofraleigh/block-link') }}
 {% endif %}
-
 <article {{ component.attributes('c-service-core-listing', modifiers, attr) }}>
 
   {% if icon %}
-    <div class="c-service-core-listing__icon">
+    <div class="c-service-core-listing__icon" style="background: {{ color }}">
       {{ icon }}
     </div>
   {% endif %}

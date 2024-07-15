@@ -523,6 +523,12 @@ service-teaser:
     component:
       build/components/service-teaser/service-teaser.component.css: {}
 
+# Service View
+services-view:
+  css:
+    component:
+      build/components/services-view/services-view.component.css: {}
+
 # Social Share
 social-share:
   css:

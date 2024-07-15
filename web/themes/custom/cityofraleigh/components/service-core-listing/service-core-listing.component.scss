@@ -1,7 +1,5 @@
 @import "_partials";
 
-@import '_partials';
-
 .c-service-core-listing {
   align-self: stretch;
   background: transparent;
@@ -11,6 +9,7 @@
   padding: rem(20px);
   text-align: center;
   width: 100%;
+  position: relative;
 
   &.js--block-link {
     a {

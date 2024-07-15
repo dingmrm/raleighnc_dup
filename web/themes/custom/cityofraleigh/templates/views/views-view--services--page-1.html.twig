@@ -1,4 +1,8 @@
 {{ attach_library('cityofraleigh/page-header') }}
+{{ attach_library('cityofraleigh/services-view') }}
+
+{# {% import '@cityofraleigh-components/component.twig' as component %} #}
+{% set attr = attr.addClass('c-service-core-listing') %}
 
 {% 
   set classes = [

@@ -23,15 +23,27 @@
       }
     }
   }
+
+  // Modifier
+  &.t-twilight {
+    background-color: $black-midnight-05;
+    border: 2px solid $black-midnight-05;
+    box-shadow: 0 2px 4px 2px rgba($black-midnight, 0);
+
+    &:hover {
+      border-color: $black-midnight-20;
+      box-shadow: 0 2px 4px 2px rgba($black-midnight, .2);
+    }
+  }
 }
 
 .c-service-teaser--featured {
-  background: $blue-twilight;
-  border-color: $blue-twilight;
+  background-color: $black-midnight-05;
+  border-color: $black-midnight-05;
 
   &.js--block-link {
     &:hover {
-      border-color: $blue-deep;
+      border-color: $black-midnight-20;
     }
   }
 }
@@ -45,6 +57,12 @@
   svg {
     fill: $green-dark;
   }
+
+  .t-twilight & {
+    svg {
+      fill: $blue-twilight;
+    }
+  }
 }
 
 .c-service-teaser__title {
@@ -55,6 +73,15 @@
     color: $green-dark;
     &:hover {
       color: $green-dark;
+    }
+  }
+
+  .t-twilight & {
+    a:not([class]) {
+      color: $blue-twilight;
+      &:hover {
+        color: $blue-twilight;;
+      }
     }
   }
 }

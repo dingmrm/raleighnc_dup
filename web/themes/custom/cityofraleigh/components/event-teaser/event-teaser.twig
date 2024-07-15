@@ -16,6 +16,18 @@
 {% endif %}
 
 <article {{ component.attributes('c-event-teaser', modifiers, attr) }}>
+  {% if not modifiers == 'featured' %}
+    <div class="c-event-teaser__date">
+      {%
+        include '@cityofraleigh-components/date-header/date-header.twig' with {
+          starttime: starttime,
+          endtime: starttime,
+          state: state,
+          allday: allday,
+        }
+      %}
+    </div>
+  {% endif %}
   <div class="c-event-teaser__content">
     <div class="c-event-teaser__content-details">
       <h3 class="c-event-teaser__title">

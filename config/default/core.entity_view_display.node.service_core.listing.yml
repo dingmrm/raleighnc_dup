@@ -18,6 +18,7 @@ dependencies:
     - field.field.node.service_core.field_metatags
     - field.field.node.service_core.field_social_links
     - field.field.node.service_core.field_social_media
+    - field.field.node.service_core.field_subbrand_color
     - field.field.node.service_core.field_subbrand_logo
     - field.field.node.service_core.field_subbrand_logo_media
     - field.field.node.service_core.field_subbrand_title
@@ -26,6 +27,7 @@ dependencies:
     - field.field.node.service_core.field_text_intro
     - node.type.service_core
   module:
+    - color_field
     - user
 id: node.service_core.listing
 targetEntityType: node
@@ -40,6 +42,15 @@ content:
       link: false
     third_party_settings: {  }
     weight: 0
+    region: content
+  field_subbrand_color:
+    type: color_field_formatter_text
+    label: hidden
+    settings:
+      format: hex
+      opacity: true
+    third_party_settings: {  }
+    weight: 2
     region: content
   field_subtitle:
     type: string

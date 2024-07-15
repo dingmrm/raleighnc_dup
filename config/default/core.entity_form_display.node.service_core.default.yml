@@ -18,6 +18,7 @@ dependencies:
     - field.field.node.service_core.field_metatags
     - field.field.node.service_core.field_social_links
     - field.field.node.service_core.field_social_media
+    - field.field.node.service_core.field_subbrand_color
     - field.field.node.service_core.field_subbrand_logo
     - field.field.node.service_core.field_subbrand_logo_media
     - field.field.node.service_core.field_subbrand_title
@@ -27,6 +28,7 @@ dependencies:
     - node.type.service_core
     - workflows.workflow.editor_workflow
   module:
+    - color_field
     - content_moderation
     - field_group
     - inline_entity_form
@@ -83,6 +85,7 @@ third_party_settings:
       children:
         - field_subbrand_title
         - field_subbrand_logo_media
+        - field_subbrand_color
       label: Sub-brand
       region: content
       parent_name: ''
@@ -201,6 +204,13 @@ content:
     weight: 8
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_subbrand_color:
+    type: color_field_widget_box
+    weight: 57
+    region: content
+    settings:
+      default_colors: '#000000,#4d8d41,#0d6a3d,#008099,#09436b'
     third_party_settings: {  }
   field_subbrand_logo_media:
     type: media_library_widget

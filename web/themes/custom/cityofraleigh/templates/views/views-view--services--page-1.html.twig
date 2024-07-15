@@ -20,23 +20,31 @@
   {{ title_suffix }}
   {% endblock %}
 
-  {% if header %}
+  {{ attachment_before }}
+
+  {# <div class="o-layout-subsection view-form">
+    {% include '@cityofraleigh-components/find-my-service/find-my-service.twig' %}
+  </div> #}
+
+  <hr class="view-separator" />
+
+  {% if header.area %}
     <header>
-      {{ header }}
+      {{ header.area }}
     </header>
   {% endif %}
 
-  <div class="o-layout-subsection view-form">
-    {% include '@cityofraleigh-components/find-my-service/find-my-service.twig' %}
-  </div>
-
   {% if exposed %}
-    <hr class="view-separator" />
     <div class="o-layout-subsection view-form">
     {{ exposed }}
     </div>
   {% endif %}
-  {{ attachment_before }}
+
+  {% if header.result %}
+    <div class="view-result-header">
+      {{ header.result }}
+    </div>
+  {% endif %}
 
   {% if rows -%}
     {{ rows }}

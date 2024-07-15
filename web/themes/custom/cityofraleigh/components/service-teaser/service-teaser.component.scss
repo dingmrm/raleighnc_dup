@@ -2,12 +2,12 @@
 
 .c-service-teaser {
   align-self: stretch;
-  background: $green-dark;
-  border: 2px solid $green-dark;
+  background: $black-midnight-05;
+  border: 2px solid $black-midnight-05;
   box-shadow: 0 2px 4px 2px rgba($black-midnight, 0);
   display: flex;
   flex-direction: column;
-  padding: rem(18px);
+  padding: rem(20px);
   width: 100%;
 
   &.js--block-link {
@@ -15,8 +15,8 @@
       text-decoration: none;
     }
     &:hover {
-      border-color: $green-forest;
-      box-shadow: 0 2px 4px 2px rgba($black-midnight, .25);
+      border-color: $black-midnight-20;
+      box-shadow: 0 2px 4px 2px rgba($black-midnight, .2);
       z-index: 2;
       .c-service-teaser__title a {
         text-decoration: underline;
@@ -38,26 +38,29 @@
 
 
 .c-service-teaser__icon {
-  max-width: rem(48px);
+  max-width: rem(30px);
   padding-bottom: rem(10px);
   width: 50%;
 
   svg {
-    fill: $white;
+    fill: $green-dark;
   }
 }
 
 .c-service-teaser__title {
-  color: $white;
+  color: $green-dark;
   @include fs(body);
   margin: 0;
-  a {
-    color: $white;
+  a:not([class]) {
+    color: $green-dark;
+    &:hover {
+      color: $green-dark;
+    }
   }
 }
 
 p.c-service-teaser__core-service:not(:first-child) {
-  color: #ffffff;
+  color: $black;
   @include fs(small);
   @include lh(0);
   margin: rem(12px) 0 0;
@@ -67,14 +70,9 @@ p.c-service-teaser__core-service:not(:first-child) {
     text-decoration: none;
 
     &:hover {
-      color: $blue-sky;
+      color: $black;
       text-decoration: underline;
     }
   }
 }
 
-@include bp(medium) {
-  .c-service-teaser {
-    min-height: rem(240px);
-  }
-}

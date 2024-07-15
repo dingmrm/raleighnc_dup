@@ -1,0 +1,65 @@
+@import "_partials";
+
+@import '_partials';
+
+.c-service-core-listing {
+  align-self: stretch;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: rem(20px);
+  text-align: center;
+  width: 100%;
+
+  &.js--block-link {
+    a {
+      text-decoration: none;
+    }
+    &:hover {
+      .c-service-core-listing__title a {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+
+.c-service-core-listing__icon {
+  border-radius: 50%;
+  max-width: rem(68px);
+  height: rem(68px);
+  margin-bottom: rem(12px);
+  width: 100%;
+  background: $green-dark;
+
+  svg {
+    max-width: rem(36px);
+    fill: $white;
+    padding: 0;
+  }
+}
+
+.c-service-core-listing__title {
+  color: $green-dark;
+  @include fs(body);
+  font-weight: $fw-medium;
+  margin: 0;
+
+  a:not([class]) {
+    text-decoration: none;
+    color: $green-dark;
+    &:hover {
+      color: $green-dark;
+    }
+  }
+}
+
+p.c-service-core-listing__core-subtitle {
+  color: $black;
+  @include fs(meta);
+  @include lh(0);
+  font-family: $ff-display;
+  margin: rem(4px) 0 0;
+}
+

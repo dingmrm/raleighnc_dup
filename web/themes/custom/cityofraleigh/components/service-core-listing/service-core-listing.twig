@@ -1,0 +1,31 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/service-core-listing') }}
+
+{% if (block_url) %}
+{% set attr = attr.addClass('js--block-link').setAttribute('data-href', block_url) %}
+{{ attach_library('cityofraleigh/block-link') }}
+{% endif %}
+
+<article {{ component.attributes('c-service-core-listing', modifiers, attr) }}>
+
+  {% if icon %}
+    <div class="c-service-core-listing__icon">
+      {{ icon }}
+    </div>
+  {% endif %}
+
+  {% if not page %}
+    {{ title_prefix }}
+    <h3 class="c-service-core-listing__title">
+      <a href="{{ href }}" rel="bookmark">
+        {{ label }}
+      </a>
+    </h3>
+    {{ title_suffix }}
+
+    {% if sub_title %}
+    <p class="c-service-core-listing__core-subtitle">{{ sub_title }}</p>
+    {% endif %}
+
+  {% endif %}
+</article>

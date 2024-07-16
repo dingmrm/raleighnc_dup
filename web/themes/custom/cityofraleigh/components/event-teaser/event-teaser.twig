@@ -16,7 +16,7 @@
 {% endif %}
 
 <article {{ component.attributes('c-event-teaser', modifiers, attr) }}>
-  {% if not modifiers == 'featured' %}
+  {% if 'featured' not in modifiers %}
     <div class="c-event-teaser__date">
       {%
         include '@cityofraleigh-components/date-header/date-header.twig' with {

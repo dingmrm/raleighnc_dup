@@ -1,0 +1,8 @@
+.l--highlight-stack {
+  border: solid 1px #ccc;
+}
+
+.l--highlight-stack > .l__highlights > .paragraph + .paragraph {
+  border-top: solid 1px #ccc;
+  margin-top: 0;
+}

@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display highlight stack layout.
+ *
+ * Available variables:
+ * - content: The content for this layout.
+ * - attributes: HTML attributes for the layout wrapper.
+ *
+ * @ingroup themeable
+ */
+#}
+{% if content %}
+
+  {# @DCG Drupal naming convention for CSS classes in layouts seems weird. Feel free to change it. #}
+  {%
+    set classes = [
+      'l',
+      'l--highlight-stack',
+    ]
+  %}
+
+  <div{{ attributes.addClass(classes) }}>
+    {% if content.highlights %}
+      <div {{ region_attributes.highlights.addClass('l__region', 'l__highlights') }}>
+        {{ content.highlights }}
+      </div>
+    {% endif %}
+  </div>
+
+{% endif %}

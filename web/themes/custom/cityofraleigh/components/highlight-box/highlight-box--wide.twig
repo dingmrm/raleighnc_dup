@@ -1,0 +1,17 @@
+{{ attach_library('cityofraleigh/highlight-box') }}
+
+<div{{ attributes.addClass(classes|default([])).addClass(['c-highlight-box', 'c-highlight-box--wide']) }}>
+  <div class="c-highlight-box__content">
+    <div class="c-highlight-box__image">{{ image }}</div>
+    <h3 class="c-highlight-box__heading">{{ heading }}</h3>
+    <div class="c-highlight-box__body">
+      {{ body }}
+    </div>
+  </div>
+  {% if links %}
+  <div class="c-highlight-box__links t-sky">
+    <h4 class="c-highlight-box__links-heading">{{ 'Helpful Links'|t }}</h4>
+    {{ links }}
+  </div>
+  {% endif %}
+</div>

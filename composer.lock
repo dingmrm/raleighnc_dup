@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d80721d95a177f52fe2fcfe4d53730d5",
+    "content-hash": "11a2323c7c736546d2fc887ad70da28d",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -9629,26 +9629,26 @@
         },
         {
             "name": "drupal/style_options",
-            "version": "1.0.1",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/style_options.git",
-                "reference": "1.0.1"
+                "reference": "1.1.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/style_options-1.0.1.zip",
-                "reference": "1.0.1",
-                "shasum": "cb835afc97f47611101c94405a4d2e0addfbc150"
+                "url": "https://ftp.drupal.org/files/projects/style_options-1.1.0.zip",
+                "reference": "1.1.0",
+                "shasum": "5c5cf5157ea9ce43bfffbfafcde6e67b46060318"
             },
             "require": {
-                "drupal/core": "^9 || ^10"
+                "drupal/core": "^9.2 || ^10"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.0.1",
-                    "datestamp": "1710191073",
+                    "version": "1.1.0",
+                    "datestamp": "1717467409",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"

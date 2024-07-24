@@ -138,6 +138,7 @@ module:
   raleigh_share: 0
   raleigh_site: 0
   raleigh_stale_content: 0
+  raleigh_style_options: 0
   raleigh_views: 0
   raleigh_views_arg_order_sort: 0
   recaptcha: 0

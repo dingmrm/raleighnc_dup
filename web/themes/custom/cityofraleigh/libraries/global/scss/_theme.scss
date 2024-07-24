@@ -6,27 +6,62 @@
   color: var(--color-text);
 }
 
+.t-reset {
+  --color-text: #{$clr-text};
+  --color-accent: #{$clr-accent};
+  --color-neutral: #{$clr-neutral};
+  --border-color: #{$clr-border};
+  --heading-color: #{$clr-heading};
+  --heading-color-secondary: #{$clr-heading-secondary};
+  --heading-color-tertiary: #{$clr-heading-tertiary};
+  --link-color-text: #{$clr-link};
+  --link-color-text-hover: #{$clr-link};
+}
+
 .t-forest {
   --color-text: #{$white};
+  --color-accent: #{$green-light};
+  --color-neutral: #{rgba($green-light, 0.6)};
+
+  --border-color: #{rgba($green-light, 0.6)};
+
+  --heading-color: #{$white};
+  --heading-color-secondary: #{rgba($white, 0.8)};
+  --heading-color-tertiary: #{rgba($white, 0.6)};
+
   --link-color-text: #{$white};
   --link-color-text-hover: #{$white};
+
   background-color: $green-forest;
 
   .icon {
     path {
-      fill: $green-light;
+      fill: var(--color-accent);
     }
   }
 }
 
 .t-gray {
+  --link-color-text: #{$blue-twilight};
+  --link-color-text-hover: #{$blue-twilight};
+
   background-color: $black-midnight-05;
 }
 
 .t-green {
   --color-text: #{$white};
+  --color-accent: #{$green-light};
+  --color-neutral: #{rgba($green-light, 0.6)};
+
+  --border-color: #{rgba($green-light, 0.6)};
+
+  --heading-color: #{$white};
+  --heading-color-secondary: #{rgba($white, 0.8)};
+  --heading-color-tertiary: #{rgba($white, 0.6)};
+
   --link-color-text: #{$white};
   --link-color-text-hover: #{$white};
+
   background-color: $green-dark;
 }
 
@@ -38,13 +73,24 @@
 }
 
 .t-sky {
+  --color-text: #{$clr-text};
+  --color-accent: #{$blue-computer};
+  --color-neutral: #{$clr-neutral};
+
+  --border-color: #{$clr-border};
+
+  --heading-color: #{$clr-heading};
+  --heading-color-secondary: #{$blue-twilight};
+  --heading-color-tertiary: #{$blue-twilight};
+
   --link-color-text: #{$blue-twilight};
   --link-color-text-hover: #{$blue-twilight};
+
   background-color: $blue-sky;
 
   .icon {
     path {
-      fill: $blue-computer;
+      fill: var(--color-accent);
     }
   }
 }

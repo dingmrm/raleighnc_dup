@@ -1,12 +1,17 @@
 {%
+  set color_theme = elements['#color_theme'].id|default('none')
+%}
+{%
   set classes = [
     'paragraph',
     'paragraph--type--' ~ paragraph.bundle|clean_class,
     view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
-    not paragraph.isPublished() ? 'paragraph--unpublished'
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    color_theme is not none ? 'o-layout-inset--tight'
   ]
 %}
 {% block paragraph %}
+  {{ drupal_breakpoint() }}
   <div{{ attributes.addClass(classes) }}>
     <a class="c-jump-link__target" id="{{ 'paragraph--' ~ paragraph.id() }}"></a>
     {% block content %}

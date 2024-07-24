@@ -1,0 +1,9 @@
+color_picker:
+  css:
+    component:
+      css/color-picker.css: {}
+
+css_class_radios:
+  css:
+    component:
+      css/css-class-radios.css: {}

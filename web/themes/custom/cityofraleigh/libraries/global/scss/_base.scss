@@ -17,6 +17,12 @@ html {
 
 :root {
   --color-text: #{$clr-text};
+  --color-accent: #{$clr-accent};
+  --color-neutral: #{$clr-neutral};
+  --border-color: #{$clr-border};
+  --heading-color: #{$clr-heading};
+  --heading-color-secondary: #{$clr-heading-secondary};
+  --heading-color-tertiary: #{$clr-heading-tertiary};
   --link-color-text: #{$clr-link};
   --link-color-text-hover: #{$clr-link};
 }
@@ -34,7 +40,7 @@ body {
 h1 {
   @include fs(h1);
   @include lh(0);
-  color: $clr-heading;
+  color: var(--heading-color);
   font-family: $ff-heading;
   margin: 1em 0;
 }
@@ -42,7 +48,7 @@ h1 {
 h2 {
   @include fs(h2);
   @include lh(0);
-  color: $green-medium;
+  color: var(--heading-color-secondary);
   font-family: $ff-heading;
   font-weight: $fw-medium;
   margin: 1em 0;
@@ -51,7 +57,7 @@ h2 {
 h3 {
   @include fs(h3);
   @include lh(0);
-  color: $green-medium;
+  color: var(--heading-color-secondary);
   font-family: $ff-heading;
   font-weight: $fw-medium;
   margin: 1em 0;
@@ -60,7 +66,7 @@ h3 {
 h4 {
   @include fs(h4);
   @include lh(0);
-  color: $blue-twilight;
+  color: var(--heading-color-tertiary);
   font-family: $ff-heading;
   font-weight: $fw-medium;
   margin: 1em 0;
@@ -268,7 +274,7 @@ ol {
 
       &::before {
         content: counter(content-list) ". ";
-        color: $blue-twilight;
+        color: var(--color-accent);
         font-family: $ff-sans;
         font-weight: $fw-medium;
         display: inline-block;
@@ -312,7 +318,7 @@ ol {
       counter-increment: content-list;
 
       &::before {
-        color: $blue-twilight;
+        color: var(--color-accent);
         content: counter(content-list) ". ";
         white-space: nowrap;
       }
@@ -327,7 +333,7 @@ ul {
     li {
 
       &::before {
-        color: $blue-twilight;
+        color: var(--color-accent);
         content: "•";
         white-space: nowrap;
       }

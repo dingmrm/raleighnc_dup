@@ -64,11 +64,12 @@ function raleigh_events_preprocess_node(array &$variables) {
       $date->setTimezone(new DateTimeZone($timezone));
       $variables['event_state'] = 'single';
       $variables['event_start_date'] = $date->format('M j');
-      $variables['event_start_time'] = $date->format('g:i A');
+      $variables['event_start_time'] = $date->format('g:i a');
       $variables['event_start_timestamp'] = $date->format('U');
       // Set all day event flag.
       $field_date = $node->field_date->first();
       $variables['event_all_day'] =  DateRangeAllDayHelper::isAllDay($field_date);
+      
       // Handle multiple day events.
       if ($node->field_date->end_value && $end_date = new DrupalDateTime($node->field_date->end_value, 'UTC')) {
         $end_date->setTimezone(new DateTimeZone($timezone));

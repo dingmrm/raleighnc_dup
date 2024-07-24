@@ -27,7 +27,10 @@
   {{ attachment_before }}
 
   <div class="o-layout-subsection view-form">
-    {% include '@cityofraleigh-components/find-my-service/find-my-service.twig' %}
+    {% include '@cityofraleigh-components/find-my-service/find-my-service.twig' with {
+      heading: 'Find Your Services'|t,
+      description: 'Use this tool to find services for any address within Raleigh.'|t
+		} %}
   </div>
 
   <hr class="view-separator" />

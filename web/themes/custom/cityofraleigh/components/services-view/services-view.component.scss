@@ -13,13 +13,18 @@ h2#c-service-view__section-heading {
   flex-wrap: wrap !important;
 }
 
-[data-drupal-selector="views-exposed-form-services-page-1"] .filters__inner .c-service-filter__heading {
+[data-drupal-selector="views-exposed-form-services-page-1"] .filters__inner .c-service-filter__heading,
+.find-service {
   width: 100%;
   flex: 1 0 auto;
 
-  h3 {
+  h3,
+  h3.esri-search__label {
     color: $blue-twilight;
-    margin-bottom: rem(10px);
+    margin: 0 0 rem(10px);
+    @include fs(h3);
+    font-weight: $fw-medium;
+    font-family: $ff-sans;
   }
   p {
     @include fs(body);

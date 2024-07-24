@@ -1,7 +1,9 @@
 {% include '@cityofraleigh-components/service-core-listing/service-core-listing.twig' with {
   icon: content.field_icon,
   title: label|field_value,
+  block_url: url,
   sub_title: content.field_subtitle|field_value,
   color: content.field_subbrand_color|field_value,
-  href: url
+  href: url,
+  attr: attributes,
 } %}

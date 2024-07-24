@@ -16,6 +16,12 @@
       text-decoration: none;
     }
     &:hover {
+      z-index: 2;
+
+      .c-service-core-listing__icon {
+        transform: scale(1.2);
+      }
+
       .c-service-core-listing__title a {
         text-decoration: underline;
       }
@@ -31,6 +37,7 @@
   margin-bottom: rem(12px);
   width: 100%;
   background: $green-dark;
+  transition: ease-in-out 0.3s;
 
   svg {
     max-width: rem(36px);

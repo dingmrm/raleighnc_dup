@@ -12,7 +12,7 @@ dependencies:
     - field.field.node.page.field_image_primary
     - field.field.node.page.field_metatags
     - field.field.node.page.field_subject_matter_expert
-    - field.field.node.page.field_super_title
+    - field.field.node.page.field_subtitle
     - node.type.page
     - workflows.workflow.content_administrator_workflow
   module:
@@ -134,7 +134,7 @@ content:
       placeholder: ''
       size: 60
     third_party_settings: {  }
-  field_super_title:
+  field_subtitle:
     type: string_textfield
     weight: 2
     region: content

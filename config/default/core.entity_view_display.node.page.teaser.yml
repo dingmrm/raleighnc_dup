@@ -12,7 +12,7 @@ dependencies:
     - field.field.node.page.field_image_primary
     - field.field.node.page.field_metatags
     - field.field.node.page.field_subject_matter_expert
-    - field.field.node.page.field_super_title
+    - field.field.node.page.field_subtitle
     - node.type.page
   module:
     - user
@@ -40,5 +40,5 @@ hidden:
   field_image_primary: true
   field_metatags: true
   field_subject_matter_expert: true
-  field_super_title: true
+  field_subtitle: true
   langcode: true

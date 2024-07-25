@@ -10,10 +10,15 @@
       </div>
       <div class="o-layout-h-offset-content">
         {{ title_prefix }}
-        {% if content.field_super_title|field_value %}
-          <p class="c-page-header__super-title">{{ content.field_super_title|field_value }}</p>
+        <h1 class="c-page-header__title">
+        {% if content.field_subtitle|field_value %}
+          <small>{{ label }}</small>
+          <span>{{ content.field_subtitle|field_value }}</span>
+        {% else %}
+          {{ label }}
         {% endif %}
-        <h1 class="c-page-header__title">{{ label }}</h1>
+        </h1>
+
         {{ title_suffix }}
       </div>
     </header>

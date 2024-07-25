@@ -781,3 +781,8 @@ a.skip-link.visually-hidden:active {
 .print-only {
   display: none;
 }
+
+.c-jump-link__target:first-child + *,
+.lpb-controls + .c-jump-link__target + * {
+  margin-top: 0 !important;
+}

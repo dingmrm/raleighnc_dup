@@ -12,6 +12,7 @@ dependencies:
     - field.field.node.page.field_image_primary
     - field.field.node.page.field_metatags
     - field.field.node.page.field_subject_matter_expert
+    - field.field.node.page.field_super_title
     - node.type.page
   module:
     - entity_reference_revisions
@@ -27,7 +28,7 @@ content:
   content_moderation_control:
     settings: {  }
     third_party_settings: {  }
-    weight: -20
+    weight: 0
     region: content
   field_content_erl:
     type: layout_paragraphs
@@ -36,7 +37,7 @@ content:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 1
+    weight: 3
     region: content
   field_image_primary:
     type: entity_reference_revisions_entity_view
@@ -45,7 +46,15 @@ content:
       view_mode: header
       link: ''
     third_party_settings: {  }
-    weight: 0
+    weight: 1
+    region: content
+  field_super_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
     region: content
 hidden:
   field_core_service: true

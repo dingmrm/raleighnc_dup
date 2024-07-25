@@ -71,13 +71,28 @@
   text-transform: inherit;
   letter-spacing: 0;
   text-decoration: underline;
+
   &:hover,
   &:focus {
     text-decoration: none;
   }
 }
 
-.c-highlight-box--wide {
+.c-highlight-box__links-heading {
+  @include fs(small);
+  display: none; // Only show this in the highlight stack layout.
+  color: $blue-twilight;
+  line-height: 1.71429;
+  margin: 0 0 .666em 0;
+  text-transform: uppercase;
+}
+
+//
+// Custom variant used when a highlight box is
+// placed within a highlight stack layout.
+//
+.l--highlight-stack .c-highlight-box {
+  background-color: $white;
   --highlight-box-inset: #{rem(20px)};
   display: grid;
   padding: var(--highlight-box-inset);
@@ -100,6 +115,7 @@
 
   .c-highlight-box__links {
     padding: var(--highlight-box-inset);
+    background-color: $blue-sky;
 
     a {
       @include fs(aside);
@@ -127,11 +143,7 @@
   }
 
   .c-highlight-box__links-heading {
-    @include fs(small);
-    color: $blue-twilight;
-    line-height: 1.71429;
-    margin: 0 0 .666em 0;
-    text-transform: uppercase;
+    display: block;
   }
 
   @include bp(medium) {

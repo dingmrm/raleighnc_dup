@@ -375,6 +375,18 @@ homepage:
     component:
       build/components/homepage/homepage.component.css: {}
 
+# Icon Link
+icon-link:
+  css:
+    component:
+      build/components/icon-link/icon-link.component.css: {}
+
+# Icon Links
+icon-links:
+  css:
+    component:
+      build/components/icon-links/icon-links.component.css: {}
+
 # Info
 info:
   css:

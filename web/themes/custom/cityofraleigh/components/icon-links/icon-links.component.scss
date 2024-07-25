@@ -1,0 +1,63 @@
+@import "_partials";
+
+.c-icon-links {
+  padding: rem(30px) rem(30px) rem(40px);
+}
+
+.c-icon-links__heading {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.c-icon-links__body {
+  margin-top: rem(10px);
+
+  p:not([class]) {
+    line-height: 2;
+    text-wrap: pretty;
+
+    a {
+      font-weight: $fw-bold;
+    }
+  }
+}
+
+.c-icon-links__icons {
+  margin-top: rem(40px);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  row-gap: rem(20px);
+  column-gap: rem(30px);
+
+  @include bp(medium) {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+
+  @include bp(x-large) {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    row-gap: rem(10px);
+    column-gap: rem(60px);
+  }
+}
+
+.c-icon-links__links {
+  margin-top: rem(40px);
+  margin-bottom: rem(10px);
+}
+
+.c-icon-links__links a {
+  @include link--arrow-white;
+  @include fs(body);
+  display: inline-block;
+  font-family: $ff-sans;
+  font-weight: $fw-bold;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  text-decoration: underline;
+  letter-spacing: calc(1.6em / 15);
+
+  &:hover,
+  &:focus {
+    text-decoration: none;
+  }
+}

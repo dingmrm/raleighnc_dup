@@ -54,6 +54,11 @@
 }
 
 .media__video {
+  .js-lpb-component & {
+    // Disable video controls when editing.
+    pointer-events: none;
+  }
+
   .field--name-field-media-video-embed-field {
     position: relative;
   }

@@ -11,6 +11,7 @@ dependencies:
     - paragraphs.paragraphs_type.highlight_box
     - paragraphs.paragraphs_type.highlight_stack
     - paragraphs.paragraphs_type.hours
+    - paragraphs.paragraphs_type.icon_links
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.social_media_embed
     - paragraphs.paragraphs_type.stories_block
@@ -61,6 +62,7 @@ settings:
       grid_boxes: grid_boxes
       highlight_box: highlight_box
       highlight_stack: highlight_stack
+      icon_links: icon_links
     negate: 0
     target_bundles_drag_drop:
       accolade:
@@ -101,6 +103,12 @@ settings:
         enabled: true
       hours:
         weight: -62
+        enabled: true
+      icon_link:
+        weight: 56
+        enabled: false
+      icon_links:
+        weight: 42
         enabled: true
       key_link:
         weight: -45

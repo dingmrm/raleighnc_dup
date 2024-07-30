@@ -88,6 +88,19 @@ function raleigh_site_node_access(NodeInterface $node, $op, AccountInterface $ac
         // unit matches the owner's unit.
         return AccessResult::allowed();
       }
+      // Allows users with author or editor role to update any org_unit node.
+      if ($user->hasRole('author') || $user->hasRole('editor')) {
+        // Get the node type.
+        $node_type = $node->bundle();
+        // Check if the node type is org_unit.
+        if ($node_type == 'organizational_unit') {
+          // check if the field_organizational_unit_type is equal to 81.
+          $unit_type = $node->get('field_organizational_unit_type')->target_id;
+          if ($unit_type == 81) {
+            return AccessResult::allowed();
+          }
+        }
+      }
     }
   }
 
@@ -147,9 +160,30 @@ function raleigh_site_entity_bundle_field_info_alter(&$fields, \Drupal\Core\Enti
 function raleigh_site_entity_field_access($operation, \Drupal\Core\Field\FieldDefinitionInterface $field_definition, \Drupal\Core\Session\AccountInterface $account, \Drupal\Core\Field\FieldItemListInterface $items = NULL) {
 
 
-  if ($field_definition->getTargetEntityTypeId() !== 'node') {
-    return AccessResult::neutral();
+  // if ($field_definition->getTargeEntityTypeId() !== 'node') {
+  //   return AccessResult::neutral();
+  // }
+
+  /**
+   * COR-1237: Prevents users without `edit any organizational_unit content permission` from editing
+   * the field_organization_unit_type on existing organizational_unit nodes.
+   */
+  if ($field_definition->getTargetBundle() === 'organizational_unit' && $operation == 'edit') {
+    $organizational_unit_admin_roles = [
+      'administrator',
+      'content_administrator'
+    ];
+    $is_organizational_unit_admin = !empty(array_intersect($account->getRoles(), $organizational_unit_admin_roles));
+
+    $non_admin_fields = [
+      'field_organization_unit_type',
+    ];
+    if (in_array($field_definition->getName(), $non_admin_fields)) {
+      return AccessResult::allowedIfHasPermission($account, 'edit any organizational_unit content');
+    }
+    return AccessResult::forbiddenIf(!$is_organizational_unit_admin);
   }
+  
 
   /**
    * COR-1124: Allow editors to edit only a subset of fields on Core Services.

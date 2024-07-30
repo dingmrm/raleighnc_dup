@@ -205,7 +205,6 @@ module:
   externalauth: 10
   views: 10
   paragraphs: 11
-  tac_lite: 100
 theme:
   bootstrap: 0
   stable: 0

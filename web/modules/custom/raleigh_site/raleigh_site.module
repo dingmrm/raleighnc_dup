@@ -88,7 +88,8 @@ function raleigh_site_node_access(NodeInterface $node, $op, AccountInterface $ac
         // unit matches the owner's unit.
         return AccessResult::allowed();
       }
-      // Allows users with author or editor role to update any org_unit node.
+
+      // Allows users with author or editor role to update any org_unit with Org Unit Type 81.
       if ($user->hasRole('author') || $user->hasRole('editor')) {
         // Get the node type.
         $node_type = $node->bundle();
@@ -159,29 +160,40 @@ function raleigh_site_entity_bundle_field_info_alter(&$fields, \Drupal\Core\Enti
  */
 function raleigh_site_entity_field_access($operation, \Drupal\Core\Field\FieldDefinitionInterface $field_definition, \Drupal\Core\Session\AccountInterface $account, \Drupal\Core\Field\FieldItemListInterface $items = NULL) {
 
-
-  // if ($field_definition->getTargeEntityTypeId() !== 'node') {
-  //   return AccessResult::neutral();
-  // }
-
   /**
    * COR-1237: Prevents users without `edit any organizational_unit content permission` from editing
    * the field_organization_unit_type on existing organizational_unit nodes.
    */
   if ($field_definition->getTargetBundle() === 'organizational_unit' && $operation == 'edit') {
-    $organizational_unit_admin_roles = [
-      'administrator',
-      'content_administrator'
-    ];
-    $is_organizational_unit_admin = !empty(array_intersect($account->getRoles(), $organizational_unit_admin_roles));
+    
+    $roles = $account->getRoles();
 
-    $non_admin_fields = [
-      'field_organization_unit_type',
+    // Allow users with author or editor role to edit any org_unit node.
+    $organizational_unit_author_roles = [
+      'author',
+      'editor'
     ];
-    if (in_array($field_definition->getName(), $non_admin_fields)) {
-      return AccessResult::allowedIfHasPermission($account, 'edit any organizational_unit content');
+
+    // Check if user has author or editor role.
+    $is_organizational_unit_author = !empty(array_intersect($roles, $organizational_unit_author_roles));
+
+    // Check permission for editing any organizational_unit content.
+    $access_result = AccessResult::allowedIfHasPermission($account, 'edit any organizational_unit content');
+    
+    // Must check if user has permission to edit any organizational_unit content.
+    $allowed = $access_result->isAllowed();
+
+    // Get the field name.
+    $field_name = $field_definition->getName();
+
+    // Allow authors and editors to edit all fields except field_organizational_unit_type.
+    if(!$allowed && $field_name == 'field_organizational_unit_type'){
+      return AccessResult::forbiddenIf($is_organizational_unit_author);
+    } else if($is_organizational_unit_author){
+      // Access is allowed for authors and editors based on node_access.
+      return $access_result;
     }
-    return AccessResult::forbiddenIf(!$is_organizational_unit_admin);
+
   }
   
 

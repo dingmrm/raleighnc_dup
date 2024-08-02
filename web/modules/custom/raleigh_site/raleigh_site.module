@@ -190,7 +190,7 @@ function raleigh_site_entity_field_access($operation, \Drupal\Core\Field\FieldDe
     if(!$allowed && $field_name == 'field_organizational_unit_type'){
       return AccessResult::forbiddenIf($is_organizational_unit_author);
     } else if($is_organizational_unit_author){
-      // Access is allowed for authors and editors based on node_access.
+      // Access return is neutal but authors and editors are allowed to edit based on node_access.
       return $access_result;
     }
 

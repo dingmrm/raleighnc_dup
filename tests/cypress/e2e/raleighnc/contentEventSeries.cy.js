@@ -8,9 +8,7 @@ describe('Event Series content type', () => {
     // Use must unlock the content manually or `drush sqlq "TRUNCATE TABLE content_lock"` to clear all locks.
     // NOTE: This will fail if any of the user's content is locked with content lock.
     // Use must unlock the content manually or `drush sqlq "TRUNCATE TABLE content_lock"` to clear all locks.
-    cy.drush('user:cancel', ['contentAdmin'], { 'delete-content': true})
-      .its('output')
-      .should('match', /(\[notice\] Deleted user|\[warning\] Unable to load user)/gm)
+    cy.deleteUser('contentAdmin');
 
     cy.wrap({
         machineName: 'event_series',
@@ -73,7 +71,7 @@ describe('Event Series content type', () => {
     // Check the path alias.
     //
     cy.location().should((location) => {
-      expect(location.pathname).to.eq('/parks/events/cypress-event-series-title');
+      expect(location.pathname).to.eq('/parks-and-recreation/events/cypress-event-series-title');
     });
 
   });

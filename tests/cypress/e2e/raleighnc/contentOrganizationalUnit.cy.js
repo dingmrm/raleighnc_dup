@@ -6,9 +6,7 @@ describe('Organizational Unit content type', () => {
   beforeEach(() => {
     // NOTE: This will fail if any of the user's content is locked with content lock.
     // Use must unlock the content manually or `drush sqlq "TRUNCATE TABLE content_lock"` to clear all locks.
-    cy.drush('user:cancel', ['contentAdmin'], { 'delete-content': true})
-      .its('output')
-      .should('match', /(\[notice\] Deleted user|\[warning\] Unable to load user)/gm)
+    cy.deleteUser('contentAdmin');
 
     cy.wrap({
         machineName: 'organizational_unit',
@@ -94,7 +92,7 @@ describe('Organizational Unit content type', () => {
     // Loop over the orgUnits, making edits, saving and visiting the page to verify it redirects to the correct alias
     cy.get('@orgUnits').each((orgUnit, index) => {
       if (index > 0) {
-        cy.get('a[title="Edit Page"]')
+        cy.get('.c-tabs__item > a').contains('Edit')
           .click();
         cy.location().should((location) => {
           expect(location.pathname).to.contain(
@@ -120,7 +118,5 @@ describe('Organizational Unit content type', () => {
         expect(location.pathname).to.eq(orgUnit.alias);
       });
     });
-
   });
-
 });

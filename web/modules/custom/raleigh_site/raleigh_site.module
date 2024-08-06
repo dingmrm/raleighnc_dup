@@ -76,7 +76,7 @@ function raleigh_site_node_access(NodeInterface $node, $op, AccountInterface $ac
       // Check if the node type is org_unit.
       if ($node_type == 'organizational_unit') {
         // check if the field_organizational_unit_type is equal to 81.
-        if($nodesd->hasField('field_organizational_unit_type') && !empty($node->get('field_organizational_unit_type')->target_id)) {
+        if($node->hasField('field_organizational_unit_type') && !empty($node->get('field_organizational_unit_type')->target_id)) {
           $unit_type = $node->get('field_organizational_unit_type')->target_id;
           if ($unit_type == 81) {
             return AccessResult::allowed();

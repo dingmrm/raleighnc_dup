@@ -25,7 +25,11 @@
   {% endblock %}
 
   {{ attachment_before }}
-
+  {% if pager %}
+    <div class="o-layout-subsection view-pager">
+      {{ pager }}
+    </div>
+  {% endif %}
   <div class="o-layout-subsection view-form">
     {% include '@cityofraleigh-components/find-my-service/find-my-service.twig' with {
       heading: 'Find Your Services'|t,
@@ -59,11 +63,6 @@
     {{ empty }}
   {% endif %}
 
-  {% if pager %}
-    <div class="o-layout-subsection view-pager">
-      {{ pager }}
-    </div>
-  {% endif %}
   {{ attachment_after }}
   {{ more }}
 

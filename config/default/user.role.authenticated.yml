@@ -115,6 +115,7 @@ permissions:
   - 'view paragraph content file'
   - 'view paragraph content findmyservice'
   - 'view paragraph content grid_boxes'
+  - 'view paragraph content highlight_box'  
   - 'view paragraph content hours'
   - 'view paragraph content key_link'
   - 'view paragraph content key_links'

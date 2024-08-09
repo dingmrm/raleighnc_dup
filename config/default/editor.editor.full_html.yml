@@ -102,6 +102,7 @@ settings:
         - '<dl>'
         - '<dt>'
         - '<dd>'
+        - '<div id>'
         - '<center>'
         - '<img src alt data-entity-type data-entity-uuid data-entity-substitution data-align data-caption>'
         - '<span translate>'
@@ -114,6 +115,7 @@ settings:
         - '<h5 id>'
         - '<h6 id>'
         - '<ol type>'
+        - '<table id>'
     ckeditor5_style:
       styles:
         -

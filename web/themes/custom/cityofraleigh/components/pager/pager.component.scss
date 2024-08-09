@@ -72,10 +72,12 @@
   .c-pager {
     padding-top: rem(30px);
   }
-
+/*
+	30px seems a bit much - Nicole Benes
   .c-pager__item {
     &:not(:last-child) {
       margin-right: rem(30px);
     }
   }
+*/
 }

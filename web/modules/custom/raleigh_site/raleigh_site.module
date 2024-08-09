@@ -392,20 +392,18 @@ function raleigh_site_page_attachments_alter(array &$attachments) {
     $attachments['#attached']['library'][] = 'raleigh_site/mercury_editor_text_resize';
   }
 
-
-  // Get the actual string path for the current route.
-  $path = \Drupal::service('path.current')->getPath();
   // COR-1519: Remove Siteimprove overlay from the page attachments on ME editor.
+  $path = \Drupal::service('path.current')->getPath();
   if (preg_match('/\/node\/[a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12}\/mercury-editor-preview/', $path)) {
-    $site_improve_overlay = 'siteimprove/siteimprove.overlay_latest';
-    if (isset($attachments['#attached']['library']) && in_array($site_improve_overlay, $attachments['#attached']['library'])) {
-      $site_improve_overlay = array_search($site_improve_overlay, $attachments['#attached']['library']);
-      unset($attachments['#attached']['library'][$site_improve_overlay]);
-    }
     $site_improve = 'siteimprove/siteimprove';
     if(isset($attachments['#attached']['library']) && in_array($site_improve, $attachments['#attached']['library'])) {
-      $site_improve = array_search('siteimprove/siteimprove', $attachments['#attached']['library']);
-      unset($attachments['#attached']['library'][$site_improve]);
+      $key = array_search('siteimprove/siteimprove', $attachments['#attached']['library']);
+      unset($attachments['#attached']['library'][$key]);
+    }
+    $site_improve_overlay = 'siteimprove/siteimprove.overlay_latest';
+    if (isset($attachments['#attached']['library']) && in_array($site_improve_overlay, $attachments['#attached']['library'])) {
+      $key = array_search($site_improve_overlay, $attachments['#attached']['library']);
+      unset($attachments['#attached']['library'][$key]);
     }
   }
 

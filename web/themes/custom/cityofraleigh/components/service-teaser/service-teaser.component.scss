@@ -7,7 +7,7 @@
   box-shadow: 0 2px 4px 2px rgba($black-midnight, 0);
   display: flex;
   flex-direction: column;
-  padding: rem(20px);
+  padding: rem(20px) rem(14px);
   width: 100%;
 
   &.js--block-link {
@@ -90,7 +90,7 @@ p.c-service-teaser__core-service:not(:first-child) {
   color: $black;
   @include fs(small);
   @include lh(0);
-  margin: rem(12px) 0 0;
+  margin: rem(4px) 0 0;
 
   a {
     color: inherit;

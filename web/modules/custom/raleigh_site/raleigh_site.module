@@ -386,15 +386,16 @@ function raleigh_site_page_attachments_alter(array &$attachments) {
     'title' => t('Raleigh NC'),
   ];
 
-  // COR-1414: Add a script to maintain mercury-dialog widths when switching
-  //  between text input formats
-  if (\Drupal::routeMatch()->getRouteName() == 'mercury_editor.editor') {
-    $attachments['#attached']['library'][] = 'raleigh_site/mercury_editor_text_resize';
-  }
-
-  // COR-1519: Remove Siteimprove overlay from the page attachments on ME editor.
+  // Check node path for Mercury Editor.
   $path = \Drupal::service('path.current')->getPath();
-  if (preg_match('/\/node\/[a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12}\/mercury-editor-preview/', $path)) {
+
+  if (\Drupal::routeMatch()->getRouteName() == 'mercury_editor.editor' || preg_match('/\/node\/[a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12}\/mercury-editor-preview/', $path)) {
+    
+    // COR-1414: Add a script to maintain mercury-dialog widths when switching
+    //  between text input formats
+    $attachments['#attached']['library'][] = 'raleigh_site/mercury_editor_text_resize';
+
+      // COR-1519: Remove Siteimprove overlay from the page attachments on ME editor.
     $site_improve = 'siteimprove/siteimprove';
     if(isset($attachments['#attached']['library']) && in_array($site_improve, $attachments['#attached']['library'])) {
       $key = array_search('siteimprove/siteimprove', $attachments['#attached']['library']);

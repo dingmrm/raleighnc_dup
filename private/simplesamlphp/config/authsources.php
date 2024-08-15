@@ -71,4 +71,19 @@ $config = [
 		'signature.algorithm' => 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha256',
 		'discoURL' => null,
 	],
+
+	// Staging (https://staging.raleighnc.gov)
+    'cor-sp-qa' => [
+		'saml:SP',
+		'entityID'             => 'https://qa.raleighnc.gov/simplesaml/module.php/saml/sp/metadata.php/cor-sp-qa',
+		'idp'                  => 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/',
+		'NameIDPolicy'         => null,
+		'redirect.sign'        => true,
+		'assertion.encryption' => false,
+		'sign.logout'          => true,
+		'privatekey' => 'saml.pem',
+		'certificate' => 'saml.crt',
+		'signature.algorithm' => 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha256',
+		'discoURL' => null,
+	],	
 ];

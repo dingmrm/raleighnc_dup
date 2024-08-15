@@ -251,6 +251,14 @@ directory-list:
   dependencies:
     - cityofraleigh/info
 
+# Directory Full
+directory-full:
+  css:
+    component:
+      build/components/directory-full/directory-full.css: {}
+  dependencies:
+    - cityofraleigh/info
+
 # Event Aside
 event-aside:
   css:

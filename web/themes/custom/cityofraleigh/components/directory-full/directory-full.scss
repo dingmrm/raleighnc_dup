@@ -1,0 +1,155 @@
+@import "_partials";
+
+.c-directory-full  .o-layout-section {
+  display: grid;
+  gap: rem(40px);
+
+  @include bp(large) {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    grid-template-rows: auto;
+    gap: rem(60px);
+  }
+}
+
+.c-directory-full .c-page-header{
+  @include bp(medium) {
+    grid-column: 2/11;
+  }
+}
+
+.c-directory-full-body {
+  display: grid;
+  gap: rem(40px);
+
+  @include bp(large) {
+    grid-column: 2/8;
+    display: grid;
+    grid-template-columns: subgrid;
+    gap: 60px;
+  }
+}
+
+.c-directory-full_department {
+  @include bp(large) {
+    grid-column: 1/3;
+  }
+}
+
+.c-directory-full__division {
+  @include bp(large) {
+    grid-column: 3/6;
+  }
+}
+
+.c-directory-full__board-commissions {
+  @include bp(large) {
+    grid-column: 1/7;
+  }
+}
+
+.c-directory-full__about {
+  @include bp(large) {
+    grid-column: 1/7;
+  }
+}
+
+
+header.c-page-header:not(:last-child) {
+  margin-bottom: 0;
+}
+
+.o-layout-h-offset-image {
+  margin: rem(40px) rem(40px) 0 rem(20px);
+  height: 300px;
+  max-width: 300px;
+  width: 100%;
+  bottom: -30px;
+  right: 0;
+  position: relative;
+
+  @include bp(large) {
+    position: absolute;
+    margin: rem(40px) rem(40px) 0 rem(40px);
+  }
+}
+
+.c-directory-full-content {
+  padding: rem(20px);
+  @include bp(large) {
+    padding: rem(60px);
+  }
+}
+
+
+.c-field_directory-full_job_title {
+  @include fs(h2);
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+}
+
+.c-directory-full__contact-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: rem(40px);
+  margin-top: rem(40px);
+
+  @include bp(xx-large) {
+    flex-direction: row;
+  }
+}
+
+.c-directory-full__phone-list {
+  list-style-type: none;
+  border-bottom: 2px solid $black-midnight-20;
+  margin: 0;
+  padding: 0 0 rem(20px) 0;
+  width: 100%;
+
+  @include bp(xx-large) {
+    border-bottom: 0;
+    border-right: 2px solid $black-midnight-20;
+    padding: 0 rem(40px) 0 0;
+    width: auto;
+  }
+
+}
+
+.c-directory-full__phone,
+.c-directory-full__email {
+  display: flex;
+  align-items: center;
+  margin-bottom: rem(8px);
+
+  .icon {
+    background: $white;
+    border-radius: 50%;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    height: rem(40px);
+    width: rem(40px);
+    margin-bottom: 0 !important;
+    margin-right: rem(8px);
+  }
+
+  p:not([class]):not(:first-child),
+  p:not([class]):not(:first-child) a {
+    margin-top: 0;
+    @include fs(body);
+    color: $blue-computer;
+  }
+}
+
+
+.c-directory-full .label {
+  @include fs(button);
+  text-transform: uppercase;
+  letter-spacing: rem(2px);
+  margin: 0 0 rem(12px);
+}
+
+.c-directory-full .c-directory-full-body p:first-of-type {
+  margin-top: rem(12px);
+}

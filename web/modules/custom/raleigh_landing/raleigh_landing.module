@@ -41,6 +41,8 @@ function raleigh_landing_node_insert(EntityInterface $node) {
 
 /**
  * Implements hook_ENTITY_TYPE_presave() for Config Pages.
+ *
+ * Automatically promotes nodes that are referenced by the Homepage and demotes those that were previously referenced but no longer are.
  */
 function raleigh_landing_config_pages_presave(EntityInterface $config_page) {
   if (\Drupal::routeMatch()->getRouteName() != 'config_pages.add_form') {

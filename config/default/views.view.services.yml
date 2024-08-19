@@ -452,6 +452,20 @@ display:
             offset: false
             offset_label: Offset
       sorts:
+        entityqueue_relationship_in_queue:
+          id: entityqueue_relationship_in_queue
+          table: node_field_data
+          field: entityqueue_relationship_in_queue
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          plugin_id: entity_queue_in_queue
+          order: DESC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
         entityqueue_relationship_1:
           id: entityqueue_relationship_1
           table: node_field_data
@@ -461,7 +475,7 @@ display:
           admin_label: ''
           entity_type: node
           plugin_id: entity_queue_position
-          order: DESC
+          order: ASC
           expose:
             label: ''
             field_identifier: ''

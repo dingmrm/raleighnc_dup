@@ -7,11 +7,7 @@
 {% endif %}
 <article {{ component.attributes('c-service-core-listing', modifiers, attr) }}>
 
-  {% if service_icon|field_value is not empty %}
-    <div class="c-service-core-listing__icon" style="background: {{ color }}">
-      {{ service_icon }}
-    </div>
-  {% elseif icon %}
+  {% if icon %}
     <div class="c-service-core-listing__icon" style="background: {{ color }}">
       {{ icon }}
     </div>

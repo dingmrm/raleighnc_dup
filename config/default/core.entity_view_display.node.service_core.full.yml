@@ -28,6 +28,7 @@ dependencies:
     - image.style.max_650x650
     - node.type.service_core
   module:
+    - color_field
     - entity_reference_revisions
     - link
     - media
@@ -149,6 +150,15 @@ content:
     third_party_settings: {  }
     weight: 3
     region: content
+  field_subbrand_color:
+    type: color_field_formatter_text
+    label: hidden
+    settings:
+      format: hex
+      opacity: true
+    third_party_settings: {  }
+    weight: 16
+    region: content
   field_subbrand_logo_media:
     type: media_thumbnail
     label: hidden
@@ -192,7 +202,6 @@ hidden:
   field_division_or_service_unit: true
   field_metatags: true
   field_social_media: true
-  field_subbrand_color: true
   field_subbrand_logo: true
   field_subject_matter_expert: true
   langcode: true

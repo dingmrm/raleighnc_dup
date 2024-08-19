@@ -12,6 +12,7 @@
 {% set has_subbrand = content.field_subbrand_title|field_value is not empty %}
 {% set has_featured_news = content.field_featured_news|field_value is not empty %}
 {% set has_image_primary = content.field_image_primary|field_value is not empty %}
+{% set color = content.field_subbrand_color|field_value %}
 
 {% if node.label %}
   {% set short_name = node.label %}
@@ -39,7 +40,7 @@
     <div class="o-layout-sidebar-after__primary">
       <header class="c-page-header {{ header_class }}">
         {% if content.field_icon|field_value and not has_subbrand %}
-        <div class="c-page-header__icon t-green">
+        <div class="c-page-header__icon t-green" style="background: {{ color }}">
           {{ content.field_icon }}
         </div>
         {% endif %}

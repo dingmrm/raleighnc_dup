@@ -40,6 +40,7 @@ dependencies:
     - content_moderation
     - draggableviews
     - entity_browser
+    - entityqueue
     - file
     - file_delete
     - filter
@@ -84,6 +85,7 @@ permissions:
   - 'addrow tablefield'
   - 'administer bulk_update_fields'
   - 'administer contact forms'
+  - 'administer entityqueue'
   - 'administer media'
   - 'administer nodes'
   - 'administer pages'

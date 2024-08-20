@@ -601,8 +601,8 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: '<h2 id="c-service-view__section-heading">Service Categories</h2>'
-            format: full_html
+            value: '<h2 class="c-service-view__section-heading">Service Categories</h2>'
+            format: raw_html
           tokenize: false
       display_extenders:
         metatag_display_extender:
@@ -1177,8 +1177,8 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: '<h2 id="c-service-view__section-heading">All Services</h2>'
-            format: full_html
+            value: '<h2 class="c-service-view__section-heading">All Services</h2>'
+            format: raw_html
           tokenize: false
         result:
           id: result

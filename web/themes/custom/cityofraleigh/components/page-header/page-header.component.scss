@@ -110,7 +110,31 @@
   &:first-child {
     margin-top: 0;
   }
+
+  > small {
+    @include fs(body);
+    @include lh(1);
+    color: $blue-twilight;
+    font-family: $ff-sans;
+    font-weight: 500;
+    margin-bottom: 0;
+    text-transform: uppercase;
+    display: block;
+
+    &::after {
+      content: ":";
+    }
+  }
+
+  > span {
+    display: block;
+    margin-top: rem(10px);
+  }
+
+
 }
+
+
 
 .c-page-header__dateline {
   margin-top: rem(30px);

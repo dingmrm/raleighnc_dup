@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "52ce1292171bd7de8d54498350e1048d",
+    "content-hash": "11a2323c7c736546d2fc887ad70da28d",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -6082,6 +6082,56 @@
             }
         },
         {
+            "name": "drupal/layout_paragraphs_restrictions",
+            "version": "2.0.0-alpha1",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/layout_paragraphs_restrictions.git",
+                "reference": "2.0.0-alpha1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/layout_paragraphs_restrictions-2.0.0-alpha1.zip",
+                "reference": "2.0.0-alpha1",
+                "shasum": "d1731966726ce1a1ff900f3a6ccc8aa666c46d72"
+            },
+            "require": {
+                "drupal/core": "^9 || ^10",
+                "drupal/layout_paragraphs": "*",
+                "drupal/mercury_editor": "*"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "2.0.0-alpha1",
+                    "datestamp": "1721804610",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Project has not opted into security advisory coverage!"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "justin2pin",
+                    "homepage": "https://www.drupal.org/user/278450"
+                },
+                {
+                    "name": "pixelwhip",
+                    "homepage": "https://www.drupal.org/user/275292"
+                }
+            ],
+            "description": "Provides an API for managing Layout Paragraphs restrictions.",
+            "homepage": "https://www.drupal.org/project/layout_paragraphs_restrictions",
+            "support": {
+                "source": "https://git.drupalcode.org/project/layout_paragraphs_restrictions"
+            }
+        },
+        {
             "name": "drupal/linkchecker",
             "version": "2.0.0-alpha2",
             "source": {
@@ -9579,26 +9629,26 @@
         },
         {
             "name": "drupal/style_options",
-            "version": "1.0.1",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/style_options.git",
-                "reference": "1.0.1"
+                "reference": "1.1.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/style_options-1.0.1.zip",
-                "reference": "1.0.1",
-                "shasum": "cb835afc97f47611101c94405a4d2e0addfbc150"
+                "url": "https://ftp.drupal.org/files/projects/style_options-1.1.0.zip",
+                "reference": "1.1.0",
+                "shasum": "5c5cf5157ea9ce43bfffbfafcde6e67b46060318"
             },
             "require": {
-                "drupal/core": "^9 || ^10"
+                "drupal/core": "^9.2 || ^10"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.0.1",
-                    "datestamp": "1710191073",
+                    "version": "1.1.0",
+                    "datestamp": "1717467409",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -18176,6 +18226,7 @@
         "drupal/entity_usage": 10,
         "drupal/gin_toolbar": 5,
         "drupal/inline_entity_form": 5,
+        "drupal/layout_paragraphs_restrictions": 15,
         "drupal/linkchecker": 15,
         "drupal/mercury_editor_content_lock": 15,
         "drupal/node_revision_delete": 10,

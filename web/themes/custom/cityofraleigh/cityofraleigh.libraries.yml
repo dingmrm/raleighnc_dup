@@ -1,3 +1,9 @@
+colors:
+  version: 1.0.x
+  css:
+    theme:
+      build/libraries/colors/colors.css: { }
+
 global:
   version: 1.0.x
   css:
@@ -15,6 +21,7 @@ global:
     js/userway.js: {}
   dependencies:
     - core/jquery
+    - cityofraleigh/colors
 
 a11yDialog:
   version: 7.0.x
@@ -368,6 +375,18 @@ homepage:
     component:
       build/components/homepage/homepage.component.css: {}
 
+# Icon Link
+icon-link:
+  css:
+    component:
+      build/components/icon-link/icon-link.component.css: {}
+
+# Icon Links
+icon-links:
+  css:
+    component:
+      build/components/icon-links/icon-links.component.css: {}
+
 # Info
 info:
   css:
@@ -616,4 +635,3 @@ internal-comms:
   css:
     theme:
       libraries/internal-comms/internal-comms.css: {}
-

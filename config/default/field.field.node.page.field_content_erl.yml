@@ -9,7 +9,9 @@ dependencies:
     - paragraphs.paragraphs_type.file
     - paragraphs.paragraphs_type.grid_boxes
     - paragraphs.paragraphs_type.highlight_box
+    - paragraphs.paragraphs_type.highlight_stack
     - paragraphs.paragraphs_type.hours
+    - paragraphs.paragraphs_type.icon_links
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.social_media_embed
     - paragraphs.paragraphs_type.stories_block
@@ -59,120 +61,131 @@ settings:
       text_and_image: text_and_image
       grid_boxes: grid_boxes
       highlight_box: highlight_box
+      highlight_stack: highlight_stack
+      icon_links: icon_links
     negate: 0
     target_bundles_drag_drop:
       accolade:
-        weight: -58
+        weight: -68
         enabled: false
       address:
-        weight: -69
+        weight: -79
         enabled: false
       boards_commissions_or_committees:
-        weight: -44
-        enabled: false
-      department_directory:
-        weight: -43
-        enabled: false
-      document_links:
-        weight: -42
-        enabled: false
-      erl_section:
-        weight: -68
-        enabled: true
-      events_embed:
-        weight: -40
-        enabled: false
-      file:
-        weight: -67
-        enabled: true
-      findmyservice:
-        weight: -39
-        enabled: false
-      grid_boxes:
-        weight: 73
-        enabled: true
-      highlight_box:
-        weight: 74
-        enabled: true
-      hours:
-        weight: -52
-        enabled: true
-      key_link:
-        weight: 48
-        enabled: false
-      key_links:
-        weight: 49
-        enabled: false
-      map:
-        weight: -61
-        enabled: true
-      no_header_text:
-        weight: -38
-        enabled: false
-      non_document_links:
-        weight: -37
-        enabled: false
-      place:
-        weight: -66
-        enabled: false
-      project_phase:
-        weight: -65
-        enabled: false
-      sitewide_alert:
-        weight: -36
-        enabled: false
-      social_media:
-        weight: -56
-        enabled: false
-      social_media_embed:
-        weight: -51
-        enabled: true
-      social_media_link:
         weight: -54
         enabled: false
-      stories_block:
-        weight: -64
-        enabled: true
-      stories_cta:
-        weight: -62
-        enabled: false
-      stories_curated_content:
-        weight: -60
-        enabled: false
-      stories_image:
-        weight: -59
-        enabled: true
-      stories_link_list:
-        weight: -57
-        enabled: true
-      stories_quote:
-        weight: -55
-        enabled: true
-      stories_slideshow:
+      department_directory:
         weight: -53
-        enabled: true
-      stories_table:
-        weight: -50
-        enabled: true
-      stories_text:
-        weight: -49
-        enabled: true
-      stories_views:
-        weight: -48
         enabled: false
-      stories_web_video:
-        weight: -47
+      document_links:
+        weight: -52
+        enabled: false
+      erl_section:
+        weight: -78
         enabled: true
-      table:
-        weight: -45
+      events_embed:
+        weight: -50
+        enabled: false
+      file:
+        weight: -77
         enabled: true
-      table_search:
-        weight: -46
+      findmyservice:
+        weight: -49
+        enabled: false
+      grid_boxes:
+        weight: -43
         enabled: true
-      text_and_image:
+      highlight_box:
+        weight: -42
+        enabled: true
+      highlight_stack:
         weight: -41
         enabled: true
-      video_gallery:
+      hours:
+        weight: -62
+        enabled: true
+      icon_link:
+        weight: 56
+        enabled: false
+      icon_links:
+        weight: 42
+        enabled: true
+      key_link:
+        weight: -45
+        enabled: false
+      key_links:
+        weight: -44
+        enabled: false
+      map:
+        weight: -71
+        enabled: true
+      no_header_text:
+        weight: -48
+        enabled: false
+      non_document_links:
+        weight: -47
+        enabled: false
+      place:
+        weight: -76
+        enabled: false
+      project_phase:
+        weight: -75
+        enabled: false
+      sitewide_alert:
+        weight: -46
+        enabled: false
+      social_media:
+        weight: -66
+        enabled: false
+      social_media_embed:
+        weight: -61
+        enabled: true
+      social_media_link:
+        weight: -64
+        enabled: false
+      stories_block:
+        weight: -74
+        enabled: true
+      stories_cta:
+        weight: -72
+        enabled: false
+      stories_curated_content:
+        weight: -70
+        enabled: false
+      stories_image:
+        weight: -69
+        enabled: true
+      stories_link_list:
+        weight: -67
+        enabled: true
+      stories_quote:
+        weight: -65
+        enabled: true
+      stories_slideshow:
         weight: -63
+        enabled: true
+      stories_table:
+        weight: -60
+        enabled: true
+      stories_text:
+        weight: -59
+        enabled: true
+      stories_views:
+        weight: -58
+        enabled: false
+      stories_web_video:
+        weight: -57
+        enabled: true
+      table:
+        weight: -55
+        enabled: true
+      table_search:
+        weight: -56
+        enabled: true
+      text_and_image:
+        weight: -51
+        enabled: true
+      video_gallery:
+        weight: -73
         enabled: true
 field_type: entity_reference_revisions

@@ -10,7 +10,15 @@
       </div>
       <div class="o-layout-h-offset-content">
         {{ title_prefix }}
-        <h1 class="c-page-header__title">{{ label }}</h1>
+        <h1 class="c-page-header__title">
+        {% if content.field_subtitle|field_value %}
+          <small>{{ label }}</small>
+          <span>{{ content.field_subtitle|field_value }}</span>
+        {% else %}
+          {{ label }}
+        {% endif %}
+        </h1>
+
         {{ title_suffix }}
       </div>
     </header>
@@ -19,7 +27,7 @@
       {% if content %}
         {{ content.field_content_erl }}
       {% endif %}
-      
+
       {{ drupal_region('midcontent') }}
       {{ drupal_region('postcontent') }}
     </div>

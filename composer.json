@@ -277,7 +277,8 @@
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch",
           "Issue #2940605: Can only intentionally re-render an entity with references 20 times": "https://www.drupal.org/files/issues/2019-12-04/drupal-entity_re-rendering_limited-2940605-19.patch",
           "Issue #2950869: Entity queries querying the latest revision very slow with lots of revisions:": "https://git.drupalcode.org/project/drupal/-/merge_requests/3289/diffs.patch",
-          "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2023-05-25/2977362.patch"
+          "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2023-05-25/2977362.patch",
+                      "https://www.drupal.org/project/drupal/issues/3277737 - user clicks Add new media and removes existing media items": "https://www.drupal.org/files/issues/2023-08-10/3277737-9.4.x-32.patch"
         },
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"

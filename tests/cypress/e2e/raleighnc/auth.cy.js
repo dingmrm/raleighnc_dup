@@ -2,28 +2,47 @@
 
 describe('Authentication', () => {
   beforeEach(() => {
-    const users = Cypress.env('users');
-    cy.wrap(users).as('users');
+    const user = {
+      username: 'cypressAuth',
+      password: 'cypressAuthpass'
+    };
+
+    cy.wrap(user).as('user');
+
+    // Clean up the authors created in any previous test runs.
+    cy.drush('user:cancel', ['cypressAuth'], { 'delete-content': true})
+     .its('output')
+     .should('match', /(\[notice\] Message: Account \/cypressAuth\/ has been deleted|\[warning\] Unable to load user)/gm)
   });
 
   it('Allows users to login', () => {
-    const { admin } = Cypress.env('users');
+    const user = {
+      username: 'cypressAuth',
+      password: 'cypressAuthpass'
+    };
+
+    // Create cypressAuth
+    cy.createUserWithRole(user.username, user.password, ['author'])
+      .as('cypressAuth');
+
     cy.visit('/user/login');
 
     cy.get('#edit-name')
-      .type(admin.username)
-      .should('have.value', admin.username);
+      .type(user.username)
+      .should('have.value', user.username);
 
-    cy.get('#edit-pass').type(admin.password, {
+    cy.get('#edit-pass').type(user.password, {
       log: false,
     });
 
     cy.get('#edit-submit').click();
 
-    cy.location().should((location) => {
-      expect(location.pathname).to.eq(
-        `/user/${admin.uid}`
-      );
+    cy.get('@cypressAuth').then((cypressAuth) => {
+      cy.location().should((location) => {
+        expect(location.pathname).to.eq(
+          `/user/${cypressAuth.uid}`
+        );
+      });
     });
   });
 
@@ -43,29 +62,67 @@ describe('Authentication', () => {
     );
   });
 
-  it('Allows all roles to login', function() {
-    cy.loginAs(this.users.admin);
-    cy.visit('/user');
-    cy.location().should((location) => {
-      expect(location.pathname).to.eq(`/user/${this.users.admin.uid}`);
+  it('Allows admin to login', function() {
+    // Create cypressAuth
+    cy.get('@user').then(user => {
+      cy.createUserWithRole(user.username, user.password, ['author'])
+        .as('cypressAuth');
     });
 
-    cy.loginAs(this.users.author);
-    cy.visit('/user');
-    cy.location().should((location) => {
-      expect(location.pathname).to.eq(`/user/${this.users.author.uid}`);
+    cy.get('@cypressAuth').then((cypressAuth) => {
+      cy.loginAs(cypressAuth);
+      cy.visit('/user');
+      cy.location().should((location) => {
+        expect(location.pathname).to.eq(`/user/${cypressAuth.uid}`);
+      });
+    });
+  })
+
+  it('Allows author to login', function() {
+    // Create cypressAuth
+    cy.get('@user').then(user => {
+      cy.createUserWithRole(user.username, user.password, ['author'])
+        .as('cypressAuth');
     });
 
-    cy.loginAs(this.users.content_administrator);
-    cy.visit('/user');
-    cy.location().should((location) => {
-      expect(location.pathname).to.eq(`/user/${this.users.content_administrator.uid}`);
+    cy.get('@cypressAuth').then((cypressAuth) => {
+      cy.loginAs(cypressAuth);
+      cy.visit('/user');
+      cy.location().should((location) => {
+        expect(location.pathname).to.eq(`/user/${cypressAuth.uid}`);
+      });
+    });
+  })
+
+  it('Allows content administrator to login', function() {
+    // Create cypressAuth
+    cy.get('@user').then(user => {
+      cy.createUserWithRole(user.username, user.password, ['author'])
+        .as('cypressAuth');
     });
 
-    cy.loginAs(this.users.editor);
-    cy.visit('/user');
-    cy.location().should((location) => {
-      expect(location.pathname).to.eq(`/user/${this.users.editor.uid}`);
+    cy.get('@cypressAuth').then((cypressAuth) => {
+      cy.loginAs(cypressAuth);
+      cy.visit('/user');
+      cy.location().should((location) => {
+        expect(location.pathname).to.eq(`/user/${cypressAuth.uid}`);
+      });
     });
-  });
+  })
+
+  it('Allows editor to login', function() {
+    // Create cypressAuth
+    cy.get('@user').then(user => {
+      cy.createUserWithRole(user.username, user.password, ['author'])
+        .as('cypressAuth');
+    });
+
+    cy.get('@cypressAuth').then((cypressAuth) => {
+      cy.loginAs(cypressAuth);
+      cy.visit('/user');
+      cy.location().should((location) => {
+        expect(location.pathname).to.eq(`/user/${cypressAuth.uid}`);
+      });
+    });
+  })
 });

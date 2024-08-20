@@ -271,3 +271,36 @@
 .c-page-header__subbrand-logo {
   width: 100%;
 }
+
+
+//----------------------------------------------
+// Modifying page header
+// ---------------------------------------------
+
+.c-page-header__title-image-wrapper {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  @include bp(large) {
+    flex-direction: row;
+  }
+}
+
+.c-page-header__title-image-wrapper .c-page-header__title {
+  margin: 0;
+}
+
+.c-page-header__title-image-wrapper .c-page-header__title-image {
+  max-width: rem(325px);
+  width: 100%;
+  margin-right: $sp-loose;
+  flex: 1 0 auto;
+}
+
+.c-page-header__title-image-wrapper .c-page-header__sub-title {
+  display: block;
+  @include fs(body);
+  text-transform: uppercase;
+  color: $blue-deep;
+}

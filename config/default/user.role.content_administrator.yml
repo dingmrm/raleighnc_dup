@@ -38,6 +38,7 @@ dependencies:
     - contact
     - content_lock
     - content_moderation
+    - contextual
     - draggableviews
     - entity_browser
     - entityqueue
@@ -62,6 +63,7 @@ weight: -6
 is_admin: false
 permissions:
   - 'access administration pages'
+  - 'access contextual links'
   - 'access department_entity_reference entity browser pages'
   - 'access draggableviews'
   - 'access files overview'

@@ -215,11 +215,18 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_subbrand_color:
-    type: color_field_widget_html5
+    type: color_field_widget_spectrum
     weight: 57
     region: content
     settings:
-      show_extra: false
+      show_input: '1'
+      show_palette: '1'
+      palette: '["#000000","#4d8d41","#0d6a3d","#008099","#09436b"]'
+      show_palette_only: '0'
+      show_buttons: '0'
+      cancel_text: Cancel
+      choose_text: Choose
+      allow_empty: '1'
     third_party_settings: {  }
   field_subbrand_logo_media:
     type: media_library_widget

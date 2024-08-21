@@ -4,50 +4,68 @@
 
   @include bp(large) {
     display: grid;
-    gap: rem(40px);
     grid-template-columns: repeat(11, 1fr);
     grid-template-rows: auto;
-    gap: rem(60px);
+    gap: 60px;
   }
 }
 
 .c-directory-full .c-page-header{
-  @include bp(medium) {
-    grid-column: 1/12;
-  }
+  display: flex;
+  flex-direction: column-reverse;
+  position: relative;
 
   @include bp(large) {
-    display: flex;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: auto;
+    align-items: end;
+    grid-column: 2/11;
   }
 
-  @include bp(x-large) {
-    grid-column: 2/11;
+  @include bp(none large){
+    &:before {
+      content: "";
+      display: block;
+      height: rem(50px);
+      width: 100%;
+      background: $white;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
   }
 }
 
 .c-directory-full-body {
+  gap: rem(40px);
+  display: flex;
+  flex-direction: column;
 
   @include bp(large) {
     display: grid;
-    gap: rem(40px);
-    grid-column: 1/11;
     grid-template-columns: subgrid;
-    gap: 60px;
-  }
-
-  @include bp(x-large) {
-    grid-column: 2/8;
+    grid-template-rows: auto;
+    grid-column: 2/11;
   }
 }
 
 .c-directory-full_department {
   @include bp(large) {
+    grid-column: 1/6;
+  }
+
+  @include bp(x-large) {
     grid-column: 1/3;
   }
 }
 
 .c-directory-full__division {
   @include bp(large) {
+    grid-column: 6/12;
+  }
+
+  @include bp(x-large) {
     grid-column: 3/6;
   }
 }
@@ -59,38 +77,46 @@
 }
 
 .c-directory-full__about {
+
   @include bp(large) {
+    grid-column: 1/13;
+  }
+
+  @include bp(x-large) {
     grid-column: 1/7;
   }
 }
 
 
 header.c-page-header:not(:last-child) {
-  margin-bottom: rem(60px);
+  margin-bottom: rem(40px);
 
   @include bp(large) {
-    margin-bottom: 0;
+    margin-bottom: rem(60px);
   }
 }
 
 .o-layout-h-offset-image {
   margin: 0 rem(40px) 0 rem(20px);
-  height: 300px;
-  max-width: 300px;
+  height: auto;
+  max-width: rem(240px);
   width: 100%;
-  bottom: -30px;
   right: 0;
   position: relative;
 
   @include bp(large) {
     position: absolute;
-    margin: rem(40px) rem(40px) 0 rem(40px);
+    max-width: rem(300px);
+    margin: rem(40px) rem(40px) rem(-30px) rem(40px);
+    grid-column: 7/11;
   }
 }
 
 .c-directory-full-content {
   padding: rem(20px);
+
   @include bp(large) {
+    grid-column: 1/7;
     padding: rem(60px);
   }
 }
@@ -106,25 +132,29 @@ header.c-page-header:not(:last-child) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: rem(20px);
-  margin-top: rem(20px);
+  margin-top: $sp-tight;
 
-  @include bp(medium) {
-    gap: rem(40px);
+  @include bp(large) {
+    gap: rem(20px);
     margin-top: rem(40px);
   }
 
   @include bp(xx-large) {
     flex-direction: row;
+    gap: rem(40px);
   }
 }
 
 .c-directory-full__phone-list {
   list-style-type: none;
-  border-bottom: 2px solid $black-midnight-20;
   margin: 0;
-  padding: 0 0 rem(20px) 0;
+  padding: 0;
   width: 100%;
+
+  @include bp(large) {
+    border-bottom: 2px solid $black-midnight-20;
+    padding: 0 0 $sp-tight;
+  }
 
   @include bp(xx-large) {
     border-bottom: 0;
@@ -147,17 +177,27 @@ header.c-page-header:not(:last-child) {
     display: flex !important;
     align-items: center;
     justify-content: center;
-    height: rem(40px);
-    width: rem(40px);
+    height: rem(32px);
+    width: rem(32px);
     margin-bottom: 0 !important;
     margin-right: rem(8px);
+
+    @include bp(large) {
+      height: rem(40px);
+      width: rem(40px);
+    }
   }
 
   p:not([class]):not(:first-child),
   p:not([class]):not(:first-child) a {
     margin-top: 0;
-    @include fs(body);
+    @include fs(small);
     color: $blue-computer;
+    
+    @include bp(large) {
+      
+      @include fs(body);
+    }
   }
 }
 

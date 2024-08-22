@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: RbXLSN3eddkWTH4ta3NtbMcvUu_pxKXIpUfFNJMQzQU
 id: stories_table
-label: 'Table - Structured'
+label: 'Table - Structured (DEPRECATED)'
 icon_uuid: 69bc11d5-9d20-45f0-85fe-9f9902cd1c5b
 icon_default: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABcSURBVHgB7dKxDcAgDETRO5RBWM5LheHiTRxRkNZCylH5NVAgkPUh7H4AdkjQm+7yKfr17YcRf7IRc2kQqwdSXDFU5BPsfdM17cbZipyqyKmKnKrIqQORGQ4V0l8QPSQSzAPmiQAAAABJRU5ErkJggg=='
 description: 'A structured table that supports importing from .CSV files'

@@ -32,7 +32,6 @@ settings:
     target_bundles:
       map: map
       stories_image: stories_image
-      stories_table: stories_table
       stories_text: stories_text
       stories_web_video: stories_web_video
       text_and_image: text_and_image

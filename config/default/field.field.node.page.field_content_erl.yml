@@ -53,11 +53,9 @@ settings:
       stories_slideshow: stories_slideshow
       hours: hours
       social_media_embed: social_media_embed
-      stories_table: stories_table
       stories_text: stories_text
       stories_web_video: stories_web_video
       table_search: table_search
-      table: table
       text_and_image: text_and_image
       grid_boxes: grid_boxes
       highlight_box: highlight_box

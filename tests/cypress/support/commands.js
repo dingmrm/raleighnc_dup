@@ -164,6 +164,18 @@ Cypress.Commands.add('createUserWithRole', (username, password, roles = []) => {
     })
 });
 
+Cypress.Commands.add('deleteUser', (username) => {
+  cy.drush('sqlq', ['"TRUNCATE TABLE content_lock"'])
+    .its('output')
+    .should('match', / /gm);
+  Cypress.log({
+    message: `Delete: ${username}`,
+  });
+  cy.drush('user:cancel', [username], { 'delete-content': true})
+    .its('output')
+    .should('match', new RegExp(`(\\[notice\\] Message: Account \\/${username}\\/ has been deleted|\\[warning\\] Unable to load user)`, 'gm'))
+});
+
 Cypress.Commands.add(
   'typeCkeditor',
   {

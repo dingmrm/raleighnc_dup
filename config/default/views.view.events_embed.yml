@@ -478,7 +478,6 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
-        - user
         - 'user.node_grants:view'
         - user.permissions
       tags:
@@ -868,7 +867,6 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url
-        - user
         - 'user.node_grants:view'
         - user.permissions
       tags:
@@ -880,6 +878,9 @@ display:
     display_plugin: embed
     position: 1
     display_options:
+      defaults:
+        use_ajax: false
+      use_ajax: true
       display_description: ''
       display_extenders:
         metatag_display_extender:
@@ -892,7 +893,6 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
-        - user
         - 'user.node_grants:view'
         - user.permissions
       tags:

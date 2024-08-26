@@ -45,13 +45,11 @@ settings:
       stories_link_list: stories_link_list
       stories_quote: stories_quote
       stories_slideshow: stories_slideshow
-      stories_table: stories_table
       stories_web_video: stories_web_video
       map: map
       social_media_embed: social_media_embed
       events_embed: events_embed
       table_search: table_search
-      table: table
       text_and_image: text_and_image
       video_gallery: video_gallery
       highlight_box: highlight_box
@@ -151,7 +149,7 @@ settings:
         enabled: true
       stories_table:
         weight: -56
-        enabled: true
+        enabled: false
       stories_text:
         weight: -69
         enabled: true
@@ -163,7 +161,7 @@ settings:
         enabled: true
       table:
         weight: -44
-        enabled: true
+        enabled: false
       table_search:
         weight: -45
         enabled: true

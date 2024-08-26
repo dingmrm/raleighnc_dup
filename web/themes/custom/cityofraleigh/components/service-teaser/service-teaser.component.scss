@@ -50,9 +50,12 @@
 
 
 .c-service-teaser__icon {
-  max-width: rem(30px);
-  padding-bottom: rem(10px);
-  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: rem(30px);
+  width: rem(30px);
+  margin-bottom: rem(10px);
 
   svg {
     fill: $green-dark;

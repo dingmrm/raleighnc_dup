@@ -17,6 +17,7 @@ dependencies:
     - field.field.node.service_core.field_metatags
     - field.field.node.service_core.field_social_links
     - field.field.node.service_core.field_social_media
+    - field.field.node.service_core.field_subbrand_color
     - field.field.node.service_core.field_subbrand_logo
     - field.field.node.service_core.field_subbrand_logo_media
     - field.field.node.service_core.field_subbrand_title
@@ -185,6 +186,7 @@ hidden:
   field_featured_news: true
   field_social_links: true
   field_social_media: true
+  field_subbrand_color: true
   field_subject_matter_expert: true
   langcode: true
   links: true

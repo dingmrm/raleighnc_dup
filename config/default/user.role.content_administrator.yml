@@ -38,8 +38,10 @@ dependencies:
     - contact
     - content_lock
     - content_moderation
+    - contextual
     - draggableviews
     - entity_browser
+    - entityqueue
     - file
     - file_delete
     - filter
@@ -61,6 +63,7 @@ weight: -6
 is_admin: false
 permissions:
   - 'access administration pages'
+  - 'access contextual links'
   - 'access department_entity_reference entity browser pages'
   - 'access draggableviews'
   - 'access files overview'
@@ -84,6 +87,7 @@ permissions:
   - 'addrow tablefield'
   - 'administer bulk_update_fields'
   - 'administer contact forms'
+  - 'administer entityqueue'
   - 'administer media'
   - 'administer nodes'
   - 'administer pages'

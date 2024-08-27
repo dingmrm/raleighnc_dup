@@ -1,0 +1,26 @@
+uuid: f251c77a-84b0-438e-a579-f9480b7a848b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_no_header_text_body
+    - filter.format.basic_html
+    - filter.format.restricted_html
+    - paragraphs.paragraphs_type.icon_links
+  module:
+    - text
+id: paragraph.icon_links.field_no_header_text_body
+field_name: field_no_header_text_body
+entity_type: paragraph
+bundle: icon_links
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+    - restricted_html
+field_type: text_long

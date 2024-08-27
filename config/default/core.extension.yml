@@ -80,6 +80,7 @@ module:
   language: 0
   layout_discovery: 0
   layout_paragraphs: 0
+  layout_paragraphs_restrictions: 0
   legacy_me_layouts: 0
   link: 0
   linkchecker: 0
@@ -131,6 +132,7 @@ module:
   raleigh_fieldformatter: 0
   raleigh_gtranslate: 0
   raleigh_landing: 0
+  raleigh_layouts: 0
   raleigh_notranslate: 0
   raleigh_petition_council: 0
   raleigh_places: 0
@@ -138,6 +140,7 @@ module:
   raleigh_share: 0
   raleigh_site: 0
   raleigh_stale_content: 0
+  raleigh_style_options: 0
   raleigh_views: 0
   raleigh_views_arg_order_sort: 0
   recaptcha: 0

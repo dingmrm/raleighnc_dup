@@ -8,18 +8,28 @@
       <div class="c-page-header__image o-layout-subsection">
         {{ content.field_image_primary|field_value }}
       </div>
-      <div class="o-layout-h-offset-content">
-        {{ title_prefix }}
-        <h1 class="c-page-header__title">{{ label }}</h1>
-        {{ title_suffix }}
-      </div>
+      {% block image_title %}
+        <div class="o-layout-h-offset-content">
+          {{ title_prefix }}
+          <h1 class="c-page-header__title">
+          {% if content.field_subtitle|field_value %}
+            <small>{{ label }}</small>
+            <span>{{ content.field_subtitle|field_value }}</span>
+          {% else %}
+            {{ label }}
+          {% endif %}
+          </h1>
+
+          {{ title_suffix }}
+        </div>
+      {% endblock %}
     </header>
 
     <div class="page-content o-layout-h-offset-content">
       {% if content %}
         {{ content.field_content_erl }}
       {% endif %}
-      
+
       {{ drupal_region('midcontent') }}
       {{ drupal_region('postcontent') }}
     </div>

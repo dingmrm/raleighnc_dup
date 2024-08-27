@@ -1,0 +1,30 @@
+options:
+  color_theme:
+    plugin: raleigh_color_picker
+    label: Color Theme
+    library: cityofraleigh/colors
+    default: none
+    options:
+      none:
+        label: None
+        class: t-none
+      gray:
+        label: Gray
+        class: t-gray
+        value: var(--cor-black-midnight-05)
+      sky:
+        label: Sky
+        class: t-sky
+        value: var(--cor-blue-sky)
+      forest:
+        label: Forest
+        class: t-forest
+        value: var(--cor-green-forest)
+
+contexts:
+  paragraphs:
+    stories_text:
+      options:
+        color_theme: true
+
+  layout: {}

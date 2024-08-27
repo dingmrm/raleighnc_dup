@@ -38,13 +38,13 @@
     <div class="c-date-header__time">
     {# Same start and end time on the same day #}
     {% if starttime|date('j F Y') == endtime|date('j F Y') and starttime|date('g:iA') == endtime|date('g:iA') %}
-      {{ starttime|date('g:ia')|cor_date }}
+      {{ starttime|date('g:i a')|cor_date }}
     {% else %}
     {# Different start and end times #}
    {% apply spaceless %}
-      {{ starttime|date('g:ia')|cor_date -}}
+      {{ starttime|date('g:i')|cor_date -}}
       {% if endtime -%}
-        – {{- endtime|date('g:ia')|cor_date }}
+        – {{- endtime|date('g:i a')|cor_date }}
       {% endif %}
     {% endapply %}
     {% endif %}

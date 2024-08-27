@@ -1,0 +1,19 @@
+{% extends "node--page--full.html.twig" %}
+
+{% block image_title %}
+  <div class="o-layout-h-offset-content c-page-header__title-image-wrapper">
+    {{ title_prefix }}
+    <div class="c-page-header__title-image">
+      <img src="/themes/custom/cityofraleigh/images/Top-issues.svg" alt="Top issues">
+    </div>
+    <h1 class="c-page-header__title">
+      {% if content.field_subtitle|field_value %}
+        <span class="c-page-header__sub-title">{{ content.field_subtitle|field_value }}</span>
+        {{ label }}
+      {% else %}
+        {{ label }}
+      {% endif %}
+    </h1>
+    {{ title_suffix }}
+  </div>
+{% endblock %}

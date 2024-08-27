@@ -260,6 +260,30 @@
   }
 }
 
+.o-layout-grid--5 {
+
+  > * {
+    flex-basis: auto;
+    flex-grow: 0;
+    padding: 1px;
+    width: 100%;
+    min-width: 180px;
+
+    @include bp(small) {
+      width: percentage(1 / 2);
+    }
+    @include bp(medium) {
+      width: percentage(1 / 3);
+    }
+    @include bp(large) {
+      width: percentage(1 / 4);
+    }
+    @include bp(larger) {
+      width: percentage(1 / 5);
+    }
+  }
+}
+
 .o-layout-grid--6 {
 
   > * {

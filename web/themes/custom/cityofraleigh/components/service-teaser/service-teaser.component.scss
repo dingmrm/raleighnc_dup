@@ -34,6 +34,16 @@
       border-color: $black-midnight-20;
       box-shadow: 0 2px 4px 2px rgba($black-midnight, .2);
     }
+
+    .path-frontpage & {
+      background-color: $blue-twilight;
+      border: 2px solid $blue-twilight;
+
+      &:hover {
+        background-color: $blue-twilight;
+        border: 2px solid $blue-twilight;
+      }
+    }
   }
 }
 
@@ -66,6 +76,12 @@
     svg {
       fill: $blue-twilight;
     }
+    
+    .path-frontpage & {
+      svg {
+        fill: $white;
+      }
+    }
   }
 }
 
@@ -85,6 +101,15 @@
       color: $blue-twilight;
       &:hover {
         color: $blue-twilight;;
+      }
+    }
+
+    .path-frontpage & {
+      a:not([class]) {
+        color: $white;
+        &:hover {
+          color: $white;
+        }
       }
     }
   }

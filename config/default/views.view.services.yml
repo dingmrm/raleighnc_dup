@@ -982,7 +982,7 @@ display:
           exposed: true
           expose:
             operator_id: field_core_service_target_id_reference_op
-            label: 'Core Service:'
+            label: 'Service Categories:'
             description: ''
             use_operator: false
             operator: field_core_service_target_id_reference_op

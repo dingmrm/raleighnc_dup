@@ -5,19 +5,21 @@
  * Contains raleigh_site.module.
  */
 
+use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Config\FileStorage;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\Core\Field\FieldDefinitionInterface;
+use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\BubbleableMetadata;
 use Drupal\Core\Routing\RouteMatchInterface;
-use Drupal\Core\Session\AccountInterface;
 use Drupal\node\NodeInterface;
 use Drupal\user\Entity\User;
 use Drupal\Core\Database\Database;
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Menu\MenuTreeParameters;
-
 use Drupal\node\Entity\Node;
 
 /**
@@ -68,6 +70,25 @@ function raleigh_site_node_access(NodeInterface $node, $op, AccountInterface $ac
     }
 
     $user = User::load($account->id());
+
+    // Allows users with author or editor role to update any org_unit with Org Unit Type 81.
+    if ($user->hasRole('author') || $user->hasRole('editor')) {
+      // Get the node type.
+      $node_type = $node->bundle();
+      // Check if the node type is org_unit.
+      if ($node_type == 'organizational_unit') {
+        // check if the field_organizational_unit_type is equal to 81.
+        if($node->hasField('field_organizational_unit_type') && !empty($node->get('field_organizational_unit_type')->target_id)) {
+          $unit_type = $node->get('field_organizational_unit_type')->target_id;
+          if ($unit_type == 81) {
+            return AccessResult::allowed();
+          } else {
+            return AccessResult::neutral();
+          }
+        }
+      }
+    }
+
     if ($user->hasField('field_user_organizational_unit')) {
       $account_unit = $user->get('field_user_organizational_unit')->target_id;
       if (!$account_unit) {
@@ -132,7 +153,7 @@ function raleigh_site_content_moderation_notification_mail_data_alter(EntityInte
 /**
  * Implements hook_entity_bundle_field_info_alter().
  */
-function raleigh_site_entity_bundle_field_info_alter(&$fields, \Drupal\Core\Entity\EntityTypeInterface $entity_type, $bundle) {
+function raleigh_site_entity_bundle_field_info_alter(&$fields, EntityTypeInterface $entity_type, $bundle) {
   if (($entity_type->id() === 'node') && (($bundle === 'service_core') || ($bundle === 'organizational_unit')) ) {
     if (isset($fields['field_featured_services'])) {
       // Use the ID as defined in the annotation of the constraint definition
@@ -144,12 +165,35 @@ function raleigh_site_entity_bundle_field_info_alter(&$fields, \Drupal\Core\Enti
 /**
  * Implements hook_entity_field_access().
  */
-function raleigh_site_entity_field_access($operation, \Drupal\Core\Field\FieldDefinitionInterface $field_definition, \Drupal\Core\Session\AccountInterface $account, \Drupal\Core\Field\FieldItemListInterface $items = NULL) {
-
-
-  if ($field_definition->getTargetEntityTypeId() !== 'node') {
-    return AccessResult::neutral();
+function raleigh_site_entity_field_access($operation, FieldDefinitionInterface $field_definition, AccountInterface $account, FieldItemListInterface $items = NULL) {
+  /**
+   * COR-1237: Prevents users without `edit any organizational_unit content permission` from editing
+   * the field_organization_unit_type on existing organizational_unit nodes.
+   */
+  if ($field_definition->getTargetBundle() === 'organizational_unit' && $operation === 'edit') {
+    $roles = $account->getRoles();
+    // Allow users with author or editor role to edit any org_unit node.
+    $organizational_unit_author_roles = [
+      'author',
+      'editor'
+    ];
+    // Check if user has author or editor role.
+    $is_organizational_unit_author = !empty(array_intersect($roles, $organizational_unit_author_roles));
+    // Check permission for editing any organizational_unit content.
+    $access_result = AccessResult::allowedIfHasPermission($account, 'edit any organizational_unit content');
+    // Must check if user has permission to edit any organizational_unit content.
+    $allowed = $access_result->isAllowed();
+    // Get the field name.
+    $field_name = $field_definition->getName();
+    // Allow authors and editors to edit all fields except field_organizational_unit_type.
+    if(!$allowed && $field_name == 'field_organizational_unit_type'){
+      return AccessResult::forbiddenIf($is_organizational_unit_author);
+    } else if($is_organizational_unit_author){
+      // Access return is neutal but authors and editors are allowed to edit based on node_access.
+      return $access_result;
+    }
   }
+
 
   /**
    * COR-1124: Allow editors to edit only a subset of fields on Core Services.
@@ -514,7 +558,7 @@ function raleigh_site_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $
     $roles = $current_user->getRoles();
     $is_admin = in_array('administrator', $roles);
     $form['field_homepage_message']['#access'] = $is_admin;
-    
+
   }
 
 }
@@ -534,4 +578,3 @@ function raleigh_site_form_layout_paragraphs_component_form_alter(&$form, FormSt
   }
 
 }
-

@@ -74,6 +74,7 @@
   ],
   "require": {
     "bower-asset/dragula": "^3.7",
+    "bower-asset/spectrum": "^1.8",
     "composer/installers": "^1.9",
     "cweagans/composer-patches": "^1.7.3",
     "desandro/imagesloaded": "^3.2",
@@ -94,6 +95,7 @@
     "drupal/bulk_author_update": "^2.0",
     "drupal/bulk_update_fields": "^2.0",
     "drupal/captcha": "^1.1",
+    "drupal/color_field": "^3.0",
     "drupal/components": "^3.0@beta",
     "drupal/config_direct_save": "^3.0",
     "drupal/config_ignore": "^2.3",
@@ -215,6 +217,7 @@
     "league/csv": "^9.2",
     "mglaman/composer-drupal-lenient": "^1.0",
     "microsoft/microsoft-graph": "^1.97",
+    "oomphinc/composer-installers-extender": "^2.0",
     "pantheon-systems/drupal-integrations": "^9",
     "simplesamlphp/composer-module-installer": "^1.1",
     "simplesamlphp/simplesamlphp": "^2.2",
@@ -276,7 +279,8 @@
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch",
           "Issue #2940605: Can only intentionally re-render an entity with references 20 times": "https://www.drupal.org/files/issues/2019-12-04/drupal-entity_re-rendering_limited-2940605-19.patch",
           "Issue #2950869: Entity queries querying the latest revision very slow with lots of revisions:": "https://git.drupalcode.org/project/drupal/-/merge_requests/3289/diffs.patch",
-          "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2023-05-25/2977362.patch"
+          "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2023-05-25/2977362.patch",
+                      "https://www.drupal.org/project/drupal/issues/3277737 - user clicks Add new media and removes existing media items": "https://www.drupal.org/files/issues/2023-08-10/3277737-9.4.x-32.patch"
         },
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"
@@ -320,7 +324,8 @@
       "drupal/core-project-message": true,
       "dealerdirect/phpcodesniffer-composer-installer": true,
       "phpstan/extension-installer": true,
-      "topfloor/composer-cleanup-vcs-dirs": true
+      "topfloor/composer-cleanup-vcs-dirs": true,
+      "oomphinc/composer-installers-extender": true
     }
   },
   "scripts": {

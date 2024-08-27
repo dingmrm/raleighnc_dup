@@ -1,0 +1,26 @@
+uuid: 21a1ce7c-dbb6-4381-8d8c-56dcd787e770
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: core_services
+label: 'Core Services'
+handler: simple
+handler_configuration: {  }
+entity_settings:
+  target_type: node
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      service_core: service_core
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+queue_settings:
+  min_size: 0
+  max_size: 0
+  act_as_queue: false
+  reverse: false

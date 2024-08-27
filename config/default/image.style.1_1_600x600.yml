@@ -1,0 +1,17 @@
+uuid: ebe1faf4-e016-45a9-95bb-1ba9232367ed
+langcode: en
+status: true
+dependencies:
+  module:
+    - focal_point
+name: 1_1_600x600
+label: '1:1_600x600'
+effects:
+  8e725eb3-45fb-41b6-a8c0-1cb4bbe90aff:
+    uuid: 8e725eb3-45fb-41b6-a8c0-1cb4bbe90aff
+    id: focal_point_scale_and_crop
+    weight: 2
+    data:
+      width: 600
+      height: 600
+      crop_type: focal_point

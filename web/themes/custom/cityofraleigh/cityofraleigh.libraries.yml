@@ -258,6 +258,14 @@ directory-list:
   dependencies:
     - cityofraleigh/info
 
+# Directory Full
+directory-full:
+  css:
+    component:
+      build/components/directory-full/directory-full.css: {}
+  dependencies:
+    - cityofraleigh/info
+
 # Event Aside
 event-aside:
   css:
@@ -524,6 +532,12 @@ project-teaser:
     component:
       build/components/project-teaser/project-teaser.component.css: {}
 
+# Service Core Listing
+service-core-listing:
+  css:
+    component:
+      build/components/service-core-listing/service-core-listing.component.css: {}
+
 # Service Icon
 service-icon:
   css:
@@ -535,6 +549,12 @@ service-teaser:
   css:
     component:
       build/components/service-teaser/service-teaser.component.css: {}
+
+# Service View
+services-view:
+  css:
+    component:
+      build/components/services-view/services-view.component.css: {}
 
 # Social Share
 social-share:

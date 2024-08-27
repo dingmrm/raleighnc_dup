@@ -6,13 +6,9 @@
  */
 
 $drushCommands = [
-  'updb' => [
+  'deploy' => [
     '--yes'
   ],
-  'cim' => [
-    '--yes'
-  ],
-  'cr' => [],
 ];
 
 // Iterate over each drush command and execute it on the system.

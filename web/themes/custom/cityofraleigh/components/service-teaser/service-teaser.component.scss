@@ -9,6 +9,7 @@
   flex-direction: column;
   padding: rem(20px) rem(14px);
   width: 100%;
+  min-height: auto;
 
   &.js--block-link {
     a {

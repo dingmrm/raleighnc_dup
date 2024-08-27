@@ -51,6 +51,7 @@ dependencies:
     - crop
     - dropzonejs
     - entity_browser
+    - entityqueue
     - field_ui
     - file
     - file_delete
@@ -118,6 +119,7 @@ permissions:
   - 'administer crop types'
   - 'administer display modes'
   - 'administer entity browsers'
+  - 'administer entityqueue'
   - 'administer filters'
   - 'administer google analytics'
   - 'administer google tag manager'

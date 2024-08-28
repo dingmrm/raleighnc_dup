@@ -4,7 +4,7 @@
 {# {% import '@cityofraleigh-components/component.twig' as component %} #}
 {% set attr = attr.addClass('c-service-core-listing') %}
 
-{% 
+{%
   set classes = [
     dom_id ? 'js-view-dom-id-' ~ dom_id,
   ]
@@ -25,10 +25,8 @@
   {% endblock %}
 
   {{ attachment_before }}
-  {% if pager %}
-    <div class="o-layout-subsection view-pager">
-      {{ pager }}
-    </div>
+  {% if header.view %}
+    {{ header.view }}
   {% endif %}
   <div class="o-layout-subsection view-form">
     {% include '@cityofraleigh-components/find-my-service/find-my-service.twig' with {
@@ -39,9 +37,9 @@
 
   <hr class="view-separator" />
 
-  {% if header.area %}
+  {% if header %}
     <header>
-      {{ header.area }}
+      {{ header|without('view', 'result') }}
     </header>
   {% endif %}
 
@@ -61,6 +59,12 @@
     {{ rows }}
   {% elseif empty -%}
     {{ empty }}
+  {% endif %}
+
+  {% if pager %}
+    <div class="o-layout-subsection view-pager">
+      {{ pager }}
+    </div>
   {% endif %}
 
   {{ attachment_after }}

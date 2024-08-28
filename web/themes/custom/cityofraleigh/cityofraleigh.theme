@@ -83,7 +83,7 @@ function cityofraleigh_preprocess_page( &$variables ) {
 /**
  * Implements hook_preprocess_pager().
  */
-function cityofraleigh_preprocess_pager__services__page_1(array &$variables) {
+function cityofraleigh_preprocess_pager__services__core_services(array &$variables) {
   // Remove the first, previous, next, and last links on the core services view.
   unset($variables['items']['first']);
   unset($variables['items']['last']);

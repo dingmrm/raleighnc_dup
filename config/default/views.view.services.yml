@@ -87,7 +87,7 @@ display:
           offset: 0
           items_per_page: 60
           total_pages: null
-          id: 0
+          id: 1
           tags:
             next: 'Next ›'
             previous: '‹ Previous'
@@ -427,22 +427,24 @@ display:
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }
-  attachment_1:
-    id: attachment_1
+  core_services:
+    id: core_services
     display_title: 'Core Services'
-    display_plugin: attachment
+    display_plugin: embed
     position: 7
     display_options:
       pager:
-        type: mini
+        type: full
         options:
           offset: 0
           items_per_page: 12
           total_pages: null
-          id: 0
+          id: 3
           tags:
             next: 'Next ›'
             previous: '‹ Previous'
+            first: '« First'
+            last: 'Last »'
           expose:
             items_per_page: false
             items_per_page_label: 'Items per page'
@@ -451,6 +453,7 @@ display:
             items_per_page_options_all_label: '- All -'
             offset: false
             offset_label: Offset
+          quantity: 9
       sorts:
         entityqueue_relationship_in_queue:
           id: entityqueue_relationship_in_queue
@@ -569,6 +572,7 @@ display:
           view_mode: listing
       defaults:
         use_ajax: false
+        pager: false
         style: false
         row: false
         relationships: false
@@ -608,8 +612,6 @@ display:
         metatag_display_extender:
           metatags: {  }
           tokenize: false
-      displays:
-        page_1: page_1
     cache_metadata:
       max-age: -1
       contexts:
@@ -1167,6 +1169,17 @@ display:
         filter_groups: false
         header: false
       header:
+        view:
+          id: view
+          table: views
+          field: view
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: view
+          empty: true
+          view_to_insert: 'services:core_services'
+          inherit_arguments: false
         area:
           id: area
           table: views

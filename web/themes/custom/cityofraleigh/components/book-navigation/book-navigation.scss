@@ -1,0 +1,87 @@
+@import '_partials';
+
+.c-book-navigation {
+  
+  h2 {
+    font-family: $ff-sans;
+    text-transform: uppercase;
+    @include fs("meta");
+    font-weight: $fw-bold;
+    line-height: 18px;
+    letter-spacing: 2px;
+    color: $blue-twilight;
+    margin-bottom: 10px;
+  }
+
+  .book-blocks-toc-book  {
+    display: none;
+  }
+
+  ul.book-navigation__menu a {
+    text-decoration: underline;
+    font-weight: $fw-regular;
+    color: $blue-book;
+    padding-left: 4px;
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  ul.book-navigation__menu li.menu-item--active > a {
+    color: $black-midnight-80;
+    font-weight: $fw-bold;
+    text-decoration: none;
+    font-style: normal;
+  }
+
+  ul.menu--level-1 {
+    margin: 0;
+    padding-bottom: 30px;
+    border-bottom: 1px solid $black-midnight-20;
+  }
+
+  ul.menu--level-1 a {
+    font-family: $ff-sans;
+    @include fs("cta");
+    font-weight: $fw-bold;
+    line-height: 24px;
+    color: $blue-book;
+  }
+
+  ul.menu--level-2 {
+    margin: 4px 0;
+    padding-left: 24px;
+  }
+
+  ul.menu--level-2 li {
+    list-style-type: disc;
+    margin-bottom: 4px;
+    &::marker {
+      font-size: 10px;
+      color: $green-medium;
+    }
+  }
+
+  ul.menu--level-2 a {
+    font-family: $ff-sans;
+    @include fs("cta");
+    font-weight: $fw-regular;
+    line-height: 24px;
+  }
+
+  ul.menu--level-3 {
+    border-left: 2px solid $blue-sky;
+    padding: 0 10px 0 24px;
+    margin: 4px 0 4px 4px;
+    font-style: italic;
+  }
+
+  ul.menu--level-3 li {
+    margin-bottom: 4px;
+  }
+
+  ul.menu--level-4,
+  ul.menu--level-5 {
+    margin: 0;
+  }
+}

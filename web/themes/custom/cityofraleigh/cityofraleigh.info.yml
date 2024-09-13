@@ -18,6 +18,7 @@ regions:
   midcontent: Mid-Content
   postcontent: Post-Content
   footer: Footer
+  hidden: Hidden
 
 libraries:
   - cityofraleigh/global

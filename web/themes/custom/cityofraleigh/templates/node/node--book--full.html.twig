@@ -1,3 +1,7 @@
+{{ attach_library('cityofraleigh/page-info') }}
+{{ attach_library('cityofraleigh/support') }}
+{{ attach_library('cityofraleigh/book-node') }}
+
 {% if first_book_page == 'true' %}
   {% set first_book_page = 'true' %}
 {% else %}
@@ -22,8 +26,7 @@
 
     <div class="o-layout-sidebar-after__primary">
       <div class="page-content">
-        {{ content|without('comment', 'links') }}
-
+        {{ content|without('comment', 'links', 'entity_print_view_pdf') }}
       </div>
 
       <div class="o-layout-footer">

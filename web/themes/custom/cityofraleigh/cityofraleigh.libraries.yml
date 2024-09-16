@@ -629,6 +629,10 @@ supporting-service-callout:
     component:
       build/components/supporting-service-callout/supporting-service-callout.component.css: {}
 
+support:
+  css:
+    component:
+      build/components/support/support.component.css: {}
 
 # Tabs
 tabs:

@@ -1,9 +1,9 @@
 {% for item in items %}
-<a class="cta-link" href="{{ item.content['#url'].toString() }}" title="{{ item.content['#title'] }}">
-  {% if item.content['#title'] is not empty %}
-    {{ item.content['#title'] }}
-  {% else %}
-    {{ 'Register'|t }}
+  {% set url = item.content['#url']|render %}
+  {% set title = item.content['#title']|render %}
+  {% if url %}
+    <a class="cta-link" href="{{ url }}" title="{{ title ? title : 'Register'|t }}">
+      {{ title ? title : 'Register'|t }}
+    </a>
   {% endif %}
-</a>
 {% endfor %}

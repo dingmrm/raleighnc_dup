@@ -9,7 +9,7 @@ on:
 env:
   GIT_COMMIT_MESSAGE: 'Github Actions Build'
   GITHUB_REF_HEAD: ${{ github.head_ref }}
-  PANTHEON_MULTIDEV_CLONE_ENV: ${{ github.base_ref == 'qa' && 'qa' || 'live' }}
+  PANTHEON_MULTIDEV_CLONE_ENV: ${{ github.base_ref == 'release' && 'release' || 'live' }}
 
 jobs:
   setup-environment:

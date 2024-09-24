@@ -164,6 +164,16 @@ block-list:
     component:
       build/components/block-list/block-list.component.css: {}
 
+book-links:
+  css:
+    component:
+      build/components/book-links/book-links.component.css: {}
+
+book-menu-nav:
+  css:
+    component:
+      build/components/book-menu-nav/book-menu-nav.component.css: {}
+
 # Breadcrumbs
 breadcrumbs:
   css:
@@ -619,6 +629,10 @@ supporting-service-callout:
     component:
       build/components/supporting-service-callout/supporting-service-callout.component.css: {}
 
+support:
+  css:
+    component:
+      build/components/support/support.component.css: {}
 
 # Tabs
 tabs:
@@ -655,3 +669,15 @@ internal-comms:
   css:
     theme:
       libraries/internal-comms/internal-comms.css: {}
+
+#Book navigation block
+book-navigation:
+  css:
+    theme:
+      build/components/book-navigation/book-navigation.css: {}
+
+#Book node
+book-node:
+  css:
+    theme:
+      build/components/book-node/book-node.css: {}

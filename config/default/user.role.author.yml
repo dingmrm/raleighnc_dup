@@ -10,6 +10,7 @@ dependencies:
     - node.type.alert
     - node.type.alert_update
     - node.type.blog_post
+    - node.type.book
     - node.type.directory_entry
     - node.type.event
     - node.type.event_series
@@ -27,6 +28,7 @@ dependencies:
     - workflows.workflow.editor_workflow
     - workflows.workflow.editorial_workflow
   module:
+    - book
     - content_moderation
     - draggableviews
     - dropzonejs
@@ -47,8 +49,10 @@ permissions:
   - 'access administration pages'
   - 'access department_entity_reference entity browser pages'
   - 'access draggableviews'
+  - 'access printer-friendly version'
   - 'access site in maintenance mode'
   - 'access user profiles'
+  - 'add content to books'
   - 'add scheduled transitions node blog_post'
   - 'add scheduled transitions node event'
   - 'add scheduled transitions node event_series'
@@ -59,9 +63,12 @@ permissions:
   - 'add scheduled transitions node service'
   - 'add scheduled transitions node status_alert'
   - 'add scheduled transitions node support_pages'
+  - 'administer book outlines'
+  - 'create book content'
   - 'create directory_entry content'
   - 'create event content'
   - 'create event_series content'
+  - 'create new books'
   - 'create news content'
   - 'create paragraph content accolade'
   - 'create paragraph content address'
@@ -105,6 +112,9 @@ permissions:
   - 'create status_alert content'
   - 'create support_pages content'
   - 'create webform'
+  - 'delete any book content'
+  - 'delete book revisions'
+  - 'delete own book content'
   - 'delete paragraph content accolade'
   - 'delete paragraph content address'
   - 'delete paragraph content boards_commissions_or_committees'
@@ -144,6 +154,7 @@ permissions:
   - 'dropzone upload files'
   - 'edit any alert_update content'
   - 'edit any blog_post content'
+  - 'edit any book content'
   - 'edit any directory_entry content'
   - 'edit any event content'
   - 'edit any event_series content'
@@ -153,6 +164,7 @@ permissions:
   - 'edit any service content'
   - 'edit any status_alert content'
   - 'edit any support_pages content'
+  - 'edit own book content'
   - 'edit own status_alert content'
   - 'edit own support_pages content'
   - 'have total control'
@@ -166,6 +178,7 @@ permissions:
   - 'reschedule scheduled transitions node service'
   - 'reschedule scheduled transitions node status_alert'
   - 'reschedule scheduled transitions node support_pages'
+  - 'revert book revisions'
   - 'revert place revisions'
   - 'update paragraph content accolade'
   - 'update paragraph content address'
@@ -220,6 +233,7 @@ permissions:
   - 'view all revisions'
   - 'view any unpublished content'
   - 'view blog_post revisions'
+  - 'view book revisions'
   - 'view directory_entry revisions'
   - 'view event revisions'
   - 'view event_series revisions'

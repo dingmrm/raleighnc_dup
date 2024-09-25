@@ -534,6 +534,27 @@ function cityofraleigh_preprocess_node(array &$variables) {
       $variables['link_list'] = $link_list;
       break;
   }
+
+  // If this is a book node.
+  if( $node = \Drupal::routeMatch()->getParameter( 'node' ) ) {
+    if ($node->book) {
+      // Send nid of top-most book node (a.k.a. 'bid') to template.
+      $variables['top_level_book'] = $node->book['bid'];
+
+      $entityManager = \Drupal::entityTypeManager()->getStorage('node');
+      $book_node = $entityManager->load($node->book['bid']);
+
+      if ($book_node) {
+        $variables['root_book_link'] = $book_node->toLink();
+      }
+
+      // Checking if book page is the first book and assigning variable.
+      if ($node->book['bid'] == $node->book['nid']) {
+        // Add a custom class to the page.
+        $variables['first_book_page'] = 'true';
+      }
+    }
+  }
 }
 
 /**

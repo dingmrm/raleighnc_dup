@@ -14,6 +14,7 @@ dependencies:
     - node.type.alert
     - node.type.alert_update
     - node.type.blog_post
+    - node.type.book
     - node.type.directory_entry
     - node.type.event
     - node.type.event_series
@@ -31,6 +32,7 @@ dependencies:
     - workflows.workflow.editor_workflow
     - workflows.workflow.editorial_workflow
   module:
+    - book
     - content_moderation
     - draggableviews
     - dropzonejs
@@ -57,8 +59,10 @@ permissions:
   - 'access department_entity_reference entity browser pages'
   - 'access draggableviews'
   - 'access files overview'
+  - 'access printer-friendly version'
   - 'access site in maintenance mode'
   - 'access user profiles'
+  - 'add content to books'
   - 'add scheduled transitions node alert_update'
   - 'add scheduled transitions node blog_post'
   - 'add scheduled transitions node event'
@@ -72,10 +76,13 @@ permissions:
   - 'add scheduled transitions node status_alert'
   - 'add scheduled transitions node support_pages'
   - 'addrow tablefield'
+  - 'administer book outlines'
   - 'create alert_update content'
+  - 'create book content'
   - 'create directory_entry content'
   - 'create event content'
   - 'create event_series content'
+  - 'create new books'
   - 'create news content'
   - 'create paragraph content accolade'
   - 'create paragraph content address'
@@ -119,11 +126,14 @@ permissions:
   - 'create status_alert content'
   - 'create support_pages content'
   - 'create webform'
+  - 'delete any book content'
   - 'delete any icon media'
   - 'delete any image media'
   - 'delete any slideshow media'
   - 'delete any web_video media'
+  - 'delete book revisions'
   - 'delete media'
+  - 'delete own book content'
   - 'delete paragraph content accolade'
   - 'delete paragraph content address'
   - 'delete paragraph content boards_commissions_or_committees'
@@ -163,6 +173,7 @@ permissions:
   - 'dropzone upload files'
   - 'edit any alert_update content'
   - 'edit any blog_post content'
+  - 'edit any book content'
   - 'edit any directory_entry content'
   - 'edit any event content'
   - 'edit any event_series content'
@@ -180,6 +191,7 @@ permissions:
   - 'edit own alert content'
   - 'edit own alert_update content'
   - 'edit own blog_post content'
+  - 'edit own book content'
   - 'edit own directory_entry content'
   - 'edit own service_core content'
   - 'edit own status_alert content'
@@ -200,6 +212,7 @@ permissions:
   - 'reschedule scheduled transitions node service_core'
   - 'reschedule scheduled transitions node status_alert'
   - 'reschedule scheduled transitions node support_pages'
+  - 'revert book revisions'
   - 'schedule publishing of nodes'
   - 'update any media'
   - 'update media'
@@ -266,6 +279,7 @@ permissions:
   - 'view all revisions'
   - 'view any unpublished content'
   - 'view blog_post revisions'
+  - 'view book revisions'
   - 'view directory_entry revisions'
   - 'view event revisions'
   - 'view event_series revisions'

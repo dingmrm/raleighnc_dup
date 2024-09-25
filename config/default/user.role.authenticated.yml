@@ -29,6 +29,7 @@ dependencies:
     - content_moderation
     - dropzonejs
     - entity_browser
+    - entity_print
     - filter
     - google_analytics
     - media
@@ -93,6 +94,7 @@ permissions:
   - 'edit own slideshow media'
   - 'edit own web_video media'
   - 'edit own webform'
+  - 'entity print access bundle book'
   - 'opt-in or out of google analytics tracking'
   - 'replicate entities'
   - 'use content_moderation transition create_new_draft'

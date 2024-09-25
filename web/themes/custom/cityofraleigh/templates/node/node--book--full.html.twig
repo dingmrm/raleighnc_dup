@@ -1,0 +1,59 @@
+{{ attach_library('cityofraleigh/page-info') }}
+{{ attach_library('cityofraleigh/support') }}
+{{ attach_library('cityofraleigh/book-node') }}
+
+{% if first_book_page == 'true' %}
+  {% set first_book_page = 'true' %}
+{% else %}
+  {% set first_book_page = 'false' %}
+{% endif %}
+
+<article{{ attributes.addClass(['article','book']) }}>
+
+  <header class="article__header l--offset">
+    {{ title_prefix }}
+    {% include '@cityofraleigh-components/page-title/page-title.twig' with {
+      text: label,
+      root_book_link:  root_book_link,
+      first_book_page: first_book_page
+    } only %}
+    {{ title_suffix }}
+  </header>
+
+
+
+  <div class="o-layout-sidebar-after o-layout-section">
+
+    <div class="o-layout-sidebar-after__primary">
+      <div class="page-content">
+        {{ content|without('comment', 'links', 'entity_print_view_pdf') }}
+      </div>
+
+      <div class="o-layout-footer">
+        
+        <div class="content-links">
+          {{ content.links }}
+        </div>
+
+        {% if content.entity_print_view_pdf %}
+          <div class="c-support-department print-link-w-icon">
+            <div class="print-link-button">{{ content.entity_print_view_pdf }}</div>
+          </div>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+
+    <div class="o-layout-sidebar-after__secondary">
+
+      <div class="c-book-navigation">
+        {{ drupal_entity('block', 'cityofraleigh_booknavigation')}}
+      </div>
+
+    </div>
+
+  </div>
+
+</article>

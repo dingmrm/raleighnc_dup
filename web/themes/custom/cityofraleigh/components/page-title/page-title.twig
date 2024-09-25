@@ -1,3 +1,8 @@
 {% import '@cityofraleigh-components/component.twig' as component %}
 {{ attach_library('cityofraleigh/page-title') }}
+  {% if root_book_link and first_book_page == "false"%}
+    <div class="c-root-book-link">
+      {{ root_book_link }}
+    </div>
+  {% endif %}
 <h1 {{ component.attributes('c-page-title', modifiers, attr) }}>{{text}}</h1>

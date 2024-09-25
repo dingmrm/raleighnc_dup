@@ -11,7 +11,7 @@ _core:
 id: cityofraleigh_page_title
 theme: cityofraleigh
 region: content
-weight: -5
+weight: -6
 provider: null
 plugin: page_title_block
 settings:
@@ -27,6 +27,7 @@ visibility:
       node: '@node.node_route_context:node'
     bundles:
       alert: alert
+      book: book
       directory_entry: directory_entry
       event: event
       event_series: event_series

@@ -1,0 +1,11 @@
+uuid: de4931ec-7f72-4390-afd3-9f4538328ff9
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.book
+id: node.book
+target_entity_type_id: node
+target_bundle: book
+default_langcode: site_default
+language_alterable: false

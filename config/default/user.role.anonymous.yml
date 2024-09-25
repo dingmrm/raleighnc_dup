@@ -7,6 +7,7 @@ dependencies:
     - rest.resource.ad_employee_directory_resource
   module:
     - contact
+    - entity_print
     - filter
     - media
     - paragraphs_type_permissions
@@ -22,6 +23,7 @@ permissions:
   - 'access content'
   - 'access site-wide contact form'
   - 'access user contact forms'
+  - 'entity print access bundle book'
   - 'restful get ad_employee_directory_resource'
   - 'use text format restricted_html'
   - 'view media'

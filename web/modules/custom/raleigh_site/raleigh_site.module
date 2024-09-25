@@ -430,13 +430,41 @@ function raleigh_site_page_attachments_alter(array &$attachments) {
     'title' => t('Raleigh NC'),
   ];
 
-  // COR-1414: Add a script to maintain mercury-dialog widths when switching
-  //  between text input formats
+  // COR-1519: Remove Siteimprove overlay from the page attachments on ME editor.
+  $path = \Drupal::service('path.current')->getPath();
+  if(preg_match('/\/node\/[a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12}\/mercury-editor-preview/', $path)) {
+    _raleigh_site_remove_siteimprove($attachments);
+  }
+
   if (\Drupal::routeMatch()->getRouteName() == 'mercury_editor.editor') {
+    // COR-1414: Add a script to maintain mercury-dialog widths when switching
+    //  between text input formats
     $attachments['#attached']['library'][] = 'raleigh_site/mercury_editor_text_resize';
+    // COR-1519: Remove Siteimprove overlay from the page attachments on ME editor.
+    _raleigh_site_remove_siteimprove($attachments);
   }
 
   return $attachments;
+
+}
+
+/**
+ * Remove SiteImprove from the page attachments.
+ *
+ * @param array &$attachments
+ *   The page attachments.
+ */
+function _raleigh_site_remove_siteimprove(array &$attachments) {
+  $site_improve_libraries = [
+    'siteimprove/siteimprove',
+    'siteimprove/siteimprove.overlay_latest',
+  ];
+  foreach($site_improve_libraries as $site_improve) {
+    if(isset($attachments['#attached']['library']) && in_array($site_improve, $attachments['#attached']['library'])) {
+      $key = array_search($site_improve, $attachments['#attached']['library']);
+      unset($attachments['#attached']['library'][$key]);
+    }
+  }
 }
 
 function raleigh_site_page_attachments(array &$page) {

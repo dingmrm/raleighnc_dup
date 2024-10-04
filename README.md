@@ -116,7 +116,7 @@ The theme assets are ignored from the source repo and are automatically built wi
 ### Branches
 - `main`: The production ready branch. This corresponds to the `master` branch in the Pantheon repository.
 - `qa`: The branch for user acceptance testing. This corresponds to the `qa` branch in the Pantheon repository. `qa` is considered a throw-away branch and should be reset to `main` after every deployment to production.
-- `release/#.#.#`: The branch used for staging features approved for the next release. This corresponds to the `release` branch in the Pantheon repository. It is intended to be merged into `main` as part of the production release process.
+- `release`: The branch used for staging features approved for the next release. This corresponds to the `release` branch in the Pantheon repository. It is intended to be merged into `main` as part of the production release process.
 - `feature/[cor-###]`: Feature branches for development – named after the corresponding Jira ticket.  These branches should be forked from the active `release/#.#.#` branch and merged into the current release branch via pull requests once approved.
 - `hotfix/[cor-###]`: Branches for hotfixes – changes that must be released outside the normal release schedule. Also named after the corresponding Jira ticket. These branches should be forked from the `main` branch and merged into `main` via pull requests once approved.
 
@@ -230,6 +230,28 @@ This project is configured to run on Lando. See https://docs.devwithlando.io/ fo
 
 #### Drush
 Drush is installed in the Lando container and can be run using the `lando drush` command. For example, to run `drush status` you would run `lando drush status`.
+
+### GrumPHP and Git Workflow
+
+
+GrumPHP is installed for local development. It should be installed when doing `composer install` for deployments to Pantheon we should do `composer install --no-dev` (configured in github actions workflows). 
+
+GrumPHP is used code-quality testing and analysis using code sniffer and PHPStan. When GrumPHP is installed Git hooks are created to run the code-quality tools and test whether the commit changes pass. You must follow the angry Gnome prompt until he's All good! 
+
+git_commit_message is another code-quality tool GrumPHP provides that will validate the message based on the pattern, the pattern should follow these rules and format.
+
+`COR-1581: remove old php script add one for prepare git message`
+
+1. No empty message
+2. Enforce capitalization at subject begining
+3. No punctuations in message to help readibility in repo
+4. No trailing period, as in no period at the end of message
+5. Only single line subject to help de-clutter messages in repo
+
+If you're following the COR Workflow and naming your branches with the `feature/cor-123` and `hotfix/cor-123` convention. You can run this script to create a prepare commit message hook that will automatically add the `COR-123` as the beginning of your commit message. So, you only have to type the message and then the ticket number will be prepend to the message. 
+
+`php utils/prepare_cmt_msg.php`
+
 
 ## Automated Testing
 This project uses Cypress.io for end-to-end tests. See https://docs.cypress.io/guides/overview/why-cypress.html for more information.

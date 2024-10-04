@@ -233,7 +233,6 @@ Drush is installed in the Lando container and can be run using the `lando drush`
 
 ### GrumPHP and Git Workflow
 
-
 GrumPHP is installed for local development. It should be installed when doing `composer install` for deployments to Pantheon we should do `composer install --no-dev` (configured in github actions workflows). 
 
 GrumPHP is used code-quality testing and analysis using code sniffer and PHPStan. When GrumPHP is installed Git hooks are created to run the code-quality tools and test whether the commit changes pass. You must follow the angry Gnome prompt until he's All good! 
@@ -248,9 +247,11 @@ git_commit_message is another code-quality tool GrumPHP provides that will valid
 4. No trailing period, as in no period at the end of message
 5. Only single line subject to help de-clutter messages in repo
 
-If you're following the COR Workflow and naming your branches with the `feature/cor-123` and `hotfix/cor-123` convention. You can run this script to create a prepare commit message hook that will automatically add the `COR-123` as the beginning of your commit message. So, you only have to type the message and then the ticket number will be prepend to the message. 
+If you're following the COR Workflow and naming convention for your branches, such as `feature/cor-123` and `hotfix/cor-123`. You can run this script, 
 
 `php utils/prepare_cmt_msg.php`
+
+creates a prepare commit message hook that will automatically add the `COR-123` to the beginning of your commit message. 
 
 
 ## Automated Testing

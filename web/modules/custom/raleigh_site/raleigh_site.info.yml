@@ -3,5 +3,4 @@ type: module
 description: 'General site wide customizations and functionality'
 core_version_requirement: ^9 || ^10
 package: 'Custom'
-dependencies:
-  scheduler:scheduler
+dependencies: []

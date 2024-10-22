@@ -24,7 +24,6 @@ dependencies:
     - field.field.node.alert.field_text_intro
     - field.field.node.alert.field_text_teaser
     - node.type.alert
-    - workflows.workflow.content_administrator_workflow
   module:
     - content_moderation
     - field_group
@@ -32,8 +31,6 @@ dependencies:
     - layout_paragraphs
     - metatag
     - path
-    - scheduler
-    - scheduler_content_moderation_integration
     - text
 third_party_settings:
   field_group:
@@ -277,14 +274,14 @@ content:
       display_label: true
     third_party_settings: {  }
   publish_on:
-    type: datetime_timestamp_no_default
-    weight: 52
+    type: datetime_timestamp
+    weight: 59
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: scheduler_moderation
-    weight: 53
+    type: options_select
+    weight: 57
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -309,14 +306,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   unpublish_on:
-    type: datetime_timestamp_no_default
-    weight: 54
+    type: datetime_timestamp
+    weight: 60
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: scheduler_moderation
-    weight: 55
+    type: options_select
+    weight: 58
     region: content
     settings: {  }
     third_party_settings: {  }

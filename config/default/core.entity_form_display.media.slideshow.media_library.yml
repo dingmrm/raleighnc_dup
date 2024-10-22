@@ -8,6 +8,7 @@ dependencies:
     - media.type.slideshow
   module:
     - media_library
+    - media_library_edit
 id: media.slideshow.media_library
 targetEntityType: media
 bundle: slideshow
@@ -19,7 +20,9 @@ content:
     region: content
     settings:
       media_types: {  }
-    third_party_settings: {  }
+    third_party_settings:
+      media_library_edit:
+        show_edit: '1'
   name:
     type: string_textfield
     weight: 0

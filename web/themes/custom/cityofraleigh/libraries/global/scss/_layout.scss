@@ -478,7 +478,9 @@
     .l__main > .l__primary,
     .l__main > .l__secondary {
       flex-basis: 48%;
-      max-width: 48%;
+      // Removed max-width to allow containers to fill the space.
+      // max-width: 48%;
+
     }
   }
 

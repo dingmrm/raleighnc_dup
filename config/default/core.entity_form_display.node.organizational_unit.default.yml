@@ -19,7 +19,6 @@ dependencies:
     - field.field.node.organizational_unit.field_subtitle
     - field.field.node.organizational_unit.field_text_intro
     - node.type.organizational_unit
-    - workflows.workflow.author_workflow
   module:
     - content_moderation
     - field_group
@@ -28,8 +27,6 @@ dependencies:
     - metatag
     - paragraphs
     - path
-    - scheduler
-    - scheduler_content_moderation_integration
     - telephone
     - text
 third_party_settings:
@@ -197,14 +194,14 @@ content:
     settings: {  }
     third_party_settings: {  }
   publish_on:
-    type: datetime_timestamp_no_default
-    weight: 20
+    type: datetime_timestamp
+    weight: 59
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: scheduler_moderation
-    weight: 21
+    type: options_select
+    weight: 57
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -239,14 +236,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   unpublish_on:
-    type: datetime_timestamp_no_default
-    weight: 22
+    type: datetime_timestamp
+    weight: 60
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: scheduler_moderation
-    weight: 23
+    type: options_select
+    weight: 58
     region: content
     settings: {  }
     third_party_settings: {  }

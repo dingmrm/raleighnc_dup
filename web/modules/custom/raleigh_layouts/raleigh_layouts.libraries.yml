@@ -1,0 +1,4 @@
+highlight_stack:
+  css:
+    component:
+      layouts/highlight_stack/highlight-stack.css: {}

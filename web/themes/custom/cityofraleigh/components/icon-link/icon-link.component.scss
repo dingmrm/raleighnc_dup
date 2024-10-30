@@ -1,0 +1,43 @@
+@import '_partials';
+
+.icon-link {
+  --icon-link-color: var(--link-color-text);
+  --icon-link-scale: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: rem(6px);
+  text-decoration: none;
+
+  &:hover {
+    --icon-link-color: var(--link-color-text-hover);
+    --icon-link-scale: 1.1;
+    text-decoration: underline;
+
+  }
+}
+
+.icon-link__icon {
+  display: block;
+  width: 100%;
+  width: rem(48px);
+  transform: scale(var(--icon-link-scale));
+  transition: transform 0.2s ease-in-out;
+
+  svg {
+    width: 100%;
+    height: auto;
+  }
+
+  path {
+    fill: var(--icon-link-color);
+  }
+}
+
+.icon-link__text {
+  @include fs(cta);
+  line-height: 1.71429;
+  color: var(--icon-link-color);
+  text-wrap: balance;
+  text-decoration: inherit;
+}

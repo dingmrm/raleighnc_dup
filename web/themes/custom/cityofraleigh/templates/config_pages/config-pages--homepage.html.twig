@@ -76,12 +76,6 @@ set classes = [
     <h4 class="byline">From paying a bill to finding a job, SELECT A POPULAR SERVICE below or choose "All Services" to browse the full list.</h4>
     <a href="#find-my-service" class="visually-hidden focusable skip-link">Skip popular services</a>
 	{{ drupal_view('services', 'homepage') }}
-    <div id="find-my-service" class="o-layout--section">
-      {% include '@cityofraleigh-components/find-my-service/find-my-service.twig' with {
-			display_council: 1
-	    }
-	  %}
-    </div>
   </div>
   {% endif %}
   {% if drupal_view_result('news', 'featured_primary') %}

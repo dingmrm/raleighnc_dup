@@ -1,0 +1,56 @@
+uuid: 05c7946a-8470-4370-aed1-cbacc27ab2bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.icon_links.field_heading
+    - field.field.paragraph.icon_links.field_icon_links
+    - field.field.paragraph.icon_links.field_key_link
+    - field.field.paragraph.icon_links.field_no_header_text_body
+    - paragraphs.paragraphs_type.icon_links
+  module:
+    - entity_reference_revisions
+    - link
+    - text
+id: paragraph.icon_links.default
+targetEntityType: paragraph
+bundle: icon_links
+mode: default
+content:
+  field_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_icon_links:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_key_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_no_header_text_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

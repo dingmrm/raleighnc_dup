@@ -1,0 +1,14 @@
+{{ attach_library('cityofraleigh/icon-links') }}
+
+<div{{ attributes.addClass(classes|default([])).addClass(['c-icon-links', 't-forest']) }}>
+  <h2 class="c-icon-links__heading">{{ heading }}</h2>
+  <div class="c-icon-links__body">
+    {{ body }}
+  </div>
+  <div class="c-icon-links__icons">
+    {{ icons }}
+  </div>
+  <div class="c-icon-links__links">
+    {{ links }}
+  </div>
+</div>

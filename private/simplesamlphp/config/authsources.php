@@ -72,7 +72,7 @@ $config = [
 		'discoURL' => null,
 	],
 
-	// Staging (https://staging.raleighnc.gov)
+	// QA (https://qa.raleighnc.gov)
     'cor-sp-qa' => [
 		'saml:SP',
 		'entityID'             => 'https://qa.raleighnc.gov/simplesaml/module.php/saml/sp/metadata.php/cor-sp-qa',

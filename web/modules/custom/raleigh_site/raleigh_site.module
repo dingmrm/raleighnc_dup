@@ -242,51 +242,6 @@ function raleigh_site_entity_field_access($operation, FieldDefinitionInterface $
   return AccessResult::neutral();
 }
 
-
-/**
- * Implements hook_field_widget_WIDGET_TYPE_form_alter().
- */
-function raleigh_site_field_widget_scheduler_moderation_form_alter(&$element, FormStateInterface $form_state, $context) {
-  if (!isset($context['form']['#attributes'])) {
-    return;
-  }
-
-  $form_attributes = $context['form']['#attributes'];
-  if (in_array('node-news-form', $form_attributes['class'])) {
-    if (isset($element['#options']['published']) && $element['#options']['published']) {
-      $element['#value']['#default_value'] = 'published';
-    }
-    if (isset($element['#options']['archived']) && $element['#options']['archived']) {
-      $element['#value']['#default_value'] = 'archived';
-    }
-  }
-}
-
-/**
- * Implements hook_ENTITY_TYPE_update() for node entities.
- *
- * NOTE: COR-642: This has been disabled due to it's potential to cause an infinite loop.
- */
-// function raleigh_site_node_update(EntityInterface $node) {
-//   if ($node->bundle() == 'news') {
-//     /** @var \Drupal\scheduler\SchedulerManager $scheduler_manager */
-//     $scheduler_manager = \Drupal::service('scheduler.manager');
-//     $scheduler_manager->unpublish();
-//   }
-// }
-
-/**
- * Implements hook_ENTITY_TYPE_insert() for node entities.
- */
-function raleigh_site_node_insert(EntityInterface $node) {
-  if ($node->bundle() == 'news') {
-    /** @var \Drupal\scheduler\SchedulerManager $scheduler_manager */
-    $scheduler_manager = \Drupal::service('scheduler.manager');
-    $scheduler_manager->unpublish();
-  }
-}
-
-
 /**
  * Implements hook_ENTITY_TYPE_view_alter().
  */
@@ -430,13 +385,41 @@ function raleigh_site_page_attachments_alter(array &$attachments) {
     'title' => t('Raleigh NC'),
   ];
 
-  // COR-1414: Add a script to maintain mercury-dialog widths when switching
-  //  between text input formats
+  // COR-1519: Remove Siteimprove overlay from the page attachments on ME editor.
+  $path = \Drupal::service('path.current')->getPath();
+  if(preg_match('/\/node\/[a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12}\/mercury-editor-preview/', $path)) {
+    _raleigh_site_remove_siteimprove($attachments);
+  }
+
   if (\Drupal::routeMatch()->getRouteName() == 'mercury_editor.editor') {
+    // COR-1414: Add a script to maintain mercury-dialog widths when switching
+    //  between text input formats
     $attachments['#attached']['library'][] = 'raleigh_site/mercury_editor_text_resize';
+    // COR-1519: Remove Siteimprove overlay from the page attachments on ME editor.
+    _raleigh_site_remove_siteimprove($attachments);
   }
 
   return $attachments;
+
+}
+
+/**
+ * Remove SiteImprove from the page attachments.
+ *
+ * @param array &$attachments
+ *   The page attachments.
+ */
+function _raleigh_site_remove_siteimprove(array &$attachments) {
+  $site_improve_libraries = [
+    'siteimprove/siteimprove',
+    'siteimprove/siteimprove.overlay_latest',
+  ];
+  foreach($site_improve_libraries as $site_improve) {
+    if(isset($attachments['#attached']['library']) && in_array($site_improve, $attachments['#attached']['library'])) {
+      $key = array_search($site_improve, $attachments['#attached']['library']);
+      unset($attachments['#attached']['library'][$key]);
+    }
+  }
 }
 
 function raleigh_site_page_attachments(array &$page) {

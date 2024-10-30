@@ -1,0 +1,45 @@
+uuid: b97e10c6-bb66-4844-9b8c-50120da945c5
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - field.field.node.book.body
+    - field.field.node.book.field_content_primary
+    - node.type.book
+  module:
+    - entity_print
+    - entity_reference_revisions
+    - user
+third_party_settings:
+  entity_print:
+    pdf_label: Print
+id: node.book.full
+targetEntityType: node
+bundle: book
+mode: full
+content:
+  entity_print_view_pdf:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_content_primary:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: full
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  body: true
+  entity_print_view_epub: true
+  entity_print_view_word_docx: true
+  langcode: true

@@ -9,10 +9,11 @@
 {% if ('featured' in modifiers) %}
 {% set attr = attr.addClass('t-twilight') %}
 {% else %}
-{% set attr = attr.addClass('t-green') %}
+{% set attr = attr.addClass('t-gray') %}
 {% endif %}
 
 <article {{ component.attributes('c-service-teaser', modifiers, attr) }}>
+
   {% if icon %}
     <div class="c-service-teaser__icon">
       {{ icon }}

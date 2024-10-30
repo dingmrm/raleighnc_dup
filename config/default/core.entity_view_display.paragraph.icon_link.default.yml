@@ -1,0 +1,38 @@
+uuid: d1d12fa1-e5ac-49a5-82b7-05bbea28e169
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.icon_link.field_icon
+    - field.field.paragraph.icon_link.field_icon_link
+    - paragraphs.paragraphs_type.icon_link
+  module:
+    - link
+    - raleigh_site
+id: paragraph.icon_link.default
+targetEntityType: paragraph
+bundle: icon_link
+mode: default
+content:
+  field_icon:
+    type: entity_reference_entity_view_proxy
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_icon_link:
+    type: link_separate
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

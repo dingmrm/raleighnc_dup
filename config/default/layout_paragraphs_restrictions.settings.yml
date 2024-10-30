@@ -1,0 +1,11 @@
+restrictions:
+  highlight_stack_components:
+    context:
+      parent_type: highlight_stack
+    components:
+      - highlight_box
+  root_only_components:
+    context:
+      region: '!_root'
+    exclude_components:
+      - highlight_stack

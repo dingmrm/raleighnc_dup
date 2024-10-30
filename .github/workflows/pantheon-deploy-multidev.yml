@@ -68,6 +68,7 @@ jobs:
           git-commit-message: ${{ env.GIT_COMMIT_MESSAGE }}
           git-push-flags: '--force'
           git-push-branch: ${{ env.PANTHEON_MULTIDEV }}
+          no-verify: '-n'
 
       - name: Post Deploy - Create Pantheon Multidev Env
         uses: CORaleigh/aten-actions/.github/actions/post-deploy-pantheon-multidev@main

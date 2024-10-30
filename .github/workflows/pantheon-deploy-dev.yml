@@ -34,6 +34,8 @@ jobs:
 
       - name: Pre Deploy - Composer Install
         uses: CORaleigh/aten-actions/.github/actions/pre-deploy-composer-install@main
+        with:
+          composer-install-dev: 'no'
         
       - name: Pre Deploy - Download Theme Artifact
         uses: actions/download-artifact@v4

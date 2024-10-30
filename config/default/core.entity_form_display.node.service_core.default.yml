@@ -26,7 +26,6 @@ dependencies:
     - field.field.node.service_core.field_subtitle
     - field.field.node.service_core.field_text_intro
     - node.type.service_core
-    - workflows.workflow.editor_workflow
   module:
     - color_field
     - content_moderation
@@ -37,8 +36,6 @@ dependencies:
     - media_library
     - metatag
     - path
-    - scheduler
-    - scheduler_content_moderation_integration
     - social_media_links_field
     - text
 third_party_settings:
@@ -291,14 +288,14 @@ content:
     settings: {  }
     third_party_settings: {  }
   publish_on:
-    type: datetime_timestamp_no_default
-    weight: 21
+    type: datetime_timestamp
+    weight: 60
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: scheduler_moderation
-    weight: 22
+    type: options_select
+    weight: 58
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -333,14 +330,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   unpublish_on:
-    type: datetime_timestamp_no_default
-    weight: 23
+    type: datetime_timestamp
+    weight: 61
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: scheduler_moderation
-    weight: 24
+    type: options_select
+    weight: 59
     region: content
     settings: {  }
     third_party_settings: {  }

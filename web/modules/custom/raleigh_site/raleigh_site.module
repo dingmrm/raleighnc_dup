@@ -242,51 +242,6 @@ function raleigh_site_entity_field_access($operation, FieldDefinitionInterface $
   return AccessResult::neutral();
 }
 
-
-/**
- * Implements hook_field_widget_WIDGET_TYPE_form_alter().
- */
-function raleigh_site_field_widget_scheduler_moderation_form_alter(&$element, FormStateInterface $form_state, $context) {
-  if (!isset($context['form']['#attributes'])) {
-    return;
-  }
-
-  $form_attributes = $context['form']['#attributes'];
-  if (in_array('node-news-form', $form_attributes['class'])) {
-    if (isset($element['#options']['published']) && $element['#options']['published']) {
-      $element['#value']['#default_value'] = 'published';
-    }
-    if (isset($element['#options']['archived']) && $element['#options']['archived']) {
-      $element['#value']['#default_value'] = 'archived';
-    }
-  }
-}
-
-/**
- * Implements hook_ENTITY_TYPE_update() for node entities.
- *
- * NOTE: COR-642: This has been disabled due to it's potential to cause an infinite loop.
- */
-// function raleigh_site_node_update(EntityInterface $node) {
-//   if ($node->bundle() == 'news') {
-//     /** @var \Drupal\scheduler\SchedulerManager $scheduler_manager */
-//     $scheduler_manager = \Drupal::service('scheduler.manager');
-//     $scheduler_manager->unpublish();
-//   }
-// }
-
-/**
- * Implements hook_ENTITY_TYPE_insert() for node entities.
- */
-function raleigh_site_node_insert(EntityInterface $node) {
-  if ($node->bundle() == 'news') {
-    /** @var \Drupal\scheduler\SchedulerManager $scheduler_manager */
-    $scheduler_manager = \Drupal::service('scheduler.manager');
-    $scheduler_manager->unpublish();
-  }
-}
-
-
 /**
  * Implements hook_ENTITY_TYPE_view_alter().
  */
@@ -312,6 +267,16 @@ function raleigh_site_node_view_alter(array &$build, EntityInterface $entity, En
       break;
   }
 
+  // COR-1601: When saving a top level book node, the node form has a hidden
+  // pid field with a default value of -1. This is updated via hook_node_insert
+  // and hook_node_update via Drupal\book\BookManager::updateOutline. For some
+  // reason this is not set when Mercury Editor saves a node and renders a preview.
+  // This could be related to the node preview being rendered from the tempstore.
+  // This hook will ensure that the pid is set to 0 so preprocess_book_navigation
+  // will skip rending the previous link which shouldn't exist.
+  if (isset($build['book_navigation']['#book_link']['pid']) && $build['book_navigation']['#book_link']['pid'] == -1) {
+    $build['book_navigation']['#book_link']['pid'] = 0;
+  }
 }
 
 function raleigh_site_update_8001(){

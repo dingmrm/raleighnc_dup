@@ -14,7 +14,6 @@ dependencies:
     - field.field.node.page.field_subject_matter_expert
     - field.field.node.page.field_subtitle
     - node.type.page
-    - workflows.workflow.content_administrator_workflow
   module:
     - content_moderation
     - field_group
@@ -22,8 +21,6 @@ dependencies:
     - layout_paragraphs
     - metatag
     - path
-    - scheduler
-    - scheduler_content_moderation_integration
 third_party_settings:
   field_group:
     group_organization:
@@ -162,14 +159,14 @@ content:
     settings: {  }
     third_party_settings: {  }
   publish_on:
-    type: datetime_timestamp_no_default
-    weight: 15
+    type: datetime_timestamp
+    weight: 28
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: scheduler_moderation
-    weight: 16
+    type: options_select
+    weight: 26
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -204,14 +201,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   unpublish_on:
-    type: datetime_timestamp_no_default
-    weight: 17
+    type: datetime_timestamp
+    weight: 29
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: scheduler_moderation
-    weight: 18
+    type: options_select
+    weight: 27
     region: content
     settings: {  }
     third_party_settings: {  }

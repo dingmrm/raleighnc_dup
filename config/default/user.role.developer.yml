@@ -68,7 +68,6 @@ dependencies:
     - path
     - pathauto
     - redirect
-    - scheduler
     - search
     - shortcut
     - siteimprove
@@ -147,7 +146,6 @@ permissions:
   - 'administer permissions'
   - 'administer redirect settings'
   - 'administer redirects'
-  - 'administer scheduler'
   - 'administer search'
   - 'administer shortcuts'
   - 'administer site configuration'
@@ -332,7 +330,6 @@ permissions:
   - 'notify of path changes'
   - 'opt-in or out of google analytics tracking'
   - 'rebuild tablefield'
-  - 'schedule publishing of nodes'
   - 'search content'
   - 'select account cancellation method'
   - 'switch shortcut sets'
@@ -389,7 +386,6 @@ permissions:
   - 'view config_pages entity'
   - 'view latest version'
   - 'view pane admin links'
-  - 'view scheduled content'
   - 'view the administration theme'
   - 'view unpublished paragraphs'
   - 'view update notifications'

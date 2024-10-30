@@ -272,8 +272,8 @@ function raleigh_site_node_view_alter(array &$build, EntityInterface $entity, En
   // pid field with a default value of -1. This is updated via hook_node_insert
   // and hook_node_update via Drupal\book\BookManager::updateOutline. For some
   // reason this is not set when Mercury Editor saves a node and renders a preview.
-  // This could be due related to the node preview being rendered from the temp store.
-  // This hook will ensure that the pid is set to 0 so the preprocess_book_navigation
+  // This could be related to the node preview being rendered from the tempstore.
+  // This hook will ensure that the pid is set to 0 so preprocess_book_navigation
   // will skip rending the previous link which shouldn't exist.
   if (isset($build['book_navigation']['#book_link']['pid']) && $build['book_navigation']['#book_link']['pid'] == -1) {
     $build['book_navigation']['#book_link']['pid'] = 0;

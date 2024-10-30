@@ -1,0 +1,21 @@
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished'
+  ]
+%}
+
+{{ attach_library('cityofraleigh/icon-links') }}
+
+{% block paragraph %}
+  {% include '@cityofraleigh-components/icon-links/icon-links.twig' with {
+    heading: content.field_heading|field_value,
+    body: content.field_no_header_text_body,
+    icons: content.field_icon_links|field_value,
+    links: content.field_key_link,
+    attributes: attributes.addClass(classes)
+  } only %}
+  {% set rendered = content|render %}
+{% endblock paragraph %}

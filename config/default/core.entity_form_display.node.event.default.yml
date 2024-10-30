@@ -30,7 +30,6 @@ dependencies:
     - field.field.node.event.field_topic_event_type
     - field.field.node.event.field_virtual_event
     - node.type.event
-    - workflows.workflow.author_workflow
   module:
     - addtocalendar
     - content_moderation
@@ -42,8 +41,6 @@ dependencies:
     - multiple_selects
     - paragraphs
     - path
-    - scheduler
-    - scheduler_content_moderation_integration
     - text
 third_party_settings:
   field_group:
@@ -314,14 +311,14 @@ content:
     settings: {  }
     third_party_settings: {  }
   publish_on:
-    type: datetime_timestamp_no_default
-    weight: 30
+    type: datetime_timestamp
+    weight: 59
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: scheduler_moderation
-    weight: 31
+    type: options_select
+    weight: 57
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -356,14 +353,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   unpublish_on:
-    type: datetime_timestamp_no_default
-    weight: 32
+    type: datetime_timestamp
+    weight: 60
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: scheduler_moderation
-    weight: 33
+    type: options_select
+    weight: 58
     region: content
     settings: {  }
     third_party_settings: {  }

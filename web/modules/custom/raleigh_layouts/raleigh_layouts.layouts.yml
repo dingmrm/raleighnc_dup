@@ -1,0 +1,15 @@
+raleigh_layouts_highlight_stack:
+  label: 'Highlight Stack'
+  category: 'Raleigh Layouts'
+  class: '\Drupal\style_options\Plugin\Layout\StyleOptionLayoutPlugin'
+  path: layouts/highlight_stack
+  template: highlight-stack
+  library: raleigh_layouts/highlight_stack
+  regions:
+    highlights:
+      label: Highlights
+  default_region: main
+  icon_map:
+    - [highlight]
+    - [highlight]
+    - [highlight]

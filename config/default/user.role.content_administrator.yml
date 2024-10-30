@@ -38,8 +38,10 @@ dependencies:
     - contact
     - content_lock
     - content_moderation
+    - contextual
     - draggableviews
     - entity_browser
+    - entityqueue
     - file
     - file_delete
     - filter
@@ -50,7 +52,6 @@ dependencies:
     - paragraphs_type_permissions
     - redirect
     - scheduled_transitions
-    - scheduler
     - system
     - tablefield
     - total_control
@@ -61,6 +62,7 @@ weight: -6
 is_admin: false
 permissions:
   - 'access administration pages'
+  - 'access contextual links'
   - 'access department_entity_reference entity browser pages'
   - 'access draggableviews'
   - 'access files overview'
@@ -84,6 +86,7 @@ permissions:
   - 'addrow tablefield'
   - 'administer bulk_update_fields'
   - 'administer contact forms'
+  - 'administer entityqueue'
   - 'administer media'
   - 'administer nodes'
   - 'administer pages'
@@ -293,7 +296,6 @@ permissions:
   - 'revert service revisions'
   - 'revert status_alert revisions'
   - 'revert support_pages revisions'
-  - 'schedule publishing of nodes'
   - 'update any media'
   - 'update media'
   - 'update paragraph content accolade'
@@ -377,7 +379,6 @@ permissions:
   - 'view page revisions'
   - 'view place revisions'
   - 'view project revisions'
-  - 'view scheduled content'
   - 'view scheduled transitions node alert'
   - 'view scheduled transitions node alert_update'
   - 'view scheduled transitions node blog_post'

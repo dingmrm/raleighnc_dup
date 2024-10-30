@@ -9,7 +9,7 @@ _core:
 id: cityofraleigh_local_tasks
 theme: cityofraleigh
 region: content
-weight: -6
+weight: -7
 provider: null
 plugin: local_tasks_block
 settings:

@@ -11,8 +11,6 @@ dependencies:
     - content_moderation
     - paragraphs
     - path
-    - scheduler
-    - scheduler_content_moderation_integration
     - text
 id: node.internal_update.default
 targetEntityType: node
@@ -84,14 +82,14 @@ content:
       display_label: true
     third_party_settings: {  }
   publish_on:
-    type: datetime_timestamp_no_default
-    weight: 52
+    type: datetime_timestamp
+    weight: 58
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: scheduler_moderation
-    weight: 53
+    type: options_select
+    weight: 56
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -133,14 +131,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   unpublish_on:
-    type: datetime_timestamp_no_default
-    weight: 54
+    type: datetime_timestamp
+    weight: 59
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: scheduler_moderation
-    weight: 55
+    type: options_select
+    weight: 57
     region: content
     settings: {  }
     third_party_settings: {  }

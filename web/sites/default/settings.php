@@ -58,11 +58,15 @@ if( isset( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) ) {
 	case 'staging':
 		$config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp-staging';
 		break;
-	  
+
+	case 'qa':
+		$config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp-qa';
+		break;
+		
 	case 'dev':
-    default:
-      $config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp';
-      break;
+	default:
+		$config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp';
+		break;
   }
 }
 

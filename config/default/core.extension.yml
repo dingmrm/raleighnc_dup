@@ -10,11 +10,13 @@ module:
   block: 0
   block_content: 0
   block_field: 0
+  book: 0
   breakpoint: 0
   bulk_author_update: 0
   bulk_update_fields: 0
   captcha: 0
   ckeditor5: 0
+  color_field: 0
   components: 0
   config: 0
   config_direct_save: 0
@@ -48,7 +50,9 @@ module:
   entity_embed: 0
   entity_extra_field: 0
   entity_extra_field_ui: 0
+  entity_print: 0
   entity_reference_revisions: 0
+  entityqueue: 0
   field: 0
   field_group: 0
   field_ui: 0
@@ -78,6 +82,7 @@ module:
   language: 0
   layout_discovery: 0
   layout_paragraphs: 0
+  layout_paragraphs_restrictions: 0
   legacy_me_layouts: 0
   link: 0
   linkchecker: 0
@@ -129,6 +134,7 @@ module:
   raleigh_fieldformatter: 0
   raleigh_gtranslate: 0
   raleigh_landing: 0
+  raleigh_layouts: 0
   raleigh_notranslate: 0
   raleigh_petition_council: 0
   raleigh_places: 0
@@ -136,6 +142,7 @@ module:
   raleigh_share: 0
   raleigh_site: 0
   raleigh_stale_content: 0
+  raleigh_style_options: 0
   raleigh_views: 0
   raleigh_views_arg_order_sort: 0
   recaptcha: 0
@@ -149,8 +156,6 @@ module:
   restui: 0
   robotstxt: 0
   scheduled_transitions: 0
-  scheduler: 0
-  scheduler_content_moderation_integration: 0
   search: 0
   seckit: 0
   serialization: 0
@@ -205,7 +210,6 @@ module:
   externalauth: 10
   views: 10
   paragraphs: 11
-  tac_lite: 100
 theme:
   bootstrap: 0
   stable: 0

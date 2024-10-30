@@ -1,3 +1,9 @@
+colors:
+  version: 1.0.x
+  css:
+    theme:
+      build/libraries/colors/colors.css: { }
+
 global:
   version: 1.0.x
   css:
@@ -15,6 +21,7 @@ global:
     js/userway.js: {}
   dependencies:
     - core/jquery
+    - cityofraleigh/colors
 
 a11yDialog:
   version: 7.0.x
@@ -157,6 +164,16 @@ block-list:
     component:
       build/components/block-list/block-list.component.css: {}
 
+book-links:
+  css:
+    component:
+      build/components/book-links/book-links.component.css: {}
+
+book-menu-nav:
+  css:
+    component:
+      build/components/book-menu-nav/book-menu-nav.component.css: {}
+
 # Breadcrumbs
 breadcrumbs:
   css:
@@ -251,6 +268,14 @@ directory-list:
   dependencies:
     - cityofraleigh/info
 
+# Directory Full
+directory-full:
+  css:
+    component:
+      build/components/directory-full/directory-full.css: {}
+  dependencies:
+    - cityofraleigh/info
+
 # Event Aside
 event-aside:
   css:
@@ -299,7 +324,7 @@ find-my-service:
    theme:
      build/components/find-my-service/find-my-service.css: {}
  js:
-  //cdn.jsdelivr.net/npm/raleigh-map-components/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
+  //cdn.jsdelivr.net/npm/raleigh-map-components@latest/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
 #  //cdn.jsdelivr.net/npm/raleigh-map-components-dev/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
   build/components/find-my-service/find-my-service.js: { defer: true }
 
@@ -367,6 +392,18 @@ homepage:
   css:
     component:
       build/components/homepage/homepage.component.css: {}
+
+# Icon Link
+icon-link:
+  css:
+    component:
+      build/components/icon-link/icon-link.component.css: {}
+
+# Icon Links
+icon-links:
+  css:
+    component:
+      build/components/icon-links/icon-links.component.css: {}
 
 # Info
 info:
@@ -505,6 +542,12 @@ project-teaser:
     component:
       build/components/project-teaser/project-teaser.component.css: {}
 
+# Service Core Listing
+service-core-listing:
+  css:
+    component:
+      build/components/service-core-listing/service-core-listing.component.css: {}
+
 # Service Icon
 service-icon:
   css:
@@ -516,6 +559,12 @@ service-teaser:
   css:
     component:
       build/components/service-teaser/service-teaser.component.css: {}
+
+# Service View
+services-view:
+  css:
+    component:
+      build/components/services-view/services-view.component.css: {}
 
 # Social Share
 social-share:
@@ -580,6 +629,10 @@ supporting-service-callout:
     component:
       build/components/supporting-service-callout/supporting-service-callout.component.css: {}
 
+support:
+  css:
+    component:
+      build/components/support/support.component.css: {}
 
 # Tabs
 tabs:
@@ -617,3 +670,14 @@ internal-comms:
     theme:
       libraries/internal-comms/internal-comms.css: {}
 
+#Book navigation block
+book-navigation:
+  css:
+    theme:
+      build/components/book-navigation/book-navigation.css: {}
+
+#Book node
+book-node:
+  css:
+    theme:
+      build/components/book-node/book-node.css: {}

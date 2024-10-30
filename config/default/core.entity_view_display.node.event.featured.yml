@@ -59,7 +59,7 @@ content:
     weight: 2
     region: content
   field_link_registration:
-    type: link
+    type: link_separate
     label: hidden
     settings:
       trim_length: null
@@ -81,6 +81,9 @@ content:
     region: content
 hidden:
   content_moderation_control: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_add_to_calendar: true
   field_audience: true
   field_boards_commissions_or_comm: true

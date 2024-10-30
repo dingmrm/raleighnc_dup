@@ -110,7 +110,31 @@
   &:first-child {
     margin-top: 0;
   }
+
+  > small {
+    @include fs(body);
+    @include lh(1);
+    color: $blue-twilight;
+    font-family: $ff-sans;
+    font-weight: 500;
+    margin-bottom: 0;
+    text-transform: uppercase;
+    display: block;
+
+    &::after {
+      content: ":";
+    }
+  }
+
+  > span {
+    display: block;
+    margin-top: rem(10px);
+  }
+
+
 }
+
+
 
 .c-page-header__dateline {
   margin-top: rem(30px);
@@ -246,4 +270,59 @@
 
 .c-page-header__subbrand-logo {
   width: 100%;
+}
+
+
+//----------------------------------------------
+// Modifying page header
+// ---------------------------------------------
+
+.c-page-header__title-image-wrapper {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  @include bp(large) {
+    flex-direction: row;
+    margin: 0 0 $sp-sparse;
+  }
+}
+
+.c-page-header__title-image-wrapper .c-page-header__title {
+  margin: 0 0 $sp-sparse;
+  text-align: center;
+  @include fs(h2);
+
+  @include bp(large) {
+    text-align: left;
+    @include fs(h1);
+    margin: 0;
+  }
+}
+
+.c-page-header__title-image-wrapper .c-page-header__title-image {
+  max-width: rem(220px);
+  width: 100%;
+  margin-bottom: $sp-loose;
+  flex: 1 0 auto;
+
+  @include bp(medium) {
+    max-width: rem(325px);
+  }
+
+  @include bp(large) {
+    margin-right: $sp-loose;
+    margin-bottom: 0;
+  }
+}
+
+.c-page-header__title-image-wrapper .c-page-header__sub-title {
+  display: block;
+  @include fs(small);
+  text-transform: uppercase;
+  color: $blue-deep;
+
+  @include bp(large) {
+    @include fs(body);
+  }
 }

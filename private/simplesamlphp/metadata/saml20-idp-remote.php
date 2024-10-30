@@ -130,4 +130,37 @@ if( isset( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) && $_ENV[ 'PANTHEON_ENVIRONMENT' ] 
 			),
 		),
 	);
+
+} else if( isset( $_ENV[ 'PANTHEON_ENVIRONMENT' ]) && $_ENV[ 'PANTHEON_ENVIRONMENT' ] == "qa" ) {    
+	$metadata[ 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/' ] = array (
+		'entityid' => 'https://sts.windows.net/f03ae146-d945-4924-95c0-7b661c30ddbb/',
+		'contacts' => array (),
+		'metadata-set' => 'saml20-idp-remote',
+		'SingleSignOnService' => array (
+			0 => array (
+				'Binding' => 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect',
+				'Location' => 'https://login.microsoftonline.com/f03ae146-d945-4924-95c0-7b661c30ddbb/saml2',
+			),
+			1 => array (
+				'Binding' => 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST',
+				'Location' => 'https://login.microsoftonline.com/f03ae146-d945-4924-95c0-7b661c30ddbb/saml2',
+			),
+		),
+		'SingleLogoutService' => array (
+			0 => array (
+				'Binding' => 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect',
+				'Location' => 'https://login.microsoftonline.com/f03ae146-d945-4924-95c0-7b661c30ddbb/saml2',
+			),
+		),
+		'ArtifactResolutionService' => array (),
+		'NameIDFormats' => array (),
+		'keys' => array (
+			0 => array (
+				'encryption' => false,
+				'signing' => true,
+				'type' => 'X509Certificate',
+				'X509Certificate' => 'MIIC8DCCAdigAwIBAgIQWbkCwMe44apE/XcivehPqjANBgkqhkiG9w0BAQsFADA0MTIwMAYDVQQDEylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0yNDA4MTUxNzE4MDRaFw0yNzA4MTUxNzE4MDRaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQgU1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvKFcOMY1Fuml4pchj2mZJB7qIvW+RxHvWTyw+8JM7vQK2+b2LXBnxDblfd6T3JU2GU929gyBFIj3wKcuCByCLRced8NoVl7G2YlP7pxCQio77OuDh/e4UUYfHnyz41Jzi1g9Sf8vz9TBkjLoM1p49hRcd3MK12C146juCIltRWO1zRiZQJjHp4ETUTRq3HKP3Bm29YY+3jfOQik7SKx+QgaA4ye5dSZzQTRhOlDhoCmUa+ttiSm8876Oq4hA3lnEIiV27CRJ6rPM8tZqlpD8NFEnGDg2YE3i1XYHbg9M/VgtY9bAhE1IEO33+OjSM/3iIHXd1aZIF+r0JAqLBJDgMQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQCZWGSis+evk07iktuKnxxl++WSpRoWGDYCoYdd+D7l+Gs6VawAA7LwQkqPzSJpM1q8aix0rDBDqMKZHFf3Bs2mSurbFXypTz6ozvURM9DLBaVSxNbf0FCjtYWQj62GCb25lSdAoYk+OQ7KHVM4Einl2xA+hs/5nntTliUpMB3zp6LyYJuRXVIrPSw9DxBFHNFkqEEMoyvwSRQRDOS0W8+ZXh+F3tlaKfvadHOq0bPT4f1u3KvGLye3AfWwAdkxdnECy4fSD9wVErN6MltOAiyizxDZQefOGnynUEpSg6iwJ1BibW5YnuL4gxxTu7my9VXi+juLezBmF/6FLkeqrYg+',
+			),
+		),
+	);
 }

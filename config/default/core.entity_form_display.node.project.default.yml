@@ -38,7 +38,6 @@ dependencies:
     - field.field.node.project.field_text_intro
     - field.field.node.project.field_video_feature
     - node.type.project
-    - workflows.workflow.author_workflow
   module:
     - block_field
     - content_moderation
@@ -49,7 +48,6 @@ dependencies:
     - multiple_selects
     - paragraphs
     - path
-    - scheduler
     - text
 third_party_settings:
   field_group:
@@ -409,8 +407,8 @@ content:
     settings: {  }
     third_party_settings: {  }
   publish_on:
-    type: datetime_timestamp_no_default
-    weight: 32
+    type: datetime_timestamp
+    weight: 57
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -446,8 +444,8 @@ content:
       placeholder: ''
     third_party_settings: {  }
   unpublish_on:
-    type: datetime_timestamp_no_default
-    weight: 33
+    type: datetime_timestamp
+    weight: 58
     region: content
     settings: {  }
     third_party_settings: {  }

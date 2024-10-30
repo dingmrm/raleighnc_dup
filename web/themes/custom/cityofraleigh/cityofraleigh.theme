@@ -81,6 +81,29 @@ function cityofraleigh_preprocess_page( &$variables ) {
 }
 
 /**
+ * Implements hook_preprocess_pager().
+ */
+function cityofraleigh_preprocess_pager__services__core_services(array &$variables) {
+  // Remove the first, previous, next, and last links on the core services view.
+  unset($variables['items']['first']);
+  unset($variables['items']['last']);
+}
+
+/**
+ * Implements hook_suggestions_hook_alter().
+ */
+function cityofraleigh_theme_suggestions_pager_alter(array &$suggestions, array $variables) {
+  // Add a suggestion for the different pagers.
+  foreach (array_reverse($variables['pager']['#theme']) as $theme_hook) {
+    if (empty($suggestions[$theme_hook])) {
+      $suggestions[] = $theme_hook;
+    }
+  }
+}
+
+
+
+/**
  * Adds the paths to the svg and png versions of the logo(s).
  *
  * @param array $logos
@@ -511,6 +534,27 @@ function cityofraleigh_preprocess_node(array &$variables) {
       $variables['link_list'] = $link_list;
       break;
   }
+
+  // If this is a book node.
+  if( $node = \Drupal::routeMatch()->getParameter( 'node' ) ) {
+    if ($node->book) {
+      // Send nid of top-most book node (a.k.a. 'bid') to template.
+      $variables['top_level_book'] = $node->book['bid'];
+
+      $entityManager = \Drupal::entityTypeManager()->getStorage('node');
+      $book_node = $entityManager->load($node->book['bid']);
+
+      if ($book_node) {
+        $variables['root_book_link'] = $book_node->toLink();
+      }
+
+      // Checking if book page is the first book and assigning variable.
+      if ($node->book['bid'] == $node->book['nid']) {
+        // Add a custom class to the page.
+        $variables['first_book_page'] = 'true';
+      }
+    }
+  }
 }
 
 /**
@@ -629,6 +673,17 @@ function cityofraleigh_form_views_exposed_form_alter(&$form, FormStateInterface 
     $form['date']['max']['#title'] = t('End Date');
     $form['date']['max']['#title_display'] = 'invisible';
     $form['date']['max']['#weight'] = 3;
+  }
+
+  // Check if it's the specific form.
+  if ($form_id == 'views_exposed_form' && $form['#id'] == 'views-exposed-form-services-page-1') {
+    // Add your markup here. Adjust the location in the form array as needed.
+    $form['my_custom_markup'] = [
+      '#type' => 'markup',
+      '#markup' => '<div class="c-service-filter__heading"><h3>Filter Services</h3><p>A city our size has many services. Filter your search by category to narrow your search.</p></div>',
+      // Place it before or after specific elements as needed.
+      '#weight' => -10, // Use weight to position your markup.
+    ];
   }
 }
 

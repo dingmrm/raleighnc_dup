@@ -8,9 +8,8 @@
   ]
 %}
 
-{% if rows %}
+
 <div{{ attributes.addClass(classes).setAttribute('id', dom_id) }}>
-{% endif %}
 
   {% block title %}
     {% if view.display_handler.getBaseId() == 'page' and view.title %}
@@ -24,12 +23,6 @@
     {{ title_suffix }}
   {% endblock %}
 
-  {% if header %}
-    <header>
-      {{ header }}
-    </header>
-  {% endif %}
-
   {% if exposed %}
     <div class="o-layout-subsection view-form">
     {{ exposed }}
@@ -38,9 +31,18 @@
 
   <div class="o-layout-sidebar-after">
     <div class="o-layout-sidebar-after__primary">
-      {{ attachment_before }}
+      {% if view.pager.current_page == 0 %}
+        <div class="c-event-view__attachment--before">
+          {{ attachment_before }}
+        </div>
+      {% endif %}
+
+      {% if header %}
+        <header>
+          {{ header }}
+        </header>
+      {% endif %}
       
-      <h2>Upcoming Events</h2>
       {% if rows -%}
         {{ rows }}
       {% elseif empty -%}
@@ -75,6 +77,5 @@
 
   </div>
 
-{% if rows %}
 </div>
-{% endif %}
+

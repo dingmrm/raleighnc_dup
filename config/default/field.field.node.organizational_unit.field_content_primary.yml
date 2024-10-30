@@ -51,14 +51,12 @@ settings:
       stories_link_list: stories_link_list
       map: map
       stories_quote: stories_quote
-      stories_table: stories_table
       stories_web_video: stories_web_video
       video_gallery: video_gallery
       stories_block: stories_block
       department_directory: department_directory
       boards_commissions_or_committees: boards_commissions_or_committees
       table_search: table_search
-      table: table
       key_links: key_links
       grid_boxes: grid_boxes
       highlight_box: highlight_box
@@ -156,7 +154,7 @@ settings:
         enabled: true
       stories_table:
         weight: -57
-        enabled: true
+        enabled: false
       stories_text:
         weight: -69
         enabled: true
@@ -168,7 +166,7 @@ settings:
         enabled: true
       table:
         weight: -39
-        enabled: true
+        enabled: false
       table_search:
         weight: -40
         enabled: true

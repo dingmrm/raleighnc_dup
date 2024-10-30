@@ -8,7 +8,7 @@ dependencies:
     - field.field.media.image.field_media_caption
     - field.field.media.image.field_media_credit
     - field.field.media.image.field_media_image
-    - image.style.1_1_210x210
+    - image.style.1_1_600x600
     - media.type.image
   module:
     - blazy
@@ -24,33 +24,29 @@ content:
     label: visually_hidden
     settings:
       caption:
-        title: '0'
         alt: '0'
+        title: '0'
+      link: ''
       layout: ''
       view_mode: ''
       cache: 0
-      skin: ''
-      style: ''
       background: false
       box_caption: ''
       box_caption_custom: ''
       box_media_style: ''
+      loading: ''
+      preload: false
       responsive_image_style: ''
+      use_theme_field: false
       box_style: ''
-      image_style: 1_1_210x210
+      image_style: 1_1_600x600
       media_switch: ''
       ratio: '1:1'
       thumbnail_style: ''
-      grid: '0'
-      grid_medium: '0'
-      grid_small: '0'
-      breakpoints: {  }
-      current_view_mode: contact
-      fx: ''
-      icon: ''
-      sizes: ''
-      grid_header: ''
-      _uri: ''
+      grid: ''
+      grid_medium: ''
+      grid_small: ''
+      style: ''
     third_party_settings: {  }
     weight: 0
     region: content

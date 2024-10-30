@@ -22,7 +22,6 @@ dependencies:
     - field.field.node.directory_entry.field_subject_matter_expert
     - field.field.node.directory_entry.field_terms_serving
     - node.type.directory_entry
-    - workflows.workflow.author_workflow
   module:
     - content_moderation
     - datetime_range
@@ -30,8 +29,6 @@ dependencies:
     - field_group
     - inline_entity_form
     - path
-    - scheduler
-    - scheduler_content_moderation_integration
     - telephone
     - text
 third_party_settings:
@@ -246,14 +243,14 @@ content:
       display_label: true
     third_party_settings: {  }
   publish_on:
-    type: datetime_timestamp_no_default
-    weight: 52
+    type: datetime_timestamp
+    weight: 59
     region: content
     settings: {  }
     third_party_settings: {  }
   publish_state:
-    type: scheduler_moderation
-    weight: 53
+    type: options_select
+    weight: 57
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -295,14 +292,14 @@ content:
       placeholder: ''
     third_party_settings: {  }
   unpublish_on:
-    type: datetime_timestamp_no_default
-    weight: 54
+    type: datetime_timestamp
+    weight: 60
     region: content
     settings: {  }
     third_party_settings: {  }
   unpublish_state:
-    type: scheduler_moderation
-    weight: 55
+    type: options_select
+    weight: 58
     region: content
     settings: {  }
     third_party_settings: {  }

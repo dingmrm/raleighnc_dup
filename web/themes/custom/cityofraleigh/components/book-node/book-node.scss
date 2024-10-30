@@ -1,0 +1,65 @@
+@import '_partials';
+
+.page-node-type-book {
+  
+  .o-layout-sidebar-after__primary .page-content .print__wrapper.print__wrapper--pdf {
+    display: none;
+  }
+  
+  .o-layout-sidebar-after__primary .o-layout-footer .print__wrapper.print__wrapper--pdf {
+    padding-left: 25px;
+  }
+
+  .o-layout-sidebar-after__secondary {
+    padding: 0;
+  }
+}
+
+.page-node-type-book ul.links {
+  margin-top: 20px;
+}
+
+.page-node-type-book ul.links li:last-of-type {
+  display: none;
+}
+
+.page-node-type-book .book-pager {
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 50px;
+}
+
+.page-node-type-book .o-layout-footer {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.page-node-type-book ul.links.inline li:first-of-type {
+  background: none;
+  padding: 0;
+  a {
+    font-family: $ff-sans;
+    @include fs("meta");
+    font-weight: $fw-regular;
+    line-height: 24px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $black-midnight-80;
+    text-decoration: none;
+    display: flex;
+    &:before {
+      content: "";
+      display: block;
+      height: rem(26px);
+      width: rem(26px);
+      background-image: inline-svg('<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2">
+      <path d="M230.84 363.403a40.895 40.895 0 0 1-7.574.704H64.927c-22.51 0-40.785-18.275-40.785-40.785V84.233c0-22.51 18.275-40.784 40.785-40.784h79.834l.008.008c6.496.001 15.578.125 19.502.125 3.951 0 6.834 1.203 9.496 2.359 1.417.615 3.791 2.02 4.958 3.187l77.846 77.846c3.903 3.903 7.372 10.324 7.372 17.678 0 .908.04 13.751.053 17.74l.054.036v5.772a109.197 109.197 0 0 0-20 7.97v-12.522h-70.521c-16.353 0-29.63-13.277-29.63-29.631V63.449H64.927c-11.472 0-20.785 9.313-20.785 20.784v239.089c0 11.472 9.313 20.785 20.785 20.785H210.02a110.664 110.664 0 0 0 20.82 19.296Zm63.634-179.462c49.606 0 89.88 40.274 89.88 89.88 0 49.606-40.274 89.88-89.88 89.88-49.606 0-89.88-40.274-89.88-89.88 0-49.606 40.274-89.88 89.88-89.88Zm0 20c38.568 0 69.88 31.312 69.88 69.88s-31.312 69.88-69.88 69.88-69.88-31.312-69.88-69.88 31.312-69.88 69.88-69.88Zm-10.553 60.173h-30.215c-5.519 0-10 4.481-10 10s4.481 10 10 10h30.215v30.215c0 5.519 4.481 10 10 10s10-4.481 10-10v-30.215h30.215c5.519 0 10-4.481 10-10s-4.481-10-10-10h-30.215v-30.215c0-5.519-4.481-10-10-10s-10 4.481-10 10v30.215ZM163.899 63.449v70.568c0 5.315 4.315 9.631 9.63 9.631h70.521v-.676c-.675-.823-1.236-1.471-1.621-1.856l-77.668-77.667h-.862Z" style="fill:#979797" transform="matrix(.08884 0 0 .08884 -2.145 -2.103)"/>
+  </svg>');
+      background-repeat: no-repeat;
+      margin-right: 10px;
+    }
+    &:hover {
+      text-decoration: underline;
+    } 
+  }
+}

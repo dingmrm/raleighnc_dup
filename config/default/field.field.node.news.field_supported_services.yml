@@ -1,0 +1,29 @@
+uuid: 774d7dac-0db1-4ae3-9850-813e9d34606f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_supported_services
+    - node.type.news
+    - node.type.service
+id: node.news.field_supported_services
+field_name: field_supported_services
+entity_type: node
+bundle: news
+label: 'Supported Services'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      service: service
+    sort:
+      field: status
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

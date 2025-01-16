@@ -1,4 +1,10 @@
-include .env
+# Load environment variables from .env file
+ifeq (,$(wildcard ../config/raleighnc.env))
+    $(error ../config/raleighnc.env file not found)
+else
+    include ../config/raleighnc.env
+    export $(shell sed 's/=.*//' ../config/raleighnc.env)
+endif
 
 default: up
 

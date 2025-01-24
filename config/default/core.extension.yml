@@ -70,6 +70,7 @@ module:
   honeypot: 0
   image: 0
   image_captcha: 0
+  image_radios: 0
   inline_entity_form: 0
   jquery_ui: 0
   jquery_ui_autocomplete: 0

@@ -88,6 +88,17 @@
 }
 
 //
+// Variant: Condensed
+//
+// Used for the Mayor's Corner highlight box.
+//
+.c-highlight-box--condensed {
+  .c-highlight-box__image {
+    filter: none;
+  }
+}
+
+//
 // Custom variant used when a highlight box is
 // placed within a highlight stack layout.
 //

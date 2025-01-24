@@ -1,0 +1,151 @@
+uuid: d9b92c89-89ee-4ed7-a097-443474bb34f2
+langcode: en
+status: true
+dependencies:
+  config:
+    - config_pages.type.homepage
+    - field.storage.config_pages.field_city_council_highlight_box
+    - paragraphs.paragraphs_type.highlight_box
+  module:
+    - entity_reference_revisions
+id: config_pages.homepage.field_city_council_highlight_box
+field_name: field_city_council_highlight_box
+entity_type: config_pages
+bundle: homepage
+label: 'City Council Highlight Box'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      highlight_box: highlight_box
+    negate: 0
+    target_bundles_drag_drop:
+      accolade:
+        weight: 42
+        enabled: false
+      address:
+        weight: 43
+        enabled: false
+      boards_commissions_or_committees:
+        weight: 44
+        enabled: false
+      department_directory:
+        weight: 45
+        enabled: false
+      document_links:
+        weight: 46
+        enabled: false
+      erl_section:
+        weight: 47
+        enabled: false
+      events_embed:
+        weight: 48
+        enabled: false
+      file:
+        weight: 49
+        enabled: false
+      findmyservice:
+        weight: 50
+        enabled: false
+      grid_boxes:
+        weight: 51
+        enabled: false
+      highlight_box:
+        weight: 52
+        enabled: true
+      highlight_stack:
+        weight: 53
+        enabled: false
+      hours:
+        weight: 54
+        enabled: false
+      icon_link:
+        weight: 55
+        enabled: false
+      icon_links:
+        weight: 56
+        enabled: false
+      key_link:
+        weight: 57
+        enabled: false
+      key_links:
+        weight: 58
+        enabled: false
+      map:
+        weight: 59
+        enabled: false
+      no_header_text:
+        weight: 60
+        enabled: false
+      non_document_links:
+        weight: 61
+        enabled: false
+      place:
+        weight: 62
+        enabled: false
+      project_phase:
+        weight: 63
+        enabled: false
+      sitewide_alert:
+        weight: 64
+        enabled: false
+      social_media:
+        weight: 65
+        enabled: false
+      social_media_embed:
+        weight: 66
+        enabled: false
+      social_media_link:
+        weight: 67
+        enabled: false
+      stories_block:
+        weight: 68
+        enabled: false
+      stories_cta:
+        weight: 69
+        enabled: false
+      stories_curated_content:
+        weight: 70
+        enabled: false
+      stories_image:
+        weight: 71
+        enabled: false
+      stories_link_list:
+        weight: 72
+        enabled: false
+      stories_quote:
+        weight: 73
+        enabled: false
+      stories_slideshow:
+        weight: 74
+        enabled: false
+      stories_table:
+        weight: 75
+        enabled: false
+      stories_text:
+        weight: 76
+        enabled: false
+      stories_views:
+        weight: 77
+        enabled: false
+      stories_web_video:
+        weight: 78
+        enabled: false
+      table:
+        weight: 79
+        enabled: false
+      table_search:
+        weight: 80
+        enabled: false
+      text_and_image:
+        weight: 81
+        enabled: false
+      video_gallery:
+        weight: 82
+        enabled: false
+field_type: entity_reference_revisions

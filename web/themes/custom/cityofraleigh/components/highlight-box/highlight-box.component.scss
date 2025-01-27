@@ -33,6 +33,7 @@
 
 .c-highlight-box__body {
   margin-bottom: rem(20px);
+  text-wrap: pretty;
 }
 
 .c-highlight-box__body .field__item:not(:first-child):before {
@@ -217,5 +218,5 @@
 }
 
 .c-highlight-box--condensed  .c-highlight-box__links .field__item {
-  margin-bottom: rem(8px); 
+  margin-bottom: rem(8px);
 }

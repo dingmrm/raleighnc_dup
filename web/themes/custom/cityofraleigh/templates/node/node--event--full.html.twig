@@ -71,8 +71,17 @@
         <h2>Associated News & Alerts</h2>
         {{ drupal_view('news_by_relation', 'by_event', node.id()) }}
         {% endif %}
-        {% if drupal_view_result('events_by_relation', 'by_series', content.field_event_series|field_target_entity.id()) %}
+
         <div class="o-layout-section">
+          <div class="c-page-header__cta c-page-header__cta--bottom">
+            <div class="c-page-header__cta-block">
+              {% if event_series_id is not empty %}
+                <a class="addtocalendar__link cta-link" href="/events/{{ event_series_id }}/{{ event_series_id }}/events.ics"><span>{{ 'Add All Events to Calendar'|t }}</span></a>
+              {% endif %}
+            </div>
+          </div>
+
+        {% if drupal_view_result('events_by_relation', 'by_series', content.field_event_series|field_target_entity.id()) %}
           {% include '@cityofraleigh-components/section-header/section-header.twig' with {
             text: 'More Events in this Series'|t,
             modifiers: ['spaced']

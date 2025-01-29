@@ -163,8 +163,8 @@ settings:
         weight: -63
         enabled: true
       stories_table:
-        weight: -60
-        enabled: true
+        weight: -50
+        enabled: false
       stories_text:
         weight: -59
         enabled: true
@@ -175,8 +175,8 @@ settings:
         weight: -57
         enabled: true
       table:
-        weight: -55
-        enabled: true
+        weight: -45
+        enabled: false
       table_search:
         weight: -56
         enabled: true

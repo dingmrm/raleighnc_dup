@@ -9,6 +9,7 @@ dependencies:
     - filter.format.full_html
     - filter.format.raw_html
     - filter.format.restricted_html
+    - filter.format.unrestricted_html
     - paragraphs.paragraphs_type.highlight_box
   module:
     - text
@@ -29,4 +30,5 @@ settings:
     - restricted_html
     - email_html
     - raw_html
+    - unrestricted_html
 field_type: text_long

@@ -132,7 +132,7 @@ function raleigh_site_content_moderation_notification_mail_data_alter(EntityInte
   // Check if entity is a node.
   $entity_type = $entity->getEntityTypeId();
   // If entity is node get the node id.
-  if ($entity_type = 'node') {
+  if ($entity_type == 'node') {
     $node = \Drupal\node\Entity\Node::load($entity->id());
   }
   // parse array of emails

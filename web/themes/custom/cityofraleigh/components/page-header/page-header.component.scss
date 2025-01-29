@@ -224,6 +224,10 @@
   }
 }
 
+.c-page-header__cta--bottom {
+  margin-bottom: rem(20px);
+}
+
 .c-page-header__subtitle:not(:first-child) {
   @include fs(h3);
   @include lh(-1);

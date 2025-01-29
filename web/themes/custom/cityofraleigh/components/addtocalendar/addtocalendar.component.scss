@@ -99,3 +99,19 @@
     }
   }
 }
+
+
+// All events cta-link
+.c-page-section__cta {
+  display: flex;
+}
+
+.c-page-section__cta-block a {
+  border: 1px solid $black-midnight-20;
+  padding: rem(12px) rem(24px);
+  margin-bottom: rem(12px);
+
+  &:hover {
+    border: 1px solid $black-midnight-60;
+  }
+}

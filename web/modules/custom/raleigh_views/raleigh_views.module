@@ -64,6 +64,14 @@ function raleigh_views_preprocess_views_view_directory_list(&$variables) {
   template_preprocess_views_view_unformatted($variables);
 }
 
+/**
+ * Load the most recent status alert related to a given project.
+ *
+ * @param $node
+ *   The project node.
+ * @return array
+ *   An array of status alert node IDs.
+ */
 function raleigh_views_preprocess_views_view_status_alerts_projects($node) {
   $nid = $node->id();
   $query = \Drupal::entityQuery('node')
@@ -76,6 +84,15 @@ function raleigh_views_preprocess_views_view_status_alerts_projects($node) {
     ->execute();
   return $query;
 }
+
+/**
+ * Load the most recent status alert related to a given event.
+ *
+ * @param $node
+ *   The event node.
+ * @return array
+ *   An array of status alert node IDs.
+ */
 function raleigh_views_preprocess_views_view_status_alerts_events($node) {
   $nid = $node->id();
   $query = \Drupal::entityQuery('node')
@@ -89,6 +106,14 @@ function raleigh_views_preprocess_views_view_status_alerts_events($node) {
   return $query;
 }
 
+/**
+ * Load the most recent status alert related to a given service.
+ *
+ * @param $node
+ *   The service node.
+ * @return array
+ *   An array of status alert node IDs.
+ */
 function raleigh_views_preprocess_views_view_status_alerts_services($node) {
   $nid = $node->id();
   $query = \Drupal::entityQuery('node')
@@ -156,6 +181,13 @@ function raleigh_views_views_query_alter(ViewExecutable $view, Sql $query) {
   }
 }
 
+/**
+ * Gets the title for the status alerts view based on the alert category chosen in the exposed filter.
+ *
+ * @param ViewExecutable $view
+ *
+ * @return string
+ */
 function raleigh_views_status_alerts_title(ViewExecutable $view) {
   $exposed_input = $view->getExposedInput();
   if (isset($exposed_input['alert_category']) && $exposed_input['alert_category'] !== 'All' && $exposed_input['alert_category'] !== null) {
@@ -193,7 +225,7 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
         }
 		// This is required for services to show up on organizational unit pages which are service units
 		// Removed by accident in COR-1455, restoring on 2024-04-25 benesn
-		$args[0] = 'all';		
+		$args[0] = 'all';
       }
     }
   }

@@ -1,6 +1,6 @@
 <?php
 
-  // Create a new node for archive content using the new_article content type. Set the field_article_type to 5316 and the created date to 5 years ago.
+  // Create a new node for archive content using the news content type.
   $node = \Drupal\node\Entity\Node::create([
     'type' => 'news',
     'title' => 'Raleigh Archive Content TEST ME',
@@ -29,6 +29,3 @@
   $node->save();
 
   print_r('Updated news: '. $node->id() . PHP_EOL);
-
-
-

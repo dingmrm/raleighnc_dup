@@ -73,8 +73,8 @@
         {% endif %}
 
         <div class="o-layout-section">
-          <div class="c-page-header__cta c-page-header__cta--bottom">
-            <div class="c-page-header__cta-block">
+          <div class="c-page-section__cta">
+            <div class="c-page-section__cta-block">
               {% if event_series_id is not empty %}
                 <a class="addtocalendar__link cta-link" href="/events/{{ event_series_id }}/{{ event_series_id }}/events.ics"><span>{{ 'Add All Events to Calendar'|t }}</span></a>
               {% endif %}

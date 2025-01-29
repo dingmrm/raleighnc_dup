@@ -275,7 +275,6 @@
           "Issue #2857247: Support for export filtering via Drush": "https://www.drupal.org/files/issues/2020-01-11/support-for-export-2857247-44.patch"
         },
         "drupal/core": {
-          "Issue #2429699: Generalize TaxonomyIndexTid filter to be available for all entity reference fields": "https://www.drupal.org/files/issues/2022-07-25/drupal-views-entity-reference-filter-2429699-491.patch",
           "Issue #2720109: maintenance-page--offline.html.twig is not picked up when system is offline": "https://www.drupal.org/files/issues/2024-01-18/2720109-145.maintenance-page.patch",
           "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch",
@@ -318,18 +317,19 @@
       "php": "8.1"
     },
     "allow-plugins": {
-      "cweagans/composer-patches": true,
-      "drupal/core-composer-scaffold": true,
       "composer/installers": true,
-      "simplesamlphp/composer-module-installer": true,
-      "mglaman/composer-drupal-lenient": true,
-      "drupal/core-project-message": true,
+      "cweagans/composer-patches": true,
       "dealerdirect/phpcodesniffer-composer-installer": true,
-      "phpstan/extension-installer": true,
-      "topfloor/composer-cleanup-vcs-dirs": true,
+      "drupal/core-composer-scaffold": true,
+      "drupal/core-project-message": true,
+      "mglaman/composer-drupal-lenient": true,
       "oomphinc/composer-installers-extender": true,
+      "php-http/discovery": true,
       "phpro/grumphp-shim": true,
-      "php-http/discovery": true
+      "phpstan/extension-installer": true,
+      "simplesamlphp/composer-module-installer": true,
+      "tbachert/spi": true,
+      "topfloor/composer-cleanup-vcs-dirs": true
     }
   },
   "scripts": {

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b03b78b9ea667dac83e9eefcb80c6db0",
+    "content-hash": "17350dc32deffd85c8918d8b096e2247",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -4905,6 +4905,67 @@
             "homepage": "https://www.drupal.org/project/entityqueue",
             "support": {
                 "source": "https://git.drupalcode.org/project/entityqueue"
+            }
+        },
+        {
+            "name": "drupal/entityreference_filter",
+            "version": "2.0.0-beta5",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/entityreference_filter.git",
+                "reference": "2.0.0-beta5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/entityreference_filter-2.0.0-beta5.zip",
+                "reference": "2.0.0-beta5",
+                "shasum": "66ff254d55e363d11cd0d41a2fa91b6fd9b701c1"
+            },
+            "require": {
+                "drupal/core": "^9.2 || ^10 || ^11"
+            },
+            "require-dev": {
+                "drupal/better_exposed_filters": "^6 || ^7",
+                "drupal/search_api": "^1"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "2.0.0-beta5",
+                    "datestamp": "1734283509",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Beta releases are not covered by Drupal security advisories."
+                    }
+                },
+                "drush": {
+                    "services": {
+                        "drush.services.yml": "^9 || ^10 || ^11 || ^12"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Maxim Podorov",
+                    "homepage": "https://www.drupal.org/user/2463262",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "Maxim Kashuba",
+                    "homepage": "https://www.drupal.org/user/515310",
+                    "email": "mkashuba85@gmail.com",
+                    "role": "Maintainer"
+                }
+            ],
+            "description": "Provides views-based filter for entity reference and entity id fields in views.",
+            "homepage": "https://drupal.org/project/entityreference_filter",
+            "support": {
+                "source": "https://git.drupalcode.org/project/entityreference_filter",
+                "issues": "https://www.drupal.org/project/issues/entityreference_filter"
             }
         },
         {
@@ -23965,6 +24026,7 @@
         "drupal/components": 10,
         "drupal/entity_extra_field": 15,
         "drupal/entity_usage": 10,
+        "drupal/entityreference_filter": 10,
         "drupal/gin_toolbar": 5,
         "drupal/inline_entity_form": 5,
         "drupal/layout_paragraphs_restrictions": 15,

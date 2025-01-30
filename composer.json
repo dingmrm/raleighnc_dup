@@ -121,6 +121,7 @@
     "drupal/entity_reference_revisions": "^1.8",
     "drupal/entity_usage": "^2.0@beta",
     "drupal/entityqueue": "^1.0",
+    "drupal/entityreference_filter": "^2.0@beta",
     "drupal/externalauth": "*",
     "drupal/extlink": "^1.1",
     "drupal/field_group": "^3.0",
@@ -328,6 +329,7 @@
       "phpro/grumphp-shim": true,
       "phpstan/extension-installer": true,
       "simplesamlphp/composer-module-installer": true,
+      "simplesamlphp/composer-xmlprovider-installer": true,
       "tbachert/spi": true,
       "topfloor/composer-cleanup-vcs-dirs": true
     }

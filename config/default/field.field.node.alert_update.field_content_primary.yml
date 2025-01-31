@@ -14,10 +14,8 @@ dependencies:
     - paragraphs.paragraphs_type.stories_link_list
     - paragraphs.paragraphs_type.stories_quote
     - paragraphs.paragraphs_type.stories_slideshow
-    - paragraphs.paragraphs_type.stories_table
     - paragraphs.paragraphs_type.stories_text
     - paragraphs.paragraphs_type.stories_web_video
-    - paragraphs.paragraphs_type.table
     - paragraphs.paragraphs_type.table_search
     - paragraphs.paragraphs_type.text_and_image
     - paragraphs.paragraphs_type.video_gallery
@@ -86,6 +84,9 @@ settings:
       highlight_box:
         weight: 74
         enabled: true
+      highlight_stack:
+        weight: 53
+        enabled: false
       hours:
         weight: -62
         enabled: false

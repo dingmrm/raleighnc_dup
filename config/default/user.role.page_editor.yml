@@ -1,0 +1,20 @@
+uuid: c4550861-3468-43f9-b21f-1d32bb2ad173
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.page
+  module:
+    - node
+id: page_editor
+label: 'Page Editor'
+weight: -2
+is_admin: null
+permissions:
+  - 'create page content'
+  - 'delete own page content'
+  - 'delete page revisions'
+  - 'edit any page content'
+  - 'edit own page content'
+  - 'revert page revisions'
+  - 'view page revisions'

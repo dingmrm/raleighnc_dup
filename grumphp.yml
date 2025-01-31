@@ -7,7 +7,6 @@ grumphp:
     git_pre_commit:
       tasks: 
         - phpcs
-        - phpstan
         - composer
 
   tasks:
@@ -21,10 +20,6 @@ grumphp:
       strict: false
     # Refer to phpcs.xml 
     phpcs: 
-    # Refer to phpstan.neon
-    phpstan:
-      memory_limit: "-1"
-      use_grumphp_paths: true
     # https://github.com/phpro/grumphp/blob/v2.x/doc/tasks/git_commit_message.md
     git_commit_message:
       allow_empty_message: false

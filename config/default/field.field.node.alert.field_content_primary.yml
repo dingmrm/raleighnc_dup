@@ -1,32 +1,34 @@
-uuid: bfba50ee-1df6-4f6b-a248-b8d5a0218346
+uuid: 2ec2ec17-2353-4d02-8103-49119bf48a0c
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.node.field_content_primary
-    - node.type.alert_update
+    - node.type.alert
+    - paragraphs.paragraphs_type.events_embed
+    - paragraphs.paragraphs_type.file
     - paragraphs.paragraphs_type.grid_boxes
     - paragraphs.paragraphs_type.highlight_box
+    - paragraphs.paragraphs_type.hours
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.social_media_embed
+    - paragraphs.paragraphs_type.stories_block
     - paragraphs.paragraphs_type.stories_image
     - paragraphs.paragraphs_type.stories_link_list
     - paragraphs.paragraphs_type.stories_quote
     - paragraphs.paragraphs_type.stories_slideshow
-    - paragraphs.paragraphs_type.stories_table
     - paragraphs.paragraphs_type.stories_text
     - paragraphs.paragraphs_type.stories_web_video
-    - paragraphs.paragraphs_type.table
     - paragraphs.paragraphs_type.table_search
     - paragraphs.paragraphs_type.text_and_image
     - paragraphs.paragraphs_type.video_gallery
   module:
     - entity_reference_revisions
-id: node.alert_update.field_content_primary
+id: node.alert.field_content_primary
 field_name: field_content_primary
 entity_type: node
-bundle: alert_update
+bundle: alert
 label: Content
 description: ''
 required: false
@@ -41,12 +43,16 @@ settings:
       text_and_image: text_and_image
       stories_image: stories_image
       stories_slideshow: stories_slideshow
+      events_embed: events_embed
+      file: file
+      hours: hours
       stories_link_list: stories_link_list
       map: map
       stories_quote: stories_quote
       social_media_embed: social_media_embed
       stories_web_video: stories_web_video
       video_gallery: video_gallery
+      stories_block: stories_block
       table_search: table_search
       key_links: key_links
       grid_boxes: grid_boxes
@@ -54,10 +60,10 @@ settings:
     negate: 0
     target_bundles_drag_drop:
       accolade:
-        weight: -53
+        weight: -45
         enabled: false
       address:
-        weight: -52
+        weight: -53
         enabled: false
       boards_commissions_or_committees:
         weight: -41
@@ -69,14 +75,14 @@ settings:
         weight: -39
         enabled: false
       erl_section:
-        weight: -47
+        weight: -50
         enabled: false
       events_embed:
         weight: -65
-        enabled: false
+        enabled: true
       file:
         weight: -64
-        enabled: false
+        enabled: true
       findmyservice:
         weight: -63
         enabled: false
@@ -86,8 +92,17 @@ settings:
       highlight_box:
         weight: 74
         enabled: true
+      highlight_stack:
+        weight: 53
+        enabled: false
       hours:
         weight: -62
+        enabled: true
+      icon_link:
+        weight: 55
+        enabled: false
+      icon_links:
+        weight: 56
         enabled: false
       key_link:
         weight: 37
@@ -120,16 +135,16 @@ settings:
         weight: -58
         enabled: true
       social_media_link:
-        weight: -45
+        weight: -44
         enabled: false
       stories_block:
         weight: -54
-        enabled: false
+        enabled: true
       stories_cta:
-        weight: -51
+        weight: -52
         enabled: false
       stories_curated_content:
-        weight: -50
+        weight: -51
         enabled: false
       stories_image:
         weight: -67
@@ -150,7 +165,7 @@ settings:
         weight: -69
         enabled: true
       stories_views:
-        weight: -44
+        weight: -47
         enabled: false
       stories_web_video:
         weight: -56

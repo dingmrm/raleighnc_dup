@@ -102,9 +102,9 @@
     "drupal/config_pages": "^2.2",
     "drupal/content_lock": "^2.0",
     "drupal/content_moderation_notifications": "^3.2",
-    "drupal/core-composer-scaffold": "^10",
-    "drupal/core-project-message": "^10",
-    "drupal/core-recommended": "^10",
+    "drupal/core-composer-scaffold": "10.2.4",
+    "drupal/core-project-message": "10.2.4",
+    "drupal/core-recommended": "10.2.4",
     "drupal/critical_css": "^1.19",
     "drupal/csv_serialization": "^2.0 || ^3.0",
     "drupal/ctools": "^3.2",
@@ -149,7 +149,7 @@
     "drupal/media_entity_slideshow": "^2.5",
     "drupal/media_library_edit": "^3.0",
     "drupal/memcache": "^2.1",
-    "drupal/mercury_editor": "^2.1",
+    "drupal/mercury_editor": "2.1.0",
     "drupal/mercury_editor_content_lock": "^1.0@alpha",
     "drupal/metatag": "^1.11",
     "drupal/migrate_source_csv": "^3.5",
@@ -217,13 +217,18 @@
     "enyo/dropzone": "^5.7",
     "kint-php/kint": "^4.2",
     "league/csv": "^9.2",
-    "mglaman/composer-drupal-lenient": "^1.0",
     "microsoft/microsoft-graph": "^1.97",
     "oomphinc/composer-installers-extender": "^2.0",
     "pantheon-systems/drupal-integrations": "^9",
     "simplesamlphp/composer-module-installer": "^1.1",
     "simplesamlphp/simplesamlphp": "^2.2",
     "topfloor/composer-cleanup-vcs-dirs": "^1.1"
+  },
+  "require-dev": {
+    "drupal/core-dev": "10.2.4",
+    "phpro/grumphp-shim": "^2.7",
+    "phpstan/phpstan": "^1.12",
+    "squizlabs/php_codesniffer": "^3.10"
   },
   "conflict": {
           "drupal/drupal": "*"
@@ -290,9 +295,6 @@
         "drupal/linkit": {
           "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2023-10-05/linkit-2877535-64.patch"
         },
-        "drupal/mercury_editor": {
-          "Issue #3423097: Unable to save on mobile devices": "https://git.drupalcode.org/project/mercury_editor/-/merge_requests/43.patch"
-        },
         "drupal/node_revisions_autoclean": {
           "Drupal 9 Readiness": "./patches/node_revisions_autoclean_d9.patch"
         },
@@ -302,9 +304,6 @@
         "drupal/video_embed_field": {
           "Issue #2913598: Provide title attribute in iframe tag for accessibility": "https://www.drupal.org/files/issues/2019-09-19/video_embed_field-title_attribute-2913598-29.patch"
         }
-      },
-      "drupal-lenient": {
-        "allowed-list": ["drupal/simplesamlphp_auth", "drupal/tac_lite", "drupal/views_filters_populate", "drupal/cache_control_override", "drupal/adminimal_theme", "drupal/auditfiles"]
       },
       "composer-exit-on-patch-failure": true,
       "patchLevel": {
@@ -323,12 +322,12 @@
       "dealerdirect/phpcodesniffer-composer-installer": true,
       "drupal/core-composer-scaffold": true,
       "drupal/core-project-message": true,
-      "mglaman/composer-drupal-lenient": true,
       "oomphinc/composer-installers-extender": true,
       "php-http/discovery": true,
       "phpro/grumphp-shim": true,
       "phpstan/extension-installer": true,
       "simplesamlphp/composer-module-installer": true,
+      "simplesamlphp/composer-xmlprovider-installer": true,
       "tbachert/spi": true,
       "topfloor/composer-cleanup-vcs-dirs": true
     }
@@ -348,11 +347,5 @@
         "rm -rf vendor/simplesamlphp/simplesamlphp/metadata && ln -sf ../../../private/simplesamlphp/metadata vendor/simplesamlphp/simplesamlphp/metadata",
         "rm -rf vendor/simplesamlphp/simplesamlphp/cert && ln -sf ../../../private/simplesamlphp/cert vendor/simplesamlphp/simplesamlphp/cert"
       ]
-  },
-  "require-dev": {
-    "drupal/core-dev": "^10",
-    "phpro/grumphp-shim": "^2.7",
-    "phpstan/phpstan": "^1.12",
-    "squizlabs/php_codesniffer": "^3.10"
   }
 }

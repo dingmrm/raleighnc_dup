@@ -204,6 +204,7 @@
     font-weight: $fw-bold;
     padding: rem(20px) rem(25px);
     width: 100%;
+    text-wrap-style: balance;
 
     &:active,
     &:hover {

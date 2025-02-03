@@ -81,14 +81,8 @@
         {{ drupal_view('news_by_relation', 'by_event', node.id()) }}
         {% endif %}
 
-        <div class="o-layout-section">
-          <div class="c-page-section__cta">
-            <div class="c-page-section__cta-block">
-
-            </div>
-          </div>
-
         {% if drupal_view_result('events_by_relation', 'by_series', content.field_event_series|field_target_entity.id()) %}
+        <div class="o-layout-section">
           {% include '@cityofraleigh-components/section-header/section-header.twig' with {
             text: 'More Events in this Series'|t,
             modifiers: ['spaced']

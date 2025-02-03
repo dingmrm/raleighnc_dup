@@ -45,14 +45,23 @@
           <h1 class="c-page-header__title">{{ label }}</h1>
           {{ title_suffix }}
           <div class="c-page-header__cta">
-            <div class="c-page-header__cta-block">
-              {{ content.field_add_to_calendar }}
+            <div class="c-page-header__cta-inner">
+              <div class="c-page-header__cta-block">
+                {{ content.field_add_to_calendar }}
+              </div>
+              {% if event_series_id is not empty %}
+              <div class="c-page-header__cta-block">
+                <div class="addtocalendar--series">
+                  <a class="addtocalendar__link cta-link" href="/events/{{ event_series_id }}/{{ event_series_id }}/events.ics">{{ 'Add All Events to Calendar'|t }}</a>
+                </div>
+              </div>
+              {% endif %}
+              {% if content.field_link_registration['#items'] is not empty %}
+              <div class="c-page-header__cta-block">
+                {{ content.field_link_registration }}
+              </div>
+              {% endif %}
             </div>
-            {% if content.field_link_registration['#items'] is not empty %}
-            <div class="c-page-header__cta-block">
-              {{ content.field_link_registration }}
-            </div>
-            {% endif %}
           </div>
         </div>
         {% if status_alerts_by_relation %}
@@ -75,9 +84,7 @@
         <div class="o-layout-section">
           <div class="c-page-section__cta">
             <div class="c-page-section__cta-block">
-              {% if event_series_id is not empty %}
-                <a class="addtocalendar__link cta-link" href="/events/{{ event_series_id }}/{{ event_series_id }}/events.ics"><span>{{ 'Add All Events to Calendar'|t }}</span></a>
-              {% endif %}
+
             </div>
           </div>
 

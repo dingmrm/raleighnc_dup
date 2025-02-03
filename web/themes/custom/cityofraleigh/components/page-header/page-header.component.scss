@@ -130,98 +130,116 @@
     display: block;
     margin-top: rem(10px);
   }
-
-
 }
-
-
 
 .c-page-header__dateline {
   margin-top: rem(30px);
 }
 
 .c-page-header__cta {
+  container-type: inline-size;
+  container-name: pageHeaderCta;
   margin-top: rem(20px);
+}
 
-  @include bp(medium) {
-    display: flex;
+.c-page-header__cta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  @container pageHeaderCta (min-width: 500px) {
+    flex-direction: row;
+  }
+}
+
+.c-page-header__cta-block {
+  border: 1px solid $black-midnight-20;
+  margin: 0;
+  transition: border-color .2s ease-out;
+  width: auto;
+  flex: auto;
+  z-index: 1;
+
+  &:hover {
+    border: 1px solid $black-midnight-60;
+    z-index: 2;
   }
 
-  &-block {
-    border: 1px solid $black-midnight-20;
-    margin: 0;
-    transition: border-color .2s ease-out;
+  @container pageHeaderCta (min-width: 500px) {
+    flex-grow: 0;
+  }
+
+  &:has(+ .c-page-header__cta-block) {
+    margin-block-end: -1px;
+
+    @container pageHeaderCta (min-width: 500px) {
+      margin-block-end: 0;
+      margin-inline-end: -1px;
+    }
+  }
+
+  * {
+    height: 100%;
+  }
+
+  .atcb-list,
+  .atcb-list * {
+    height: auto;
+  }
+
+  .cta-link,
+  .atcb-link {
+    @include fs(cta);
+    @include lh(0);
+    color: $black-midnight-80;
+    font-family: $ff-sans;
+    font-weight: $fw-medium;
+    letter-spacing: (2 / 18) + em;
+    text-decoration: none;
+    text-transform: uppercase;
+    align-items: center;
+    color: $black-midnight-60;
+    display: flex;
+    gap: rem(12px);
+    font-weight: $fw-bold;
+    padding: rem(20px) rem(25px);
     width: 100%;
 
+    &:active,
     &:hover {
-      border: 1px solid $black-midnight-60;
+      color: $black-midnight-80;
+      box-shadow: none;
+      text-decoration: underline;
     }
+  }
 
-    &:first-of-type {
-      border-bottom-width: 0px;
+  .addtocalendar__link {
+    border-bottom: 0;
+  }
 
-      &:last-of-type {
-        border-bottom-width: 1px;
-      }
-    }
+  // Register links are external so need a little extra styling love to look consistent.
+  .cta-link.ext {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: rem(3px);
 
-    &:first-of-type:hover {
-      border-bottom-width: 1px;
+    svg.ext {
+      flex: none;
+      margin: 0;
+      width: rem(24px);
+      height: rem(16px);
+      // The svg source icon is not centered, so we need to adjust it a little.
+      transform: translateY(-4px);
+      overflow: visible;
 
-      & ~ .c-page-header__cta-block {
-        border-top-width: 0px;
-      }
-    }
-
-    @include bp(medium) {
-      width: auto;
-
-      &:first-of-type {
-        border-bottom-width: 1px;
-        border-right-width: 0px;
-
-        &:last-of-type {
-          border-right-width: 1px;
-        }
-      }
-
-      &:first-of-type:hover {
-        border-right-width: 1px;
-
-        & ~ .c-page-header__cta-block {
-          border-left-width: 0px;
-          border-top-width: 1px;
-        }
-      }
-    }
-
-    * {
-      height: 100%;
-    }
-
-    .atcb-list,
-    .atcb-list * {
-      height: auto;
-    }
-
-    .cta-link,
-    .atcb-link {
-      @include link--arrow;
-      @include fs(cta);
-      align-items: center;
-      color: $black-midnight-60;
-      display: flex;
-      font-weight: $fw-bold;
-      padding: rem(20px) rem(25px);
-      width: 100%;
-
-      &:active,
-      &:hover {
-        box-shadow: none;
-        text-decoration: underline;
+      path {
+        fill: $green-dark;
+        stroke: $green-dark;
       }
     }
   }
+
 }
 
 .c-page-header__cta--bottom {

@@ -1,0 +1,30 @@
+<?php
+
+/**
+ * @file
+ * Contains the raleigh_style_options module.
+ */
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for paragraphs.
+ */
+function raleigh_style_options_theme_suggestions_paragraph_alter(array &$suggestions, array $variables) {
+  /** @var Drupal\paragraphs\Entity\Paragraph $paragraph */
+  $paragraph = $variables['elements']['#paragraph'];
+  if (empty($paragraph)) {
+    return;
+  }
+  $behavior_settings = $paragraph->getAllBehaviorSettings();
+  if (isset($behavior_settings['style_options'])) {
+    $template_suggestions = array_filter($behavior_settings['style_options'], function ($option) {
+      return isset($option['component_variation']);
+    });
+    $template_suggestions = array_map(function ($option) {
+      return $option['component_variation'];
+    }, $template_suggestions);
+    foreach ($template_suggestions as $template_suggestion) {
+      $suggestions[] = 'paragraph__' . $paragraph->bundle() . '__' . $template_suggestion;
+    }
+    return $suggestions;
+  }
+}

@@ -1,0 +1,19 @@
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished'
+  ]
+%}
+
+{{ attach_library('cityofraleigh/highlight-box') }}
+
+{% block paragraph %}
+  {% include '@cityofraleigh-components/highlight-box/highlight-box--condensed.twig' with {
+    body: content.field_no_header_text_body,
+    image: content.field_stories_image|field_value,
+    links: content.field_key_link,
+    attributes: attributes.addClass(classes)
+  } only %}
+{% endblock paragraph %}

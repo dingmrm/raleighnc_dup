@@ -20,9 +20,11 @@
         </h1>
         {% if drupal_view_result('events_by_relation', 'by_series', node.id()) %}
         <div class="c-page-header__cta">
-          <div class="c-page-header__cta-block">
-            <div class="addtocalendar--series">
-             <a class="addtocalendar__link cta-link" href="{{ path('entity.node.canonical', {'node': node.id()}) }}/{{ node.id() }}/events.ics"><span>{{ 'Add All Events to Calendar'|t }}</span></a>
+          <div class="c-page-header__cta-inner">
+            <div class="c-page-header__cta-block">
+              <div class="addtocalendar--series">
+              <a class="addtocalendar__link cta-link" href="{{ path('entity.node.canonical', {'node': node.id()}) }}/{{ node.id() }}/events.ics"><span>{{ 'Add All Events in Series to Calendar'|t }}</span></a>
+              </div>
             </div>
           </div>
         </div>

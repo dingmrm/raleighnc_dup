@@ -20,11 +20,26 @@ options:
         label: Forest
         class: t-forest
         value: var(--cor-green-forest)
+  highlight_box_variant:
+    plugin: raleigh_component_variation
+    label: Highlight Box Variant
+    default: default
+    options:
+      default:
+        label: Default
+        image: /modules/custom/raleigh_style_options/images/icons/highlight_box_default.png
+      condensed:
+        label: Condensed
+        template_suggestion: condensed
+        image: /modules/custom/raleigh_style_options/images/icons/highlight_box_condensed.png
 
 contexts:
   paragraphs:
     stories_text:
       options:
         color_theme: true
+    highlight_box:
+      options:
+        highlight_box_variant: true
 
   layout: {}

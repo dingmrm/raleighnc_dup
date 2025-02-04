@@ -53,7 +53,7 @@ set classes = [
 		display_council: true,
 		heading: 'Find Your Services'|t,
 		description: 'Use this tool to find your Council member, district, services, and schedules for any address within Raleigh.'|t
-		} 
+		}
 	%}
     <ol class="o-layout-grid o-layout-grid--6">
     {% for service in content.field_online_services['#items']['list'] %}
@@ -149,11 +149,16 @@ set classes = [
     } %}
 
     <h4 class="byline">Find out more about City Council, and make your voice heard.</h4>
-      {{ drupal_menu('city-council') }}
+    {{ drupal_menu('city-council') }}
+
+    {% if content.field_city_council_highlight_box|field_value is not empty %}
+    <div class="o-layout--section">
+      {{ content.field_city_council_highlight_box }}
+    </div>
+    {% endif %}
 
     <a href="#skip-directory" class="visually-hidden focusable skip-link">Skip City Council</a>
-
-        {{ drupal_view('directory', 'homepage') }}
+    {{ drupal_view('directory', 'homepage') }}
 
   </div>
   <div id="skip-directory" />

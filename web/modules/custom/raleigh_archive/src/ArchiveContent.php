@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace Drupal\raleigh_archive;
 
@@ -7,7 +7,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 
 /**
- * Service to archive new article content with news article_type (5316) and 3 years old (created).
+ * Service to archive news content 3 years old (updated).
  */
 class ArchiveContent {
   /**
@@ -19,7 +19,7 @@ class ArchiveContent {
    * @var \Drupal\Core\Entity\EntityTypeManagerInterface
    */
   protected $entityTypeManager;
-  
+
   /**
    * @var \Drupal\Core\Logger\LoggerChannelInterface
    */
@@ -27,7 +27,7 @@ class ArchiveContent {
 
   /**
    * The class constructor.
-   * 
+   *
    * @param \Drupal\Component\Datetime\TimeInterface $time
    * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entity_type_manager
    * @param \Drupal\Core\Logger\LoggerChannelFactoryInterface $logger_factory

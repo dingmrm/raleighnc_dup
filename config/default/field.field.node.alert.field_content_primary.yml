@@ -18,10 +18,8 @@ dependencies:
     - paragraphs.paragraphs_type.stories_link_list
     - paragraphs.paragraphs_type.stories_quote
     - paragraphs.paragraphs_type.stories_slideshow
-    - paragraphs.paragraphs_type.stories_table
     - paragraphs.paragraphs_type.stories_text
     - paragraphs.paragraphs_type.stories_web_video
-    - paragraphs.paragraphs_type.table
     - paragraphs.paragraphs_type.table_search
     - paragraphs.paragraphs_type.text_and_image
     - paragraphs.paragraphs_type.video_gallery
@@ -56,6 +54,9 @@ settings:
       video_gallery: video_gallery
       stories_block: stories_block
       table_search: table_search
+      key_links: key_links
+      grid_boxes: grid_boxes
+      highlight_box: highlight_box
     negate: 0
     target_bundles_drag_drop:
       accolade:
@@ -91,9 +92,18 @@ settings:
       highlight_box:
         weight: 74
         enabled: true
+      highlight_stack:
+        weight: 53
+        enabled: false
       hours:
         weight: -62
         enabled: true
+      icon_link:
+        weight: 55
+        enabled: false
+      icon_links:
+        weight: 56
+        enabled: false
       key_link:
         weight: 37
         enabled: false

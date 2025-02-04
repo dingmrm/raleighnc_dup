@@ -50,7 +50,6 @@ class ArgOrderSort extends SortPluginBase {
       }
     }
 
-
     $form['argument_number'] = array(
       '#title' => t('Argument'),
       '#type' => 'select',

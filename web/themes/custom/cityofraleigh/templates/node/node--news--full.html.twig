@@ -87,6 +87,12 @@
         </div>
       {% endif %}
 
+      {% if content.field_supported_services|field_value %}
+        <div class="o-layout-inset--tight t-twilight c-page-info">
+          {{ content.field_supported_services }}
+        </div>
+      {% endif %}
+
       {% if content.field_department|field_value %}
       <dl class="c-term-list">
         <dt class="c-term-list__label">{{ "Lead Department:"|t }}</dt>

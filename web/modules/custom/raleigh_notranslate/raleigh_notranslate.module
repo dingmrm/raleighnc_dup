@@ -1,23 +1,5 @@
 <?php
 
-use Drupal\Core\Form\FormStateInterface;
-use Drupal\field\FieldConfigInterface;
-use Drupal\field\FieldStorageConfigInterface;
-
-use Drupal\Core\Entity\EntityInterface;
-use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
-
-use Drupal\Core\Template\Attribute;
-
-use Drupal\Core\Entity\EntityTypeInterface;
-use Drupal\Core\Field\BaseFieldDefinition;
-
-use Drupal\Core\Routing\RouteMatchInterface;
-use Drupal\node\Entity\NodeType;
-use Drupal\field\Entity;
-use Drupal\field\Entity\FieldStorageConfig;
-use Drupal\field\Entity\FieldConfig;
-
 /**
  * @file
  *
@@ -35,35 +17,16 @@ function raleigh_notranslate_theme($existing, $type, $theme, $path) {
   ];
 }
 
-// /**
-//  * Implements hook_ENTITY_TYPE_view() for node entities.
-//  */
-// function raleigh_notranslate_node_view(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, $view_mode) {
-//   if ($entity->bundle() == 'directory_entry') {
-//     // $title = $build['title'][0]['#context']['value'];
-//     // $new_title = t('@title Review', ['@title' => $title]);
-
-//     // // Set attributes for menu list item.
-//     // $attributes = new Attribute([
-//     //   'translate' => 'no',
-//     // ]);
-
-//    // $build["title"]["#view_mode"] = 'no_translate_markup';
-//    // $build["title"]["#items"]->list[0]['attributes'] = $attributes; 
-//   //   $build['title'][0]['#context']['value'] = $new_title;
-//   //  // $build['title'][0]['#attributes'] = $attributes;
-//   //   $attributes = $build["title"]["#items"]->list[0];
-
-//   //   $attributes->setAttribute('translate', 'no');
-//   }
-// }
+/**
+ * Implements hook_ENTITY_TYPE_view_alter() for node entities.
+ */
 
 function raleigh_notranslate_entity_view_alter(array &$build, \Drupal\Core\Entity\EntityInterface $entity, \Drupal\Core\Entity\Display\EntityViewDisplayInterface $display) {
 
     $node_type = $entity->bundle();
 
     $field_definitions = \Drupal::service('entity_field.manager')->getFieldDefinitions('node', $node_type);
-    
+
     $no_translate_field = array_filter($field_definitions, function ($definition) {
       if($definition->getType() === 'notranslate' && $definition->get('settings')['no_translate_fields'] !== null) {
         return $definition;
@@ -77,24 +40,20 @@ function raleigh_notranslate_entity_view_alter(array &$build, \Drupal\Core\Entit
 
         // Loop through the field settings and get the no translate title.
         foreach($no_translate_fields['no_translate_fields'] as $key => $value) {
-  
           $build_key = $key;
-  
+
           if($build_key !== "title") {
             $build_key = "field_" . $build_key;
           }
-  
+
           // If this display mode uses field.
           if(isset($build[$build_key]) && $value === 1) {
-  
             $build[$build_key] = $entity->$build_key->view([
               'label' => 'hidden',
               'type' => 'no_translate_formatter',
             ]);
-  
           }
         }
       }
     }
 }
-

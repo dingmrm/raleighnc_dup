@@ -12,6 +12,7 @@ use Drupal\Core\Form\FormStateInterface;
  */
 function raleigh_feedback_webform_submission_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   if ($form['#webform_id'] == 'feedback') {
+    // Add feedback specific styling and JS behavior.
     $form['#attached']['library'][] = 'raleigh_feedback/webform';
   }
 }
@@ -37,6 +38,9 @@ function raleigh_feedback_mail_alter(&$message) {
 
 /**
  * Implements hook_cron().
+ *
+ * This function is used to mark feedback submissions that are in draft as completed when cron runs.
+ * This is necessary because when users submit a form, it is left in a draft state.
  */
 function raleigh_feedback_cron() {
   $drafts = \Drupal::service('entity_type.manager')->getStorage('webform_submission')->loadByProperties(['webform_id' => 'feedback', 'in_draft' => 1]);

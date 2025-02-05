@@ -157,3 +157,9 @@ node_modules
 # Custom theme build artifacts #
 ################################
 web/themes/custom/*/build
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

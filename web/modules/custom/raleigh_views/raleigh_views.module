@@ -135,9 +135,17 @@ function raleigh_views_views_query_alter(ViewExecutable $view, Sql $query) {
   $display = $view->current_display;
 
   if ($id == 'services_by_relation' && in_array($display, ["by_core_service", "by_department"])
-  || $id == 'services' && $display == 'page_by_core_service') {
+  || $id == 'services' && in_array($display, ["page_by_organizational_unit", "page_by_core_service"])) {
     $node_id = $view->args[0];
-    add_featured_services_condition($query, $node_id);
+    if($node_id == "all") {
+      $node_id = getPathUrlNodeId();
+    }
+    // Adds a condition to exclude featured services for a given node ID.
+    $subquery = \Drupal::database()->select('node__field_featured_services', 'featured');
+    $subquery->addField('featured', 'field_featured_services_target_id', 'target_id');
+    $subquery->condition('entity_id', $node_id, '=');
+    $query->addWhere('', 'node_field_data.nid', $subquery, 'NOT IN');
+    return;
   }
 
   // Filter news with org units tagged by field_department OR field_division_or_service_unit.
@@ -350,23 +358,5 @@ function process_org_unit_node(&$args, $arg_one = null) {
     if($arg_one == 'all'){
       $args[0] = 'all';
     }
-  }
-}
-
-/**
- * Adds a condition to exclude featured services for a given node ID.
- *
- * @param \Drupal\Core\Database\Query\SelectInterface $query
- *   The query to which the condition will be added.
- * @param int $node_id
- *   The node ID to check for featured services.
- */
-function add_featured_services_condition($query, $node_id) {
-  if ($node_id && is_numeric($node_id)) {
-    $subquery = \Drupal::database()->select('node__field_featured_services', 'featured');
-    $subquery->addField('featured', 'field_featured_services_target_id', 'target_id');
-    $subquery->condition('entity_id', $node_id, '=');
-    $query->addWhere('', 'node_field_data.nid', $subquery, 'NOT IN');
-    return;
   }
 }

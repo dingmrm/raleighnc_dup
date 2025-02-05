@@ -134,32 +134,16 @@ function raleigh_views_views_query_alter(ViewExecutable $view, Sql $query) {
   $id = $view->id();
   $display = $view->current_display;
 
-  if (
-    $id == 'services' && in_array($display, ['page_by_organizational_unit', 'page_by_core_service'])
-  ) {
-	// Exclude any services that are referenced by the Core Service's field_featured_services field.
-    $subquery = \Drupal::database()->select('node__field_featured_services', 'featured');
-    $subquery->addField('featured', 'field_featured_services_target_id', 'target_id');
-    $subquery->condition('entity_id', $view->args[0], '=');
-    $query->addWhere('', 'node_field_data.nid', $subquery, 'NOT IN');
-    return;
-  }
-
-  if (
-    $id == 'services_by_relation' && in_array($display, ["by_core_service", "by_department"])
-  ) {
-    // Get the page node id from url.
-    $node = \Drupal::routeMatch()->getParameter('node');
-    $args = $view->args[0];
-    $node_id = $node->id();
-    if($args == 'all'){
-      $args = [$node_id];
+  if ($id == 'services_by_relation' && in_array($display, ["by_core_service", "by_department"])
+  || $id == 'services' && in_array($display, ["page_by_organizational_unit", "page_by_core_service"])) {
+    $node_id = $view->args[0];
+    if($node_id == "all") {
+      $node_id = getPathUrlNodeId();
     }
-	// Exclude any services that are referenced by the Core Service's field_featured_services field.
+    // Adds a condition to exclude featured services for a given node ID.
     $subquery = \Drupal::database()->select('node__field_featured_services', 'featured');
     $subquery->addField('featured', 'field_featured_services_target_id', 'target_id');
-    $subquery->condition('entity_id', $args, '=');
-
+    $subquery->condition('entity_id', $node_id, '=');
     $query->addWhere('', 'node_field_data.nid', $subquery, 'NOT IN');
     return;
   }
@@ -169,16 +153,19 @@ function raleigh_views_views_query_alter(ViewExecutable $view, Sql $query) {
     $query->setWhereGroup('OR', 0);
     return;
   }
+
   // Filter events with org units tagged by field_department OR field_division_or_service_unit.
   if ($id == 'events_by_relation' && $display == 'by_org_unit') {
     $query->setWhereGroup('OR', 0);
     return;
   }
+  
   // Filter projets with org units tagged by field_department OR field_division_or_service_unit.
   if ($id == 'projects_by_relation' && $display == 'by_org_unit') {
     $query->setWhereGroup('OR', 0);
     return;
   }
+
 }
 
 /**
@@ -204,7 +191,9 @@ function raleigh_views_status_alerts_title(ViewExecutable $view) {
  * Implements hook_views_pre_view().
  */
 function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &$args) {
-  if ($view->id() == 'petitionview') {
+  $view_id = $view->id();
+  $display_id = $view->current_display;
+  if ($view_id  == 'petitionview') {
     $ip = \Drupal::request()->getClientIp();
     $valid = preg_match('~(^149\.168\.131\.(1[4-9]|[2-9][0-9]|2(6[ -9]|[7-9][0-9])|1([0-9][0-9])|2([0-9][0-9])|300)$)|(^208\.81\.142\.([8-9]|1[0-9]|20)$)|(^208\.81\.143\.([8-9]|1[0-9]|20)$)~', $ip);
     if(!$valid) {
@@ -212,23 +201,14 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
     }
   }
 
-  if ($view->id() == 'services_by_relation' || $view->id() == 'services') {
-    if($display_id == 'by_department' || $display_id == 'page_by_organizational_unit'){
-      if (isset($args[0])) {
-        // Attempt to load the node we are currently on
-        $node = \Drupal\node\Entity\Node::load($args[0]);
-        // Check if we actually loaded a node and it's an org unit.
-        if ($node && $node->bundle() == 'organizational_unit') {
-          $unit_children = raleigh_views_org_unit_children($args[0]);
-          $children_services = raleigh_views_org_unit_children_services($unit_children);
-          $args[1] = implode('+', $children_services);
-        }
-		// This is required for services to show up on organizational unit pages which are service units
-		// Removed by accident in COR-1455, restoring on 2024-04-25 benesn
-		$args[0] = 'all';
-      }
-    }
+  if($view_id == 'services' && $display_id == 'page_by_organizational_unit'){
+    process_org_unit_node($args, 'all');
   }
+
+  if ($view_id  == 'services_by_relation' && $display_id == 'by_department') { 
+    process_org_unit_node($args);
+  }
+
   if(is_object($view)){
     if ($view->id() === 'status_alerts_by_relation') {
       switch ($display_id) {
@@ -283,14 +263,13 @@ function raleigh_views_preprocess_views_view(&$variables) {
 
   // Set the title for services by organizational unit.
   if($view->id() == 'services' && $view->current_display == "page_by_organizational_unit"){
-    $path = \Drupal::service('path.current')->getPath();
-    $path_args = explode('/', $path);
-    $args[0] = $path_args[2];
-    $node = \Drupal\node\Entity\Node::load($args[0]);
-    $args[0] = 'all';
-    $title = $node->getTitle();
-    $view_title = "Services: " . $title;
-    $view->setTitle($view_title);
+    $node = getPathUrlNodeId();
+    if($node !== null){
+      $node = \Drupal::entityTypeManager()->getStorage('node')->load($node);
+      $title = $node->getTitle();
+      $view_title = "Services: " . $title;
+      $view->setTitle($view_title);
+    }
 
   }
 }
@@ -340,4 +319,44 @@ function raleigh_views_org_unit_children($parent_id) {
     }
   }
   return $unit_ids;
+}
+
+/**
+ * Gets the path_url for view arguments.
+ * 
+ * @return string
+ *  The node id from the path_url.
+ */
+function getPathUrlNodeId(){
+  $path = \Drupal::service('path.current')->getPath();
+  $path_args = explode('/', $path);
+  $node_id = $path_args[2];
+  if(is_numeric($node_id)){
+    return $node_id;
+  }
+  return null;
+}
+
+/**
+ * Process organizational unit node.
+ *
+ * @param array $args
+ *   The arguments array.
+ */
+function process_org_unit_node(&$args, $arg_one = null) {
+  if (isset($args[0]) && is_numeric($args[0])) {
+    // Attempt to load the node we are currently on
+    $node = \Drupal::entityTypeManager()->getStorage('node')->load($args[0]);
+    // Check if we actually loaded a node and it's an org unit.
+    if ($node && $node->bundle() == 'organizational_unit') {
+      $unit_children = raleigh_views_org_unit_children($args[0]);
+      $children_services = raleigh_views_org_unit_children_services($unit_children);
+      $args[1] = implode('+', $children_services);
+    }
+    // This is required for services to show up on organizational unit pages which are service units
+    // Removed by accident in COR-1455, restoring on 2024-04-25 benesn
+    if($arg_one == 'all'){
+      $args[0] = 'all';
+    }
+  }
 }

@@ -201,12 +201,9 @@ function raleigh_views_views_pre_view(ViewExecutable $view, $display_id, array &
     }
   }
 
-  if($view_id == 'services' && $display_id == 'page_by_organizational_unit'){
+  if($view_id == 'services' && $display_id == 'page_by_organizational_unit'
+  || $view_id  == 'services_by_relation' && $display_id == 'by_department'){
     process_org_unit_node($args, 'all');
-  }
-
-  if ($view_id  == 'services_by_relation' && $display_id == 'by_department') { 
-    process_org_unit_node($args);
   }
 
   if(is_object($view)){

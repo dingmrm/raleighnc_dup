@@ -822,7 +822,6 @@ display:
           color_bundle:
             alert: '#3a87ad'
             alert_update: '#3a87ad'
-            blog_post: '#3a87ad'
             directory_entry: '#3a87ad'
             event: '#72a301'
             event_series: '#4d8c2b'

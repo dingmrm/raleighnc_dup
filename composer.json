@@ -122,7 +122,6 @@
     "drupal/entity_usage": "^2.0@beta",
     "drupal/entityqueue": "^1.0",
     "drupal/entityreference_filter": "^2.0@beta",
-    "drupal/externalauth": "*",
     "drupal/extlink": "^1.1",
     "drupal/field_group": "^3.0",
     "drupal/file_browser": "^1.2",
@@ -179,6 +178,7 @@
     "drupal/restui": "^1.21",
     "drupal/revision_log_default": "^1.1",
     "drupal/robotstxt": "^1.4",
+    "drupal/samlauth": "^3.11",
     "drupal/scanner": "^1.0@RC",
     "drupal/scheduled_transitions": "^2.0",
     "drupal/scheduler": "^2.0",
@@ -186,7 +186,6 @@
     "drupal/seckit": "^2.0",
     "drupal/simple_block": "^1.0@beta",
     "drupal/simple_recaptcha": "^1.0@alpha",
-    "drupal/simplesamlphp_auth": "4.x-dev@dev",
     "drupal/siteimprove": "^2.0",
     "drupal/smsframework": "^2.1",
     "drupal/social_media_links": "^2.9",
@@ -223,8 +222,6 @@
     "microsoft/microsoft-graph": "^1.97",
     "oomphinc/composer-installers-extender": "^2.0",
     "pantheon-systems/drupal-integrations": "^9",
-    "simplesamlphp/composer-module-installer": "^1.1",
-    "simplesamlphp/simplesamlphp": "^2.2",
     "topfloor/composer-cleanup-vcs-dirs": "^1.1"
   },
   "require-dev": {
@@ -332,8 +329,6 @@
       "php-http/discovery": true,
       "phpro/grumphp-shim": true,
       "phpstan/extension-installer": true,
-      "simplesamlphp/composer-module-installer": true,
-      "simplesamlphp/composer-xmlprovider-installer": true,
       "tbachert/spi": true,
       "topfloor/composer-cleanup-vcs-dirs": true
     }
@@ -344,14 +339,8 @@
     "phpcbf": "vendor/bin/phpcbf --extensions=php,module,inc,install,test,profile,theme,info --ignore=node_modules,bower_components,vendor,dist,styleguide --ignore-annotations",
     "phpcbf-staged": "vendor/bin/phpcbf --extensions=php,module,inc,install,test,profile,theme,info --ignore=node_modules,bower_components,vendor,dist,styleguide --ignore-annotations $(git diff --name-only --staged)",
     "post-update-cmd": [
-      "rm -rf vendor/simplesamlphp/simplesamlphp/config && ln -sf ../../../private/simplesamlphp/config vendor/simplesamlphp/simplesamlphp/config",
-      "rm -rf vendor/simplesamlphp/simplesamlphp/metadata && ln -sf ../../../private/simplesamlphp/metadata vendor/simplesamlphp/simplesamlphp/metadata",
-      "rm -rf vendor/simplesamlphp/simplesamlphp/cert && ln -sf ../../../private/simplesamlphp/cert vendor/simplesamlphp/simplesamlphp/cert"
     ],
     "post-install-cmd": [
-        "rm -rf vendor/simplesamlphp/simplesamlphp/config && ln -sf ../../../private/simplesamlphp/config vendor/simplesamlphp/simplesamlphp/config",
-        "rm -rf vendor/simplesamlphp/simplesamlphp/metadata && ln -sf ../../../private/simplesamlphp/metadata vendor/simplesamlphp/simplesamlphp/metadata",
-        "rm -rf vendor/simplesamlphp/simplesamlphp/cert && ln -sf ../../../private/simplesamlphp/cert vendor/simplesamlphp/simplesamlphp/cert"
       ]
   }
 }

@@ -3,7 +3,6 @@ _core:
 content_types:
   alert: '1'
   alert_update: '1'
-  blog_post: '1'
   directory_entry: '1'
   event: '1'
   event_series: '1'
@@ -43,7 +42,6 @@ bundles:
   node:
     alert: alert
     alert_update: alert_update
-    blog_post: blog_post
     book: book
     directory_entry: directory_entry
     event: event

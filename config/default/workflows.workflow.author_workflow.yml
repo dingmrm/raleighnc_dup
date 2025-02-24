@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - node.type.blog_post
     - node.type.directory_entry
     - node.type.event
     - node.type.event_series
@@ -112,7 +111,6 @@ type_settings:
       weight: -4
   entity_types:
     node:
-      - blog_post
       - directory_entry
       - event
       - event_series

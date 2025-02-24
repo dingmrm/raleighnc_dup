@@ -6,7 +6,6 @@ dependencies:
     - field.storage.node.field_content_primary
     - node.type.alert
     - paragraphs.paragraphs_type.events_embed
-    - paragraphs.paragraphs_type.file
     - paragraphs.paragraphs_type.grid_boxes
     - paragraphs.paragraphs_type.highlight_box
     - paragraphs.paragraphs_type.hours
@@ -44,7 +43,6 @@ settings:
       stories_image: stories_image
       stories_slideshow: stories_slideshow
       events_embed: events_embed
-      file: file
       hours: hours
       stories_link_list: stories_link_list
       map: map
@@ -82,7 +80,7 @@ settings:
         enabled: true
       file:
         weight: -64
-        enabled: true
+        enabled: false
       findmyservice:
         weight: -63
         enabled: false

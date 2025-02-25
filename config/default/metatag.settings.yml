@@ -8,11 +8,6 @@ entity_type_groups:
       custom_meta: custom_meta
       open_graph: open_graph
       twitter_cards: twitter_cards
-    blog_post:
-      basic: basic
-      custom_meta: custom_meta
-      open_graph: open_graph
-      twitter_cards: twitter_cards
     event:
       basic: basic
       custom_meta: custom_meta

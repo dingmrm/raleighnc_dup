@@ -9,7 +9,6 @@ dependencies:
     - filter.format.unrestricted_html
     - node.type.alert
     - node.type.alert_update
-    - node.type.blog_post
     - node.type.book
     - node.type.directory_entry
     - node.type.event
@@ -53,7 +52,6 @@ permissions:
   - 'access site in maintenance mode'
   - 'access user profiles'
   - 'add content to books'
-  - 'add scheduled transitions node blog_post'
   - 'add scheduled transitions node event'
   - 'add scheduled transitions node event_series'
   - 'add scheduled transitions node news'
@@ -79,6 +77,7 @@ permissions:
   - 'create paragraph content events_embed'
   - 'create paragraph content file'
   - 'create paragraph content findmyservice'
+  - 'create paragraph content highlight_box'
   - 'create paragraph content hours'
   - 'create paragraph content key_link'
   - 'create paragraph content key_links'
@@ -124,6 +123,7 @@ permissions:
   - 'delete paragraph content events_embed'
   - 'delete paragraph content file'
   - 'delete paragraph content findmyservice'
+  - 'delete paragraph content highlight_box'
   - 'delete paragraph content hours'
   - 'delete paragraph content key_link'
   - 'delete paragraph content key_links'
@@ -153,7 +153,6 @@ permissions:
   - 'delete paragraph content video_gallery'
   - 'dropzone upload files'
   - 'edit any alert_update content'
-  - 'edit any blog_post content'
   - 'edit any book content'
   - 'edit any directory_entry content'
   - 'edit any event content'
@@ -168,7 +167,6 @@ permissions:
   - 'edit own status_alert content'
   - 'edit own support_pages content'
   - 'have total control'
-  - 'reschedule scheduled transitions node blog_post'
   - 'reschedule scheduled transitions node event'
   - 'reschedule scheduled transitions node event_series'
   - 'reschedule scheduled transitions node news'
@@ -189,6 +187,7 @@ permissions:
   - 'update paragraph content events_embed'
   - 'update paragraph content file'
   - 'update paragraph content findmyservice'
+  - 'update paragraph content highlight_box'
   - 'update paragraph content hours'
   - 'update paragraph content key_link'
   - 'update paragraph content key_links'
@@ -232,7 +231,6 @@ permissions:
   - 'view alert_update revisions'
   - 'view all revisions'
   - 'view any unpublished content'
-  - 'view blog_post revisions'
   - 'view book revisions'
   - 'view directory_entry revisions'
   - 'view event revisions'
@@ -242,9 +240,9 @@ permissions:
   - 'view organizational_unit revisions'
   - 'view own webform submission'
   - 'view page revisions'
+  - 'view paragraph content highlight_box'
   - 'view place revisions'
   - 'view project revisions'
-  - 'view scheduled transitions node blog_post'
   - 'view scheduled transitions node event'
   - 'view scheduled transitions node event_series'
   - 'view scheduled transitions node news'

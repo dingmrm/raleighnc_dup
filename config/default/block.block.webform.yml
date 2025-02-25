@@ -32,7 +32,6 @@ visibility:
       node: '@node.node_route_context:node'
     bundles:
       alert: alert
-      blog_post: blog_post
       event: event
       news: news
       organizational_unit: organizational_unit

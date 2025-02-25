@@ -5,23 +5,19 @@ dependencies:
   config:
     - field.storage.node.field_content_primary
     - node.type.news
-    - paragraphs.paragraphs_type.document_links
     - paragraphs.paragraphs_type.events_embed
     - paragraphs.paragraphs_type.findmyservice
     - paragraphs.paragraphs_type.grid_boxes
     - paragraphs.paragraphs_type.highlight_box
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
-    - paragraphs.paragraphs_type.non_document_links
     - paragraphs.paragraphs_type.social_media_embed
     - paragraphs.paragraphs_type.stories_image
     - paragraphs.paragraphs_type.stories_link_list
     - paragraphs.paragraphs_type.stories_quote
     - paragraphs.paragraphs_type.stories_slideshow
-    - paragraphs.paragraphs_type.stories_table
     - paragraphs.paragraphs_type.stories_text
     - paragraphs.paragraphs_type.stories_web_video
-    - paragraphs.paragraphs_type.table
     - paragraphs.paragraphs_type.table_search
     - paragraphs.paragraphs_type.text_and_image
     - paragraphs.paragraphs_type.video_gallery
@@ -53,9 +49,7 @@ settings:
       social_media_embed: social_media_embed
       stories_web_video: stories_web_video
       video_gallery: video_gallery
-      document_links: document_links
       table_search: table_search
-      non_document_links: non_document_links
       key_links: key_links
       grid_boxes: grid_boxes
       highlight_box: highlight_box
@@ -75,7 +69,7 @@ settings:
         enabled: false
       document_links:
         weight: -43
-        enabled: true
+        enabled: false
       erl_section:
         weight: -47
         enabled: false
@@ -94,8 +88,17 @@ settings:
       highlight_box:
         weight: 74
         enabled: true
+      highlight_stack:
+        weight: 53
+        enabled: false
       hours:
         weight: -62
+        enabled: false
+      icon_link:
+        weight: 55
+        enabled: false
+      icon_links:
+        weight: 56
         enabled: false
       key_link:
         weight: 37
@@ -111,7 +114,7 @@ settings:
         enabled: false
       non_document_links:
         weight: -40
-        enabled: true
+        enabled: false
       place:
         weight: -49
         enabled: false

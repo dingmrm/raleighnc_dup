@@ -3,8 +3,8 @@ langcode: en
 status: true
 dependencies: {  }
 id: non_document_links
-label: 'Non document links'
+label: 'Non document links (DEPRECATED)'
 icon_uuid: null
 icon_default: null
-description: ''
+description: 'This is a legacy paragraph type that is no long in use. '
 behavior_plugins: {  }

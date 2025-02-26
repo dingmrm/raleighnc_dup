@@ -5,14 +5,19 @@
   align-items: center;
   display: flex;
   justify-content: space-between;
+  overflow: hidden;
+
+  &:hover {
+    overflow: visible;
+  }
 
   .atcb-link,
   &__link {
     @include fs(cta);
     align-items: center;
-    border-bottom: 1px solid $black-midnight-20;
     color: $black-midnight-60;
     display: flex;
+    gap: rem(12px);
     font-family: $ff-sans;
     font-weight: $fw-bold;
     line-height: rem(26px);
@@ -32,7 +37,7 @@
       height: rem(18px);
       vertical-align: text-bottom;
       width: rem(18px);
-      margin-right: rem(12px);
+      flex: none;
     }
 
     &:focus {
@@ -97,5 +102,21 @@
     .atcb-item-link {
       border-bottom: 1px solid $black-midnight-60;
     }
+  }
+}
+
+
+// All events cta-link
+.c-page-section__cta {
+  display: flex;
+}
+
+.c-page-section__cta-block a {
+  border: 1px solid $black-midnight-20;
+  padding: rem(12px) rem(24px);
+  margin-bottom: rem(12px);
+
+  &:hover {
+    border: 1px solid $black-midnight-60;
   }
 }

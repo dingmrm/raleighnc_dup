@@ -23,9 +23,11 @@ dependencies:
     - field.field.node.news.field_related_content
     - field.field.node.news.field_subject_matter_expert
     - field.field.node.news.field_subtitle
+    - field.field.node.news.field_supported_services
     - field.field.node.news.field_text_intro
     - field.field.node.news.field_text_teaser
     - node.type.news
+    - workflows.workflow.author_workflow
   module:
     - content_moderation
     - entity_browser_entity_form
@@ -241,6 +243,16 @@ content:
     weight: 2
     region: content
     settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_supported_services:
+    type: entity_reference_autocomplete
+    weight: 6
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
       size: 60
       placeholder: ''
     third_party_settings: {  }

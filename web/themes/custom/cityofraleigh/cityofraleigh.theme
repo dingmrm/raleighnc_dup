@@ -381,7 +381,7 @@ function cityofraleigh_preprocess_node(array &$variables) {
   $node = $variables['node'];
 
   // The water usage calculator page needs the esri library
-  if ( $node->id() == 51981 ) {
+  if ( $node->id() == 51981 || $node->id() == 80011 ) {
 
     //attach the library.
     $variables[ '#attached' ][ 'library' ][] = 'cityofraleigh/find-my-service';
@@ -788,4 +788,22 @@ function _cityofraleigh_add_ordinal_number_suffix($num) {
     }
   }
   return $num.'th';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for node templates.
+ */
+function cityofraleigh_preprocess_node__event__full(array &$variables) {
+  $node = $variables['node'];
+  $event_series_id = NULL;
+
+  if (!empty($node->field_event_series)) {
+    $referenced_entities = $node->field_event_series->referencedEntities();
+    if (!empty($referenced_entities)) {
+      $event_series_id = reset($referenced_entities)->id();
+    }
+  }
+
+  // Add the event series ID to the template variables.
+  $variables['event_series_id'] = $event_series_id;
 }

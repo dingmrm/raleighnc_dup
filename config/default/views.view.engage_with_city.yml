@@ -7,7 +7,6 @@ dependencies:
     - field.storage.node.field_department
     - node.type.alert
     - node.type.alert_update
-    - node.type.blog_post
     - node.type.directory_entry
     - node.type.event
     - node.type.event_series
@@ -367,7 +366,6 @@ display:
             all: all
             alert: alert
             alert_update: alert_update
-            blog_post: blog_post
             service_core: service_core
             directory_entry: directory_entry
             event: event
@@ -451,8 +449,8 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
-          handler: 'default:node'
           widget: autocomplete
+          handler: 'default:node'
           handler_settings:
             target_bundles:
               service_core: service_core
@@ -562,8 +560,8 @@ display:
               2: {  }
               3: {  }
           reduce_duplicates: false
-          handler: 'default:node'
           widget: autocomplete
+          handler: 'default:node'
           handler_settings:
             target_bundles:
               news: news

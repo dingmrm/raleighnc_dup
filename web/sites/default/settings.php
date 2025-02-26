@@ -44,33 +44,6 @@ else {
   $settings['reroute_email.settings.mapping.enable'] = FALSE;
 }
 
-// Environment specific configurations
-if( isset( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) ) {
-  switch( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) {
-    case 'live':
-      $config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp-raleighnc';
-      break;
-
-	  case 'test':
-        $config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp-test';
-        break;
-
-	case 'staging':
-		$config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp-staging';
-		break;
-
-	case 'qa':
-		$config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp-qa';
-		break;
-		
-	case 'dev':
-	default:
-		$config[ 'simplesamlphp_auth.settings' ][ 'auth_source' ] = 'cor-sp';
-		break;
-  }
-}
-
-
 $redirect_targets = array(
   'parks.raleighnc.gov' => 'raleighnc.gov/parks',
   'raleighpd.org' => 'raleighnc.gov/police',
@@ -132,3 +105,26 @@ if (getenv('IS_DDEV_PROJECT') == 'true' && is_readable($ddev_settings)) {
 
 // Setting maintenance theme incase of failure
 $settings['maintenance_theme'] = 'cityofraleigh_maintenance';
+
+
+// Configure the samlauth entity_id for each environment
+if( isset( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) ) {
+  switch( $_ENV[ 'PANTHEON_ENVIRONMENT' ] ) {
+    case 'qa':
+      $config[ 'samlauth.authentication' ][ 'sp_entity_id' ] = 'https://qa.raleighnc.gov/saml/cor-raleighnc-qa';
+      $config[ 'samlauth.authentication' ][ 'idp_certs' ][] = 'file:../private/saml/cert/x509/qa.crt';
+      break;
+    case 'dev':
+      $config[ 'samlauth.authentication' ][ 'sp_entity_id' ] = 'https://beta-dev.raleighnc.gov/saml/cor-raleighnc-dev';
+      $config[ 'samlauth.authentication' ][ 'idp_certs' ][] = 'file:../private/saml/cert/x509/dev.crt';
+      break;
+    case 'test':
+      $config[ 'samlauth.authentication' ][ 'sp_entity_id' ] = 'https://beta-test.raleighnc.gov/saml/cor-raleighnc-test';
+      $config[ 'samlauth.authentication' ][ 'idp_certs' ][] = 'file:../private/saml/cert/x509/test.crt';
+      break;
+    case 'live':
+      $config[ 'samlauth.authentication' ][ 'sp_entity_id' ] = 'https://raleighnc.gov/saml/cor-raleighnc-prod';
+      $config[ 'samlauth.authentication' ][ 'idp_certs' ][] = 'file:../private/saml/cert/x509/prod.crt';
+      break;
+  }
+}

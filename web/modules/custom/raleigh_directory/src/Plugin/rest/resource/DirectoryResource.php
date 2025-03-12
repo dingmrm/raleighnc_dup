@@ -126,13 +126,27 @@ class DirectoryResource extends ResourceBase {
 					// Check if there is a business phone set. This filters out a lot of admin "fake" users 
 					if( isset( $phones[ 0 ] ) && strlen( $phones[ 0 ] ) > 0 && $safeTitle && strlen( $user->getDepartment() > 0 ) ) {
 
-						// Set up our people array for this person
-						$people[] = [
-							'displayName' => $user->getDisplayName(),
-							'department' => $user->getDepartment(),
-							'mail' => $user->getMail(),
-							'phone' => $phones[ 0 ],
-						];
+						// Ensure they have a mail
+						if( strlen( $user->getMail() > 0 ) ) {
+
+							// Get the first phone number
+							$phoneNumber = $phones[ 0 ];
+
+							// Does this phone number have a dash
+							if( strpos( $phoneNumber, '-' ) === false ) {
+
+								// Fix the formatting
+								$phoneNumber = substr( $phoneNumber, 0, 3 ) . '-' . substr( $phoneNumber, 3, 3 ) . '-' . substr( $phoneNumber, 6) ;
+							}
+
+							// Set up our people array for this person
+							$people[] = [
+								'displayName' => $user->getDisplayName(),
+								'department' => $user->getDepartment(),
+								'mail' => $user->getMail(),
+								'phone' => $phoneNumber,
+							];
+						}
 					}
 				}
 			}

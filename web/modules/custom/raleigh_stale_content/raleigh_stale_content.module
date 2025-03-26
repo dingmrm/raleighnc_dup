@@ -24,9 +24,9 @@ function raleigh_stale_content_mail($key, &$message, $params) {
  * Implements hook_cron().
  */
 function raleigh_stale_content_cron() {
+  
   $last_job_time = _raleigh_stale_content_get_last_job_time();
-
-
+  
   if ($last_job_time < strtotime('-1 week')
     && _raleigh_stale_content_is_production()) {
 
@@ -60,6 +60,7 @@ function raleigh_stale_content_cron() {
       ->accessCheck(TRUE)
       ->condition('status', 1)
       ->condition('field_subject_matter_expert', NULL, 'IS NOT NULL')
+      ->condition('changed', strtotime('-6 months'), '<=')
       ->sort('uid', 'ASC');
     $nids = $query->execute();
 
@@ -89,19 +90,18 @@ function raleigh_stale_content_cron() {
     $config = \Drupal::configFactory()->getEditable('raleigh_stale_content.settings');
     $config->set('last_job_time', time());
     $config->save();
+    
   }
 }
 
 function _send_email_notifications($nids, string $email_notify = "author") {
 
   $notification_emails = [];
+
   if (!empty($nids)) {
-    
     $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
     foreach ($nodes as $node) {
-
       $content_type = $node->bundle();
-
       // Filter out events types that have passed.
       if($content_type == "event") {
         // The field_date is required for events.
@@ -118,7 +118,6 @@ function _send_email_notifications($nids, string $email_notify = "author") {
           continue;
         }
       }
-
       if($email_notify == "field_subject_matter_expert") {
         $email_to = $node->get('field_subject_matter_expert')->getValue();
         foreach ($email_to as $expert) {

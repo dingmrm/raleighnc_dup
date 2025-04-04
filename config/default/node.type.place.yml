@@ -11,7 +11,7 @@ third_party_settings:
 name: Place
 type: place
 description: 'Parks, community centers, city buildings, etc.'
-help: ''
+help: null
 new_revision: true
 preview_mode: 0
 display_submitted: false

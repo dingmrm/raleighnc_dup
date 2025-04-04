@@ -12,7 +12,7 @@ third_party_settings:
 name: Alert
 type: alert
 description: "Time sensitive announcements and emergencies that fall in the news feed with an 'Alert' tag and optionally displayed as a site-wide banner. "
-help: ''
+help: null
 new_revision: true
 preview_mode: 0
 display_submitted: false

@@ -11,7 +11,7 @@ third_party_settings:
 name: 'Alert Update'
 type: alert_update
 description: 'Individual updates that will be grouped into an Alert.'
-help: ''
+help: null
 new_revision: true
 preview_mode: 0
 display_submitted: false

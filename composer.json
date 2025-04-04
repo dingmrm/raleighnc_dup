@@ -102,9 +102,9 @@
     "drupal/config_pages": "^2.2",
     "drupal/content_lock": "^2.0",
     "drupal/content_moderation_notifications": "^3.2",
-    "drupal/core-composer-scaffold": "10.2.4",
-    "drupal/core-project-message": "10.2.4",
-    "drupal/core-recommended": "10.2.4",
+    "drupal/core-composer-scaffold": "~10.3.0",
+    "drupal/core-project-message": "~10.3.0",
+    "drupal/core-recommended": "~10.3.0",
     "drupal/critical_css": "^1.19",
     "drupal/csv_serialization": "^2.0 || ^3.0",
     "drupal/ctools": "^3.2",
@@ -224,7 +224,7 @@
     "topfloor/composer-cleanup-vcs-dirs": "^1.1"
   },
   "require-dev": {
-    "drupal/core-dev": "10.2.4",
+    "drupal/core-dev": "~10.3.0",
     "phpro/grumphp-shim": "^2.7",
     "phpstan/phpstan": "^1.12",
     "squizlabs/php_codesniffer": "^3.10"
@@ -279,7 +279,6 @@
           "Issue #2857247: Support for export filtering via Drush": "https://www.drupal.org/files/issues/2020-01-11/support-for-export-2857247-44.patch"
         },
         "drupal/core": {
-          "Issue #2429699: Generalize TaxonomyIndexTid filter to be available for all entity reference fields": "https://www.drupal.org/files/issues/2022-07-25/drupal-views-entity-reference-filter-2429699-491.patch",
           "Issue #2720109: maintenance-page--offline.html.twig is not picked up when system is offline": "https://www.drupal.org/files/issues/2024-01-18/2720109-145.maintenance-page.patch",
           "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch",

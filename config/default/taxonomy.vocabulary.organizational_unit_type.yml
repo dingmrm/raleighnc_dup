@@ -4,5 +4,6 @@ status: true
 dependencies: {  }
 name: 'Organizational Unit Type'
 vid: organizational_unit_type
-description: ''
+description: null
 weight: 0
+new_revision: false

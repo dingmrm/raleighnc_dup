@@ -7,7 +7,6 @@ dependencies:
     - field.storage.node.field_date
     - field.storage.node.field_department
     - field.storage.node.field_organizational_unit_type
-    - taxonomy.vocabulary.organizational_unit_type
   module:
     - content_moderation
     - csv_serialization
@@ -15,7 +14,6 @@ dependencies:
     - node
     - rest
     - serialization
-    - taxonomy
     - user
     - views_data_export
 _core:
@@ -698,6 +696,7 @@ display:
             offset: false
             offset_label: Offset
           quantity: 9
+          pagination_heading_level: h4
       exposed_form:
         type: basic
         options:

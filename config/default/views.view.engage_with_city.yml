@@ -20,8 +20,6 @@ dependencies:
     - node.type.service_core
     - node.type.status_alert
     - node.type.support_pages
-  content:
-    - 'node:service_core:e35e72b8-5b81-4ea7-b850-30c7fb28012c'
   module:
     - node
     - raleigh_views
@@ -317,6 +315,7 @@ display:
             items_per_page_options_all_label: '- All -'
             offset: false
             offset_label: Offset
+          pagination_heading_level: h4
       exposed_form:
         type: basic
         options:

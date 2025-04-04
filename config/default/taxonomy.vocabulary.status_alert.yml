@@ -4,5 +4,6 @@ status: true
 dependencies: {  }
 name: 'Status Alert'
 vid: status_alert
-description: ''
+description: null
 weight: 0
+new_revision: false

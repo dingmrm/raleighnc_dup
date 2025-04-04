@@ -7,7 +7,6 @@ dependencies:
     - field.storage.node.field_date
     - field.storage.node.field_text_intro
     - node.type.event
-    - taxonomy.vocabulary.topic_event_type
   module:
     - better_exposed_filters
     - datetime
@@ -15,7 +14,6 @@ dependencies:
     - fullcalendar_view
     - node
     - paragraphs
-    - taxonomy
     - text
     - user
 id: events_embed
@@ -106,6 +104,7 @@ display:
             offset: false
             offset_label: Offset
           quantity: 9
+          pagination_heading_level: h4
       exposed_form:
         type: bef
         options:
@@ -182,7 +181,7 @@ display:
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: numeric
+          plugin_id: entity_target_id
           default_action: ignore
           exception:
             value: all
@@ -209,6 +208,7 @@ display:
           validate_options: {  }
           break_phrase: true
           not: false
+          target_entity_type_id: taxonomy_term
         field_event_type_target_id:
           id: field_event_type_target_id
           table: node__field_event_type
@@ -216,7 +216,7 @@ display:
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: numeric
+          plugin_id: entity_target_id
           default_action: ignore
           exception:
             value: all
@@ -243,6 +243,7 @@ display:
           validate_options: {  }
           break_phrase: true
           not: false
+          target_entity_type_id: taxonomy_term
         field_place_target_id:
           id: field_place_target_id
           table: paragraph__field_place
@@ -250,7 +251,7 @@ display:
           relationship: field_location
           group_type: group
           admin_label: ''
-          plugin_id: numeric
+          plugin_id: entity_target_id
           default_action: ignore
           exception:
             value: all
@@ -277,6 +278,7 @@ display:
           validate_options: {  }
           break_phrase: true
           not: false
+          target_entity_type_id: node
         field_topic_event_type_target_id:
           id: field_topic_event_type_target_id
           table: node__field_topic_event_type
@@ -284,7 +286,7 @@ display:
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: numeric
+          plugin_id: entity_target_id
           default_action: ignore
           exception:
             value: all
@@ -311,6 +313,7 @@ display:
           validate_options: {  }
           break_phrase: false
           not: false
+          target_entity_type_id: taxonomy_term
       filters:
         status:
           id: status

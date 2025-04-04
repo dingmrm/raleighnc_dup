@@ -1,5 +1,6 @@
 _core:
   default_config_hash: ae8AQLsAFXvfcLPmE4YUBcxThAqf7psqRTHzhccslls
+langcode: en
 site_key: 6Le81YIjAAAAAEGo3Fx11vN6DI96NaOrqAeCESjb
 secret_key: 6Le81YIjAAAAAI76d8LYXjO-psXFLTj6PuOY_cIe
 hide_badge: false

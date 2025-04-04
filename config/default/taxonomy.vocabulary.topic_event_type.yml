@@ -6,3 +6,4 @@ name: 'Topic Event Type'
 vid: topic_event_type
 description: 'Used to further filter events when they appear on topic pages.'
 weight: 0
+new_revision: false

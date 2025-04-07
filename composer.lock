@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6a8cf27e138f90c1e43c492e15b0ba5a",
+    "content-hash": "625a680cbc0af6dda797e43c75c41ac2",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -7148,11 +7148,11 @@
         },
         {
             "name": "drupal/mercury_editor",
-            "version": "2.1.0",
+            "version": "2.1.6",
             "source": {
                 "type": "git",
                 "url": "https://git.drupal.org/project/mercury_editor.git",
-                "reference": "4ba50e1927706edcbb7f5f4c540db519a2f19ab5"
+                "reference": "b51cdd31fd0de39d3e30231a907d26d2a0f0cc3b"
             },
             "require": {
                 "drupal/layout_paragraphs": "^2",
@@ -7172,7 +7172,7 @@
                 "issues": "https://www.drupal.org/project/issues/mercury_editor",
                 "source": "https://git.drupalcode.org/project/mercury_editor"
             },
-            "time": "2024-03-14T23:38:08+00:00"
+            "time": "2024-12-10T19:04:53+00:00"
         },
         {
             "name": "drupal/mercury_editor_content_lock",

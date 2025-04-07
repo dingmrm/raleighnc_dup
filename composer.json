@@ -150,7 +150,7 @@
     "drupal/media_entity_slideshow": "^2.5",
     "drupal/media_library_edit": "^3.0",
     "drupal/memcache": "^2.1",
-    "drupal/mercury_editor": "2.1.0",
+    "drupal/mercury_editor": "^2.1",
     "drupal/mercury_editor_content_lock": "^1.0@alpha",
     "drupal/metatag": "^1.11",
     "drupal/migrate_source_csv": "^3.5",
@@ -293,9 +293,6 @@
         },
         "drupal/linkit": {
           "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2023-10-05/linkit-2877535-64.patch"
-        },
-        "drupal/mercury_editor": {
-          "Issue #3423097: Unable to save on mobile devices": "https://git.drupalcode.org/project/mercury_editor/-/merge_requests/43.patch"
         },
         "drupal/node_revisions_autoclean": {
           "Drupal 9 Readiness": "./patches/node_revisions_autoclean_d9.patch"

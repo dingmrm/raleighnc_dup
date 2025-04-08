@@ -102,9 +102,9 @@
     "drupal/config_pages": "^2.2",
     "drupal/content_lock": "^2.0",
     "drupal/content_moderation_notifications": "^3.2",
-    "drupal/core-composer-scaffold": "~10.3.0",
-    "drupal/core-project-message": "~10.3.0",
-    "drupal/core-recommended": "~10.3.0",
+    "drupal/core-composer-scaffold": "~10.4.0",
+    "drupal/core-project-message": "~10.4.0",
+    "drupal/core-recommended": "~10.4.0",
     "drupal/critical_css": "^1.19",
     "drupal/csv_serialization": "^2.0 || ^3.0",
     "drupal/ctools": "^3.2",
@@ -204,6 +204,7 @@
     "drupal/video_embed_field": "^2.5",
     "drupal/viewfield": "^3.0@alpha",
     "drupal/views_bulk_operations": "^4",
+    "drupal/views_core_entity_reference": "^1.0@alpha",
     "drupal/views_current_path": "^3.0",
     "drupal/views_data_export": "^1.2",
     "drupal/views_entity_form_field": "^1.0@beta",
@@ -224,7 +225,7 @@
     "topfloor/composer-cleanup-vcs-dirs": "^1.1"
   },
   "require-dev": {
-    "drupal/core-dev": "~10.3.0",
+    "drupal/core-dev": "~10.4.0",
     "phpro/grumphp-shim": "^2.7",
     "phpstan/phpstan": "^1.12",
     "squizlabs/php_codesniffer": "^3.10"
@@ -286,7 +287,7 @@
           "Issue #2940605: Can only intentionally re-render an entity with references 20 times": "https://www.drupal.org/files/issues/2019-12-04/drupal-entity_re-rendering_limited-2940605-19.patch",
           "Issue #2950869: Entity queries querying the latest revision very slow with lots of revisions:": "https://git.drupalcode.org/project/drupal/-/merge_requests/3289/diffs.patch",
           "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2023-05-25/2977362.patch",
-                      "https://www.drupal.org/project/drupal/issues/3277737 - user clicks Add new media and removes existing media items": "https://www.drupal.org/files/issues/2023-08-10/3277737-9.4.x-32.patch"
+          "https://www.drupal.org/project/drupal/issues/3277737 - user clicks Add new media and removes existing media items": "https://www.drupal.org/files/issues/2023-08-10/3277737-9.4.x-32.patch"
         },
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"

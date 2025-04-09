@@ -93,7 +93,6 @@
     "drupal/bootstrap": "^3.1",
     "drupal/bulk_author_update": "^2.0",
     "drupal/bulk_update_fields": "^2.0",
-    "drupal/calendar_view": "^2.1",
     "drupal/captcha": "^1.1",
     "drupal/color_field": "^3.0",
     "drupal/components": "^3.0@beta",

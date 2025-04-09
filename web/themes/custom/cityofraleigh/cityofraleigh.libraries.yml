@@ -180,12 +180,6 @@ breadcrumbs:
     component:
       build/components/breadcrumbs/breadcrumbs.component.css: {}
 
-# Calendar
-calendar:
-  css:
-    component:
-      build/components/calendar/calendar.component.css: {}
-
 # Card
 card:
   css:

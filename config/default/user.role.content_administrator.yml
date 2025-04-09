@@ -6,6 +6,7 @@ dependencies:
     - filter.format.basic_html
     - filter.format.full_html
     - filter.format.restricted_html
+    - filter.format.unrestricted_html
     - media.type.archive_document
     - media.type.file
     - media.type.icon
@@ -31,6 +32,7 @@ dependencies:
     - workflows.workflow.content_moderation
     - workflows.workflow.editor_workflow
     - workflows.workflow.editorial_workflow
+    - workflows.workflow.page_editor_workflow
   module:
     - bulk_update_fields
     - config_pages
@@ -106,7 +108,6 @@ permissions:
   - 'create paragraph content address'
   - 'create paragraph content boards_commissions_or_committees'
   - 'create paragraph content department_directory'
-  - 'create paragraph content document_links'
   - 'create paragraph content erl_section'
   - 'create paragraph content events_embed'
   - 'create paragraph content file'
@@ -117,7 +118,6 @@ permissions:
   - 'create paragraph content key_links'
   - 'create paragraph content map'
   - 'create paragraph content no_header_text'
-  - 'create paragraph content non_document_links'
   - 'create paragraph content place'
   - 'create paragraph content project_phase'
   - 'create paragraph content sitewide_alert'
@@ -131,11 +131,9 @@ permissions:
   - 'create paragraph content stories_link_list'
   - 'create paragraph content stories_quote'
   - 'create paragraph content stories_slideshow'
-  - 'create paragraph content stories_table'
   - 'create paragraph content stories_text'
   - 'create paragraph content stories_views'
   - 'create paragraph content stories_web_video'
-  - 'create paragraph content table'
   - 'create paragraph content table_search'
   - 'create paragraph content text_and_image'
   - 'create paragraph content video_gallery'
@@ -356,9 +354,17 @@ permissions:
   - 'use editor_workflow transition submit_for_review'
   - 'use editorial_workflow transition archive'
   - 'use editorial_workflow transition publish'
+  - 'use page_editor_workflow transition archive'
+  - 'use page_editor_workflow transition create_new_draft'
+  - 'use page_editor_workflow transition publish'
+  - 'use page_editor_workflow transition reject'
+  - 'use page_editor_workflow transition restore'
+  - 'use page_editor_workflow transition submit_for_approval'
+  - 'use page_editor_workflow transition submit_for_review'
   - 'use text format basic_html'
   - 'use text format full_html'
   - 'use text format restricted_html'
+  - 'use text format unrestricted_html'
   - 'view alert revisions'
   - 'view alert_update revisions'
   - 'view all revisions'

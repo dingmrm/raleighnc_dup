@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const critical = require('critical');
 // The domain to use as a source.
-const domain = 'https://staging-raleighnc.pantheonsite.io';
+const domain = process.env['DOMAIN'] || 'http://raleighnc.ddev.site';
 // The relative directory in which to save the critical css assets.
 const distDirectory = '../../web/themes/custom/cityofraleigh/critical-css';
 
@@ -18,6 +18,10 @@ const pages = [
   {
     src: '/events',
     dest: 'path-events.css',
+  },
+  {
+    src: '/events/calendar?department=All&service=13121&type=All',
+    dest: 'path-events-calendar.css',
   },
   {
     src: '/services',
@@ -130,6 +134,10 @@ const generate = (page) => {
     .then(() => console.log(`CSS for ${domain + page.src} saved to ${page.dest}.`))
     .catch(console.log);
 };
+
+console.log(`Generating critical CSS stylesheets...`);
+console.log(`Domain: ${domain}`);
+console.log(`Destination Directory: ${distDirectory}`);
 
 Promise.all(pages.map(generate))
   .then(() => console.log('All done! Critical CSS stylesheets have been generated.'))

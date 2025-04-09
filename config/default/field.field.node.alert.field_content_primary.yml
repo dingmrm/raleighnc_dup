@@ -5,7 +5,9 @@ dependencies:
   config:
     - field.storage.node.field_content_primary
     - node.type.alert
+    - paragraphs.paragraphs_type.department_directory
     - paragraphs.paragraphs_type.events_embed
+    - paragraphs.paragraphs_type.findmyservice
     - paragraphs.paragraphs_type.grid_boxes
     - paragraphs.paragraphs_type.highlight_box
     - paragraphs.paragraphs_type.hours
@@ -43,6 +45,7 @@ settings:
       stories_image: stories_image
       stories_slideshow: stories_slideshow
       events_embed: events_embed
+      findmyservice: findmyservice
       hours: hours
       stories_link_list: stories_link_list
       map: map
@@ -52,6 +55,7 @@ settings:
       video_gallery: video_gallery
       stories_block: stories_block
       table_search: table_search
+      department_directory: department_directory
       key_links: key_links
       grid_boxes: grid_boxes
       highlight_box: highlight_box
@@ -68,7 +72,7 @@ settings:
         enabled: false
       department_directory:
         weight: -40
-        enabled: false
+        enabled: true
       document_links:
         weight: -39
         enabled: false
@@ -83,7 +87,7 @@ settings:
         enabled: false
       findmyservice:
         weight: -63
-        enabled: false
+        enabled: true
       grid_boxes:
         weight: 73
         enabled: true

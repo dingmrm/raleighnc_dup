@@ -97,7 +97,7 @@
     "drupal/color_field": "^3.0",
     "drupal/components": "^3.1",
     "drupal/config_direct_save": "^3.0",
-    "drupal/config_ignore": "^2.3",
+    "drupal/config_ignore": "^3.3",
     "drupal/config_pages": "^2.2",
     "drupal/content_lock": "^2.0",
     "drupal/content_moderation_notifications": "^3.2",
@@ -275,9 +275,6 @@
       ],
       "enable-patching": true,
       "patches": {
-        "drupal/config_ignore": {
-          "Issue #2857247: Support for export filtering via Drush": "https://www.drupal.org/files/issues/2020-01-11/support-for-export-2857247-44.patch"
-        },
         "drupal/core": {
           "Issue #2720109: maintenance-page--offline.html.twig is not picked up when system is offline": "https://www.drupal.org/files/issues/2024-01-18/2720109-145.maintenance-page.patch",
           "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",

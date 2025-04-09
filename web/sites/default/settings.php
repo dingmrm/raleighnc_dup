@@ -13,13 +13,6 @@ if (isset($_SERVER['PANTHEON_ENVIRONMENT']) && $_SERVER['PANTHEON_ENVIRONMENT'] 
 	}
 }
 
-/*
- * Ignore certain module configurations
- */
-$settings['config_exclude_modules'] = [
-  'devel',
-  'stage_file_proxy'
-];
 
 /**
  * Load services definition file.
@@ -90,7 +83,7 @@ if (file_exists($site_settings)) {
 }
 
 /**
- * Set automated cron to run every 5 minutes.
+ * Set automated cron to run every 5 minutes. 
  * Do no trust autmoated cron settings.
  * This will run all queue workers and cron hooks.
  */

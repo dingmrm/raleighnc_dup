@@ -34,15 +34,13 @@
 #}
 
 {{ attach_library('cityofraleigh/page-header') }}
-{{ attach_library('cityofraleigh/calendar') }}
-
-{% set classes = [
-  'view',
-  'view--' ~ id|clean_class,
-  'view--' ~ display_id|clean_class,
-  dom_id ? 'js-view-dom-id-' ~ dom_id,
-  'c-calendar',
-] %}
+{{ attach_library('cityofraleigh/fullcalendar') }}
+{%
+  set classes = [
+    dom_id ? 'js-view-dom-id-' ~ dom_id,
+    'fullcalendar',
+  ]
+%}
 
 {% if rows %}
   <div{{ attributes.addClass(classes).setAttribute('id', dom_id) }}>
@@ -63,7 +61,7 @@
 
   {% if header %}
     <header>
-      {{ header|without('view') }}
+      {{ header }}
     </header>
   {% endif %}
 
@@ -72,19 +70,7 @@
     {{ exposed }}
     </div>
   {% endif %}
-
-  {% if header.view %}
-    <div>
-      {{ header.view }}
-    </div>
-  {% endif %}
   {{ attachment_before }}
-
-  {% if pager %}
-    <div class="o-layout-subsection view-pager pager">
-      {{ pager }}
-    </div>
-  {% endif %}
 
   {% if rows -%}
     {{ rows }}
@@ -92,6 +78,11 @@
     {{ empty }}
   {% endif %}
 
+  {% if pager %}
+    <div class="o-layout-subsection view-pager">
+      {{ pager }}
+    </div>
+  {% endif %}
   {{ attachment_after }}
 
   {% block more %}

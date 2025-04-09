@@ -61,7 +61,7 @@
 
   {% if header %}
     <header>
-      {{ header }}
+      {{ header|without('view') }}
     </header>
   {% endif %}
 
@@ -70,7 +70,19 @@
     {{ exposed }}
     </div>
   {% endif %}
+
+  {% if header.view %}
+    <div>
+      {{ header.view }}
+    </div>
+  {% endif %}
   {{ attachment_before }}
+
+  {% if pager %}
+    <div class="o-layout-subsection view-pager">
+      {{ pager }}
+    </div>
+  {% endif %}
 
   {% if rows -%}
     {{ rows }}
@@ -78,11 +90,6 @@
     {{ empty }}
   {% endif %}
 
-  {% if pager %}
-    <div class="o-layout-subsection view-pager">
-      {{ pager }}
-    </div>
-  {% endif %}
   {{ attachment_after }}
 
   {% block more %}

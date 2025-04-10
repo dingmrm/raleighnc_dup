@@ -48,10 +48,12 @@
 
   {% block title %}
   {% if view.display_handler.getBaseId() == 'page' and view.title %}
-
-    <header class="c-page-header">
-      <h1 class="c-page-header__title">{{ view.title }}</h1>
-      {{ tab_menu }}
+    {{ attach_library('cityofraleigh/page-title') }}
+    <header class="c-page-title__wrapper">
+      <h1 class="c-page-title">{{ view.title }}</h1>
+      <div class="page-title__footer">
+        {{ tab_menu }}
+      </div>
     </header>
   {% endif %}
   {{ title_prefix }}
@@ -60,9 +62,9 @@
   {% endblock %}
 
   {% if header %}
-    <header>
+    <div>
       {{ header }}
-    </header>
+    </div>
   {% endif %}
 
   {% if exposed %}

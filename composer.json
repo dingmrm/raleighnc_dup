@@ -193,6 +193,7 @@
     "drupal/svg_image": "^3.2",
     "drupal/symfony_mailer": "^1.5",
     "drupal/tablefield": "^2.1",
+    "drupal/token": "^1.15",
     "drupal/total_control": "^3.0",
     "drupal/twig_field_value": "^2.0",
     "drupal/twig_tweak": "^3.4",

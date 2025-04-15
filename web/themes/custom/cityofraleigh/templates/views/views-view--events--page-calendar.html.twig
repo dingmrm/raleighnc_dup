@@ -105,6 +105,17 @@
   {% endif %}
 
   {{ feed_icons }}
+
+    {% embed '@cityofraleigh-components/modal/modal.twig' with {
+      id: 'modal-calendar',
+      heading: 'Events'|t,
+    } only %}
+      {% block content %}
+        <ul class="calendar-view-day__rows">
+        </ul>
+      {% endblock %}
+    {% endembed %}
+
 {% if rows %}
 </div>
 {% endif %}

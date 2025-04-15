@@ -140,19 +140,25 @@
   thead th {
     background: var(--cor-green-forest);
     font-family: $ff-serif;
-    padding-block: 12px;
-    padding-inline: 16px;
+    font-size: rem(18px);
+    padding-block: 8px;
+    padding-inline: 12px;
     position: relative;
     text-align: left;
     text-transform: inherit;
 
-    @include fs(th);
+    @include bp(x-large) {
+      font-size: rem(20px);
+      padding-block: 12px;
+      padding-inline: 16px;
+    }
   }
 
   tbody td {
     background: var(--cor-white) !important;
     border: none;
     color: var(--cor-gray-medium);
+    padding: 12px;
     position: relative;
 
     &:after {
@@ -163,6 +169,18 @@
       inset: 0;
       position: absolute;
     }
+
+    @include bp(x-large) {
+      padding: 16px;
+    }
+  }
+
+  td, td * {
+    line-height: 1.1;
+  }
+
+  .calendar-view-day {
+    padding: 0;
   }
 
   .previous-month,
@@ -192,6 +210,16 @@
     @include fs(th);
   }
 
+  .calendar-view-day__row--overflow {
+    display: none;
+  }
+}
+
+//
+//  Events
+//
+.c-calendar .calendar-view-month,
+#modal-calendar {
   .calendar-view-day__rows {
     gap: 10px;
   }
@@ -203,6 +231,7 @@
     font-family: $ff-sans;
     font-size: rem(14px);
     font-weight: $fw-regular;
+    margin: 0;
     padding: 0;
   }
 
@@ -224,5 +253,28 @@
     &:focus {
       text-decoration: underline currentColor;
     }
+  }
+}
+
+//
+//  Overflow Trigger
+//
+.c-calendar .calendar-view-day__modal-trigger {
+  background: none;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--cor-green-forest);
+  letter-spacing: normal;
+  margin-block-start: 4px;
+  padding: 4px 0 0;
+  position: relative;
+  text-align: left;
+  text-decoration: underline transparent;
+  transition: all 0.25s ease-in-out;
+  z-index: 300;
+
+  &:hover,
+  &:focus {
+    text-decoration: underline currentColor;
   }
 }

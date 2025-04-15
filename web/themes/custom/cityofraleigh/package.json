@@ -17,6 +17,7 @@
     "gulp-autoprefixer": "^4.0.0",
     "gulp-rename": "^1.2.2",
     "gulp-sass": "^4.0.2",
+    "micromodal": "^0.6.1",
     "q": "^1.4.1",
     "require-dir": "^0.3.0",
     "susy": "^2.2.12",

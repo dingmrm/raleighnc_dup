@@ -26,6 +26,12 @@ class Calendar {
     this.performUpdates();
   }
 
+  /**
+   * Initializes a ResizeObserver to monitor the size changes of the calendar element.
+   * The ResizeObserver will trigger a callback function for handling resize events.
+   *
+   * @return {void} Does not return a value.
+   */
   initializeResizeObserver() {
     if (!this.calendar) {
       console.error('Calendar element not found');
@@ -43,6 +49,14 @@ class Calendar {
     this.resizeObserver.observe(this.calendar);
   }
 
+  /**
+   * Handles the resize event and updates the state based on the width of the observed element.
+   * This method ensures the layout is updated only when the state changes and avoids redundant
+   * updates if the width remains the same.
+   *
+   * @param {ResizeObserverEntry} entry The resize observer entry which contains the content rectangle dimensions of the observed element.
+   * @return {void} Does not return a value.
+   */
   handleResize(entry) {
     const { width } = entry.contentRect;
 
@@ -68,6 +82,13 @@ class Calendar {
     }
   }
 
+  /**
+   * Adjusts the layout of calendar events based on the current state of the application.
+   * The update is performed using requestAnimationFrame to ensure it is executed safely and efficiently
+   * within the browser's rendering cycle.
+   *
+   * @return {void} No return value.
+   */
   performUpdates() {
     console.log(`Resizing calendar to state: ${this.state}`);
 
@@ -89,6 +110,14 @@ class Calendar {
     });
   }
 
+  /**
+   * Adjusts the display of calendar events to address overflow based on a set limit.
+   * Excess rows beyond the specified overflow limit are hidden, and an overflow button is added to indicate hidden events.
+   *
+   * @param {NodeList} days - A collection of day elements in the calendar containing events and rows.
+   * @param {number} overflowLimit - The maximum number of rows to display before applying the overflow handling logic.
+   * @return {void} - This method does not return a value.
+   */
   adjustEventsOverflow(days, overflowLimit) {
     days.forEach((day, dayIndex) => {
       const rows = day.querySelectorAll('.calendar-view-day__row');
@@ -129,6 +158,13 @@ class Calendar {
     });
   }
 
+  /**
+   * Creates an overflow button element that triggers a modal with additional event details.
+   *
+   * @param {number} count - The number of additional events to display.
+   * @param {string} date - The date associated with the overflow button.
+   * @return {HTMLElement} - The created overflow button element.
+   */
   createOverflowButton(count, date) {
     const overflowButton = document.createElement('button');
     overflowButton.setAttribute('data-micromodal-trigger', 'modal-calendar');
@@ -141,6 +177,14 @@ class Calendar {
     return overflowButton;
   }
 
+  /**
+   * Handles the translation of content from the calendar view day to a modal.
+   * This method prevents the default action, gathers overflow rows from a
+   * calendar day, and updates the modal with the selected content.
+   *
+   * @param {Event} event - The event object triggered by the user action.
+   * @return {void} This method does not return a value. It updates the DOM directly.
+   */
   translateContent(event) {
     event.preventDefault();
 
@@ -163,7 +207,7 @@ class Calendar {
 }
 
 
-
+// Drupal Attach
 ((Drupal, once) => {
   Drupal.behaviors.cityOfRaleighCalendar = {
     attach(context) {

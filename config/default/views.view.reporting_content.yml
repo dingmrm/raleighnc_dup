@@ -980,6 +980,58 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
+        field_organizational_unit_type_target_id_reference:
+          id: field_organizational_unit_type_target_id_reference
+          table: node__field_organizational_unit_type
+          field: field_organizational_unit_type_target_id_reference
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_organizational_unit_type_target_id_reference_op
+            label: 'Organizational Unit Type'
+            description: ''
+            use_operator: false
+            operator: field_organizational_unit_type_target_id_reference_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_organizational_unit_type_target_id_reference
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              administrator: '0'
+              developer: '0'
+              content_administrator: '0'
+              editor: '0'
+              author: '0'
+              content_reviewer: '0'
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          vid: organizational_unit_type
+          type: textfield
+          hierarchy: false
+          limit: true
+          error_message: true
         field_core_service_target_id:
           id: field_core_service_target_id
           table: node__field_core_service

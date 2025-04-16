@@ -1,0 +1,77 @@
+diff --git a/config/schema/layout_paragraph_restrictions.schema.yml b/config/schema/layout_paragraph_restrictions.schema.yml
+index b9d2d0d..41bd2d4 100644
+--- a/config/schema/layout_paragraph_restrictions.schema.yml
++++ b/config/schema/layout_paragraph_restrictions.schema.yml
+@@ -1,6 +1,45 @@
++# filepath: /Users/greg/Documents/aten/COR/raleighnc/web/modules/contrib/layout_paragraphs_restrictions/config/schema/layout_paragraph_restrictions.schema.yml
+ layout_paragraphs_restrictions.settings:
+-  type: sequence
++  type: mapping
+   label: 'Layout Paragraphs Restrictions settings'
+-  sequence:
+-    type: object
+-    label: 'Restrictions settings'
++  mapping:
++    restrictions:
++      type: mapping
++      label: 'Restrictions'
++      mapping:
++        highlight_stack_components:
++          type: mapping
++          label: 'Highlight Stack Components'
++          mapping:
++            context:
++              type: mapping
++              label: 'Context'
++              mapping:
++                parent_type:
++                  type: string
++                  label: 'Parent Type'
++            components:
++              type: mapping
++              label: 'Components'
++              mapping:
++                '*':
++                  type: mapping
++                  label: 'Component'
++        root_only_components:
++          type: mapping
++          label: 'Root Only Components'
++          mapping:
++            context:
++              type: mapping
++              label: 'Context'
++              mapping:
++                region:
++                  type: string
++                  label: 'Region'
++            exclude_components:
++              type: mapping
++              label: 'Exclude Components'
++              mapping:
++                '*':
++                  type: mapping
++                  label: 'Excluded Component'
+\ No newline at end of file
+diff --git a/src/EventSubscriber/LayoutParagraphsRestrictions.php b/src/EventSubscriber/LayoutParagraphsRestrictions.php
+index 69f1a95..8c4da40 100644
+--- a/src/EventSubscriber/LayoutParagraphsRestrictions.php
++++ b/src/EventSubscriber/LayoutParagraphsRestrictions.php
+@@ -149,11 +149,13 @@ class LayoutParagraphsRestrictions implements EventSubscriberInterface {
+ 
+         // If all tests matched, apply the restrictions.
+         if ($matched_tests === $total_tests) {
+-          if (!empty($restriction['components'])) {
+-            $include = array_merge($include, array_fill_keys($restriction['components'], TRUE));
++          if (!empty($restriction['components']) && is_array($restriction['components'])) {
++            // Since 'components' is now a mapping, use the keys directly.
++            $include = array_merge($include, array_fill_keys(array_keys($restriction['components']), TRUE));
+           }
+-          if (!empty($restriction['exclude_components'])) {
+-            $exclude = array_merge($exclude, array_fill_keys($restriction['exclude_components'], TRUE));
++          if (!empty($restriction['exclude_components']) && is_array($restriction['exclude_components'])) {
++            // Since 'exclude_components' is now a mapping, use the keys directly.
++            $exclude = array_merge($exclude, array_fill_keys(array_keys($restriction['exclude_components']), TRUE));
+           }
+ 
+           if ($include) {

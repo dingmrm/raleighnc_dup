@@ -253,6 +253,7 @@ display:
               autosubmit: false
               autosubmit_exclude_textfield: true
               autosubmit_textfield_delay: 500
+              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: false
               input_required: false
               allow_secondary: false
@@ -266,7 +267,9 @@ display:
                   rewrite:
                     filter_rewrite_values: ''
                   collapsible: false
+                  collapsible_disable_automatic_open: false
                   is_secondary: false
+                  hide_label: false
               field_event_type_target_id:
                 plugin_id: default
                 advanced:
@@ -274,12 +277,16 @@ display:
                   rewrite:
                     filter_rewrite_values: ''
                   collapsible: false
+                  collapsible_disable_automatic_open: false
                   is_secondary: false
+                  hide_label: false
               field_date_value:
                 plugin_id: default
                 advanced:
                   collapsible: false
+                  collapsible_disable_automatic_open: false
                   is_secondary: false
+                  hide_label: false
             field_event_type_target_id:
               bef_format: default
               more_options:
@@ -4354,16 +4361,55 @@ display:
       style:
         type: calendar_month
         options:
-          grouping: {  }
-          row_class: ''
-          default_row_class: true
-          calendar_fields:
-            field_date: field_date
-          calendar_display_rows: false
-          calendar_weekday_start: false
-          calendar_timestamp: 'this month'
-          calendar_title: '[date:custom:F Y]'
-          calendar_row_title: ''
+          default_date_source: now
+          defaultDate: ''
+          start: field_date
+          end: field_date
+          title: title
+          left_buttons: 'prev,next today'
+          right_buttons: dayGridMonth
+          default_view: dayGridMonth
+          default_mobile_view: dayGridMonth
+          mobile_width: '768'
+          firstDay: '0'
+          nav_links: 0
+          timeFormat: 'h:mm a'
+          allowEventOverlap: 0
+          updateAllowed: 0
+          updateConfirm: 0
+          defaultLanguage: en
+          languageSelector: 0
+          dialogWindow: 0
+          openEntityInNewTab: 1
+          createEventLink: 0
+          eventLimit: '5'
+          tax_field: ''
+          vocabularies: ''
+          color_bundle:
+            alert: '#3a87ad'
+            alert_update: '#3a87ad'
+            book: '#3a87ad'
+            directory_entry: '#3a87ad'
+            event: '#ffffff'
+            event_series: '#ffffff'
+            internal_update: '#3a87ad'
+            news: '#3a87ad'
+            organizational_unit: '#3a87ad'
+            page: '#3a87ad'
+            place: '#3a87ad'
+            project: '#3a87ad'
+            service: '#3a87ad'
+            service_core: '#3a87ad'
+            status_alert: '#3a87ad'
+            support_pages: '#3a87ad'
+          rrule: ''
+          dialogModal: false
+          duration: ''
+          slotDuration: '00:30:00'
+          minTime: '00:00:00'
+          maxTime: '23:59:59'
+          bundle_type: event
+          classes: ''
       row:
         type: fields
         options:

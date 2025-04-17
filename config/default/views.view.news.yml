@@ -11,6 +11,8 @@ dependencies:
     - node.type.alert
     - node.type.news
     - system.menu.main
+  content:
+    - 'node:organizational_unit:a8083464-93bc-4ec8-8894-d0b3cb648df0'
   module:
     - better_exposed_filters
     - media
@@ -90,6 +92,7 @@ display:
         type: full
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 12
           total_pages: null
           id: 0
@@ -107,7 +110,6 @@ display:
             offset: false
             offset_label: Offset
           quantity: 9
-          pagination_heading_level: h4
       exposed_form:
         type: bef
         options:
@@ -125,19 +127,19 @@ display:
               autosubmit: false
               autosubmit_exclude_textfield: false
               autosubmit_textfield_delay: 500
+              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: false
               input_required: false
               allow_secondary: false
               secondary_label: 'Advanced options'
               secondary_open: false
-              autosubmit_textfield_minimum_length: 3
             filter:
               created:
                 plugin_id: default
                 advanced:
                   collapsible: false
-                  is_secondary: false
                   collapsible_disable_automatic_open: false
+                  is_secondary: false
                   hide_label: false
       access:
         type: perm
@@ -396,12 +398,10 @@ display:
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: numeric
-          operator: '='
+          plugin_id: entity_reference
+          operator: or
           value:
-            min: ''
-            max: ''
-            value: '33876'
+            33876: '33876'
           group: 1
           exposed: false
           expose:
@@ -418,9 +418,7 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-            min_placeholder: ''
-            max_placeholder: ''
-            placeholder: ''
+            reduce: false
           is_grouped: false
           group_info:
             label: ''
@@ -433,6 +431,17 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
+          reduce_duplicates: false
+          sub_handler: 'default:node'
+          widget: select
+          sub_handler_settings:
+            target_bundles:
+              organizational_unit: organizational_unit
+            sort:
+              field: title
+              direction: ASC
+            auto_create: false
+            auto_create_bundle: ''
       filter_groups:
         operator: AND
         groups:
@@ -1903,10 +1912,10 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-        field_department_target_id_reference:
-          id: field_department_target_id_reference
+        field_department_target_id:
+          id: field_department_target_id
           table: node__field_department
-          field: field_department_target_id_reference
+          field: field_department_target_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -1916,11 +1925,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_department_target_id_reference_op
+            operator_id: field_department_target_id_op
             label: 'Department:'
             description: ''
             use_operator: false
-            operator: field_department_target_id_reference_op
+            operator: field_department_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: department
@@ -1936,6 +1945,7 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
+              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -1957,10 +1967,10 @@ display:
               view_name: departments
               display_name: entity_reference_1
               arguments: {  }
-        field_core_service_target_id_reference:
-          id: field_core_service_target_id_reference
+        field_core_service_target_id:
+          id: field_core_service_target_id
           table: node__field_core_service
-          field: field_core_service_target_id_reference
+          field: field_core_service_target_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -1970,11 +1980,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_core_service_target_id_reference_op
+            operator_id: field_core_service_target_id_op
             label: 'Core Service:'
             description: ''
             use_operator: false
-            operator: field_core_service_target_id_reference_op
+            operator: field_core_service_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: service
@@ -1990,6 +2000,7 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
+              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -2004,17 +2015,13 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
-          sub_handler: 'default:node'
+          sub_handler: views
           widget: select
           sub_handler_settings:
-            target_bundles:
-              service_core: service_core
-            sort:
-              field: title
-              direction: ASC
-            auto_create: false
-            auto_create_bundle: ''
-            target_bundles_update: 'Update form'
+            view:
+              view_name: core_services
+              display_name: entity_reference_1
+              arguments: {  }
         created:
           id: created
           table: node_field_data

@@ -1,0 +1,13 @@
+uuid: 59e12615-cdf6-48b2-a766-573a426b027c
+langcode: en
+status: true
+dependencies:
+  module:
+    - file_delete
+_core:
+  default_config_hash: CpbkN02AJ7cbTdlqLC2v6Iv4Bpte1hXIYO-Yg-V3eko
+id: immediate_delete
+label: 'Immediately delete (with usage checks)'
+type: file
+plugin: immediate_delete
+configuration: {  }

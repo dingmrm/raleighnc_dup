@@ -127,7 +127,7 @@
     "drupal/extlink": "^2.0",
     "drupal/field_group": "^3.0",
     "drupal/file_browser": "^1.2",
-    "drupal/file_delete": "^2.0",
+    "drupal/file_delete": "^3.0",
     "drupal/filehash": "^1.4",
     "drupal/focal_point": "^2.1",
     "drupal/fullcalendar_view": "^5.2",

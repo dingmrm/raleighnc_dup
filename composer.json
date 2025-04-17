@@ -291,6 +291,10 @@
         "drupal/layout_paragraphs_restrictions": {
           "Change configuration to mapping rather then sequence": "./patches/layout_paragraphs_restrictions-config-mapping.patch"
         },
+        "drupal/mercury_editor_content_lock": {
+          "Issue #3519622: fetchLock first arguement must be EntityTypeInterface, string given": "https://git.drupalcode.org/project/mercury_editor_content_lock/-/merge_requests/2.patch",
+          "Issue #3451200: Automated Drupal 11 compatibility fixes for mercury_editor_content_lock": "https://git.drupalcode.org/project/mercury_editor_content_lock/-/merge_requests/1/diffs.patch"
+        },
         "drupal/linkit": {
           "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2023-10-05/linkit-2877535-64.patch"
         },

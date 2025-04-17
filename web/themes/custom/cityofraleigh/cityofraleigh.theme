@@ -428,8 +428,13 @@ function cityofraleigh_preprocess_node(array &$variables) {
       $name = 'View all topics';
     }
 
-    // Pass the name to the template
-    $variables[ 'content' ][ 'mailing_list_name' ] = $name;
+    if (!empty($name)) {
+      // Pass the name to the template as a render array.
+      $variables['content']['mailing_list_name'] = [
+        '#markup' => $name,
+      ];
+    }
+    
   }
 
   switch ($node->bundle()) {

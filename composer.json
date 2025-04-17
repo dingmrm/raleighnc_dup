@@ -160,7 +160,7 @@
     "drupal/migrate_source_csv": "^3.5",
     "drupal/migrate_tools": "^6.0",
     "drupal/moderated_content_bulk_publish": "^3.0@beta",
-    "drupal/module_filter": "^4.0",
+    "drupal/module_filter": "^5.0",
     "drupal/multiple_selects": "^1.2",
     "drupal/office_hours": "^1.27",
     "drupal/optional_end_date": "^1.4",

@@ -1,0 +1,10 @@
+uuid: d8133de5-1c5e-4199-9b9b-457d89e72184
+langcode: en
+status: true
+dependencies: {  }
+id: author
+label: Author
+description: 'Original author of content'
+htmlElement: meta
+htmlNameAttribute: name
+htmlValueAttribute: content

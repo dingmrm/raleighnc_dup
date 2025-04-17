@@ -107,7 +107,7 @@
     "drupal/critical_css": "^2.0",
     "drupal/crop": "^2.4",
     "drupal/csv_serialization": "^4.0",
-    "drupal/ctools": "^3.2",
+    "drupal/ctools": "^4.1",
     "drupal/custom_meta": "^2.0",
     "drupal/date_all_day": "^2.1",
     "drupal/date_popup": "^2.0",

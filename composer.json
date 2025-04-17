@@ -213,7 +213,7 @@
     "drupal/viewsreference": "^2.0@beta",
     "drupal/webform": "^6.3@beta",
     "drupal/webform_views": "^5.5",
-    "drupal/xmlsitemap": "^1.0",
+    "drupal/xmlsitemap": "^2.0@beta",
     "drush/drush": "^12.5",
     "enyo/dropzone": "^5.7",
     "kint-php/kint": "^4.2",

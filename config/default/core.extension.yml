@@ -169,7 +169,6 @@ module:
   siteimprove: 0
   social_media_links: 0
   social_media_links_field: 0
-  standard: 0
   stories_media: 0
   style_options: 0
   svg_image: 0
@@ -193,7 +192,6 @@ module:
   video_embed_media: 0
   viewfield: 0
   views_bulk_operations: 0
-  views_core_entity_reference: 0
   views_data_export: 0
   views_entity_form_field: 0
   views_filters_populate: 0

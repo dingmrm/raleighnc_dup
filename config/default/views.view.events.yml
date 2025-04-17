@@ -220,7 +220,6 @@ display:
         type: mini
         options:
           offset: 0
-          pagination_heading_level: h4
           items_per_page: 10
           total_pages: null
           id: 0
@@ -235,6 +234,7 @@ display:
             items_per_page_options_all_label: '- All -'
             offset: false
             offset_label: Offset
+          pagination_heading_level: h4
       exposed_form:
         type: bef
         options:
@@ -253,12 +253,12 @@ display:
               autosubmit: false
               autosubmit_exclude_textfield: true
               autosubmit_textfield_delay: 500
-              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: false
               input_required: false
               allow_secondary: false
               secondary_label: 'Advanced options'
               secondary_open: false
+              autosubmit_textfield_minimum_length: 3
             filter:
               field_core_service_target_id:
                 plugin_id: default
@@ -267,8 +267,8 @@ display:
                   rewrite:
                     filter_rewrite_values: ''
                   collapsible: false
-                  collapsible_disable_automatic_open: false
                   is_secondary: false
+                  collapsible_disable_automatic_open: false
                   hide_label: false
               field_event_type_target_id:
                 plugin_id: default
@@ -277,15 +277,15 @@ display:
                   rewrite:
                     filter_rewrite_values: ''
                   collapsible: false
-                  collapsible_disable_automatic_open: false
                   is_secondary: false
+                  collapsible_disable_automatic_open: false
                   hide_label: false
               field_date_value:
                 plugin_id: default
                 advanced:
                   collapsible: false
-                  collapsible_disable_automatic_open: false
                   is_secondary: false
+                  collapsible_disable_automatic_open: false
                   hide_label: false
             field_event_type_target_id:
               bef_format: default
@@ -2614,7 +2614,6 @@ display:
         type: full
         options:
           offset: 0
-          pagination_heading_level: h4
           items_per_page: 12
           total_pages: null
           id: 0
@@ -2632,6 +2631,7 @@ display:
             offset: false
             offset_label: Offset
           quantity: 9
+          pagination_heading_level: h4
       sorts:
         field_date_value:
           id: field_date_value
@@ -3375,7 +3375,6 @@ display:
         type: full
         options:
           offset: 0
-          pagination_heading_level: h4
           items_per_page: 12
           total_pages: null
           id: 1
@@ -3393,6 +3392,7 @@ display:
             offset: false
             offset_label: Offset
           quantity: 9
+          pagination_heading_level: h4
       empty:
         area:
           id: area
@@ -4369,8 +4369,6 @@ display:
           left_buttons: 'prev,next today'
           right_buttons: dayGridMonth
           default_view: dayGridMonth
-          default_mobile_view: dayGridMonth
-          mobile_width: '768'
           firstDay: '0'
           nav_links: 0
           timeFormat: 'h:mm a'
@@ -4403,13 +4401,15 @@ display:
             status_alert: '#3a87ad'
             support_pages: '#3a87ad'
           rrule: ''
-          dialogModal: false
           duration: ''
-          slotDuration: '00:30:00'
-          minTime: '00:00:00'
-          maxTime: '23:59:59'
           bundle_type: event
           classes: ''
+          default_mobile_view: dayGridMonth
+          mobile_width: '768'
+          minTime: '00:00:00'
+          maxTime: '23:59:59'
+          dialogModal: 0
+          slotDuration: '00:30:00'
       row:
         type: fields
         options:

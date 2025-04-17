@@ -8,4 +8,5 @@ api_username: ''
 api_key: ''
 enabled_content_types: {  }
 enabled_taxonomies: {  }
+overlay_cookie_secure: false
 use_latest_experience: true

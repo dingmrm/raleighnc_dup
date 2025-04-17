@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "25f210b496e4a1ebeb446d37ce27f5c3",
+    "content-hash": "58ca5a6565b5e3e2526e74f8ea003275",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -4852,37 +4852,35 @@
         },
         {
             "name": "drupal/filehash",
-            "version": "1.11.0",
+            "version": "3.0.5",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/filehash.git",
-                "reference": "8.x-1.11"
+                "reference": "3.0.5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/filehash-8.x-1.11.zip",
-                "reference": "8.x-1.11",
-                "shasum": "2399804f2e5f4d79d22ac768b736642c294a0d18"
+                "url": "https://ftp.drupal.org/files/projects/filehash-3.0.5.zip",
+                "reference": "3.0.5",
+                "shasum": "8715a1b6a23086743d3eda09cdee938cb33e6e05"
             },
             "require": {
-                "drupal/core": "^8.5 || ^9.0 || ^10.0"
+                "drupal/core": "^10.2 || ^11"
             },
             "require-dev": {
-                "drush/drush": "^10.6 || ^11.0"
+                "drush/drush": "^12.0"
+            },
+            "suggest": {
+                "yzalis/identicon": "^2.0"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-1.11",
-                    "datestamp": "1648209292",
+                    "version": "3.0.5",
+                    "datestamp": "1724617071",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
-                    }
-                },
-                "drush": {
-                    "services": {
-                        "drush.services.yml": "^9 || ^10 || ^11"
                     }
                 }
             },
@@ -4897,7 +4895,7 @@
                     "role": "Maintainer"
                 }
             ],
-            "description": "File Hash module generates and stores MD5, SHA-1 and/or SHA-256 hashes for each file uploaded to the site.",
+            "description": "File Hash module generates and stores hashes for each file uploaded to the site.",
             "homepage": "https://www.drupal.org/project/filehash",
             "support": {
                 "source": "https://git.drupalcode.org/project/filehash",

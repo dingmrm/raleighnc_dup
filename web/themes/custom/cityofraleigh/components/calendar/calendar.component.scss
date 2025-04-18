@@ -217,6 +217,7 @@
     padding: 0;
 
     @include bp(medium) {
+      align-items: flex-start;
       flex-flow: column nowrap;
       gap: 0;
     }

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "54023d3d1cfea76deda0818b3ee06498",
+    "content-hash": "5c2dc84ceeb28a5f70aea44ddc01cb77",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -9865,6 +9865,59 @@
         {
             "name": "drupal/views_arg_order_sort",
             "version": "2.0.0-alpha4",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/views_arg_order_sort.git",
+                "reference": "2.0.0-alpha4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/views_arg_order_sort-2.0.0-alpha4.zip",
+                "reference": "2.0.0-alpha4",
+                "shasum": "e7a01f23ce304349d144f9dd83326fcf9bda9cd7"
+            },
+            "require": {
+                "drupal/core": "^10 || ^11"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "2.0.0-alpha4",
+                    "datestamp": "1738926057",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Project has not opted into security advisory coverage!"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "authors": [
+                {
+                    "name": "Lamp5",
+                    "homepage": "https://www.drupal.org/u/lamp5",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "soyarma",
+                    "homepage": "https://www.drupal.org/user/286273"
+                }
+            ],
+            "description": "Custom sort order for views.",
+            "homepage": "https://www.drupal.org/project/views_arg_order_sort",
+            "keywords": [
+                "Drupal"
+            ],
+            "support": {
+                "source": "http://cgit.drupalcode.org/views_arg_order_sort",
+                "issues": "https://www.drupal.org/project/issues/views_arg_order_sort"
+            }
+        },
+        {
+            "name": "drupal/views_bulk_operations",
+            "version": "4.3.4",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/views_arg_order_sort.git",

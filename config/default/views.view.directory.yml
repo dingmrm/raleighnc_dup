@@ -46,7 +46,6 @@ dependencies:
     - draggableviews
     - node
     - raleigh_views
-    - raleigh_views_arg_order_sort
     - user
 id: directory
 label: Directory
@@ -132,24 +131,7 @@ display:
         type: tag
         options: {  }
       empty: {  }
-      sorts:
-        weight:
-          id: weight
-          table: views_arg_order_sort
-          field: weight
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: views_arg_order_sort_default
-          order: ASC
-          expose:
-            label: ''
-            field_identifier: weight
-          exposed: false
-          inherit_type: 1
-          null_below: 1
-          argument_number: '0'
-          field_type: 'node_field_data::nid'
+      sorts: {  }
       arguments: {  }
       filters:
         status:
@@ -276,7 +258,7 @@ display:
           exposed: false
           draggable_views_reference: 'directory:page_1'
           draggable_views_null_order: after
-          draggable_views_pass_arguments: false
+          draggable_views_pass_arguments: 0
       filters:
         status:
           id: status
@@ -353,7 +335,7 @@ display:
             target_bundles:
               organizational_unit: organizational_unit
             sort:
-              field: nid
+              field: title
               direction: ASC
             auto_create: false
             auto_create_bundle: ''
@@ -403,7 +385,7 @@ display:
             group_items: {  }
           reduce_duplicates: false
           sub_handler: 'default:node'
-          widget: autocomplete
+          widget: select
           sub_handler_settings:
             target_bundles:
               organizational_unit: organizational_unit
@@ -442,6 +424,7 @@ display:
     display_plugin: block
     position: 3
     display_options:
+      sorts: {  }
       filters:
         status:
           id: status
@@ -496,9 +479,6 @@ display:
             remember_roles:
               authenticated: authenticated
             reduce: false
-            placeholder: ''
-            min_placeholder: ''
-            max_placeholder: ''
           is_grouped: false
           group_info:
             label: ''
@@ -518,15 +498,10 @@ display:
             target_bundles:
               organizational_unit: organizational_unit
             sort:
-              field: _none
+              field: title
               direction: ASC
             auto_create: false
             auto_create_bundle: ''
-          type: auto-complete
-          sort: {  }
-          value_selection_type: '1'
-          target_bundles: {  }
-          handler_view: 'departments:entity_reference_1'
         field_boards_commissions_or_comm_target_id:
           id: field_boards_commissions_or_comm_target_id
           table: node__field_boards_commissions_or_comm
@@ -567,21 +542,29 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
-          type: auto-complete
-          sort: {  }
-          value_selection_type: '1'
-          target_bundles: {  }
-          handler_view: 'boards_commissions_committee:boards_list'
+          sub_handler: 'default:node'
+          widget: select
+          sub_handler_settings:
+            target_bundles:
+              organizational_unit: organizational_unit
+            sort:
+              field: _none
+              direction: ASC
+            auto_create: false
+            auto_create_bundle: ''
       filter_groups:
         operator: AND
         groups:
           1: AND
       defaults:
+        sorts: false
         filters: false
         filter_groups: false
       display_description: ''
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
     cache_metadata:
       max-age: -1
       contexts:
@@ -883,6 +866,16 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
+          sub_handler: 'default:node'
+          widget: select
+          sub_handler_settings:
+            target_bundles:
+              directory_entry: directory_entry
+            sort:
+              field: _none
+              direction: ASC
+            auto_create: false
+            auto_create_bundle: ''
           type: select-list
           sort: {  }
           value_selection_type: '1'
@@ -1028,7 +1021,7 @@ display:
             target_bundles:
               organizational_unit: organizational_unit
             sort:
-              field: nid
+              field: title
               direction: ASC
             auto_create: false
             auto_create_bundle: ''
@@ -1345,6 +1338,65 @@ display:
           expose:
             operator_limit_selection: false
             operator_list: {  }
+        field_department_target_id:
+          id: field_department_target_id
+          table: node__field_department
+          field: field_department_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: entity_reference
+          operator: or
+          value:
+            63126: '63126'
+          group: 1
+          exposed: false
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ''
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+            placeholder: ''
+            min_placeholder: ''
+            max_placeholder: ''
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          sub_handler: 'default:node'
+          widget: select
+          sub_handler_settings:
+            target_bundles:
+              organizational_unit: organizational_unit
+            sort:
+              field: title
+              direction: DESC
+            auto_create: false
+            auto_create_bundle: ''
+          type: auto-complete
+          sort: {  }
+          value_selection_type: '1'
+          target_bundles: {  }
+          handler_view: 'departments:entity_reference_1'
         field_boards_commissions_or_comm_target_id:
           id: field_boards_commissions_or_comm_target_id
           table: node__field_boards_commissions_or_comm
@@ -1385,13 +1437,16 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
-          sub_handler: views
-          widget: autocomplete
+          sub_handler: 'default:node'
+          widget: select
           sub_handler_settings:
-            view:
-              view_name: departments
-              display_name: entity_reference_1
-              arguments: {  }
+            target_bundles:
+              directory_entry: directory_entry
+            sort:
+              field: _none
+              direction: ASC
+            auto_create: false
+            auto_create_bundle: ''
           type: auto-complete
           sort: {  }
           value_selection_type: '1'
@@ -1490,7 +1545,7 @@ display:
           exposed: false
           draggable_views_reference: 'directory:page_1'
           draggable_views_null_order: after
-          draggable_views_pass_arguments: false
+          draggable_views_pass_arguments: 0
       arguments:
         nid:
           id: nid
@@ -1563,8 +1618,7 @@ display:
           admin_label: ''
           plugin_id: entity_reference
           operator: or
-          value:
-            33621: '33621'
+          value: {  }
           group: 1
           exposed: false
           expose:
@@ -1604,7 +1658,7 @@ display:
             target_bundles:
               organizational_unit: organizational_unit
             sort:
-              field: nid
+              field: title
               direction: ASC
             auto_create: false
             auto_create_bundle: ''
@@ -1653,6 +1707,16 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
+          sub_handler: 'default:node'
+          widget: select
+          sub_handler_settings:
+            target_bundles:
+              directory_entry: directory_entry
+            sort:
+              field: _none
+              direction: ASC
+            auto_create: false
+            auto_create_bundle: ''
           type: auto-complete
           sort: {  }
           value_selection_type: '1'

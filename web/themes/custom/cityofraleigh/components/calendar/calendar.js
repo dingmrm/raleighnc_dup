@@ -8,7 +8,7 @@ class Calendar {
     // Define default options
     const defaultOptions = {
       calendarSizeLarge: 1024,
-      calendarSizeMedium: 768,
+      calendarSizeMedium: 706,
       overflowLarge: 5,
       overflowMedium: 0,
       overflowMobile: 0,
@@ -79,6 +79,7 @@ class Calendar {
     // Only make layout changes when state has changed
     if (previousState !== this.state) {
       this.performUpdates(); // Handle layout updates or re-rendering
+      this.adjustDaysDate(this.days);
     }
   }
 
@@ -90,8 +91,6 @@ class Calendar {
    * @return {void} No return value.
    */
   performUpdates() {
-    console.log(`Resizing calendar to state: ${this.state}`);
-
     // Use requestAnimationFrame to defer layout updates safely
     requestAnimationFrame(() => {
       switch (this.state) {
@@ -122,15 +121,9 @@ class Calendar {
     days.forEach((day, dayIndex) => {
       const rows = day.querySelectorAll('.calendar-view-day__row');
       const existingTrigger = day.querySelector('.calendar-view-day__modal-trigger');
-      const dayDateNumber = day.querySelector('.calendar-view-day__number').getAttribute('datetime');
-      const dayDateTime = new Date(dayDateNumber);
-      const formattedDate = dayDateTime.toLocaleDateString('en-US', {
-        timeZone: 'America/New_York',
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      });
+      const dayDate = day.querySelector('.calendar-view-day__number');
+      const dayDateNumber = dayDate.getAttribute('datetime');
+      const formattedDate = this.formatDate(dayDateNumber, 'long');
 
       rows.forEach((row) => {
         row.classList.remove('calendar-view-day__row--overflow');
@@ -158,6 +151,24 @@ class Calendar {
     });
   }
 
+  adjustDaysDate(days) {
+    days.forEach((day) => {
+      const dayDate = day.querySelector('.calendar-view-day__number');
+      const dayDateNumber = dayDate.getAttribute('datetime');
+      let formattedDate = '';
+
+      if (this.state === 'mobile') {
+        formattedDate = `<span>${this.formatDate(dayDateNumber, 'day-only')},</span> ${this.formatDate(dayDateNumber, 'number-only')}`;
+      }
+
+      if (this.state === 'tablet') {
+        formattedDate = this.formatDate(dayDateNumber, 'number-only');
+      }
+
+      dayDate.innerHTML = formattedDate;
+    });
+  }
+
   /**
    * Creates an overflow button element that triggers a modal with additional event details.
    *
@@ -170,9 +181,16 @@ class Calendar {
     overflowButton.setAttribute('data-micromodal-trigger', 'modal-calendar');
     overflowButton.setAttribute('class', 'calendar-view-day__modal-trigger c-modal__trigger');
     overflowButton.setAttribute('data-date', date);
-    overflowButton.innerHTML = `<span class="count">+${count}</span> <span class="text">more events</span>`;
     overflowButton.addEventListener('click', this.translateContent.bind(this));
     overflowButton.addEventListener('keydown', this.translateContent.bind(this));
+
+    if (this.state === 'mobile') {
+      overflowButton.innerHTML = `<span class="text">View</span> <span class="count">${count}</span> <span class="text">events</span>`;
+    }
+
+    if (this.state === 'tablet') {
+      overflowButton.innerHTML = `<span class="count">+${count}</span> <span class="text">more events</span>`;
+    }
 
     return overflowButton;
   }
@@ -203,6 +221,33 @@ class Calendar {
     });
 
     MicroModal.show('modal-calendar');
+  }
+
+  formatDate(date, format = 'long') {
+    const dayDateTime = new Date(date.replace('EDT', 'T') + '-04:00');
+
+    if (format === 'long') {
+      return dayDateTime.toLocaleDateString('en-US', {
+        timeZone: 'America/New_York',
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      });
+    }
+
+    if (format === 'day-only') {
+      return dayDateTime.toLocaleDateString('en-US', {
+        timeZone: 'America/New_York',
+        weekday: 'long',
+      });
+    }
+
+    if (format === 'number-only') {
+      return dayDateTime.toLocaleDateString('en-US', {
+        timeZone: 'America/New_York',
+        day: 'numeric',
+      });}
   }
 }
 

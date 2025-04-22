@@ -4351,13 +4351,13 @@ display:
       style:
         type: calendar_month
         options:
+          grouping: {  }
           row_class: ''
           default_row_class: true
-          uses_fields: false
           calendar_fields:
             field_date: field_date
           calendar_display_rows: false
-          calendar_weekday_start: true
+          calendar_weekday_start: false
           calendar_timestamp: 'this month'
           calendar_title: '[date:custom:F Y]'
           calendar_row_title: ''

@@ -24,6 +24,7 @@ class Calendar {
     // Instantly run any methods
     this.initializeResizeObserver();
     this.performUpdates();
+    this.adjustTimes();
   }
 
   /**
@@ -247,7 +248,26 @@ class Calendar {
       return dayDateTime.toLocaleDateString('en-US', {
         timeZone: 'America/New_York',
         day: 'numeric',
-      });}
+      });
+    }
+  }
+
+  adjustTimes() {
+    this.days.forEach((day) => {
+      const rows = day.querySelectorAll('.calendar-view-day__row');
+
+      rows.forEach((row) => {
+        const rowTime = row.querySelectorAll('time');
+
+        rowTime.forEach((time) => {
+          time.innerHTML = time.innerHTML
+            .replace('AM', 'a.m.')
+            .replace('PM', 'p.m.')
+            .replace(':00', '')
+          ;
+        });
+      });
+    });
   }
 }
 

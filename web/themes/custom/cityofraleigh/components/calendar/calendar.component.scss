@@ -214,12 +214,14 @@
     align-items: center;
     flex-flow: row nowrap;
     gap: 12px;
+    justify-content: space-between;
     padding: 0;
 
     @include bp(medium) {
       align-items: flex-start;
       flex-flow: column nowrap;
       gap: 0;
+      justify-content: flex-start;
     }
   }
 
@@ -252,7 +254,7 @@
     color: var(--cor-black);
     font-family: $ff-serif;
     font-weight: $fw-bold !important;
-    inline-size: 140px;
+    inline-size: fit-content;
     padding: 0;
     margin-block-end: 0;
     text-align: left;
@@ -271,7 +273,11 @@
 
   .calendar-view-day__number,
   .calendar-view-day__number > * {
-    @include fs(th);
+    font-size: rem(16px);
+
+    @include bp(medium) {
+      font-size: rem(20px);
+    }
   }
 
   .calendar-view-day__row--overflow {
@@ -328,23 +334,22 @@
   border: none !important;
   box-shadow: none !important;
   color: var(--cor-green-forest);
-  inset-block-start: -2px;
   letter-spacing: normal;
   margin-block-start: 0;
-  padding: 4px 0 0;
+  padding: 0;
   position: relative;
   text-align: left;
   text-decoration: underline transparent;
   transition: all 0.25s ease-in-out;
   z-index: 300;
 
+  @include bp(medium) {
+    margin-block-start: 4px;
+    padding: 4px 0 0;
+  }
+
   &:hover,
   &:focus {
     text-decoration: underline currentColor;
-  }
-
-  @include bp(medium) {
-    inset-block-start: 0;
-    margin-block-start: 4px;
   }
 }

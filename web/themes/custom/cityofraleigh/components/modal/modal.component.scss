@@ -61,6 +61,14 @@
 }
 
 //
+//  Content
+//
+.c-modal__content {
+  max-block-size: 50vh;
+  overflow-y: auto;
+}
+
+//
 //  Heading
 //
 .c-modal__heading {

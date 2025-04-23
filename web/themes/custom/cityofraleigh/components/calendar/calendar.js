@@ -152,6 +152,15 @@ class Calendar {
     });
   }
 
+  /**
+   * Adjusts the display of dates for the given array of day elements.
+   * Each day element is formatted based on the current state of the application.
+   *
+   * @param {NodeList} days - A collection of DOM elements representing days in the calendar.
+   * Each element is expected to have a child element with a class 'calendar-view-day__number'.
+   * This method modifies the innerHTML of the child element based on formatting logic.
+   * @return {void} This method does not return a value, it directly updates the DOM elements in the provided array.
+   */
   adjustDaysDate(days) {
     days.forEach((day) => {
       const dayDate = day.querySelector('.calendar-view-day__number');
@@ -159,10 +168,8 @@ class Calendar {
       let formattedDate = '';
 
       if (this.state === 'mobile') {
-        formattedDate = `<span>${this.formatDate(dayDateNumber, 'day-only')},</span> ${this.formatDate(dayDateNumber, 'number-only')}`;
-      }
-
-      if (this.state === 'tablet') {
+        formattedDate = this.formatDate(dayDateNumber, 'long');
+      } else {
         formattedDate = this.formatDate(dayDateNumber, 'number-only');
       }
 
@@ -187,9 +194,7 @@ class Calendar {
 
     if (this.state === 'mobile') {
       overflowButton.innerHTML = `<span class="text">View</span> <span class="count">${count}</span> <span class="text">events</span>`;
-    }
-
-    if (this.state === 'tablet') {
+    } else  {
       overflowButton.innerHTML = `<span class="count">+${count}</span> <span class="text">more events</span>`;
     }
 
@@ -224,6 +229,17 @@ class Calendar {
     MicroModal.show('modal-calendar');
   }
 
+  /**
+   * Formats a date string to a specified format.
+   * The format can be one of the following:
+   * - long: Long format with day of week, month, and year.
+   * - day-only: Short format with day of week.
+   * - number-only: Short format with day of month.
+   *
+   * @param date
+   * @param format
+   * @returns {string}
+   */
   formatDate(date, format = 'long') {
     const dayDateTime = new Date(date.replace('EDT', 'T') + '-04:00');
 
@@ -231,7 +247,6 @@ class Calendar {
       return dayDateTime.toLocaleDateString('en-US', {
         timeZone: 'America/New_York',
         weekday: 'long',
-        year: 'numeric',
         month: 'long',
         day: 'numeric',
       });
@@ -252,6 +267,13 @@ class Calendar {
     }
   }
 
+  /**
+   * Adjusts the time format within elements of a calendar view. Specifically,
+   * it modifies the times in the calendar rows by replacing "AM" with "a.m.",
+   * "PM" with "p.m.", and removes ":00" from the time strings.
+   *
+   * @return {void} This method does not return any value.
+   */
   adjustTimes() {
     this.days.forEach((day) => {
       const rows = day.querySelectorAll('.calendar-view-day__row');

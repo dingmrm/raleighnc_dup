@@ -6,6 +6,7 @@ dependencies:
     - filter.format.basic_html
     - filter.format.full_html
     - filter.format.restricted_html
+    - filter.format.unrestricted_html
     - media.type.archive_document
     - media.type.file
     - media.type.icon
@@ -14,7 +15,6 @@ dependencies:
     - media.type.web_video
     - node.type.alert
     - node.type.alert_update
-    - node.type.blog_post
     - node.type.directory_entry
     - node.type.event
     - node.type.event_series
@@ -32,6 +32,7 @@ dependencies:
     - workflows.workflow.content_moderation
     - workflows.workflow.editor_workflow
     - workflows.workflow.editorial_workflow
+    - workflows.workflow.page_editor_workflow
   module:
     - bulk_update_fields
     - config_pages
@@ -70,7 +71,6 @@ permissions:
   - 'access user profiles'
   - 'add scheduled transitions node alert'
   - 'add scheduled transitions node alert_update'
-  - 'add scheduled transitions node blog_post'
   - 'add scheduled transitions node directory_entry'
   - 'add scheduled transitions node event'
   - 'add scheduled transitions node event_series'
@@ -108,17 +108,16 @@ permissions:
   - 'create paragraph content address'
   - 'create paragraph content boards_commissions_or_committees'
   - 'create paragraph content department_directory'
-  - 'create paragraph content document_links'
   - 'create paragraph content erl_section'
   - 'create paragraph content events_embed'
   - 'create paragraph content file'
   - 'create paragraph content findmyservice'
+  - 'create paragraph content highlight_box'
   - 'create paragraph content hours'
   - 'create paragraph content key_link'
   - 'create paragraph content key_links'
   - 'create paragraph content map'
   - 'create paragraph content no_header_text'
-  - 'create paragraph content non_document_links'
   - 'create paragraph content place'
   - 'create paragraph content project_phase'
   - 'create paragraph content sitewide_alert'
@@ -132,11 +131,9 @@ permissions:
   - 'create paragraph content stories_link_list'
   - 'create paragraph content stories_quote'
   - 'create paragraph content stories_slideshow'
-  - 'create paragraph content stories_table'
   - 'create paragraph content stories_text'
   - 'create paragraph content stories_views'
   - 'create paragraph content stories_web_video'
-  - 'create paragraph content table'
   - 'create paragraph content table_search'
   - 'create paragraph content text_and_image'
   - 'create paragraph content video_gallery'
@@ -150,7 +147,6 @@ permissions:
   - 'delete alert_update revisions'
   - 'delete any alert content'
   - 'delete any alert_update content'
-  - 'delete any blog_post content'
   - 'delete any directory_entry content'
   - 'delete any event content'
   - 'delete any event_series content'
@@ -171,7 +167,6 @@ permissions:
   - 'delete any web_video media'
   - 'delete any webform'
   - 'delete any webform submission'
-  - 'delete blog_post revisions'
   - 'delete directory_entry revisions'
   - 'delete event revisions'
   - 'delete event_series revisions'
@@ -181,7 +176,6 @@ permissions:
   - 'delete organizational_unit revisions'
   - 'delete own alert content'
   - 'delete own alert_update content'
-  - 'delete own blog_post content'
   - 'delete own directory_entry content'
   - 'delete own event content'
   - 'delete own event_series content'
@@ -205,6 +199,7 @@ permissions:
   - 'delete paragraph content events_embed'
   - 'delete paragraph content file'
   - 'delete paragraph content findmyservice'
+  - 'delete paragraph content highlight_box'
   - 'delete paragraph content hours'
   - 'delete paragraph content key_link'
   - 'delete paragraph content key_links'
@@ -239,7 +234,6 @@ permissions:
   - 'delete support_pages revisions'
   - 'edit any alert content'
   - 'edit any alert_update content'
-  - 'edit any blog_post content'
   - 'edit any directory_entry content'
   - 'edit any event content'
   - 'edit any event_series content'
@@ -269,7 +263,6 @@ permissions:
   - 'rebuild tablefield'
   - 'reschedule scheduled transitions node alert'
   - 'reschedule scheduled transitions node alert_update'
-  - 'reschedule scheduled transitions node blog_post'
   - 'reschedule scheduled transitions node directory_entry'
   - 'reschedule scheduled transitions node event'
   - 'reschedule scheduled transitions node event_series'
@@ -284,7 +277,6 @@ permissions:
   - 'reschedule scheduled transitions node support_pages'
   - 'revert alert revisions'
   - 'revert alert_update revisions'
-  - 'revert blog_post revisions'
   - 'revert directory_entry revisions'
   - 'revert event revisions'
   - 'revert event_series revisions'
@@ -307,6 +299,7 @@ permissions:
   - 'update paragraph content events_embed'
   - 'update paragraph content file'
   - 'update paragraph content findmyservice'
+  - 'update paragraph content highlight_box'
   - 'update paragraph content hours'
   - 'update paragraph content key_link'
   - 'update paragraph content key_links'
@@ -361,14 +354,21 @@ permissions:
   - 'use editor_workflow transition submit_for_review'
   - 'use editorial_workflow transition archive'
   - 'use editorial_workflow transition publish'
+  - 'use page_editor_workflow transition archive'
+  - 'use page_editor_workflow transition create_new_draft'
+  - 'use page_editor_workflow transition publish'
+  - 'use page_editor_workflow transition reject'
+  - 'use page_editor_workflow transition restore'
+  - 'use page_editor_workflow transition submit_for_approval'
+  - 'use page_editor_workflow transition submit_for_review'
   - 'use text format basic_html'
   - 'use text format full_html'
   - 'use text format restricted_html'
+  - 'use text format unrestricted_html'
   - 'view alert revisions'
   - 'view alert_update revisions'
   - 'view all revisions'
   - 'view any unpublished content'
-  - 'view blog_post revisions'
   - 'view directory_entry revisions'
   - 'view event revisions'
   - 'view event_series revisions'
@@ -377,11 +377,11 @@ permissions:
   - 'view organizational_unit revisions'
   - 'view own webform submission'
   - 'view page revisions'
+  - 'view paragraph content highlight_box'
   - 'view place revisions'
   - 'view project revisions'
   - 'view scheduled transitions node alert'
   - 'view scheduled transitions node alert_update'
-  - 'view scheduled transitions node blog_post'
   - 'view scheduled transitions node directory_entry'
   - 'view scheduled transitions node event'
   - 'view scheduled transitions node event_series'

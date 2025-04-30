@@ -11,6 +11,20 @@ use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\date_all_day\Utility\DateRangeAllDayHelper;
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_theme().
+*/
+function raleigh_events_theme() {
+  return [
+    'tab_menu' => [
+      'variables' => [
+        'items' => [],
+      ],
+    ],
+  ];
+}
 
 /**
  * Implements hook_help().
@@ -274,5 +288,63 @@ function raleigh_events_preprocess_status_messages(&$variables) {
         $variables['message_list']['warning'][$delta] = "Note: Bulk updating locations does not currently work.";
       }
     }
+  }
+}
+
+
+/**
+ * Implements hook_preprocess_views_view().
+ */
+function raleigh_events_preprocess_views_view(array &$variables) {
+  // Check if this is the specific view and display you want to target.
+  $view = $variables['view'];
+  if ($view->id() === 'events' && in_array($view->current_display, [
+    'page_1',
+    'page_calendar']))
+    {
+    // Get the current request's query parameters.
+    $query_parameters = \Drupal::request()->query->all();
+    
+   // Remove the 'start_date' parameter from the query parameters.
+    if (isset($query_parameters['start_date'])) {
+      unset($query_parameters['start_date']);
+    }
+
+    // Add the link to the template variables.
+    $variables['test'] = ['#markup' => 'whatever'];
+    $variables['tab_menu'] = [
+      '#theme' => 'tab_menu',
+      '#items' => [
+        'list' => [
+          'title' => 'List View',
+          'url' => Url::fromRoute(
+            'view.events.page_1', 
+            [],
+            ['query' => $query_parameters]
+          ),
+          'in_active_trail' => $view->current_display == 'page_1',
+          'class' => [
+            'menu__item',
+            'c-tabs__item',
+            $view->current_display === 'page_1' ? 'is-active' : ''],
+        ],
+        'calendar' => [
+          'title' => 'Calendar View',
+          'url' => Url::fromRoute(
+            'view.events.page_calendar',
+            [], 
+            ['query' => $query_parameters]
+          ),
+          'in_active_trail' => $view->current_display == 'page_calendar',
+          'class' => [
+            'menu__item',
+            'c-tabs__item', 
+            $view->current_display === 'page_calendar' ? 'is-active' : ''],
+        ],
+      ],
+      '#cache' => [
+        'contexts' => ['url.query_args'],
+      ],
+    ];
   }
 }

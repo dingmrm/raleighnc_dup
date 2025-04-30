@@ -221,3 +221,19 @@ table.ui-datepicker-calendar {
 .form-item-meetingdateselect {
 	max-width: 616px;
 }
+
+/* Modifiers */
+form[data-drupal-selector="views-exposed-form-projects-page-1"] .filters__inner{
+  @include bp(medium) {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+form[data-drupal-selector="views-exposed-form-projects-page-1"] .filters__inner .form-actions {
+  display: block;
+
+  input {
+    width: auto;
+  }
+}

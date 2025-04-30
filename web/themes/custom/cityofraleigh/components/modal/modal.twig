@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * Components - Modal
+ *
+ * Available props:
+ * - attributes: [Drupal\Core\Template\Attribute] Any custom attributes needed for this component.
+ * - id: [string] Expects a unique string to identify this component.
+ * - heading: [string] Expects an identifying string to represent this component.
+ *
+ * Available slots:
+ * - content
+ */
+#}
+
+{{ attach_library('cityofraleigh/modal') }}
+
+<div class="c-modal" id="{{ id }}" aria-hidden="true">
+  <div class="c-modal__overlay" tabindex="-1" data-micromodal-close>
+    <div class="c-modal__wrapper" role="dialog" aria-modal="true" aria-labelledby="{{ id }}-title">
+      <header>
+        <h2 id="{{ id }}-title" class="c-modal__heading">{{ heading }}</h2>
+        <button class="c-modal__close" aria-label="Close modal" data-micromodal-close></button>
+      </header>
+
+      <div id="{{ id }}-content" class="c-modal__content">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</div>

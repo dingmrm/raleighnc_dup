@@ -5,7 +5,9 @@ dependencies:
   config:
     - field.storage.node.field_content_primary
     - node.type.place
+    - paragraphs.paragraphs_type.department_directory
     - paragraphs.paragraphs_type.events_embed
+    - paragraphs.paragraphs_type.findmyservice
     - paragraphs.paragraphs_type.grid_boxes
     - paragraphs.paragraphs_type.highlight_box
     - paragraphs.paragraphs_type.hours
@@ -17,10 +19,8 @@ dependencies:
     - paragraphs.paragraphs_type.stories_link_list
     - paragraphs.paragraphs_type.stories_quote
     - paragraphs.paragraphs_type.stories_slideshow
-    - paragraphs.paragraphs_type.stories_table
     - paragraphs.paragraphs_type.stories_text
     - paragraphs.paragraphs_type.stories_web_video
-    - paragraphs.paragraphs_type.table
     - paragraphs.paragraphs_type.table_search
     - paragraphs.paragraphs_type.text_and_image
     - paragraphs.paragraphs_type.video_gallery
@@ -46,6 +46,7 @@ settings:
       stories_image: stories_image
       stories_slideshow: stories_slideshow
       events_embed: events_embed
+      findmyservice: findmyservice
       hours: hours
       stories_link_list: stories_link_list
       map: map
@@ -54,6 +55,7 @@ settings:
       stories_web_video: stories_web_video
       video_gallery: video_gallery
       table_search: table_search
+      department_directory: department_directory
       key_links: key_links
       grid_boxes: grid_boxes
       highlight_box: highlight_box
@@ -70,7 +72,7 @@ settings:
         enabled: false
       department_directory:
         weight: -40
-        enabled: false
+        enabled: true
       document_links:
         weight: -39
         enabled: false
@@ -85,16 +87,25 @@ settings:
         enabled: false
       findmyservice:
         weight: -62
-        enabled: false
+        enabled: true
       grid_boxes:
         weight: 73
         enabled: true
       highlight_box:
         weight: 74
         enabled: true
+      highlight_stack:
+        weight: 53
+        enabled: false
       hours:
         weight: -61
         enabled: true
+      icon_link:
+        weight: 55
+        enabled: false
+      icon_links:
+        weight: 56
+        enabled: false
       key_link:
         weight: 37
         enabled: false

@@ -5,13 +5,16 @@ dependencies:
   config:
     - field.storage.node.field_content_primary
     - node.type.news
+    - paragraphs.paragraphs_type.department_directory
     - paragraphs.paragraphs_type.events_embed
     - paragraphs.paragraphs_type.findmyservice
     - paragraphs.paragraphs_type.grid_boxes
     - paragraphs.paragraphs_type.highlight_box
+    - paragraphs.paragraphs_type.hours
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.social_media_embed
+    - paragraphs.paragraphs_type.stories_block
     - paragraphs.paragraphs_type.stories_image
     - paragraphs.paragraphs_type.stories_link_list
     - paragraphs.paragraphs_type.stories_quote
@@ -43,6 +46,7 @@ settings:
       stories_slideshow: stories_slideshow
       events_embed: events_embed
       findmyservice: findmyservice
+      hours: hours
       stories_link_list: stories_link_list
       map: map
       stories_quote: stories_quote
@@ -50,6 +54,9 @@ settings:
       stories_web_video: stories_web_video
       video_gallery: video_gallery
       table_search: table_search
+      stories_block: stories_block
+      table_search: table_search
+      department_directory: department_directory
       key_links: key_links
       grid_boxes: grid_boxes
       highlight_box: highlight_box
@@ -66,7 +73,7 @@ settings:
         enabled: false
       department_directory:
         weight: -38
-        enabled: false
+        enabled: true
       document_links:
         weight: -43
         enabled: false
@@ -93,6 +100,12 @@ settings:
         enabled: false
       hours:
         weight: -62
+        enabled: true
+      icon_link:
+        weight: 55
+        enabled: false
+      icon_links:
+        weight: 56
         enabled: false
       icon_link:
         weight: 55
@@ -135,7 +148,7 @@ settings:
         enabled: false
       stories_block:
         weight: -54
-        enabled: false
+        enabled: true
       stories_cta:
         weight: -51
         enabled: false

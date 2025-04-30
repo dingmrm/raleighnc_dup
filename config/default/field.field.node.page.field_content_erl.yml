@@ -5,13 +5,16 @@ dependencies:
   config:
     - field.storage.node.field_content_erl
     - node.type.page
+    - paragraphs.paragraphs_type.department_directory
     - paragraphs.paragraphs_type.erl_section
-    - paragraphs.paragraphs_type.file
+    - paragraphs.paragraphs_type.events_embed
+    - paragraphs.paragraphs_type.findmyservice
     - paragraphs.paragraphs_type.grid_boxes
     - paragraphs.paragraphs_type.highlight_box
     - paragraphs.paragraphs_type.highlight_stack
     - paragraphs.paragraphs_type.hours
     - paragraphs.paragraphs_type.icon_links
+    - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
     - paragraphs.paragraphs_type.social_media_embed
     - paragraphs.paragraphs_type.stories_block
@@ -19,10 +22,8 @@ dependencies:
     - paragraphs.paragraphs_type.stories_link_list
     - paragraphs.paragraphs_type.stories_quote
     - paragraphs.paragraphs_type.stories_slideshow
-    - paragraphs.paragraphs_type.stories_table
     - paragraphs.paragraphs_type.stories_text
     - paragraphs.paragraphs_type.stories_web_video
-    - paragraphs.paragraphs_type.table
     - paragraphs.paragraphs_type.table_search
     - paragraphs.paragraphs_type.text_and_image
     - paragraphs.paragraphs_type.video_gallery
@@ -43,7 +44,6 @@ settings:
   handler_settings:
     target_bundles:
       erl_section: erl_section
-      file: file
       stories_block: stories_block
       video_gallery: video_gallery
       map: map
@@ -56,7 +56,11 @@ settings:
       stories_text: stories_text
       stories_web_video: stories_web_video
       table_search: table_search
+      department_directory: department_directory
       text_and_image: text_and_image
+      events_embed: events_embed
+      findmyservice: findmyservice
+      key_links: key_links
       grid_boxes: grid_boxes
       highlight_box: highlight_box
       highlight_stack: highlight_stack
@@ -74,7 +78,7 @@ settings:
         enabled: false
       department_directory:
         weight: -53
-        enabled: false
+        enabled: true
       document_links:
         weight: -52
         enabled: false
@@ -83,13 +87,13 @@ settings:
         enabled: true
       events_embed:
         weight: -50
-        enabled: false
+        enabled: true
       file:
         weight: -77
-        enabled: true
+        enabled: false
       findmyservice:
         weight: -49
-        enabled: false
+        enabled: true
       grid_boxes:
         weight: -43
         enabled: true
@@ -113,7 +117,7 @@ settings:
         enabled: false
       key_links:
         weight: -44
-        enabled: false
+        enabled: true
       map:
         weight: -71
         enabled: true

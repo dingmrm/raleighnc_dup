@@ -14,11 +14,18 @@ npm install
 ```
 ## Generating new stylesheets
 
-Run the following command to generate the critical CSS for the defined pages from within this `crticial_css` directory. Note that this script is coded to scrape styles from a local `http://raleighnc.lndo.site/` environment.
+Run the following command to generate the critical CSS for the defined pages from within this `crticial_css` directory. Note that this script is coded to scrape styles from a local `https://raleighnc.ddev.site` environment.
 
 ```
-node scripts/criticalCSS.js
+npm run criticalCSS
 ```
+
+To override the domain, you can set the `DOMAIN` environment variable. For example, to scrape from a different domain, run the following command:
+
+```
+DOMAIN=https://qa-raleighnc.pantheonsite.io npm run criticalCSS
+```
+
 ## Adding new pages
 If you need to generate a CSS file for additional pages, you'll have to append an object that contains the following properties `src` and `dist` to the `pages` array in `criticalCSS.js`.
 

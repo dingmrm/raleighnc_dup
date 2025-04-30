@@ -15,7 +15,6 @@ matchers:
       metadata: ''
       bundles:
         alert: alert
-        blog_post: blog_post
         directory_entry: directory_entry
         event: event
         event_series: event_series

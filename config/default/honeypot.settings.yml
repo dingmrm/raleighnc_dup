@@ -18,7 +18,6 @@ form_settings:
   contact_message_personal_form: false
   node_alert_form: false
   node_alert_update_form: false
-  node_blog_post_form: false
   node_directory_entry_form: false
   node_event_form: false
   node_event_series_form: false

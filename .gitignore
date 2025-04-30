@@ -157,3 +157,7 @@ node_modules
 # Custom theme build artifacts #
 ################################
 web/themes/custom/*/build
+
+# Playwright Test Reports #
+###########################
+playwright-report/

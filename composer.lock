@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4cac19aac1d2b79df670afcd0d0cfadf",
+    "content-hash": "55901973cacd7332f4d2f95a714a7c0b",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -4223,7 +4223,7 @@
                     "datestamp": "1738196357",
                     "security-coverage": {
                         "status": "not-covered",
-                        "message": "Project has not opted into security advisory coverage!"
+                        "message": "RC releases are not covered by Drupal security advisories."
                     }
                 }
             },
@@ -4234,8 +4234,16 @@
             "authors": [
                 {
                     "name": "Travis Tomka",
-                    "homepage": "https://www.drupal.org/user/718562",
+                    "homepage": "https://www.drupal.org/user/291091",
                     "email": "underoathosx@gmail.com"
+                },
+                {
+                    "name": "droath",
+                    "homepage": "https://www.drupal.org/user/718562"
+                },
+                {
+                    "name": "grevil",
+                    "homepage": "https://www.drupal.org/user/3668491"
                 }
             ],
             "description": "Expose various extra fields on any entity display.",

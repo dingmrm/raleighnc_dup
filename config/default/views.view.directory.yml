@@ -1618,7 +1618,8 @@ display:
           admin_label: ''
           plugin_id: entity_reference
           operator: or
-          value: {  }
+          value:
+            33621: '33621'
           group: 1
           exposed: false
           expose:

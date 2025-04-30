@@ -5,15 +5,16 @@ dependencies:
   config:
     - field.storage.node.field_content_primary
     - node.type.book
-    - paragraphs.paragraphs_type.document_links
+    - paragraphs.paragraphs_type.department_directory
     - paragraphs.paragraphs_type.events_embed
     - paragraphs.paragraphs_type.findmyservice
     - paragraphs.paragraphs_type.grid_boxes
     - paragraphs.paragraphs_type.highlight_box
+    - paragraphs.paragraphs_type.hours
     - paragraphs.paragraphs_type.key_links
     - paragraphs.paragraphs_type.map
-    - paragraphs.paragraphs_type.non_document_links
     - paragraphs.paragraphs_type.social_media_embed
+    - paragraphs.paragraphs_type.stories_block
     - paragraphs.paragraphs_type.stories_image
     - paragraphs.paragraphs_type.stories_link_list
     - paragraphs.paragraphs_type.stories_quote
@@ -45,15 +46,16 @@ settings:
       stories_slideshow: stories_slideshow
       events_embed: events_embed
       findmyservice: findmyservice
+      hours: hours
       stories_link_list: stories_link_list
       map: map
       stories_quote: stories_quote
       social_media_embed: social_media_embed
       stories_web_video: stories_web_video
       video_gallery: video_gallery
+      stories_block: stories_block
       table_search: table_search
-      document_links: document_links
-      non_document_links: non_document_links
+      department_directory: department_directory
       key_links: key_links
       grid_boxes: grid_boxes
       highlight_box: highlight_box
@@ -70,10 +72,10 @@ settings:
         enabled: false
       department_directory:
         weight: -40
-        enabled: false
+        enabled: true
       document_links:
         weight: -39
-        enabled: true
+        enabled: false
       erl_section:
         weight: -50
         enabled: false
@@ -97,7 +99,7 @@ settings:
         enabled: false
       hours:
         weight: -62
-        enabled: false
+        enabled: true
       icon_link:
         weight: 55
         enabled: false
@@ -118,7 +120,7 @@ settings:
         enabled: false
       non_document_links:
         weight: -37
-        enabled: true
+        enabled: false
       place:
         weight: -49
         enabled: false
@@ -139,7 +141,7 @@ settings:
         enabled: false
       stories_block:
         weight: -54
-        enabled: false
+        enabled: true
       stories_cta:
         weight: -52
         enabled: false

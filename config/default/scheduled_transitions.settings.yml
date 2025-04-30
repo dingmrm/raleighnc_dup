@@ -15,9 +15,6 @@ bundles:
     bundle: alert_update
   -
     entity_type: node
-    bundle: blog_post
-  -
-    entity_type: node
     bundle: directory_entry
   -
     entity_type: node

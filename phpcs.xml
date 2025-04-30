@@ -4,7 +4,7 @@
     <description>Drupal project coding standards.</description>
     <!-- Include the extensions of the files we want to test. -->
     <arg name="extensions" value="php,inc,module,install,test,profile,theme"/>
-
+    <exclude name="Generic.Commenting.DocComment.MissingShort"/>
     <!-- Specify the standard to use -->
     <rule ref="Drupal">
       <exclude name="Drupal.Files.LineLength.TooLong"/>

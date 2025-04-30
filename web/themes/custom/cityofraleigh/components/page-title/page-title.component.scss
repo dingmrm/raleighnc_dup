@@ -17,6 +17,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  width: 100%;
 
   .c-page-title {
     margin-bottom: 0;
@@ -30,6 +31,10 @@
     .c-page-title {
       width: 100%;
     }
+  }
+
+  &.o-layout-h-offset-content {
+    width: auto;
   }
 }
 

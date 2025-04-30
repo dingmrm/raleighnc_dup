@@ -1,0 +1,27 @@
+$schema: https://git.drupalcode.org/project/sdc/-/raw/1.x/src/metadata.schema.json
+name: Modal
+status: stable
+group: Components
+props:
+  type: object
+  properties:
+    attributes:
+      title: Attributes
+      type: string
+    id:
+      title: ID
+      type: string
+    heading:
+      title: Heading
+      type: string
+slots:
+  content:
+    title: Content
+libraryOverrides:
+  css:
+    component:
+      build/components/modal/modal.component.css: {}
+  js:
+    build/components/modal/modal.js: {}
+  dependencies:
+    - cityofraleigh/micromodal

@@ -77,6 +77,13 @@ views.ajax:
 #
 # Vendor Libraries
 #
+modal:
+  css:
+    component:
+      build/components/modal/modal.component.css: {}
+  js:
+    //unpkg.com/micromodal/dist/micromodal.min.js: { type: external, minified: true }
+    build/components/modal/modal.js: {}
 
 # a11y tab widget
 atabs:
@@ -179,6 +186,14 @@ breadcrumbs:
   css:
     component:
       build/components/breadcrumbs/breadcrumbs.component.css: {}
+
+# Calendar
+calendar:
+  css:
+    component:
+      build/components/calendar/calendar.component.css: {}
+  js:
+    build/components/calendar/calendar.js: {}
 
 # Card
 card:

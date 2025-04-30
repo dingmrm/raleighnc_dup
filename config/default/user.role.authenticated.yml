@@ -11,7 +11,6 @@ dependencies:
     - media.type.web_video
     - node.type.alert
     - node.type.alert_update
-    - node.type.blog_post
     - node.type.directory_entry
     - node.type.event
     - node.type.event_series
@@ -64,7 +63,6 @@ permissions:
   - 'access webform overview'
   - 'access webform submission user'
   - 'administer nodes'
-  - 'create blog_post content'
   - 'create icon media'
   - 'create image media'
   - 'create slideshow media'
@@ -78,7 +76,6 @@ permissions:
   - 'dropzone upload files'
   - 'edit own alert content'
   - 'edit own alert_update content'
-  - 'edit own blog_post content'
   - 'edit own directory_entry content'
   - 'edit own event content'
   - 'edit own event_series content'

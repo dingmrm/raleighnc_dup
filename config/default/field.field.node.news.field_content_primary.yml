@@ -55,7 +55,6 @@ settings:
       video_gallery: video_gallery
       table_search: table_search
       stories_block: stories_block
-      table_search: table_search
       department_directory: department_directory
       key_links: key_links
       grid_boxes: grid_boxes
@@ -101,12 +100,6 @@ settings:
       hours:
         weight: -62
         enabled: true
-      icon_link:
-        weight: 55
-        enabled: false
-      icon_links:
-        weight: 56
-        enabled: false
       icon_link:
         weight: 55
         enabled: false

@@ -5,7 +5,7 @@ dependencies:
   content:
     - 'file:file:205a6cda-c419-403e-8174-9d55c7632d3c'
 id: video_gallery
-label: 'Web Video Gallery'
+label: 'Video Gallery'
 icon_uuid: 205a6cda-c419-403e-8174-9d55c7632d3c
 icon_default: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAErSURBVHgB7ZQ/bsIwFMY/J67UrfQGYevKSdojgEQiOpVs3Qpjp6oTKEQCTgASF+AEcITkCDlA4PFsQEzItuRs/AbLz7Lfp/fPwAMDQq/J7AdHDNlqwQeECgEWyOJUsPM/PhiiCQTGkp13tRHKNqa9Ej4YTCIcZMG+vwI2z2nx5Vz7+iwvu1aAhpFWt+KsAFeNc5oi66/hgGUEIuLWiEC0QpzPMZhHsMQ1RRULdXGo97q1vQuEdYc7YwnVGIQRR1OYnrgXWdDLbW++7iZQyz17/YBKFWHMBW+bnth10RX9ldAa4VNqOzd2AoJKHeyResiTLRywE8gSYyru0fgkK4FK7xyGx4j67M5UAv3ZiItnNTTuiP8Qu80WnfdXFnnjk2f4QbXxL/L4Gw9MnABWwk1+j1nkdwAAAABJRU5ErkJggg=='
 description: ''

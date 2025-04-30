@@ -15,7 +15,6 @@ dependencies:
     - media.type.web_video
     - node.type.alert
     - node.type.alert_update
-    - node.type.blog_post
     - node.type.directory_entry
     - node.type.event
     - node.type.event_series
@@ -176,7 +175,6 @@ permissions:
   - 'create paragraph content address'
   - 'create paragraph content boards_commissions_or_committees'
   - 'create paragraph content department_directory'
-  - 'create paragraph content document_links'
   - 'create paragraph content erl_section'
   - 'create paragraph content events_embed'
   - 'create paragraph content file'
@@ -186,7 +184,6 @@ permissions:
   - 'create paragraph content key_links'
   - 'create paragraph content map'
   - 'create paragraph content no_header_text'
-  - 'create paragraph content non_document_links'
   - 'create paragraph content place'
   - 'create paragraph content project_phase'
   - 'create paragraph content sitewide_alert'
@@ -200,11 +197,9 @@ permissions:
   - 'create paragraph content stories_link_list'
   - 'create paragraph content stories_quote'
   - 'create paragraph content stories_slideshow'
-  - 'create paragraph content stories_table'
   - 'create paragraph content stories_text'
   - 'create paragraph content stories_views'
   - 'create paragraph content stories_web_video'
-  - 'create paragraph content table'
   - 'create paragraph content table_search'
   - 'create paragraph content text_and_image'
   - 'create paragraph content video_gallery'
@@ -243,6 +238,7 @@ permissions:
   - 'delete paragraph content events_embed'
   - 'delete paragraph content file'
   - 'delete paragraph content findmyservice'
+  - 'delete paragraph content highlight_box'
   - 'delete paragraph content hours'
   - 'delete paragraph content key_link'
   - 'delete paragraph content key_links'
@@ -284,7 +280,6 @@ permissions:
   - 'dropzone upload files'
   - 'edit any alert content'
   - 'edit any alert_update content'
-  - 'edit any blog_post content'
   - 'edit any directory_entry content'
   - 'edit any event content'
   - 'edit any event_series content'

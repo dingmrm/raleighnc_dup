@@ -381,7 +381,7 @@ function cityofraleigh_preprocess_node(array &$variables) {
   $node = $variables['node'];
 
   // The water usage calculator page needs the esri library
-  if ( $node->id() == 51981 ) {
+  if ( $node->id() == 51981 || $node->id() == 80011 ) {
 
     //attach the library.
     $variables[ '#attached' ][ 'library' ][] = 'cityofraleigh/find-my-service';

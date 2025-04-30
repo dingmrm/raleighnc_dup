@@ -105,7 +105,11 @@
   @include lh(-1);
   color: $green-forest;
   font-family: $ff-sans;
-  margin-bottom: 0;
+  margin-bottom: rem(15px);
+
+  @include bp(large) {
+    margin-bottom: 0;
+  }
 
   &:first-child {
     margin-top: 0;

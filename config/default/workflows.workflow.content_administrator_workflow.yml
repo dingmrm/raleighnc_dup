@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - node.type.alert
-    - node.type.page
   module:
     - content_moderation
 id: content_administrator_workflow
@@ -104,5 +103,4 @@ type_settings:
   entity_types:
     node:
       - alert
-      - page
   default_moderation_state: draft

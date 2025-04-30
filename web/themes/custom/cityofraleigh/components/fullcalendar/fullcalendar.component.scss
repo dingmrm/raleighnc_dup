@@ -106,6 +106,8 @@
     display: none;
   }
 
+
+
   .form-item-topic-event-type {
     display: flex;
     flex-direction: row;
@@ -158,8 +160,15 @@
       border-color: $clr-border;
     }
 
+
     .fc-day-header a, .fc-day-header span {
+      display: block;
+      padding: rem(16px);
+      font-family: $ff-serif;
       color: $white;
+      font-size: rem(20px);
+      font-weight: $fw-bold;
+      text-align: left;
     }
 
     .fc-axis {
@@ -168,7 +177,6 @@
 
     &.fc-unthemed .fc-popover .fc-header .fc-close {
       color: $white;
-      margin-top: rem(5px);
     }
 
     .fc-title a {
@@ -221,6 +229,10 @@
       border: 2px solid $clr-table-header;
     }
 
+    .fc-more-popover {
+      width: rem(300px);
+    }
+
     .fc-popover {
       .fc-header {
         @include fs(label);
@@ -230,20 +242,60 @@
         font-weight: $fw-medium;
         letter-spacing: (1/15) + em;
         vertical-align: bottom;
+        padding: rem(16px);
+      }
+
+      .fc-event-container {
+        padding: rem(16px);
+      }
+
+      .fc-event-container a {
+        padding-block-end: rem(10px);
       }
     }
 
+    .fc-event-container {
+      padding: 0 rem(16px) rem(10px);
+    }
+    
+    .fc-event-container a {
+      background-color: transparent !important;
+      margin: 0;
+    }
+
     .fc-content {
+      color: $green-forest;
+      @include fs(small);
+      display: flex;
+      flex-direction: column-reverse;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+
       .fc-time,
       .fc-title a {
-        @include fs(meta);
+        @include fs(small);
         font-family: $ff-sans;
         padding: rem(3px) rem(5px);
       }
 
       .fc-time {
         padding-right: 0;
+        font-family: $ff-sans;
+        font-weight: $fw-regular;
+        padding: 0;
       }
+
+      .fc-title {
+        font-weight: $fw-bold;
+        font-family: $ff-sans;
+      }
+    }
+
+    .fc-more-cell {
+      padding: rem(16px);
     }
 
     .fc-day-number {
@@ -268,8 +320,9 @@
     }
 
     .fc-toolbar h2 {
-      @include fs(h3);
+      @include fs(h2);
       @include lh(-2);
+      color: $black;
     }
   }
 
@@ -283,6 +336,24 @@
   tr:nth-of-type(even) {
     background-color: transparent;
   }
+
+  .views-exposed-form .filters__inner .form-actions {
+    display: block;
+  }
+}
+
+.fc-unthemed thead th.fc-day-header:not(:last-child),
+.fc-unthemed thead td.fc-day-header:not(:last-child) {
+  border: 1px solid transparent;
+}
+
+.fc-ltr .fc-dayGrid-view .fc-day-top .fc-day-number {
+  float: left;
+  font-size: rem(20px);
+  font-weight: $fw-bold;
+  font-family: $ff-serif;
+  color: $black;
+  padding: rem(16px);
 }
 
 .qtip.qtip-bootstrap {

@@ -1,20 +1,25 @@
 @import '_partials';
 
 :root {
-  --cor-black: #{$black};
-  --cor-black-midnight: #{$black-midnight};
-  --cor-black-midnight-80: #{$black-midnight-80};
-  --cor-black-midnight-60: #{$black-midnight-60};
-  --cor-black-midnight-40: #{$black-midnight-40};
-  --cor-black-midnight-20: #{$black-midnight-20};
-  --cor-black-midnight-10: #{$black-midnight-10};
-  --cor-black-midnight-05: #{$black-midnight-05};
-  --cor-white: #{$white};
+  --cor-black:              #{$black};
+  --cor-black-midnight:     #{$black-midnight};
+  --cor-black-midnight-80:  #{$black-midnight-80};
+  --cor-black-midnight-60:  #{$black-midnight-60};
+  --cor-black-midnight-40:  #{$black-midnight-40};
+  --cor-black-midnight-20:  #{$black-midnight-20};
+  --cor-black-midnight-10:  #{$black-midnight-10};
+  --cor-black-midnight-05:  #{$black-midnight-05};
+  --cor-gray:               #{$gray};
+  --cor-gray-light:         #{$gray-light};
+  --cor-gray-cloud:         #{$gray-cloud};
+  --cor-gray-medium:        #{$gray-medium};
+  --cor-white:              #{$white};
 
   // Red
   --cor-red-foundational: #{$red-foundational};
 
   // Green
+  --cor-green-pale: #{$green-pale};
   --cor-green-light: #{$green-light};
   --cor-green-medium: #{$green-medium};
   --cor-green-mediumdark: #{$green-mediumdark};

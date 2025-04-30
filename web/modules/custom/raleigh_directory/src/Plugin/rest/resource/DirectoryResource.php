@@ -126,8 +126,8 @@ class DirectoryResource extends ResourceBase {
 					// Check if there is a business phone set. This filters out a lot of admin "fake" users 
 					if( isset( $phones[ 0 ] ) && strlen( $phones[ 0 ] ) > 0 && $safeTitle && strlen( $user->getDepartment() > 0 ) ) {
 
-						// Ensure they have a mail
-						if( strlen( $user->getMail() > 0 ) ) {
+						// Ensure they have a mail and it's a raleighnc.gov address
+						if( strlen( $user->getMail() > 0 ) && strpos( $user->getMail(), '@raleighc.gov') !== false ) {
 
 							// Get the first phone number
 							$phoneNumber = $phones[ 0 ];

@@ -82,7 +82,6 @@ display:
         type: full
         options:
           offset: 0
-          pagination_heading_level: h4
           items_per_page: 20
           total_pages: null
           id: 0
@@ -100,6 +99,7 @@ display:
             offset: false
             offset_label: Offset
           quantity: 8
+          pagination_heading_level: h4
       exposed_form:
         type: bef
         options:
@@ -117,10 +117,10 @@ display:
             general:
               autosubmit: false
               autosubmit_exclude_textfield: true
-              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: false
               allow_secondary: false
               secondary_label: 'Advanced options'
+              autosubmit_textfield_minimum_length: 3
             field_project_type_target_id:
               bef_format: default
               more_options:
@@ -150,7 +150,23 @@ display:
         type: tag
         options: {  }
       empty: {  }
-      sorts: {  }
+      sorts:
+        publish_on:
+          id: publish_on
+          table: node_field_revision
+          field: publish_on
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: publish_on
+          plugin_id: date
+          order: ASC
+          expose:
+            label: ''
+            field_identifier: publish_on
+          exposed: false
+          granularity: second
       arguments: {  }
       filters:
         status:
@@ -414,10 +430,10 @@ display:
           expose:
             operator_limit_selection: false
             operator_list: {  }
-        field_department_target_id:
-          id: field_department_target_id
+        field_department_target_id_reference:
+          id: field_department_target_id_reference
           table: node__field_department
-          field: field_department_target_id
+          field: field_department_target_id_reference
           relationship: none
           group_type: group
           admin_label: ''
@@ -427,11 +443,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_department_target_id_op
+            operator_id: field_department_target_id_reference_op
             label: 'Department:'
             description: ''
             use_operator: false
-            operator: field_department_target_id_op
+            operator: field_department_target_id_reference_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: department
@@ -447,7 +463,6 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
-              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -469,10 +484,10 @@ display:
               view_name: departments
               display_name: entity_reference_1
               arguments: {  }
-        field_core_service_target_id:
-          id: field_core_service_target_id
+        field_core_service_target_id_reference:
+          id: field_core_service_target_id_reference
           table: node__field_core_service
-          field: field_core_service_target_id
+          field: field_core_service_target_id_reference
           relationship: none
           group_type: group
           admin_label: ''
@@ -482,11 +497,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_core_service_target_id_op
+            operator_id: field_core_service_target_id_reference_op
             label: 'Core Service:'
             description: ''
             use_operator: false
-            operator: field_core_service_target_id_op
+            operator: field_core_service_target_id_reference_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: service
@@ -502,7 +517,6 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
-              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:

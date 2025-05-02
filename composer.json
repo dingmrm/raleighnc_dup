@@ -186,7 +186,7 @@
     "drupal/seckit": "^2.0",
     "drupal/simple_block": "^1.0@beta",
     "drupal/simple_recaptcha": "^1.0@alpha",
-    "drupal/siteimprove": "^2.0",
+    "drupal/siteimprove": "^3.0",
     "drupal/social_media_links": "^2.9",
     "drupal/stable": "^2.0",
     "drupal/stage_file_proxy": "^2.0",

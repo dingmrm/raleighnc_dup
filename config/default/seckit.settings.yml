@@ -29,7 +29,7 @@ seckit_xss:
     select: 2
 seckit_csrf:
   origin: false
-  origin_whitelist: ''
+  origin_whitelist: 'https://id.eu.siteimprove.com'
 seckit_clickjacking:
   js_css_noscript: false
   noscript_message: 'Sorry, you need to enable JavaScript to visit this website.'

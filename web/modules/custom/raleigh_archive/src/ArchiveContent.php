@@ -5,6 +5,7 @@ namespace Drupal\raleigh_archive;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
+use Drupal\node\NodeInterface;
 
 /**
  * Service to archive news content 3 years old (updated).
@@ -38,27 +39,33 @@ class ArchiveContent {
     $this->logger = $logger_factory->get('raleigh_archive');
   }
 
+  /**
+   * Get the current request time.
+   */
   public function getCurrentRequestTime() {
     return $this->time->getRequestTime();
   }
 
+  /**
+   * Archive content older than 18 months.
+   */
   public function archiveContent() {
     // Get the current date and time.
     $current_time = $this->getCurrentRequestTime();
 
-    // Calculate the timestamp for years ago.
-    $years_ago = strtotime('-3 years', $current_time);
+    // Calculate the timestamp for 18 months ago.
+    $time_ago = strtotime('-18 months', $current_time);
 
     $nids = $this->entityTypeManager->getStorage('node')->getQuery()
-            ->addTag('moderation_tag')
-            ->accessCheck(FALSE)
-            ->condition('type', 'news') // Adjust 'news' to your content type.
-            ->condition('changed', $years_ago, '<=')
-            ->execute();
+      ->addTag('moderation_tag')
+      ->accessCheck(FALSE)
+      ->condition('type', 'news')
+      ->condition('changed', $time_ago, '<=')
+      ->execute();
 
     foreach ($nids as $nid) {
       $node = $this->entityTypeManager->getStorage('node')->load($nid);
-      if($node instanceof \Drupal\node\NodeInterface) {
+      if ($node instanceof NodeInterface) {
         if ($node && $node->hasField('moderation_state')) {
           $currentModerationState = $node->get('moderation_state')->value;
           if ($currentModerationState !== 'archived') {
@@ -70,4 +77,5 @@ class ArchiveContent {
       }
     }
   }
+
 }

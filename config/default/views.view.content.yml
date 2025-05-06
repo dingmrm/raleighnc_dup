@@ -4539,7 +4539,7 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: views_bulk_operations_bulk_form
-          label: 'Views bulk operations'
+          label: ''
           exclude: false
           alter:
             alter_text: false
@@ -4572,7 +4572,7 @@ display:
           element_class: ''
           element_label_type: ''
           element_label_class: ''
-          element_label_colon: true
+          element_label_colon: false
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
@@ -4590,21 +4590,13 @@ display:
           force_selection_info: false
           selected_actions:
             -
-              action_id: node_assign_owner_action
-              preconfiguration:
-                add_confirmation: false
-            -
-              action_id: update_user_action
-            -
-              action_id: 'entity:break_lock:node'
-              preconfiguration:
-                add_confirmation: false
-            -
-              action_id: draft_current_revision_action
-            -
               action_id: unpublish_current_revision_action
             -
               action_id: publish_latest_revision_action
+            -
+              action_id: node_assign_owner_action
+              preconfiguration:
+                add_confirmation: false
             -
               action_id: 'entity:unpublish_action:node'
               preconfiguration:
@@ -4982,7 +4974,7 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: field
-          label: 'Core Service(s)'
+          label: 'Core Service'
           exclude: false
           alter:
             alter_text: false
@@ -5123,10 +5115,10 @@ display:
             first: '« First'
             last: 'Last »'
           expose:
-            items_per_page: true
+            items_per_page: false
             items_per_page_label: 'Items per page'
             items_per_page_options: '35,100,250'
-            items_per_page_options_all: true
+            items_per_page_options_all: false
             items_per_page_options_all_label: '- All -'
             offset: false
             offset_label: Offset

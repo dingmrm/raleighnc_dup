@@ -1043,17 +1043,11 @@ display:
           force_selection_info: false
           selected_actions:
             -
-              action_id: node_assign_owner_action
-              preconfiguration:
-                add_confirmation: false
-            -
-              action_id: draft_current_revision_action
-            -
               action_id: unpublish_current_revision_action
             -
               action_id: publish_latest_revision_action
             -
-              action_id: 'entity_replicate:entity_node_replicate'
+              action_id: node_assign_owner_action
               preconfiguration:
                 add_confirmation: false
             -

@@ -306,6 +306,9 @@
         },
         "drupal/video_embed_field": {
           "Issue #2913598: Provide title attribute in iframe tag for accessibility": "https://www.drupal.org/files/issues/2019-09-19/video_embed_field-title_attribute-2913598-29.patch"
+        },
+        "drupal/calendar_view": {
+          "Issue #3509188: Date off set by one day if hour is late fixed in 2.1.7 issue is back": "https://www.drupal.org/files/issues/2025-04-09/3509188-8.patch"
         }
       },
       "composer-exit-on-patch-failure": true,

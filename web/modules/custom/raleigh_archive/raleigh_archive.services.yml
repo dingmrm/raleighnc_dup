@@ -1,4 +1,4 @@
 services:
   raleigh_archive.archive_content:
     class: Drupal\raleigh_archive\ArchiveContent
-    arguments: ['@datetime.time', '@entity_type.manager', '@logger.factory']
+    arguments: ['@datetime.time', '@entity_type.manager', '@logger.factory', '@state']

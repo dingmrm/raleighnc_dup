@@ -25,8 +25,7 @@ function raleigh_archive_help($route_name, RouteMatchInterface $route_match) {
 function raleigh_archive_cron() {
   // Archive content.
   $archiveContent = \Drupal::service('raleigh_archive.archive_content');
-  $archiveContent->archiveNews();
-  $archiveContent->archiveEvents();
+  $archiveContent->archiveContent();
 }
 
 /**
@@ -37,4 +36,11 @@ function raleigh_archive_cron() {
 function raleigh_archive_query_moderation_tag_alter(AlterableInterface $query) {
   $query->addJoin('LEFT', 'content_moderation_state_field_revision', 'md', 'md.content_entity_revision_id = base_table.vid');
   $query->condition('md.moderation_state', 'archived', '<>');
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function raleigh_archive_uninstall() {
+  \Drupal::state()->delete('raleigh_archive.time_to_archive');
 }

@@ -6,12 +6,19 @@ use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
+use Drupal\Core\State\StateInterface;
 use Drupal\node\NodeInterface;
 
 /**
  * Service to archive news content 3 years old (updated).
  */
 class ArchiveContent {
+
+  /**
+   * Timestamp every 24 hours.
+   */
+  const TIME_TO_ARCHIVE = 86400;
+
   /**
    * @var \Drupal\Component\Datetime\TimeInterface
    */
@@ -28,16 +35,40 @@ class ArchiveContent {
   protected $logger;
 
   /**
+   * The state service.
+   *
+   * @var \Drupal\Core\State\StateInterface
+   */
+  private $state;
+
+  /**
    * The class constructor.
    *
    * @param \Drupal\Component\Datetime\TimeInterface $time
    * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entity_type_manager
    * @param \Drupal\Core\Logger\LoggerChannelFactoryInterface $logger_factory
+   * @param \Drupal\Core\State\StateInterface $state
    */
-  public function __construct(TimeInterface $time, EntityTypeManagerInterface $entity_type_manager, LoggerChannelFactoryInterface $logger_factory) {
+  public function __construct(
+    TimeInterface $time,
+    EntityTypeManagerInterface $entity_type_manager,
+    LoggerChannelFactoryInterface $logger_factory,
+    StateInterface $state,
+  ) {
     $this->time = $time;
     $this->entityTypeManager = $entity_type_manager;
     $this->logger = $logger_factory->get('raleigh_archive');
+    $this->state = $state;
+  }
+
+  /**
+   * Get the time to archive.
+   *
+   * @return int
+   *   The time to archive.
+   */
+  public function timeToArchive() {
+    return self::TIME_TO_ARCHIVE;
   }
 
   /**
@@ -45,6 +76,41 @@ class ArchiveContent {
    */
   public function getCurrentRequestTime() {
     return $this->time->getRequestTime();
+  }
+
+  /**
+   * Determine when to send the notification.
+   *
+   * @param int $time_diff
+   *   The time difference.
+   *
+   * @return bool
+   */
+  public function whenToArchive($time_diff) {
+    return $time_diff >= $this->timeToArchive();
+  }
+
+  /**
+   * Check if 24 hours have passed since the last execution.
+   *
+   * @return bool
+   *   TRUE if 24 hours have passed, FALSE otherwise.
+   */
+  public function isTimeToArchive(): bool {
+    // Get the last execution time from the state.
+    $time_to_archive = $this->state->get('raleigh_archive.time_to_archive', 0);
+
+    // Get the current time.
+    $current_time = $this->getCurrentRequestTime();
+
+    // Check if 24 hours (86400 seconds) have passed.
+    if (($current_time - $time_to_archive) >= self::TIME_TO_ARCHIVE) {
+      // Update the state with the current time.
+      $this->state->set('raleigh_archive.time_to_archive', $current_time);
+      return TRUE;
+    }
+
+    return FALSE;
   }
 
   /**
@@ -128,6 +194,18 @@ class ArchiveContent {
           }
         }
       }
+    }
+  }
+
+  /**
+   * Archive content.
+   */
+  public function archiveContent() {
+    $time_to_archive = $this->isTimeToArchive();
+    if ($time_to_archive) {
+      $this->archiveNews();
+      $this->archiveEvents();
+      $this->logger->notice('Content has been archived.');
     }
   }
 

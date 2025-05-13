@@ -76,3 +76,8 @@
     margin-right: rem(10px);
   }
 }
+
+.c-page-title__view-header {
+  margin-block-start: $sp-tight;
+  @include fs(th);
+}

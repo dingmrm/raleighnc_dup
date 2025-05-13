@@ -223,6 +223,17 @@ function cityofraleigh_preprocess_menu(&$variables) {
 }
 
 /**
+ * Implements hook_preprocess_book_tree().
+ * @param $variables
+ * @return void
+ */
+function cityofraleigh_preprocess_book_tree(&$variables) {
+  if (!empty($variables['items'])) {
+    _cityofraleigh_set_active_states($variables['items']);
+  }
+}
+
+/**
  * Helper function to standarize gaps in the menu markup.
  *
  * @param array $items
@@ -257,6 +268,29 @@ function cityofraleigh_prepare_menu_items(&$items) {
 
     if (!empty($item['below'])) {
       cityofraleigh_prepare_menu_items($item['below']);
+    }
+  }
+}
+
+/**
+ * Helper function to set active states for book tree items recursively.
+ */
+function _cityofraleigh_set_active_states(&$items) {
+  $current_path = \Drupal::service('path.current')->getPath();
+  $url_object = \Drupal::service('path_alias.manager')->getAliasByPath($current_path);
+
+  foreach ($items as &$item) {
+    // Check if the current URL matches the item's URL
+    if ($item['url']->toString() === $url_object) {
+      $item['is_active'] = TRUE;
+    }
+    else {
+      $item['is_active'] = FALSE;
+    }
+
+    // Recursively process child items
+    if (!empty($item['below'])) {
+      _cityofraleigh_set_active_states($item['below']);
     }
   }
 }

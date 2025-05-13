@@ -11,7 +11,7 @@ dependencies:
 id: hidetranslation
 theme: cityofraleigh
 region: content
-weight: -3
+weight: -2
 provider: null
 plugin: 'block_content:0992d42b-d8d7-4d8b-b998-add0899e2d4d'
 settings:

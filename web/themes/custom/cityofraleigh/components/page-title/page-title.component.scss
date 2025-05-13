@@ -78,6 +78,7 @@
 }
 
 .c-page-title__view-header {
-  margin-block-start: $sp-tight;
+  margin-block-end: $sp-normal;
+  font-family: $ff-serif;
   @include fs(th);
 }

@@ -1047,15 +1047,16 @@ display:
             -
               action_id: publish_latest_revision_action
             -
-              action_id: node_assign_owner_action
+              action_id: node_assign_owner_moderated_action
               preconfiguration:
                 add_confirmation: false
+                label_override: 'Change the author of content'
             -
-              action_id: 'entity:unpublish_action:node'
+              action_id: draft_current_revision_action
               preconfiguration:
-                add_confirmation: false
+                label_override: 'Draft Content item'
             -
-              action_id: 'entity:publish_action:node'
+              action_id: 'entity_replicate:entity_node_replicate'
               preconfiguration:
                 add_confirmation: false
         title:

@@ -34,7 +34,6 @@ module:
   crop: 0
   csv_serialization: 0
   ctools: 0
-  custom_meta: 0
   date_all_day: 0
   date_popup: 0
   datetime: 0
@@ -85,6 +84,7 @@ module:
   language: 0
   layout_discovery: 0
   layout_paragraphs: 0
+  layout_paragraphs_restrictions: 0
   legacy_me_layouts: 0
   link: 0
   linkchecker: 0
@@ -169,6 +169,7 @@ module:
   social_media_links: 0
   social_media_links_field: 0
   stories_media: 0
+  standard: 0
   style_options: 0
   svg_image: 0
   symfony_mailer: 0

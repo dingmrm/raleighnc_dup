@@ -1452,57 +1452,6 @@ display:
           value_selection_type: '1'
           target_bundles: {  }
           handler_view: 'boards_commissions_committee:boards_list'
-        field_department_target_id:
-          id: field_department_target_id
-          table: node__field_department
-          field: field_department_target_id
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: entity_reference
-          operator: or
-          value:
-            63126: '63126'
-          group: 1
-          exposed: false
-          expose:
-            operator_id: ''
-            label: ''
-            description: ''
-            use_operator: false
-            operator: ''
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: ''
-            required: false
-            remember: false
-            multiple: false
-            remember_roles:
-              authenticated: authenticated
-            reduce: false
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-          reduce_duplicates: false
-          sub_handler: 'default:node'
-          widget: select
-          sub_handler_settings:
-            target_bundles:
-              organizational_unit: organizational_unit
-            sort:
-              field: nid
-              direction: DESC
-            auto_create: false
-            auto_create_bundle: ''
       filter_groups:
         operator: AND
         groups:
@@ -1618,8 +1567,7 @@ display:
           admin_label: ''
           plugin_id: entity_reference
           operator: or
-          value:
-            33621: '33621'
+          value: {  }
           group: 1
           exposed: false
           expose:

@@ -6,6 +6,7 @@ id: live
 label: Live
 weight: 0
 container_id: GTM-NQLTLTX
+hostname: null
 data_layer: dataLayer
 include_classes: false
 whitelist_classes: |-

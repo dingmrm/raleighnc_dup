@@ -8,7 +8,7 @@ title: 'Default cron handler'
 id: raleigh_feedback_cron
 weight: 0
 module: raleigh_feedback
-callback: raleigh_feedback_cron
+callback: 'raleigh_feedback#cron'
 scheduler:
   id: simple
 launcher:

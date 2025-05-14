@@ -155,7 +155,7 @@
     "drupal/media_entity_slideshow": "^2.6",
     "drupal/media_library_edit": "^3.0",
     "drupal/memcache": "^2.1",
-    "drupal/mercury_editor": "^2.2",
+    "drupal/mercury_editor": "2.2.x-dev@dev",
     "drupal/mercury_editor_content_lock": "^1.0@alpha",
     "drupal/metatag": "^2.1",
     "drupal/migrate_source_csv": "^3.5",

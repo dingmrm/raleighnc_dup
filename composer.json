@@ -108,6 +108,7 @@
     "drupal/crop": "^2.4",
     "drupal/csv_serialization": "^4.0",
     "drupal/ctools": "^4.1",
+    "drupal/custom_meta": "^2.1",
     "drupal/date_all_day": "^2.1",
     "drupal/date_popup": "^2.0",
     "drupal/draggableviews": "^2.1",
@@ -139,6 +140,7 @@
     "drupal/jquery_ui_autocomplete": "^2.1",
     "drupal/jquery_ui_button": "^2.1",
     "drupal/jquery_ui_checkboxradio": "^2.1",
+    "drupal/jquery_ui_controlgroup": "^2.1",
     "drupal/jquery_ui_datepicker": "^2.1",
     "drupal/jquery_ui_slider": "^2.1",
     "drupal/jquery_ui_touch_punch": "^1.1",
@@ -153,7 +155,7 @@
     "drupal/media_entity_slideshow": "^2.6",
     "drupal/media_library_edit": "^3.0",
     "drupal/memcache": "^2.1",
-    "drupal/mercury_editor": "^2.1",
+    "drupal/mercury_editor": "^2.2",
     "drupal/mercury_editor_content_lock": "^1.0@alpha",
     "drupal/metatag": "^2.1",
     "drupal/migrate_source_csv": "^3.5",
@@ -189,6 +191,7 @@
     "drupal/social_media_links": "^2.9",
     "drupal/stable": "^2.0",
     "drupal/stage_file_proxy": "^3.1",
+    "drupal/stories": "^3.0@alpha",
     "drupal/style_options": "^1.1",
     "drupal/svg_image": "^3.2",
     "drupal/symfony_mailer": "^1.5",
@@ -286,9 +289,6 @@
         },
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"
-        },
-        "drupal/layout_paragraphs_restrictions": {
-          "Change configuration to mapping rather then sequence": "./patches/layout_paragraphs_restrictions-config-mapping.patch"
         },
         "drupal/mercury_editor_content_lock": {
           "Issue #3519622: fetchLock first arguement must be EntityTypeInterface, string given": "https://git.drupalcode.org/project/mercury_editor_content_lock/-/merge_requests/2.patch"

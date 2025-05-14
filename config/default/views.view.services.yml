@@ -85,6 +85,7 @@ display:
         type: full
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 60
           total_pages: null
           id: 1
@@ -102,7 +103,6 @@ display:
             offset: false
             offset_label: Offset
           quantity: 9
-          pagination_heading_level: h4
       exposed_form:
         type: bef
         options:
@@ -120,10 +120,10 @@ display:
             general:
               autosubmit: false
               autosubmit_exclude_textfield: true
+              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: false
               allow_secondary: false
               secondary_label: 'Advanced options'
-              autosubmit_textfield_minimum_length: 3
             field_core_service_target_id:
               bef_format: default
               slider_options:
@@ -546,6 +546,7 @@ display:
         type: full
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 12
           total_pages: null
           id: 3
@@ -563,7 +564,6 @@ display:
             offset: false
             offset_label: Offset
           quantity: 9
-          pagination_heading_level: h4
       sorts:
         entityqueue_relationship_in_queue:
           id: entityqueue_relationship_in_queue

@@ -74,9 +74,7 @@ module:
   inline_entity_form: 0
   jquery_ui: 0
   jquery_ui_autocomplete: 0
-  jquery_ui_button: 0
   jquery_ui_checkboxradio: 0
-  jquery_ui_controlgroup: 0
   jquery_ui_datepicker: 0
   jquery_ui_menu: 0
   jquery_ui_slider: 0

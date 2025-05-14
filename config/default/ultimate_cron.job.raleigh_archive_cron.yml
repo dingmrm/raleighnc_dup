@@ -8,7 +8,7 @@ title: 'Default cron handler'
 id: raleigh_archive_cron
 weight: 0
 module: raleigh_archive
-callback: raleigh_archive_cron
+callback: 'raleigh_archive#cron'
 scheduler:
   id: simple
   configuration:

@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - entity_browser.browser.department_entity_reference
     - filter.format.basic_html
     - filter.format.full_html
     - filter.format.raw_html
@@ -67,6 +68,7 @@ dependencies:
     - path
     - pathauto
     - redirect
+    - redis
     - search
     - shortcut
     - siteimprove
@@ -90,6 +92,7 @@ permissions:
   - 'access department_entity_reference entity browser pages'
   - 'access files overview'
   - 'access own webform configuration'
+  - 'access redis report'
   - 'access shortcuts'
   - 'access site in maintenance mode'
   - 'access site reports'

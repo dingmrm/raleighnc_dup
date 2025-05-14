@@ -3,7 +3,14 @@ langcode: en
 status: true
 dependencies:
   config:
+    - entity_browser.browser.stories_file
+    - entity_browser.browser.stories_file_uploader
+    - entity_browser.browser.stories_image
+    - entity_browser.browser.stories_image_uploader
+    - entity_browser.browser.stories_slideshow
+    - entity_browser.browser.stories_web_video
     - filter.format.basic_html
+    - filter.format.webform_default
     - media.type.file
     - media.type.icon
     - media.type.image
@@ -100,6 +107,7 @@ permissions:
   - 'use editorial_workflow transition create_new_draft'
   - 'use siteimprove'
   - 'use text format basic_html'
+  - 'use text format webform_default'
   - 'view all media revisions'
   - 'view media'
   - 'view own unpublished content'

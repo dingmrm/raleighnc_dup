@@ -804,14 +804,14 @@ display:
     display_options:
       fields: {  }
       arguments:
-        field_core_service_target_id_reference:
-          id: field_core_service_target_id_reference
+        field_core_service_target_id:
+          id: field_core_service_target_id
           table: node__field_core_service
-          field: field_core_service_target_id_reference
+          field: field_core_service_target_id
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: numeric
+          plugin_id: entity_target_id
           default_action: default
           exception:
             value: all

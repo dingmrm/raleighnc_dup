@@ -37,4 +37,6 @@
  * @see template_preprocess_field()
  */
 #}
-<div class="ui-button ui-widget">{{ items }}</div>
+{% for item in items %}
+<div{{ item.attributes.addClass(['ui-button','ui-widget']) }}>{{item.content}}</div>
+{% endfor %}

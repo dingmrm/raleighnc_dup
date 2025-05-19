@@ -155,7 +155,7 @@
     "drupal/media_entity_slideshow": "^2.6",
     "drupal/media_library_edit": "^3.0",
     "drupal/memcache": "^2.1",
-    "drupal/mercury_editor": "2.2.x-dev@dev",
+    "drupal/mercury_editor": "^2.2",
     "drupal/mercury_editor_content_lock": "^1.0@alpha",
     "drupal/metatag": "^2.1",
     "drupal/migrate_source_csv": "^3.5",
@@ -289,6 +289,9 @@
         },
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"
+        },
+        "drupal/mercury_editor": {
+          "Issue #3508661: Ajax error when adding some paragraph types": "https://git.drupalcode.org/project/mercury_editor/-/merge_requests/112/diffs.patch"
         },
         "drupal/mercury_editor_content_lock": {
           "Issue #3519622: fetchLock first arguement must be EntityTypeInterface, string given": "https://git.drupalcode.org/project/mercury_editor_content_lock/-/merge_requests/2.patch"

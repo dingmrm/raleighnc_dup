@@ -1,13 +1,13 @@
-uuid: 08a62be4-8899-4388-9ae3-95222399f5d5
+uuid: 4321d501-1dca-4ad3-89bb-7f37040a3f26
 langcode: en
 status: true
 dependencies:
   module:
     - moderated_content_bulk_publish
 _core:
-  default_config_hash: aZ3hz6mxP86N42FazeoXsG7Qd3CqFqHViFdPINIc3do
+  default_config_hash: sFpIxHZdOZoEcFNDtqadtwnwRkdJdSjxcz8oOyrPL_o
 id: unpin
-label: 'Unpin current revision (sticky)'
+label: 'Unpin content'
 type: node
 plugin: unpin_content_action
 configuration: {  }

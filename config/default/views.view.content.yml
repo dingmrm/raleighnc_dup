@@ -19,7 +19,6 @@ dependencies:
     - rest
     - serialization
     - user
-    - views_bulk_operations
     - views_data_export
 _core:
   default_config_hash: tS8PbpJX90aRFC3-UTgXzdqkq7_2frk2pz4TMijEebM
@@ -4531,15 +4530,16 @@ display:
     position: 1
     display_options:
       fields:
-        views_bulk_operations_bulk_form:
-          id: views_bulk_operations_bulk_form
-          table: views
-          field: views_bulk_operations_bulk_form
+        node_bulk_form:
+          id: node_bulk_form
+          table: node
+          field: node_bulk_form
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: views_bulk_operations_bulk_form
-          label: ''
+          entity_type: node
+          plugin_id: node_bulk_form
+          label: 'Node operations bulk form'
           exclude: false
           alter:
             alter_text: false
@@ -4572,7 +4572,7 @@ display:
           element_class: ''
           element_label_type: ''
           element_label_class: ''
-          element_label_colon: false
+          element_label_colon: true
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
@@ -4580,31 +4580,9 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-          batch: true
-          batch_size: 10
-          form_step: true
-          ajax_loader: false
-          buttons: false
           action_title: Action
-          clear_on_exposed: true
-          force_selection_info: false
-          selected_actions:
-            -
-              action_id: unpublish_current_revision_action
-            -
-              action_id: publish_latest_revision_action
-            -
-              action_id: node_assign_owner_action
-              preconfiguration:
-                add_confirmation: false
-            -
-              action_id: 'entity:unpublish_action:node'
-              preconfiguration:
-                add_confirmation: false
-            -
-              action_id: 'entity:publish_action:node'
-              preconfiguration:
-                add_confirmation: false
+          include_exclude: exclude
+          selected_actions: {  }
         field_date:
           id: field_date
           table: node__field_date

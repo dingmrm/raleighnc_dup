@@ -27,11 +27,13 @@
     <a class="c-project-teaser__title-link" href="{{ url }}" rel="bookmark">{{ label }}</a>
   </h3>
   {{ title_suffix }}
+  {% if date_updated %}
   <div class="c-project-teaser__updated-date">
     {%
       include '@cityofraleigh-components/dateline/dateline.twig' with {
-        text: 'Updated: '|t ~ node.getChangedTime()|date('M j, Y'),
+        text: 'Updated: '|t ~ date_updated|date('M j, Y'),
     } only
     %}
   </div>
+  {% endif %}
 </article>

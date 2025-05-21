@@ -992,7 +992,7 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: views_bulk_operations_bulk_form
-          label: ''
+          label: 'Views bulk operations'
           exclude: false
           alter:
             alter_text: false
@@ -1025,7 +1025,7 @@ display:
           element_class: ''
           element_label_type: ''
           element_label_class: ''
-          element_label_colon: false
+          element_label_colon: true
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
@@ -1047,16 +1047,9 @@ display:
             -
               action_id: publish_latest_revision_action
             -
-              action_id: node_assign_owner_moderated_action
-              preconfiguration:
-                add_confirmation: false
-                label_override: 'Change the author of content'
-            -
               action_id: draft_current_revision_action
-              preconfiguration:
-                label_override: 'Draft Content item'
             -
-              action_id: 'entity_replicate:entity_node_replicate'
+              action_id: node_assign_owner_moderated_action
               preconfiguration:
                 add_confirmation: false
         title:

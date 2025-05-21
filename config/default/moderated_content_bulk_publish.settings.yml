@@ -1,11 +1,8 @@
-langcode: en
-publish:
-  state:
-    published: published
-unpublish:
-  state:
-    archived: archived
-    draft: draft
-archive:
-  state:
-    archived: archived
+enable_dialog_node_edit_form: true
+enable_dialog_admin_content: true
+disable_toolbar_language_switcher: false
+current_translation_only: 1
+workflow: author_workflow
+workflow_state_draft: draft
+workflow_state_unpublished: archived
+workflow_state_published: published

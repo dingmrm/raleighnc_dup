@@ -1062,7 +1062,7 @@ display:
                 confirm_help_text: ''
                 message_override: ''
             -
-              action_id: node_assign_owner_moderated_action
+              action_id: node_assign_owner_action
               preconfiguration:
                 add_confirmation: false
                 confirm_help_text: ''

@@ -1,9 +1,8 @@
 diff --git a/config/schema/layout_paragraph_restrictions.schema.yml b/config/schema/layout_paragraph_restrictions.schema.yml
-index b9d2d0d..41bd2d4 100644
+index b9d2d0d..1f8d3ad 100644
 --- a/config/schema/layout_paragraph_restrictions.schema.yml
 +++ b/config/schema/layout_paragraph_restrictions.schema.yml
-@@ -1,6 +1,45 @@
-+# filepath: /Users/greg/Documents/aten/COR/raleighnc/web/modules/contrib/layout_paragraphs_restrictions/config/schema/layout_paragraph_restrictions.schema.yml
+@@ -1,6 +1,32 @@
  layout_paragraphs_restrictions.settings:
 -  type: sequence
 +  type: mapping
@@ -13,65 +12,215 @@ index b9d2d0d..41bd2d4 100644
 -    label: 'Restrictions settings'
 +  mapping:
 +    restrictions:
-+      type: mapping
-+      label: 'Restrictions'
-+      mapping:
-+        highlight_stack_components:
-+          type: mapping
-+          label: 'Highlight Stack Components'
-+          mapping:
-+            context:
-+              type: mapping
-+              label: 'Context'
-+              mapping:
-+                parent_type:
-+                  type: string
-+                  label: 'Parent Type'
-+            components:
-+              type: mapping
-+              label: 'Components'
-+              mapping:
-+                '*':
-+                  type: mapping
-+                  label: 'Component'
-+        root_only_components:
-+          type: mapping
-+          label: 'Root Only Components'
-+          mapping:
-+            context:
-+              type: mapping
-+              label: 'Context'
-+              mapping:
-+                region:
-+                  type: string
-+                  label: 'Region'
-+            exclude_components:
-+              type: mapping
-+              label: 'Exclude Components'
-+              mapping:
-+                '*':
-+                  type: mapping
-+                  label: 'Excluded Component'
++      type: sequence
++      label: 'Restriction rules'
++      sequence:
++        type: mapping
++        label: 'Restriction rule'
++        mapping:
++          context:
++            type: mapping
++            label: 'Context for restriction'
++            mapping:
++              "*":
++                type: string
++                label: 'Context key-value pair'
++          components:
++            type: mapping
++            label: 'Included components'
++            mapping:
++              "*":
++                type: boolean
++                label: 'Include this component'
++          exclude_components:
++            type: mapping
++            label: 'Excluded components'
++            mapping:
++              "*":
++                type: boolean
++                label: 'Exclude this component'
 \ No newline at end of file
+diff --git a/layout_paragraphs_restrictions.services.yml b/layout_paragraphs_restrictions.services.yml
+index 71ad73f..2f3a80d 100644
+--- a/layout_paragraphs_restrictions.services.yml
++++ b/layout_paragraphs_restrictions.services.yml
+@@ -5,5 +5,6 @@ services:
+       - '@messenger'
+       - '@config.factory'
+       - '@logger.factory'
++      - '@config.typed'
+     tags:
+       - { name: 'event_subscriber' }
 diff --git a/src/EventSubscriber/LayoutParagraphsRestrictions.php b/src/EventSubscriber/LayoutParagraphsRestrictions.php
-index 69f1a95..8c4da40 100644
+index 69f1a95..e143924 100644
 --- a/src/EventSubscriber/LayoutParagraphsRestrictions.php
 +++ b/src/EventSubscriber/LayoutParagraphsRestrictions.php
-@@ -149,11 +149,13 @@ class LayoutParagraphsRestrictions implements EventSubscriberInterface {
+@@ -7,6 +7,7 @@ use Drupal\Core\Logger\LoggerChannelFactoryInterface;
+ use Drupal\Core\Messenger\Messenger;
+ use Drupal\layout_paragraphs\Event\LayoutParagraphsAllowedTypesEvent;
+ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
++use Drupal\Core\Config\TypedConfigManagerInterface;
  
-         // If all tests matched, apply the restrictions.
+ /**
+  * Provides Layout Paragraphs Restrictions.
+@@ -34,6 +35,13 @@ class LayoutParagraphsRestrictions implements EventSubscriberInterface {
+    */
+   protected $loggerFactory;
+ 
++  /**
++   * The typed config manager.
++   *
++   * @var \Drupal\Core\Config\TypedConfigManagerInterface
++   */
++  protected $typedConfigManager;
++
+   /**
+    * Constructor.
+    *
+@@ -45,13 +53,21 @@ class LayoutParagraphsRestrictions implements EventSubscriberInterface {
+    *   The config factory service.
+    * @param \Drupal\Core\Logger\LoggerChannelFactoryInterface $logger_factory
+    *   The logger factory service.
++   * @param \Drupal\Core\Config\TypedConfigManagerInterface $typed_config_manager
++   *  The typed config manager service.
+    */
+-  public function __construct(Messenger $messenger, ConfigFactoryInterface $config_factory, LoggerChannelFactoryInterface $logger_factory) {
++  public function __construct(
++    Messenger $messenger,
++    ConfigFactoryInterface $config_factory,
++    LoggerChannelFactoryInterface $logger_factory,
++    TypedConfigManagerInterface $typed_config_manager
++  ) {
+     $this->messenger = $messenger;
+     $this->restrictions = $config_factory
+       ->get('layout_paragraphs_restrictions.settings')
+       ->get('restrictions');
+     $this->loggerFactory = $logger_factory;
++    $this->typedConfigManager = $typed_config_manager;
+   }
+ 
+   /**
+@@ -81,7 +97,29 @@ class LayoutParagraphsRestrictions implements EventSubscriberInterface {
+    *   The allowed types event.
+    */
+   public function typeRestrictions(LayoutParagraphsAllowedTypesEvent $event) {
++    
+     $context = $event->getContext();
++
++    // Validate and load the typed configuration.
++    try {
++      $typed_config = $this->typedConfigManager->createFromNameAndData(
++        'layout_paragraphs_restrictions.settings',
++        ['restrictions' => $this->restrictions]
++      );
++    } catch (\Exception $e) {
++      $this->loggerFactory->get('layout_paragraphs_restrictions')
++        ->error('Invalid configuration for layout_paragraphs_restrictions: @message', ['@message' => $e->getMessage()]);
++      return;
++    }
++    
++    // Access the restrictions in a structured way.
++    $restrictions = $typed_config->get('restrictions');
++    if (!$restrictions) {
++      $this->loggerFactory->get('layout_paragraphs_restrictions')
++        ->error('No valid restrictions found in layout_paragraphs_restrictions.settings.');
++      return;
++    }
++
+     if ($context['parent_uuid']) {
+       $parent_paragraph = $event->getLayout()->getComponentByUuid($event->getParentUuid())->getEntity();
+       $section = $event->getLayout()->getLayoutSection($parent_paragraph);
+@@ -111,51 +149,61 @@ class LayoutParagraphsRestrictions implements EventSubscriberInterface {
+       $context['entity_bundle'] = $parentEntity->bundle();
+     }
+ 
+-    foreach ($this->restrictions as $restriction) {
++    foreach ($restrictions as $restriction) {
+       $tests = [];
+       $include = [];
+       $exclude = [];
+-
+-      // If context is a numerically indexed array, treat each item as a separate test context.
+-      // Otherwise treat it as a single test context.
+-      if (is_array($restriction['context']) && array_keys($restriction['context']) === range(0, count($restriction['context']) - 1)) {
+-        $tests = array_merge($tests, $restriction['context']);
+-      }
+-      else {
+-        $tests[] = $restriction['context'];
++    
++      // Access context in a structured way.
++      $contexts = $restriction->get('context');
++      if ($contexts instanceof \Drupal\Core\Config\Schema\Mapping) {
++        $contexts = $contexts->getIterator(); // Convert Mapping to iterable.
+       }
+-
+-      foreach ($tests as $runtest) {
++    
++      foreach ($contexts as $runtest) {
+         $total_tests = 0;
+         $matched_tests = 0;
+-
++    
+         foreach ($runtest as $restriction_context_key => $restriction_context_value) {
+           $total_tests++;
+-
++    
+           if (str_starts_with($restriction_context_value, '!')) {
+             $restriction_context_value = substr($restriction_context_value, 1);
+             $test = isset($context[$restriction_context_key])
+               && $context[$restriction_context_key] !== $restriction_context_value;
+-          }
+-          else {
++          } else {
+             $test = isset($context[$restriction_context_key])
+               && $context[$restriction_context_key] === $restriction_context_value;
+           }
+-
++    
+           if ($test === TRUE) {
+             $matched_tests++;
+           }
+         }
+-
+-        // If all tests matched, apply the restrictions.
++    
++        // Apply restrictions if all tests match.
          if ($matched_tests === $total_tests) {
 -          if (!empty($restriction['components'])) {
 -            $include = array_merge($include, array_fill_keys($restriction['components'], TRUE));
-+          if (!empty($restriction['components']) && is_array($restriction['components'])) {
-+            // Since 'components' is now a mapping, use the keys directly.
-+            $include = array_merge($include, array_fill_keys(array_keys($restriction['components']), TRUE));
-           }
+-          }
 -          if (!empty($restriction['exclude_components'])) {
 -            $exclude = array_merge($exclude, array_fill_keys($restriction['exclude_components'], TRUE));
-+          if (!empty($restriction['exclude_components']) && is_array($restriction['exclude_components'])) {
-+            // Since 'exclude_components' is now a mapping, use the keys directly.
-+            $exclude = array_merge($exclude, array_fill_keys(array_keys($restriction['exclude_components']), TRUE));
++          // Check if 'exclude_components' exists in the raw data before calling get().
++          $raw_data = $restriction->getValue();
++          if (isset($raw_data['components'])) {
++            $components = $restriction->get('components');
++            if ($components instanceof \Drupal\Core\Config\Schema\Mapping) {
++              foreach ($components->getIterator() as $component_key => $component_value) {
++                $include[$component_key] = TRUE;
++              }
++            }
            }
- 
+-
++    
++          // Check if 'exclude_components' exists in the raw data before calling get().
++          $raw_data = $restriction->getValue(); // Get the raw data array.
++          if (isset($raw_data['exclude_components'])) {
++            $exclude_components = $restriction->get('exclude_components');
++            if ($exclude_components instanceof \Drupal\Core\Config\Schema\Mapping) {
++              foreach ($exclude_components->getIterator() as $exclude_key => $exclude_value) {
++                $exclude[$exclude_key] = TRUE;
++              }
++            }
++        
            if ($include) {
+             $event->setTypes(array_intersect_key($event->getTypes(), $include));
+           }
+@@ -163,6 +211,7 @@ class LayoutParagraphsRestrictions implements EventSubscriberInterface {
+             $event->setTypes(array_diff_key($event->getTypes(), $exclude));
+           }
+         }
++        }
+       }
+     }
+   }

@@ -34,6 +34,7 @@ dependencies:
     - workflows.workflow.editorial_workflow
     - workflows.workflow.page_editor_workflow
   module:
+    - bulk_update_fields
     - config_pages
     - contact
     - content_lock
@@ -83,6 +84,7 @@ permissions:
   - 'add scheduled transitions node status_alert'
   - 'add scheduled transitions node support_pages'
   - 'addrow tablefield'
+  - 'administer bulk_update_fields'
   - 'administer contact forms'
   - 'administer entityqueue'
   - 'administer media'

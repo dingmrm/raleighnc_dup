@@ -56,7 +56,6 @@ dependencies:
     - file
     - file_delete
     - filter
-    - google_analytics
     - google_tag
     - image
     - media
@@ -99,7 +98,6 @@ permissions:
   - 'access site-wide contact form'
   - 'access user contact forms'
   - 'access user profiles'
-  - 'add JS snippets for google analytics'
   - 'addrow tablefield'
   - 'administer account settings'
   - 'administer advanced pane settings'
@@ -122,7 +120,6 @@ permissions:
   - 'administer entity browsers'
   - 'administer entityqueue'
   - 'administer filters'
-  - 'administer google analytics'
   - 'administer google tag manager'
   - 'administer image styles'
   - 'administer media'
@@ -327,7 +324,6 @@ permissions:
   - 'import tablefield'
   - 'link to any page'
   - 'notify of path changes'
-  - 'opt-in or out of google analytics tracking'
   - 'rebuild tablefield'
   - 'search content'
   - 'select account cancellation method'
@@ -371,7 +367,6 @@ permissions:
   - 'update paragraph content table_search'
   - 'update paragraph content text_and_image'
   - 'update paragraph content video_gallery'
-  - 'use PHP for google analytics tracking visibility'
   - 'use advanced search'
   - 'use ipe with page manager'
   - 'use panels caching features'

@@ -1,0 +1,11 @@
+uuid: a63097b5-31a1-4613-820c-b2ff6175ab71
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_crop_type
+label: 'Bulk Update Crop type Fields'
+type: crop_type
+plugin: bulk_update_fields_action_base
+configuration: {  }

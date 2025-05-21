@@ -1,0 +1,11 @@
+uuid: d33deb0a-e079-416d-be56-d0bd760909e3
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_xmlsitemap
+label: 'Bulk Update XML sitemap Fields'
+type: xmlsitemap
+plugin: bulk_update_fields_action_base
+configuration: {  }

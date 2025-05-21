@@ -1,0 +1,11 @@
+uuid: 41b1bb02-9154-48ac-8c2b-3290e8eadcf1
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_mailer_transport
+label: 'Bulk Update Mailer Transport Fields'
+type: mailer_transport
+plugin: bulk_update_fields_action_base
+configuration: {  }

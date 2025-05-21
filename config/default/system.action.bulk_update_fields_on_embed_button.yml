@@ -1,0 +1,11 @@
+uuid: 22c1f57a-87d1-4dc7-af45-ef6fb83ce453
+langcode: en
+status: true
+dependencies:
+  module:
+    - bulk_update_fields
+id: bulk_update_fields_on_embed_button
+label: 'Bulk Update Embed button Fields'
+type: embed_button
+plugin: bulk_update_fields_action_base
+configuration: {  }

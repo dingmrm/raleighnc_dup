@@ -9,7 +9,7 @@ dependencies:
     - field.field.media.web_video.field_video_local_image
     - field.field.media.web_video.field_video_transcript
     - field.field.media.web_video.field_video_web_title
-    - image.style.file_entity_browser_thumbnail
+    - image.style.media_library
     - media.type.web_video
   module:
     - svg_image
@@ -33,18 +33,21 @@ content:
     label: hidden
     settings:
       image_link: ''
-      image_style: file_entity_browser_thumbnail
+      image_style: media_library
+      image_loading:
+        attribute: lazy
       svg_attributes:
         width: null
         height: null
       svg_render_as_image: false
-      image_loading:
-        attribute: lazy
     third_party_settings: {  }
     weight: 0
     region: content
 hidden:
   created: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_media_caption: true
   field_media_video_embed_field: true
   field_video_local_image: true

@@ -56,9 +56,7 @@ module:
   field_group: 0
   field_ui: 0
   file: 0
-  file_browser: 0
   file_delete: 0
-  filehash: 0
   filter: 0
   focal_point: 0
   fullcalendar_view: 0
@@ -90,7 +88,6 @@ module:
   link: 0
   linkchecker: 0
   linkit: 0
-  maintenance200: 0
   masquerade: 0
   maxlength: 0
   media: 0

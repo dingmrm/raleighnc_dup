@@ -1,9 +1,0 @@
-_core:
-  default_config_hash: f4COYX3fVB4HtHqe2gCFnAulvcZOm8eQQJcbMaRwKHM
-algorithms:
-  md5: true
-  sha1: false
-  sha256: false
-dedupe: 0
-rehash: true
-autohash: true

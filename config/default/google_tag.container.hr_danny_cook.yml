@@ -5,34 +5,8 @@ dependencies: {  }
 id: hr_danny_cook
 label: 'HR - Danny Cook'
 weight: 0
-container_id: GTM-5QG6M8F
-hostname: www.googletagmanager.com
-data_layer: dataLayer
-include_classes: false
-whitelist_classes: |-
-  google
-  nonGooglePixels
-  nonGoogleScripts
-  nonGoogleIframes
-blacklist_classes: |-
-  customScripts
-  customPixels
-include_environment: false
-environment_id: ''
-environment_token: ''
-path_toggle: 'include listed'
-path_list: |-
-  /careers-jobs-and-volunteering/careers-and-jobs
-  /careers-jobs-and-volunteering/careers-and-jobs-faq
-  /news/2022-02-28-city-raleigh-get-know-us-better
-  /careers-jobs-and-volunteering/city-raleigh-benefits-working-us
-  /careers-jobs-and-volunteering/city-raleigh-meet-few-us
-  /careers-jobs-and-volunteering/city-raleigh-learn-about-some-our-key-jobs
-role_toggle: 'include listed'
-role_list:
-  anonymous: anonymous
-status_toggle: 'exclude listed'
-status_list: |-
-  403
-  404
+tag_container_ids: {  }
+advanced_settings: {  }
+dimensions_metrics: {  }
 conditions: {  }
+events: {  }

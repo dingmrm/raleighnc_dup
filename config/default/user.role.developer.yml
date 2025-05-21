@@ -56,7 +56,6 @@ dependencies:
     - file
     - file_delete
     - filter
-    - google_tag
     - image
     - media
     - metatag
@@ -120,7 +119,6 @@ permissions:
   - 'administer entity browsers'
   - 'administer entityqueue'
   - 'administer filters'
-  - 'administer google tag manager'
   - 'administer image styles'
   - 'administer media'
   - 'administer media display'

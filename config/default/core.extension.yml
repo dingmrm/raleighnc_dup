@@ -36,7 +36,6 @@ module:
   date_popup: 0
   datetime: 0
   datetime_range: 0
-  dblog: 0
   draggableviews: 0
   dropzonejs: 0
   dropzonejs_eb_widget: 0

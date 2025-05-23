@@ -1,5 +1,6 @@
 <?php
 
+/*
 if (isset($_SERVER['PANTHEON_ENVIRONMENT']) && $_SERVER['PANTHEON_ENVIRONMENT'] !== 'live') {
 	if ($_SERVER['HTTP_HOST'] == 'dev-raleighnc.pantheonsite.io' ) {
     header('HTTP/1.0 301 Moved Permanently');
@@ -12,6 +13,7 @@ if (isset($_SERVER['PANTHEON_ENVIRONMENT']) && $_SERVER['PANTHEON_ENVIRONMENT'] 
 		exit();
 	}
 }
+*/
 
 /*
  * Ignore certain module configurations

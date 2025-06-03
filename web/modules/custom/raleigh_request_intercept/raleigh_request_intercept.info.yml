@@ -1,5 +1,5 @@
 name: City of Raleigh - Request Intercept
 type: module
 description: 'Redirects certain paths which cannot be overrided via the redirect module. Mainly used to fix the CMS button in siteimprove while Mercury is not enabled on all content types.'
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^9 || ^10 || ^11
 package: 'Custom'

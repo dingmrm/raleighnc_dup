@@ -12,7 +12,7 @@ third_party_settings:
 name: 'Core Service'
 type: service_core
 description: 'Top-level categorization of services. Ex: Arts and Culture, Community, Safety, Water and Sewer.'
-help: ''
+help: null
 new_revision: true
 preview_mode: 0
 display_submitted: false

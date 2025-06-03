@@ -1,5 +1,5 @@
 name: City of Raleigh - GTranslate
 type: module
 description: Provides a GTranslate integration via a modal window.
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^9 || ^10 || ^11
 package: Custom

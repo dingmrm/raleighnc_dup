@@ -4,5 +4,6 @@ status: true
 dependencies: {  }
 name: 'Place Amenities'
 vid: place_amenities
-description: ''
+description: null
 weight: 0
+new_revision: false

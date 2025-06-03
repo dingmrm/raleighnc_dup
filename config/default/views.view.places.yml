@@ -80,6 +80,7 @@ display:
         type: full
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 20
           total_pages: null
           id: 0
@@ -114,6 +115,7 @@ display:
             general:
               autosubmit: false
               autosubmit_exclude_textfield: true
+              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: false
               allow_secondary: false
               secondary_label: 'Advanced options'
@@ -325,7 +327,6 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
-        - user
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }
@@ -336,21 +337,21 @@ display:
     position: 1
     display_options:
       arguments:
-        field_core_service_target_id_reference:
-          id: field_core_service_target_id_reference
+        field_core_service_target_id:
+          id: field_core_service_target_id
           table: node__field_core_service
-          field: field_core_service_target_id_reference
+          field: field_core_service_target_id
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: numeric
+          plugin_id: entity_target_id
           default_action: ignore
           exception:
             value: all
             title_enable: false
             title: All
           title_enable: true
-          title: "Places: {{ drupal_field('title', 'node', arguments.field_core_service_target_id_reference)|render|striptags }} "
+          title: 'Places: {{ arguments.field_core_service_target_id }}'
           default_argument_type: fixed
           default_argument_options:
             argument: ''
@@ -385,7 +386,6 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
-        - user
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }
@@ -405,7 +405,6 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
-        - user
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }

@@ -1,6 +1,7 @@
 _core:
-  default_config_hash: t5W6QbLZA8s7VAoHDDldhRB2Emm1blOGOOKHMV855Gk
-token: ada5cda324ed4cc99b2eaa7502e272d1
+  default_config_hash: cmVrRx1lohRenVYM-PvUnjxPo-tGVMMmr6lv4B5kpi0
+langcode: en
+token: bcf25764e73f429fb6c8fbe4bdacc8bf
 domain_plugin_id: siteimprovedomain_simple
 prepublish_enabled: false
 api_username: ''

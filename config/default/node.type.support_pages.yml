@@ -11,7 +11,7 @@ third_party_settings:
 name: Support
 type: support_pages
 description: 'This content type is for supporting pages such as: Help, Q&A, Process Steps, Static Content, and other. '
-help: ''
+help: null
 new_revision: true
 preview_mode: 0
 display_submitted: false

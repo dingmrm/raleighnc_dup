@@ -1,4 +1,4 @@
 name: City of Raleigh - Revision Log Required
 description: The module alters the Revision log text field and makes it a required field.
 type: module
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^9 || ^10 || ^11

@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - entity_browser.browser.department_entity_reference
     - filter.format.basic_html
     - filter.format.full_html
     - filter.format.raw_html
@@ -55,8 +56,6 @@ dependencies:
     - file
     - file_delete
     - filter
-    - google_analytics
-    - google_tag
     - image
     - media
     - metatag
@@ -67,6 +66,7 @@ dependencies:
     - path
     - pathauto
     - redirect
+    - redis
     - search
     - shortcut
     - siteimprove
@@ -90,13 +90,13 @@ permissions:
   - 'access department_entity_reference entity browser pages'
   - 'access files overview'
   - 'access own webform configuration'
+  - 'access redis report'
   - 'access shortcuts'
   - 'access site in maintenance mode'
   - 'access site reports'
   - 'access site-wide contact form'
   - 'access user contact forms'
   - 'access user profiles'
-  - 'add JS snippets for google analytics'
   - 'addrow tablefield'
   - 'administer account settings'
   - 'administer advanced pane settings'
@@ -119,8 +119,6 @@ permissions:
   - 'administer entity browsers'
   - 'administer entityqueue'
   - 'administer filters'
-  - 'administer google analytics'
-  - 'administer google tag manager'
   - 'administer image styles'
   - 'administer media'
   - 'administer media display'
@@ -226,7 +224,8 @@ permissions:
   - 'delete any webform'
   - 'delete any webform submission'
   - 'delete config_pages entity'
-  - 'delete files'
+  - 'delete files immediately'
+  - 'delete files override usage'
   - 'delete media'
   - 'delete own webform submission'
   - 'delete paragraph content accolade'
@@ -323,7 +322,6 @@ permissions:
   - 'import tablefield'
   - 'link to any page'
   - 'notify of path changes'
-  - 'opt-in or out of google analytics tracking'
   - 'rebuild tablefield'
   - 'search content'
   - 'select account cancellation method'
@@ -367,7 +365,6 @@ permissions:
   - 'update paragraph content table_search'
   - 'update paragraph content text_and_image'
   - 'update paragraph content video_gallery'
-  - 'use PHP for google analytics tracking visibility'
   - 'use advanced search'
   - 'use ipe with page manager'
   - 'use panels caching features'

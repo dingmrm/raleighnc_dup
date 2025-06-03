@@ -54,7 +54,6 @@ settings:
       stories_web_video: stories_web_video
       video_gallery: video_gallery
       stories_block: stories_block
-      table_search: table_search
       department_directory: department_directory
       key_links: key_links
       grid_boxes: grid_boxes

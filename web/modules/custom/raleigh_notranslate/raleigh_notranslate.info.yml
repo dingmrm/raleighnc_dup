@@ -1,6 +1,6 @@
 name: City of Raleigh - No Translate
 type: module
 description: RaleighNC No translate module for field formatters.
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^9 || ^10 || ^11
 version: '1.0'
 package: 'RaleighNC'

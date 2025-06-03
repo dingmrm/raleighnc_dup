@@ -8,7 +8,7 @@ title: 'Default cron handler'
 id: raleigh_stale_content_cron
 weight: 0
 module: raleigh_stale_content
-callback: raleigh_stale_content_cron
+callback: 'raleigh_stale_content#cron'
 scheduler:
   id: simple
 launcher:

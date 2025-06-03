@@ -1,5 +1,6 @@
 _core:
   default_config_hash: lZDKo7p2TDqp_nhmajtFifLZOvycKDhQofnSKIS8Sk0
+langcode: en
 content_types:
   alert: '1'
   alert_update: '1'
@@ -38,6 +39,7 @@ dialog_settings:
     drupalAutoButtons: false
     dialogClass: lpb-dialog
     resizable: true
+dialog_tray_width: 400
 bundles:
   node:
     alert: alert
@@ -57,3 +59,5 @@ bundles:
     status_alert: status_alert
     support_pages: support_pages
   taxonomy_term: {  }
+rollover_padding_block: '10'
+rollover_padding_inline: '0'

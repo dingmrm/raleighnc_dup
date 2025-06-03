@@ -1,5 +1,6 @@
 _core:
   default_config_hash: U_osGwFmSBlCxLj13jTNB0qVtGbS876-wUPqWc74K6A
+langcode: en
 login_menu_item_title: 'Federated Login'
 logout_menu_item_title: 'Federated Login'
 login_link_title: 'Federated Login'

@@ -10,6 +10,8 @@ dependencies:
     - node.type.service
     - node.type.service_core
     - system.menu.main
+  content:
+    - 'node:organizational_unit:a8083464-93bc-4ec8-8894-d0b3cb648df0'
   module:
     - better_exposed_filters
     - entityqueue
@@ -85,6 +87,7 @@ display:
         type: full
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 60
           total_pages: null
           id: 1
@@ -119,6 +122,7 @@ display:
             general:
               autosubmit: false
               autosubmit_exclude_textfield: true
+              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: false
               allow_secondary: false
               secondary_label: 'Advanced options'
@@ -544,6 +548,7 @@ display:
         type: full
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 12
           total_pages: null
           id: 3
@@ -729,8 +734,6 @@ display:
         - user.permissions
       tags:
         - 'config:entityqueue.entity_queue.core_services'
-        - entity_field_info
-        - views_data
   featured_services_block:
     id: featured_services_block
     display_title: 'Featured Services'
@@ -1023,10 +1026,10 @@ display:
           expose:
             operator_limit_selection: false
             operator_list: {  }
-        field_department_target_id_reference:
-          id: field_department_target_id_reference
+        field_department_target_id:
+          id: field_department_target_id
           table: node__field_department
-          field: field_department_target_id_reference
+          field: field_department_target_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -1036,11 +1039,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_department_target_id_reference_op
+            operator_id: field_department_target_id_op
             label: 'Department:'
             description: ''
             use_operator: false
-            operator: field_department_target_id_reference_op
+            operator: field_department_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: department
@@ -1056,6 +1059,7 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
+              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -1077,10 +1081,10 @@ display:
               view_name: departments
               display_name: entity_reference_1
               arguments: {  }
-        field_core_service_target_id_reference:
-          id: field_core_service_target_id_reference
+        field_core_service_target_id:
+          id: field_core_service_target_id
           table: node__field_core_service
-          field: field_core_service_target_id_reference
+          field: field_core_service_target_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -1090,11 +1094,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_core_service_target_id_reference_op
+            operator_id: field_core_service_target_id_op
             label: 'Service Categories:'
             description: ''
             use_operator: false
-            operator: field_core_service_target_id_reference_op
+            operator: field_core_service_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: services
@@ -1110,6 +1114,7 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
+              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -1348,14 +1353,14 @@ display:
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: numeric
+          plugin_id: entity_target_id
           default_action: default
           exception:
             value: all
             title_enable: false
             title: All
           title_enable: true
-          title: "Services: {{ drupal_field('title', 'node',  arguments.field_core_service_target_id)|render|striptags }}"
+          title: 'Services: {{ arguments.field_core_service_target_id }}'
           default_argument_type: node
           default_argument_options: {  }
           summary_options:
@@ -1374,6 +1379,7 @@ display:
           validate_options: {  }
           break_phrase: false
           not: false
+          target_entity_type_id: node
       filters:
         status:
           id: status
@@ -1474,7 +1480,7 @@ display:
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: numeric
+          plugin_id: entity_target_id
           default_action: 'not found'
           exception:
             value: all
@@ -1502,6 +1508,7 @@ display:
           validate_options: {  }
           break_phrase: false
           not: false
+          target_entity_type_id: node
         nid:
           id: nid
           table: node_field_data

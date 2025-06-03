@@ -82,6 +82,7 @@ display:
         type: full
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 20
           total_pages: null
           id: 0
@@ -116,6 +117,7 @@ display:
             general:
               autosubmit: false
               autosubmit_exclude_textfield: true
+              autosubmit_textfield_minimum_length: 3
               autosubmit_hide: false
               allow_secondary: false
               secondary_label: 'Advanced options'
@@ -429,10 +431,10 @@ display:
           expose:
             operator_limit_selection: false
             operator_list: {  }
-        field_department_target_id_reference:
-          id: field_department_target_id_reference
+        field_department_target_id:
+          id: field_department_target_id
           table: node__field_department
-          field: field_department_target_id_reference
+          field: field_department_target_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -442,11 +444,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_department_target_id_reference_op
+            operator_id: field_department_target_id_op
             label: 'Department:'
             description: ''
             use_operator: false
-            operator: field_department_target_id_reference_op
+            operator: field_department_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: department
@@ -462,6 +464,7 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
+              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -483,10 +486,10 @@ display:
               view_name: departments
               display_name: entity_reference_1
               arguments: {  }
-        field_core_service_target_id_reference:
-          id: field_core_service_target_id_reference
+        field_core_service_target_id:
+          id: field_core_service_target_id
           table: node__field_core_service
-          field: field_core_service_target_id_reference
+          field: field_core_service_target_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -496,11 +499,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_core_service_target_id_reference_op
+            operator_id: field_core_service_target_id_op
             label: 'Core Service:'
             description: ''
             use_operator: false
-            operator: field_core_service_target_id_reference_op
+            operator: field_core_service_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: service
@@ -516,6 +519,7 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
+              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -833,21 +837,21 @@ display:
     display_options:
       fields: {  }
       arguments:
-        field_core_service_target_id_reference:
-          id: field_core_service_target_id_reference
+        field_core_service_target_id:
+          id: field_core_service_target_id
           table: node__field_core_service
-          field: field_core_service_target_id_reference
+          field: field_core_service_target_id
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: numeric
+          plugin_id: entity_target_id
           default_action: default
           exception:
             value: all
             title_enable: false
             title: All
           title_enable: true
-          title: "Projects: {{ drupal_field('title', 'node',  arguments.field_core_service_target_id_reference)|render|striptags }}"
+          title: 'Projects: {{ arguments. field_core_service_target_id }}'
           default_argument_type: node
           default_argument_options: {  }
           summary_options:

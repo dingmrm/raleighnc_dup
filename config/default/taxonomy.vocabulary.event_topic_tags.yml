@@ -4,5 +4,6 @@ status: true
 dependencies: {  }
 name: 'Event Topic Tags'
 vid: event_topic_tags
-description: ''
+description: null
 weight: 0
+new_revision: false

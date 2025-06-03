@@ -387,6 +387,23 @@ display:
             value: 'There are no projects matching your filters. Please try expanding your filter criteria.'
             format: full_html
           tokenize: false
+      sorts:
+        changed:
+          id: changed
+          table: node_field_data
+          field: changed
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: changed
+          plugin_id: date
+          order: DESC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
+          granularity: second
       filters:
         status:
           id: status
@@ -772,8 +789,24 @@ display:
           1: AND
       defaults:
         empty: false
+        sorts: false
         filters: false
         filter_groups: false
+        header: false
+      header:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: '<p class="c-page-title__view-header">Projects are sorted by most recently updated.</p>'
+            format: unrestricted_html
+          tokenize: false
       display_extenders:
         metatag_display_extender: {  }
       path: projects

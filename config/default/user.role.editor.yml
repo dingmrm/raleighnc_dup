@@ -43,7 +43,6 @@ dependencies:
     - paragraphs
     - paragraphs_type_permissions
     - scheduled_transitions
-    - siteimprove
     - system
     - tablefield
     - total_control
@@ -261,7 +260,6 @@ permissions:
   - 'use editor_workflow transition submit_for_review'
   - 'use editorial_workflow transition archive'
   - 'use editorial_workflow transition publish'
-  - 'use siteimprove'
   - 'use text format basic_html'
   - 'use text format full_html'
   - 'use text format restricted_html'

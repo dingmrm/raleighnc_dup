@@ -96,6 +96,12 @@ if (file_exists($site_settings)) {
  */
  $config['automated_cron.settings']['interval'] = 300;
 
+
+$settings['config_exclude_modules'] = [
+  'devel',
+  'devel_generate',
+  'stage_file_proxy',
+];
 /**
  * If there is a local settings file, then include it
  */

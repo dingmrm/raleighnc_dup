@@ -12,8 +12,6 @@ module:
   block_field: 0
   book: 0
   breakpoint: 0
-  bulk_author_update: 0
-  bulk_update_fields: 0
   calendar_view: 0
   captcha: 0
   ckeditor5: 0
@@ -34,7 +32,6 @@ module:
   crop: 0
   csv_serialization: 0
   ctools: 0
-  custom_meta: 0
   date_all_day: 0
   date_popup: 0
   datetime: 0
@@ -58,14 +55,10 @@ module:
   field_group: 0
   field_ui: 0
   file: 0
-  file_browser: 0
   file_delete: 0
-  filehash: 0
   filter: 0
   focal_point: 0
   fullcalendar_view: 0
-  google_analytics: 0
-  google_tag: 0
   help: 0
   history: 0
   honeypot: 0
@@ -75,7 +68,9 @@ module:
   inline_entity_form: 0
   jquery_ui: 0
   jquery_ui_autocomplete: 0
+  jquery_ui_button: 0
   jquery_ui_checkboxradio: 0
+  jquery_ui_controlgroup: 0
   jquery_ui_datepicker: 0
   jquery_ui_menu: 0
   jquery_ui_slider: 0
@@ -90,7 +85,6 @@ module:
   link: 0
   linkchecker: 0
   linkit: 0
-  maintenance200: 0
   masquerade: 0
   maxlength: 0
   media: 0
@@ -103,6 +97,7 @@ module:
   mercury_editor: 0
   mercury_editor_content_lock: 0
   metatag: 0
+  metatag_custom_tags: 0
   metatag_open_graph: 0
   metatag_twitter_cards: 0
   metatag_views: 0
@@ -169,6 +164,7 @@ module:
   siteimprove: 0
   social_media_links: 0
   social_media_links_field: 0
+  standard: 0
   stories_media: 0
   style_options: 0
   svg_image: 0
@@ -192,6 +188,7 @@ module:
   video_embed_media: 0
   viewfield: 0
   views_bulk_operations: 0
+  views_core_entity_reference: 0
   views_data_export: 0
   views_entity_form_field: 0
   views_filters_populate: 0

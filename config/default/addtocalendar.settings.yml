@@ -1,5 +1,6 @@
 _core:
   default_config_hash: Y5b78JEn5e30AOXgU3fp9aHoFipy6aaq8QMXWLxRSP8
+langcode: en
 addtocalendar_show: '1'
 style: blue
 display_text: 'Add to Calendar'

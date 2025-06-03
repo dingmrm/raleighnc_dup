@@ -1,7 +1,7 @@
 name: raleighnc
 type: drupal10
 docroot: web
-php_version: "8.1"
+php_version: "8.3"
 webserver_type: nginx-fpm
 xdebug_enabled: false
 additional_hostnames: []
@@ -12,7 +12,10 @@ database:
 use_dns_when_possible: true
 composer_version: "2"
 web_environment: []
-
+hooks:
+    post-import-db:
+        - exec: drush en stage_file_proxy -y
+        - exec: drush config-set stage_file_proxy.settings origin https://raleighnc.gov
 # Key features of DDEV's config.yaml:
 
 # name: <projectname> # Name of the project, automatically provides

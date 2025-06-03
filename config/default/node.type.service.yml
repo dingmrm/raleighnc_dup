@@ -11,7 +11,7 @@ third_party_settings:
 name: Service
 type: service
 description: 'An individual service that falls into a Core Service category. Ex: Pay Your Water Bill, Trash Collection.'
-help: ''
+help: null
 new_revision: true
 preview_mode: 0
 display_submitted: false

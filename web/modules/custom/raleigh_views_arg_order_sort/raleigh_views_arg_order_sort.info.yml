@@ -1,7 +1,7 @@
 name: City of Raleigh - Raleigh Views Arg Order Sort
 type: module
 description: Sort a view by the order of its arguments.
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^9 || ^10 || ^11
 package: Custom
 dependencies:
   - drupal:views

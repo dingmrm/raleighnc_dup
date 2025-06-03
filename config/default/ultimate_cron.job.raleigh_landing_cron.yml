@@ -8,7 +8,7 @@ title: 'Default cron handler'
 id: raleigh_landing_cron
 weight: 0
 module: raleigh_landing
-callback: raleigh_landing_cron
+callback: 'raleigh_landing#cron'
 scheduler:
   id: simple
 launcher:

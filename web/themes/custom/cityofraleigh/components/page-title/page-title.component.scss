@@ -76,3 +76,9 @@
     margin-right: rem(10px);
   }
 }
+
+.c-page-title__view-header {
+  margin-block-end: $sp-normal;
+  font-family: $ff-serif;
+  @include fs(th);
+}

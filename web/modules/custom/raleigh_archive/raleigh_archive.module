@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * @file
+ */
+
+use Drupal\Core\Database\Query\AlterableInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
 
 /**
@@ -8,13 +13,13 @@ use Drupal\Core\Routing\RouteMatchInterface;
 function raleigh_archive_help($route_name, RouteMatchInterface $route_match) {
   switch ($route_name) {
     case 'help.page.raleigh_archive':
-      return '<p>' . t('Archive News items 3 years and older.') . '</p>';
+      return '<p>' . t('Service to archive content.') . '</p>';
   }
 }
 
 /**
  * Implements hook_cron().
- * 
+ *
  * Query to join the content_moderation_state_field_revision table and filter out the archived content.
  */
 function raleigh_archive_cron() {
@@ -25,10 +30,17 @@ function raleigh_archive_cron() {
 
 /**
  * Implements hook_query_TAG_alter().
- * 
+ *
  * Query to join the content_moderation_state_field_revision table and filter out the archived content.
  */
-function raleigh_archive_query_moderation_tag_alter(Drupal\Core\Database\Query\AlterableInterface $query) {
+function raleigh_archive_query_moderation_tag_alter(AlterableInterface $query) {
   $query->addJoin('LEFT', 'content_moderation_state_field_revision', 'md', 'md.content_entity_revision_id = base_table.vid');
   $query->condition('md.moderation_state', 'archived', '<>');
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function raleigh_archive_uninstall() {
+  \Drupal::state()->delete('raleigh_archive.time_to_archive');
 }

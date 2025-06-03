@@ -1,0 +1,19 @@
+name: Corecon Changelog Update
+
+on:
+  milestone:
+    types: [closed]
+    
+
+jobs:
+    build-changelog:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Checkout Repository 
+            uses: actions/checkout@v3
+          - name: Deploy Composer
+            uses: CORaleigh/aten-actions/.github/actions/pre-deploy-composer-install@main
+            with:
+              composer-install-dev: 'no'
+          - name: Execute Changelog Script
+            run: php scripts/changelog.php $(jq '.milestone.number' "$GITHUB_EVENT_PATH") $(jq '.repository.name' $GITHUB_EVENT_PATH) $(jq '.repository.owner.login' $GITHUB_EVENT_PATH) $(jq '.milestone.due_on' $GITHUB_EVENT_PATH)

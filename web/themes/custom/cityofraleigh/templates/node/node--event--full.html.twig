@@ -120,7 +120,9 @@
       {% if content.field_event_type|field_value %}
       <dl class="c-term-list">
         <dt class="c-term-list__label">{{ "Event Type:"|t }}</dt>
-        <dd class="c-term-list__value">{{ content.field_event_type|field_value }}</dd>
+        {% for item in content.field_event_type|field_value %}
+          <dd class="c-term-list__value">{{ item }}</dd>
+        {% endfor %}
       </dl>
       {% endif %}
       {% if content.field_audience|field_value %}

@@ -34,9 +34,7 @@ function raleigh_stale_content_cron() {
       'alert',
       'service_core',
       'directory_entry',
-      'event',
       'event_series',
-      'news',
       'organizational_unit',
       'page',
       'place',
@@ -50,7 +48,7 @@ function raleigh_stale_content_cron() {
       ->accessCheck(FALSE)
       ->condition('status', 1)
       ->condition('type', $bundles, 'IN')
-      ->condition('changed', strtotime('-6 months'), '<=')
+      ->condition('changed', strtotime('-3 months'), '<=')
       ->sort('uid', 'ASC');
     $nids = $query->execute();
     
@@ -59,8 +57,9 @@ function raleigh_stale_content_cron() {
       $query = \Drupal::entityQuery('node')
       ->accessCheck(TRUE)
       ->condition('status', 1)
+      ->condition('type', $bundles, 'IN')
       ->condition('field_subject_matter_expert', NULL, 'IS NOT NULL')
-      ->condition('changed', strtotime('-6 months'), '<=')
+      ->condition('changed', strtotime('-3 months'), '<=')
       ->sort('uid', 'ASC');
     $nids = $query->execute();
 
@@ -101,23 +100,6 @@ function _send_email_notifications($nids, string $email_notify = "author") {
   if (!empty($nids)) {
     $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nids);
     foreach ($nodes as $node) {
-      $content_type = $node->bundle();
-      // Filter out events types that have passed.
-      if($content_type == "event") {
-        // The field_date is required for events.
-        $field_date = $node->get('field_date')->getValue();
-        $start_date = $field_date[0]['value'];
-        $end_date = $field_date[0]['end_value'];
-        $current_date = date('Y-m-d');
-        // Check end date first for passed date.
-        if(!empty($end_date) && $current_date > $end_date) {
-          continue;
-        }
-        // Or check start date for passed date.
-        if(!empty($start_date) && $current_date > $start_date) {
-          continue;
-        }
-      }
       if($email_notify == "field_subject_matter_expert") {
         $email_to = $node->get('field_subject_matter_expert')->getValue();
         foreach ($email_to as $expert) {
@@ -150,7 +132,7 @@ function _raleigh_stale_content_get_email_text() {
   return t('<p style="font-size: 16px;"> You have been identified as a Subject Matter Expert or are the 
   Original Author/Editor for content on the <a href="https://raleighnc.gov/" target="_blank" >raleighnc.gov</a> pages listed below. 
   It is your responsibility to ensure the content is current and up-to-date. 
-  You are receiving this email because no changes have been made to these pages in over 6 months.</p>
+  You are receiving this email because no changes have been made to these pages in over 3 months.</p>
   <p style="font-size: 16px;">Please review the pages and provide any changes using the 
   <a href="https://raleighnc.service-now.com/sp?id=sc_cat_item&sys_id=fbc25bbf13c4e20054ddb53a6144b041" target="_blank">raleighnc.gov Add/Change Request portal</a>. 
   If no changes are necessary, please use the request portal to notify us of this. We can update the page without making any changes so that you will not be notified weekly that the content is older than 6 months.</p>

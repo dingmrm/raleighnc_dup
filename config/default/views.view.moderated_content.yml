@@ -1920,6 +1920,7 @@ display:
                   author_workflow-draft: author_workflow-draft
                   content_administrator_workflow-draft: content_administrator_workflow-draft
                   editor_workflow-draft: editor_workflow-draft
+                  page_editor_workflow-draft: page_editor_workflow-draft
               2:
                 title: 'Needs Review'
                 operator: in
@@ -1927,6 +1928,7 @@ display:
                   author_workflow-needs_review: author_workflow-needs_review
                   content_administrator_workflow-needs_review: content_administrator_workflow-needs_review
                   editor_workflow-needs_review: editor_workflow-needs_review
+                  page_editor_workflow-needs_review: page_editor_workflow-needs_review
               3:
                 title: 'Needs Approval'
                 operator: in
@@ -1934,6 +1936,7 @@ display:
                   author_workflow-needs_approval: author_workflow-needs_approval
                   content_administrator_workflow-needs_approval: content_administrator_workflow-needs_approval
                   editor_workflow-needs_approval: editor_workflow-needs_approval
+                  page_editor_workflow-needs_approval: page_editor_workflow-needs_approval
               4:
                 title: Rejected
                 operator: in
@@ -1941,13 +1944,6 @@ display:
                   author_workflow-rejected: author_workflow-rejected
                   content_administrator_workflow-rejected: content_administrator_workflow-rejected
                   editor_workflow-rejected: editor_workflow-rejected
-              5:
-                title: Approved
-                operator: in
-                value:
-                  author_workflow-approved: author_workflow-approved
-                  content_administrator_workflow-approved: content_administrator_workflow-approved
-                  editor_workflow-approved: editor_workflow-approved
               6:
                 title: Published
                 operator: in
@@ -1955,13 +1951,15 @@ display:
                   author_workflow-published: author_workflow-published
                   content_administrator_workflow-published: content_administrator_workflow-published
                   editor_workflow-published: editor_workflow-published
-              8:
+                  page_editor_workflow-published: page_editor_workflow-published
+              7:
                 title: Archived
                 operator: in
                 value:
                   author_workflow-archived: author_workflow-archived
                   content_administrator_workflow-archived: content_administrator_workflow-archived
                   editor_workflow-archived: editor_workflow-archived
+                  page_editor_workflow-archived: page_editor_workflow-archived
         uid:
           id: uid
           table: node_field_data

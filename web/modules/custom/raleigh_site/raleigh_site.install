@@ -266,3 +266,44 @@ function raleigh_site_update_9002() {
     ->condition('name', $modules, 'IN')
     ->execute();
 }
+
+
+/**
+ * COR-1754: Archive item on Stale Content review email. 
+ * Fix Page Editor Workflow archived state default revision.
+ */
+function raleigh_site_update_9003() {
+
+  $config = \Drupal::configFactory()->getEditable('workflows.workflow.page_editor_workflow');
+  $type_settings = $config->get('type_settings');
+  $type_settings['states']['archived']['default_revision'] = true;
+  $config->set('type_settings', $type_settings);
+  $config->save();
+  \Drupal::logger('raleigh_site')->notice('Set archived state default_revision to TRUE for page_editor_workflow.');
+
+  // Resave all page nodes to ensure the archived state is set as default revision.
+  $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+  $query = $node_storage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('type', 'page');
+  $nids = $query->execute();
+
+  if (!empty($nids)) {
+    $nodes = $node_storage->loadMultiple($nids);
+    foreach ($nodes as $node) {
+      // Load the node revision.
+      $revision = \Drupal::entityTypeManager()->getStorage('node')->loadRevision($node->getRevisionId());
+      // Save revision without creating a new one.
+      $revision->original = $revision;
+      $revision->setSyncing(TRUE);
+      $revision->save();
+      \Drupal::logger('raleigh_site')->notice('Node with ID @nid has been resaved.', ['@nid' => $node->id()]);
+    }
+
+    \Drupal::logger('raleigh_site')->notice('All page nodes have been resaved to set archived state as default revision.');
+  }
+  else {
+    \Drupal::logger('raleigh_site')->warning('No page nodes found.');
+  }
+
+}

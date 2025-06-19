@@ -110,9 +110,9 @@ function raleigh_site_update_9001() {
     \Drupal::logger('raleigh_site')->notice(t('Saving old data.'));
     // The table data to restore after the update is completed.
     $currentRows = $database->select($table, 'n')
-    ->fields('n')
-    ->execute()
-    ->fetchAll();
+      ->fields('n')
+      ->execute()
+      ->fetchAll();
     \Drupal::logger('raleigh_site')->notice(t('Old data saved.'));
   }
 
@@ -121,9 +121,9 @@ function raleigh_site_update_9001() {
     \Drupal::logger('raleigh_site')->notice(t('Saving old revision data.'));
     // The table data to restore after the update is completed.
     $currentRevisionRows = $database->select($revision_table, 'n')
-    ->fields('n')
-    ->execute()
-    ->fetchAll();
+      ->fields('n')
+      ->execute()
+      ->fetchAll();
     \Drupal::logger('raleigh_site')->notice(t('Old data revision saved.'));
   }
 
@@ -196,7 +196,7 @@ function raleigh_site_update_9001() {
         $field_display = $view_storage->load($bundle_info . '.' . $mode);
 
         $field_display->setComponent($config['field_name'], $settings)
-        ->save();
+          ->save();
       }
     }
     else {
@@ -211,7 +211,7 @@ function raleigh_site_update_9001() {
         /** @var Drupal\Core\Entity\Display\EntityFormDisplayInterface $form_display */
         $form_display = $form_storage->load($bundle_info . '.' . $mode);
         $form_display->setComponent($config['field_name'], $settings)
-        ->save();
+          ->save();
       }
     }
     else {
@@ -225,8 +225,8 @@ function raleigh_site_update_9001() {
     foreach ($currentRows as $row) {
       $field_values = array_intersect_key((array) $row, $properties);
       $database->insert($table)
-      ->fields($field_values)
-      ->execute();
+        ->fields($field_values)
+        ->execute();
     }
     \Drupal::logger('raleigh_site')->notice(t('Inserted data into new field.'));
   }
@@ -236,8 +236,8 @@ function raleigh_site_update_9001() {
     foreach ($currentRevisionRows as $row) {
       $field_values = array_intersect_key((array) $row, $properties);
       $database->insert($revision_table)
-      ->fields($field_values)
-      ->execute();
+        ->fields($field_values)
+        ->execute();
     }
     \Drupal::logger('raleigh_site')->notice(t('Inserted revision data into new field.'));
   }
@@ -265,37 +265,4 @@ function raleigh_site_update_9002() {
     ->condition('collection', 'system.schema')
     ->condition('name', $modules, 'IN')
     ->execute();
-}
-
-
-/**
- * COR-1754: Archive item on Stale Content review email. 
- * Fix Page Editor Workflow archived state default revision.
- */
-function raleigh_site_deploy_resave_page_content_archived() {
-  // Resave all page nodes to ensure the archived state is set as default revision.
-  $node_storage = \Drupal::entityTypeManager()->getStorage('node');
-  $query = $node_storage->getQuery()
-    ->accessCheck(FALSE)
-    ->condition('type', 'page');
-  $nids = $query->execute();
-
-  if (!empty($nids)) {
-    $nodes = $node_storage->loadMultiple($nids);
-    foreach ($nodes as $node) {
-      // Load the node revision.
-      $revision = \Drupal::entityTypeManager()->getStorage('node')->loadRevision($node->getRevisionId());
-      // Save revision without creating a new one.
-      $revision->original = $revision;
-      $revision->setSyncing(TRUE);
-      $revision->save();
-      \Drupal::logger('raleigh_site')->notice('Node with ID @nid has been resaved.', ['@nid' => $node->id()]);
-    }
-
-    \Drupal::logger('raleigh_site')->notice('All page nodes have been resaved to set archived state as default revision.');
-  }
-  else {
-    \Drupal::logger('raleigh_site')->warning('No page nodes found.');
-  }
-
 }

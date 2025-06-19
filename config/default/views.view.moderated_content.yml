@@ -1944,7 +1944,8 @@ display:
                   author_workflow-rejected: author_workflow-rejected
                   content_administrator_workflow-rejected: content_administrator_workflow-rejected
                   editor_workflow-rejected: editor_workflow-rejected
-              6:
+                  page_editor_workflow-rejected: page_editor_workflow-rejected
+              5:
                 title: Published
                 operator: in
                 value:
@@ -1952,7 +1953,7 @@ display:
                   content_administrator_workflow-published: content_administrator_workflow-published
                   editor_workflow-published: editor_workflow-published
                   page_editor_workflow-published: page_editor_workflow-published
-              7:
+              6:
                 title: Archived
                 operator: in
                 value:

@@ -272,15 +272,7 @@ function raleigh_site_update_9002() {
  * COR-1754: Archive item on Stale Content review email. 
  * Fix Page Editor Workflow archived state default revision.
  */
-function raleigh_site_update_9003() {
-
-  $config = \Drupal::configFactory()->getEditable('workflows.workflow.page_editor_workflow');
-  $type_settings = $config->get('type_settings');
-  $type_settings['states']['archived']['default_revision'] = true;
-  $config->set('type_settings', $type_settings);
-  $config->save();
-  \Drupal::logger('raleigh_site')->notice('Set archived state default_revision to TRUE for page_editor_workflow.');
-
+function raleigh_site_deploy_resave_page_content_archived() {
   // Resave all page nodes to ensure the archived state is set as default revision.
   $node_storage = \Drupal::entityTypeManager()->getStorage('node');
   $query = $node_storage->getQuery()

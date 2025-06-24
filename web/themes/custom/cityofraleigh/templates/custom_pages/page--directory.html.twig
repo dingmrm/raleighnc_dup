@@ -5,6 +5,9 @@
 {{ attach_library('cityofraleigh/menu') }}
 {{ attach_library('cityofraleigh/section-header') }}
 
+{% set today = "now"|date("Y-m-d") %}
+{% set july = "now"|date("Y") ~ "-07-01" %}
+
 <div class="c-directory-page">
 
   <!-- Staff Directory Title -->
@@ -127,28 +130,28 @@
                 <option value="City Attorney">City Attorney</option>
                 <option value="City Clerk">City Clerk</option>
                 <option value="Communications">Communications</option>
-                <!-- <option value="City Council">City Council</option> -->
-                <!-- <option value="City Manager">City Manager</option> -->
-                <!--<option value="Development Services">Development Services
-                </option>-->
+                {% if today >= july %}
+                  <option value="Community Engagement">Community Engagement</option>
+                  <option value="Economic and Social Advancement">Economic and Social Advancement</option>
+                {% endif %}
                 <option value="Emergency Communications">Emergency Communications</option>
                 <option value="Engineering Services">Engineering Services</option>
-                <option value="Equity and Inclusion">Equity and Inclusion</option>
+                {% if today < july %}
+                  <option value="Equity and Inclusion">Equity and Inclusion</option>
+                {% endif %}
                 <option value="Finance">Finance</option>
                 <option value="Fire">Fire</option>
                 <option value="Human Resources">Human Resources</option>
                 <option value="Housing and Neighborhoods">Housing and Neighborhoods</option>
                 <option value="Information Technology">Information Technology</option>
                 <option value="Internal Audit">Internal Audit</option>
-                <!-- <option value="Office of Equity and Inclusion">Office of Equity and Inclusion</option> -->
-                <!-- <option value="Office of Economic Development">Office of Economic Development</option> -->
                 <option value="Office of the City Manager">Office of the City Manager</option>
                 <option value="Office of Community Engagement">Office of Community Engagement</option>
                 <option value="Office of Special Events">Office of Special Events</option>
                 <option value="Office Strategy and Innovation">Office of Strategy and Innovation</option>
                 <option value="Planning and Development">Planning and Development</option>
                 <option value="Police">Police</option>
-				<option value="Public Utilities">Public Utilities</option>
+				        <option value="Public Utilities">Public Utilities</option>
                 <option value="Parks and Recreation">Parks and Recreation</option>
                 <option value="Raleigh Convention Center">Raleigh Convention Center</option>
                 <option value="Solid Waste Services">Solid Waste Services</option>

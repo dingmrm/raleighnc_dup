@@ -110,9 +110,9 @@ function raleigh_site_update_9001() {
     \Drupal::logger('raleigh_site')->notice(t('Saving old data.'));
     // The table data to restore after the update is completed.
     $currentRows = $database->select($table, 'n')
-    ->fields('n')
-    ->execute()
-    ->fetchAll();
+      ->fields('n')
+      ->execute()
+      ->fetchAll();
     \Drupal::logger('raleigh_site')->notice(t('Old data saved.'));
   }
 
@@ -121,9 +121,9 @@ function raleigh_site_update_9001() {
     \Drupal::logger('raleigh_site')->notice(t('Saving old revision data.'));
     // The table data to restore after the update is completed.
     $currentRevisionRows = $database->select($revision_table, 'n')
-    ->fields('n')
-    ->execute()
-    ->fetchAll();
+      ->fields('n')
+      ->execute()
+      ->fetchAll();
     \Drupal::logger('raleigh_site')->notice(t('Old data revision saved.'));
   }
 
@@ -196,7 +196,7 @@ function raleigh_site_update_9001() {
         $field_display = $view_storage->load($bundle_info . '.' . $mode);
 
         $field_display->setComponent($config['field_name'], $settings)
-        ->save();
+          ->save();
       }
     }
     else {
@@ -211,7 +211,7 @@ function raleigh_site_update_9001() {
         /** @var Drupal\Core\Entity\Display\EntityFormDisplayInterface $form_display */
         $form_display = $form_storage->load($bundle_info . '.' . $mode);
         $form_display->setComponent($config['field_name'], $settings)
-        ->save();
+          ->save();
       }
     }
     else {
@@ -225,8 +225,8 @@ function raleigh_site_update_9001() {
     foreach ($currentRows as $row) {
       $field_values = array_intersect_key((array) $row, $properties);
       $database->insert($table)
-      ->fields($field_values)
-      ->execute();
+        ->fields($field_values)
+        ->execute();
     }
     \Drupal::logger('raleigh_site')->notice(t('Inserted data into new field.'));
   }
@@ -236,8 +236,8 @@ function raleigh_site_update_9001() {
     foreach ($currentRevisionRows as $row) {
       $field_values = array_intersect_key((array) $row, $properties);
       $database->insert($revision_table)
-      ->fields($field_values)
-      ->execute();
+        ->fields($field_values)
+        ->execute();
     }
     \Drupal::logger('raleigh_site')->notice(t('Inserted revision data into new field.'));
   }

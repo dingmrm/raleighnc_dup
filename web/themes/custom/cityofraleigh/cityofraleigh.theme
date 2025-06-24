@@ -425,7 +425,7 @@ function cityofraleigh_preprocess_node(array &$variables) {
     if( strlen( $name ) == 0 ) {
 
       // Set our name for no code found
-      $name = 'View all topics';
+      $name = 'Enter your email to view all topics';
     }
 
     if (!empty($name)) {

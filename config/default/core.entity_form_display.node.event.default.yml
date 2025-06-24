@@ -30,6 +30,7 @@ dependencies:
     - field.field.node.event.field_topic_event_type
     - field.field.node.event.field_virtual_event
     - node.type.event
+    - workflows.workflow.author_workflow
   module:
     - addtocalendar
     - content_moderation
@@ -123,7 +124,9 @@ content:
     weight: 27
     region: content
     settings:
+      view_mode: default
       preview_view_mode: default
+      form_display_mode: default
       nesting_depth: 0
       require_layouts: 0
       empty_message: ''
@@ -186,7 +189,7 @@ content:
       element_type: select
     third_party_settings: {  }
   field_event_type:
-    type: options_select
+    type: options_buttons
     weight: 1
     region: content
     settings: {  }

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "71b74bd2fe0583eae8d9ba03722df731",
+    "content-hash": "6e46c967f40f3a95da9ceeef1cefb9e0",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -7004,28 +7004,28 @@
         },
         {
             "name": "drupal/mercury_editor_content_lock",
-            "version": "1.0.0-alpha1",
+            "version": "1.0.0-alpha2",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/mercury_editor_content_lock.git",
-                "reference": "1.0.0-alpha1"
+                "reference": "1.0.0-alpha2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/mercury_editor_content_lock-1.0.0-alpha1.zip",
-                "reference": "1.0.0-alpha1",
-                "shasum": "ce576a74110fc5257737e6d89dda6971e342785a"
+                "url": "https://ftp.drupal.org/files/projects/mercury_editor_content_lock-1.0.0-alpha2.zip",
+                "reference": "1.0.0-alpha2",
+                "shasum": "d460b94aa47d425d0a4354baebacf415e440a67e"
             },
             "require": {
                 "drupal/content_lock": "*",
-                "drupal/core": "^9.4 || ^10",
+                "drupal/core": "^9.4 || ^10 || ^11",
                 "drupal/mercury_editor": "*"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.0.0-alpha1",
-                    "datestamp": "1690794188",
+                    "version": "1.0.0-alpha2",
+                    "datestamp": "1750724526",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Project has not opted into security advisory coverage!"

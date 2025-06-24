@@ -294,9 +294,6 @@
         "drupal/mercury_editor": {
           "Issue #3508661: Ajax error when adding some paragraph types": "https://git.drupalcode.org/project/mercury_editor/-/merge_requests/112/diffs.patch"
         },
-        "drupal/mercury_editor_content_lock": {
-          "Issue #3519622: fetchLock first arguement must be EntityTypeInterface, string given": "https://git.drupalcode.org/project/mercury_editor_content_lock/-/merge_requests/2.patch"
-        },
         "drupal/linkit": {
           "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2023-10-05/linkit-2877535-64.patch"
         },

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6e46c967f40f3a95da9ceeef1cefb9e0",
+    "content-hash": "b9c2fe4db446ebddc33233aecb3efcbd",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -100,7 +100,7 @@
             "version": "1.8.1",
             "source": {
                 "type": "git",
-                "url": "git@github.com:bgrins/spectrum.git",
+                "url": "https://github.com/bgrins/spectrum.git",
                 "reference": "9aa028de7e8039c41ac792485a928edb97d4ac40"
             },
             "dist": {

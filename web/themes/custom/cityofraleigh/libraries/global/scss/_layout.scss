@@ -5,6 +5,14 @@
 // Classes to help apply layout
 //
 
+// COR-1760: Hide empty regions on the front-end.
+// This is to prevent empty regions from taking up space in the layout.
+// This may have adverse effects on any two column layouts that
+// only have content in one region.
+.layout__region:empty {
+  display: none !important;
+}
+
 // Set the page width.
 .l--constrained {
   @include box--constrained;
@@ -20,7 +28,7 @@
       margin-top: rem(60px);
     }
     iframe {
-      max-width: 100%; 
+      max-width: 100%;
     }
   }
 }

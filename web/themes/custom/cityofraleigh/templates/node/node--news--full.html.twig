@@ -43,12 +43,12 @@
             %}
           </div>
 
-          {# Check if the time difference is more than one year (31536000 seconds) #}
-          {% if time_difference > 31536000 %}
+          {# Check if the time difference is more than 6 months old (15768000 seconds) #}
+          {% if time_difference > 15768000 %}
             {# Content is more than one year old #}
             {%
               include '@cityofraleigh-components/content-status/content-status.twig' with {
-                text: 'This news article is more than a year old.'|t
+                text: 'This news article is more than 6 months old.'|t
               }
             %}
           {% endif %}

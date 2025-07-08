@@ -106,12 +106,6 @@
           <dd class="c-term-list__value">{{ content.field_division_or_service_unit|field_value }}</dd>
         </dl>
       {% endif %}
-      {% if content.field_boards_commissions_or_comm|field_value %}
-        <dl class="c-term-list">
-          <dt class="c-term-list__label">{{ "Board, Commission or Committee:"|t }}</dt>
-          <dd class="c-term-list__value">{{ content.field_boards_commissions_or_comm|field_value }}</dd>
-        </dl>
-      {% endif %}
       {% if content.field_supported_services|field_value %}
         <dl class="c-term-list">
           <dt class="c-term-list__label">{{ "Related Services:"|t }}</dt>

@@ -1,11 +1,19 @@
 <?php
 function raleigh_directory_theme($existing, $type, $theme, $path){
+  $departmentSelect = 'BANANS';
+
   return [
     'popular_results' => [
       'variables' => [
         'label' => NULL,
         'results' => NULL,
       ]
-    ]
+      ],
+      'directory_template' => [
+        'variables' => [
+          'departments' => $departmentSelect,
+        ],
+        'template' => 'directory-template',
+      ],
   ];
 }

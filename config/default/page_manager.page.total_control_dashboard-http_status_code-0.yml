@@ -20,7 +20,7 @@ id: total_control_dashboard-http_status_code-0
 label: Dashboard
 description: null
 use_admin_theme: null
-path: null
+path: '#'
 access_logic: and
 access_conditions: {  }
 parameters: {  }

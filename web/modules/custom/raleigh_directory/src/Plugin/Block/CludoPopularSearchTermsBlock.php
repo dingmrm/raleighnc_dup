@@ -155,7 +155,7 @@ class CludoPopularSearchTermsBlock extends BlockBase implements ContainerFactory
 	$build['content'] = [
       '#theme' => 'popular_results',
       '#label' => t('Popular Results'),
-	  '#results' => $results,
+	    '#results' => $results,
       '#cache' => [
         // Cache results for 24hrs.
         'max_age' => 86400,

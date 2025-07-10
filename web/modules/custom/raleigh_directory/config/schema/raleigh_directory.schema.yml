@@ -41,7 +41,7 @@ raleigh_directory.settings:
         title:
           type: string
           label: 'Title'
-    departments:
+    departmentOptions:
       type: mapping
       label: 'Departments'
       mapping:

@@ -118,14 +118,11 @@
             <div
               class="js-form-item form-item js-form-type-select form-item-department js-form-item-directory">
               <label for="staff-department-input">Department:</label>
-              <select data-drupal-selector="edit-department"
-                id="staff-department-input" name="Department"
-                class="form-select">
-                {#}
-                {% for department in departments %}
-                  <option value="{{ department.id }}">{{ department.name }}</option>
+              <select data-drupal-selector="edit-department" id="staff-department-input" name="Department" class="form-select">
+                <option value="" selected="selected">All Departments</option>
+                {% for departmentOptions in departmentSelect %}
+                  <option value="{{ departmentOptions.id }}">{{ departmentOptions.name }}</option>
                 {% endfor %}
-                 #}    
               </select>
             </div>
 
@@ -134,7 +131,6 @@
               <input type="submit" id="staff-search-submit" value="Search"
                 class="button js-form-submit form-submit">
             </div>
-
           </div>
         </div>
       </form>

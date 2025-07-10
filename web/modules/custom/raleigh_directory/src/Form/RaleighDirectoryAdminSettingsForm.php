@@ -365,11 +365,14 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			$form_state->set( 'title_count', $titles_count );
 		}
 
+		
 		// Get the html ID of the "edit-users" element
 		$wrapper_id = Html::getUniqueId( 'edit-titles' );		
 
-		// Get the html ID of the "edit-users" element
+		/*
+		// Get the html ID of the "edit-hidden" element
 		$wrapper_id = Html::getUniqueId( 'edit-hidden' );		
+		*/
 
 		// Check if we have set a status for the title details collapable widget
 		$titleDetails = $form_state->get( 'title_details' );
@@ -449,6 +452,114 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			],
 		];			
 
+		/*
+		 * ---------------------------------------------------------
+		 * DEPARTMENT SELECT
+		 * ---------------------------------------------------------
+		 */		
+
+		// Get the value of department_count, if it is set
+		$department_count = $form_state->get( 'department_count' );
+
+		// If department_count is null, we are loading the page for the first time
+		if( $department_count === null ) {
+
+			// Load the config for departments
+			$departments = json_decode( $config->get( 'departmentOptions' ) );
+			
+			// If there were no departments set, set the value to 1 to show the empty row
+			$department_count = empty( $departments ) ? 0 : count( $departments );
+
+			// Update the form state
+			$form_state->set( 'department_count', $department_count );
+		}
+
+		// Get the html ID of the "edit-departments" element
+		$wrapper_id = Html::getUniqueId( 'edit-departments' );
+
+		// Check if we have set a status for the department details collapable widget
+		$departmentDetails = $form_state->get( 'department_details' );	
+
+		// No data found for the department details widget
+		if( $departmentDetails === null ) {	
+
+			// Set that we haven't opened the department details tab
+			$form_state->set( 'department_details', false );
+		}	
+
+		// Display the department form
+		$form[ 'department' ] = [
+			'#type' => 'details',
+			'#tree' => TRUE,
+			'#title' => $this->t( 'Department Select Options' ),
+			'#open' => $departmentDetails,
+			'#prefix' => '<div id="'. $wrapper_id .'">',
+			'#description' => $this->t( 'Departments names and AD values to populate the department select form filter with. These will be automatically alphabetized upon saving the form.' ),
+			'#suffix' => '</div>',
+		];	
+
+		// Set up the department table
+		$form[ 'department' ][ 'table' ] = [
+			'#type' => 'table',
+			'#tree' => TRUE,
+			'#header' => array(
+				$this->t( 'AD Value' ),
+				$this->t( 'Visible Name' ),
+			),
+		];
+
+		// Loop through all of the departments
+		for ($i = 0; $i < $department_count; $i++) {
+
+			// Check if we have an array of hidden IDs and if so, if this item is in that array
+			if( is_array( $form_state->get( 'remove_department_ids' ) ) && in_array( $i, $form_state->get( 'remove_department_ids' ) ) ) {
+
+				// Don't display this row
+				continue;
+			}
+
+			$form[ 'department' ][ 'table' ][ $i ][ 'id' ] = [
+				'#default_value' => ( $departments[ $i ]->id ?? '' ),
+				'#size' => 50,
+				'#type' => 'textfield',
+			];
+
+			$form[ 'department' ][ 'table' ][ $i ][ 'name' ] = [
+				'#default_value' => ( $departments[ $i ]->name ?? '' ),
+				'#size' => 50,
+				'#type' => 'textfield',
+			];
+			
+			// If there are more than one row, we need to show the remove button
+			if( $department_count > 0 ) {
+				$form[ 'department' ][ 'table' ][ $i ][ 'remove' ] = [
+					'#type' => 'submit',
+					'#name' => 'remove_department_ids_'.$i,
+					'#buttonType' => 'department',
+					'#value' => $this->t( 'Remove' ),
+					'#submit' => ['::removeCallback'],
+					'#limit_validation_errors' => [],
+					'#ajax' => [
+						'callback' => '::fieldCallback',
+						'wrapper' => $wrapper_id,
+					],
+				];			
+			}
+		}
+
+		// Add the add user button to our form
+		$form[ 'department' ][ 'add_department' ] = [
+			'#type' => 'submit',
+			'#value' => $this->t('Add Select Option'),
+			'#buttonType' => 'department',
+			'#name' => '_add_department',
+			'#submit' => [ '::addCallback' ],
+			'#ajax' => [
+				'callback' => '::fieldCallback',
+				'wrapper' => $wrapper_id,
+				'effect' => 'fade',
+			],
+		];
 
 		// Return our form
 		return parent::buildForm($form, $form_state);
@@ -463,6 +574,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 		$injections = $this->parseInjections( $form_state->getValue( [ 'injection', 'table' ] ) );
 		$hidden = $this->parseHidden( $form_state->getValue( [ 'hidden', 'table' ] ) );
 		$titles = $this->parseTitles( $form_state->getValue( [ 'title', 'table' ] ) );
+		$departmentOptions = $this->parseDepartments( $form_state->getValue( [ 'department', 'table' ] ) );
 
 		// Only save tennant / client / secret config if data was entered in them
 		if( strlen( $form_state->getValue( 'tennant' ) ) > 0 ) {
@@ -477,13 +589,13 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 			$this->config(static::SETTINGS)->set( 'client_secret', $form_state->getValue( 'secret' ) );
 		}
 
-
 		// Retrieve the configuration.
 		$this->config(static::SETTINGS)
 			// Set the submitted configuration setting.
 			->set( 'injections', $injections )
 			->set( 'hidden', $hidden )
 			->set( 'titles', $titles )
+			->set( 'departmentOptions', $departmentOptions )
 			->save();
 
 		// Trigger the parent submit form
@@ -573,7 +685,7 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 	 */
 	private function parseInjections( $injections ) {
 
-		\Drupal::logger('my_module')->notice( '<pre>' . print_r( $injections, 1 ) . '</pre>');
+//		\Drupal::logger('my_module')->notice( '<pre>' . print_r( $injections, 1 ) . '</pre>');
 
 
 		// Return empty if there's no data in the form for this field
@@ -666,5 +778,41 @@ class RaleighDirectoryAdminSettingsForm extends ConfigFormBase {
 
 		// Return a JSON encoded version of the data
 		return json_encode( $titles );
+	}
+
+	/*
+	 * Parse the departments into json so we can easily store it
+	 */
+	private function parseDepartments( $departments ) {
+		
+		// Return empty if there's no data in the form for this field
+		if( !is_array( $departments ) ) {
+			return json_encode( '' );
+		}
+
+		// Set up an empty array to hold our users
+		$departmentsArray = [];
+
+		// Loop through each of the users to inject
+		foreach( $departments as $key => $value ) {
+
+			// We only care if it has an integer key
+			if( is_int( $key ) ) {
+
+				// Push the data for the injected user onto the user array
+				$departmentsArray[] = [
+					'id' => $value[ 'id' ],
+					'name' => $value[ 'name' ],
+				];
+			}
+		}
+
+		// Sort the departments by name
+		usort( $departmentsArray, function( $a, $b ) {
+			return strcmp( $a[ 'name' ], $b[ 'name' ] );
+		} );
+
+		// Return a JSON encoded version of the data
+		return json_encode( $departmentsArray );
 	}
 }

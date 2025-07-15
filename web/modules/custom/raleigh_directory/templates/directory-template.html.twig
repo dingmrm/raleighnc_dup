@@ -121,7 +121,7 @@
               <select data-drupal-selector="edit-department" id="staff-department-input" name="Department" class="form-select">
                 <option value="" selected="selected">All Departments</option>
                 {% for departmentOptions in departmentSelect %}
-                  <option value="{{ departmentOptions.id }}">{{ departmentOptions.name }}</option>
+                  <option value="{{ departmentOptions.name }}">{{ departmentOptions.name }}</option>
                 {% endfor %}
               </select>
             </div>

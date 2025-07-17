@@ -75,12 +75,9 @@
           </div>
         {% endif %}
 
-        {% if content.field_content_primary|field_value is not empty %}
-          <div class="c-directory-full__content-primary">
-            <div class="label">{{ 'Content Primary'|t }}</div>
-            {{ content.field_content_primary|field_value }}
-          </div>
-        {% endif %}
+        <div class="c-directory-full__content-primary">
+          {{ content.field_content_primary }}
+        </div>
 
         {% if content.body|field_value is not empty %}
           <div class="c-directory-full__about">

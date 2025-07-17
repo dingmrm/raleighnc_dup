@@ -76,7 +76,8 @@
   }
 }
 
-.c-directory-full__about {
+.c-directory-full__about,
+.c-directory-full__content-primary {
 
   @include bp(large) {
     grid-column: 1/13;

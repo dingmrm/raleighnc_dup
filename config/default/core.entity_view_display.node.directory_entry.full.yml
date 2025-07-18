@@ -24,7 +24,7 @@ dependencies:
     - field.field.node.directory_entry.field_terms_serving
     - node.type.directory_entry
   module:
-    - entity_reference_revisions
+    - layout_paragraphs
     - text
     - user
 id: node.directory_entry.full
@@ -58,7 +58,7 @@ content:
     weight: 9
     region: content
   field_content_primary:
-    type: entity_reference_revisions_entity_view
+    type: layout_paragraphs
     label: hidden
     settings:
       view_mode: full

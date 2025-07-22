@@ -561,6 +561,79 @@ function raleigh_site_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $
 
   }
 
+  // Only apply common field weighting to node forms
+  if (strpos($form_id, 'node_') === 0 && (strpos($form_id, '_form') !== false || strpos($form_id, '_edit_form') !== false)) {
+    
+    // Common form fields in all content types.
+    $common_fields = [
+      'meta',
+      'author',
+      'moderation_state',
+      'options',
+      'revision_log',
+      'field_subject_matter_expert'
+    ];
+
+    // Add a process callback to ensure weights are set after all other form alterations
+    $form['#process'][] = '_raleigh_site_set_field_weights';
+    // Also add an after_build callback for fields that might be added later
+    $form['#after_build'][] = '_raleigh_site_set_field_weights_after_build';
+    $form['#raleigh_common_fields'] = $common_fields;
+  }
+
+
+}
+
+/**
+ * Process callback to set field weights for common fields.
+ * 
+ * This runs after all form alterations to ensure weights are applied consistently.
+ */
+function _raleigh_site_set_field_weights($form, FormStateInterface $form_state) {
+  if (isset($form['#raleigh_common_fields'])) {
+    $common_fields = $form['#raleigh_common_fields'];
+    
+    // Set consistent negative weights for common fields to ensure they appear at top
+    $base_weight = -1000;
+    foreach ($common_fields as $index => $field) {
+      if (isset($form[$field])) {
+        // Set incremental weights starting from -1000 to ensure they stay at the top
+        $form[$field]['#weight'] = $base_weight + $index;
+        // add them all part of the same group to ensure they are processed together
+        $form[$field]['#group'] = 'raleigh_common_fields';
+      }
+    }
+    
+  }
+  
+  return $form;
+}
+
+/**
+ * After build callback to set field weights for common fields that might be added later.
+ * 
+ * This runs after all form processing to catch fields added by other modules.
+ */
+function _raleigh_site_set_field_weights_after_build($form, FormStateInterface $form_state) {
+  if (isset($form['#raleigh_common_fields'])) {
+    $common_fields = $form['#raleigh_common_fields'];
+    
+    // Set consistent negative weights for common fields to ensure they appear at top
+    $base_weight = -1000;
+    foreach ($common_fields as $index => $field) {
+      if (isset($form[$field])) {
+        // Only update weight if it hasn't been set to a very negative value already
+        if (!isset($form[$field]['#weight']) || $form[$field]['#weight'] > -500) {
+          $form[$field]['#weight'] = $base_weight + $index;
+        }
+      }
+    }
+    
+    // Clean up the temporary property
+    unset($form['#raleigh_common_fields']);
+  }
+  
+  return $form;
 }
 
 /**

@@ -576,8 +576,6 @@ function raleigh_site_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $
 
     // Add a process callback to ensure weights are set after all other form alterations
     $form['#process'][] = '_raleigh_site_set_field_weights';
-    // Also add an after_build callback for fields that might be added later
-    $form['#after_build'][] = '_raleigh_site_set_field_weights_after_build';
     $form['#raleigh_common_fields'] = $common_fields;
   }
 
@@ -604,33 +602,6 @@ function _raleigh_site_set_field_weights($form, FormStateInterface $form_state) 
       }
     }
     
-  }
-  
-  return $form;
-}
-
-/**
- * After build callback to set field weights for common fields that might be added later.
- * 
- * This runs after all form processing to catch fields added by other modules.
- */
-function _raleigh_site_set_field_weights_after_build($form, FormStateInterface $form_state) {
-  if (isset($form['#raleigh_common_fields'])) {
-    $common_fields = $form['#raleigh_common_fields'];
-    
-    // Set consistent negative weights for common fields to ensure they appear at top
-    $base_weight = -1000;
-    foreach ($common_fields as $index => $field) {
-      if (isset($form[$field])) {
-        // Only update weight if it hasn't been set to a very negative value already
-        if (!isset($form[$field]['#weight']) || $form[$field]['#weight'] > -500) {
-          $form[$field]['#weight'] = $base_weight + $index;
-        }
-      }
-    }
-    
-    // Clean up the temporary property
-    unset($form['#raleigh_common_fields']);
   }
   
   return $form;

@@ -172,20 +172,19 @@
       </div>
     </div>
   </div>
-
-  {% if drupal_view_result('projects_by_relation', 'by_core_service', content.field_core_service|field_target_entity.id()) %}
+{% if core_service_entities_string and drupal_view_result('projects_by_relation', 'by_core_service', core_service_entities_string) %}
     <div class="o-layout--section">
-      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
-        text: 'Related Projects'|t,
-        link: {
-          text: 'All projects'|t,
-          url: '/projects',
-        },
-        modifiers: ['ruled']
-      } %}
-      {{ drupal_view('projects_by_relation', 'by_core_service', content.field_core_service|field_target_entity.id()) }}
-    </div>
-  {% endif %}
+    {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+      text: 'Related Projects'|t,
+      link: {
+        text: 'All projects'|t,
+        url: '/projects',
+      },
+      modifiers: ['ruled']
+    } %}
+    {{ drupal_view('projects_by_relation', 'by_core_service', core_service_entities_string) }}
+  </div>
+{% endif %}
   <div class="o-layout-sidebar-after o-layout-v-inset--top">
 
   </div>

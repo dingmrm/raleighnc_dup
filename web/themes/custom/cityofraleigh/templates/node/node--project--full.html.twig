@@ -172,20 +172,8 @@
       </div>
     </div>
   </div>
-
-{# Set up core service entities for related projects #}
-{# Check if the node has a field_core_service and extract target IDs #}
-{% set core_service_entities_string = '' %}
-{% if node.field_core_service is not empty %}
-  {% set core_service_entities = [] %}
-  {% for item in node.field_core_service %}
-    {% set core_service_entities = core_service_entities|merge([item.value.target_id]) %}
-  {% endfor %}
-  {% set core_service_entities_string = core_service_entities|join(',') %}
-{% endif %}
-{# Display related projects if core service entities are defined and the view returns results #}
-{% if core_service_entities_string is defined and core_service_entities_string and drupal_view_result('projects_by_relation', 'by_core_service', core_service_entities_string) %}
-  <div class="o-layout--section">
+{% if core_service_entities_string and drupal_view_result('projects_by_relation', 'by_core_service', core_service_entities_string) %}
+    <div class="o-layout--section">
     {% include '@cityofraleigh-components/section-header/section-header.twig' with {
       text: 'Related Projects'|t,
       link: {

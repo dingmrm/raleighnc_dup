@@ -495,20 +495,6 @@ function raleigh_site_page_attachments(array &$page) {
 }
 
 /**
- * Impletements hook_swiftmailer_alter
- */
-/*
-function raleigh_site_swiftmailer_alter( Swift_Mailer &$swiftMailer, Swift_Message &$swiftMessage, $message ) {
-  $transport = $swiftMailer->getTransport();
-  $transport->setStreamOptions([
-    'ssl' => ['allow_self_signed' => true, 'verify_peer' => false],
-  ]);
-
-  $swiftMailer = (new Swift_Mailer($transport));
-}
-*/
-
-/**
  * Implements hook_form_alter()
  *
  * Since the date field has data in it, we can't change it to require the end date. This will require an
@@ -561,49 +547,42 @@ function raleigh_site_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $
 
   }
 
-  // Only apply common field weighting to node forms
+  // Only apply common field weighting to node edit forms.
   if (strpos($form_id, 'node_') === 0 && (strpos($form_id, '_form') !== false || strpos($form_id, '_edit_form') !== false)) {
     
     // Common form fields in all content types.
     $common_fields = [
+      'revision_log',
+      'moderation_state',
       'meta',
       'author',
-      'moderation_state',
-      'options',
-      'revision_log',
-      'field_subject_matter_expert'
+      'options'
     ];
 
-    // Add a process callback to ensure weights are set after all other form alterations
+    // Add a process callback to set the field weights for common fields to be on top of the form.
     $form['#process'][] = '_raleigh_site_set_field_weights';
     $form['#raleigh_common_fields'] = $common_fields;
   }
-
 
 }
 
 /**
  * Process callback to set field weights for common fields.
- * 
- * This runs after all form alterations to ensure weights are applied consistently.
  */
 function _raleigh_site_set_field_weights($form, FormStateInterface $form_state) {
   if (isset($form['#raleigh_common_fields'])) {
     $common_fields = $form['#raleigh_common_fields'];
-    
-    // Set consistent negative weights for common fields to ensure they appear at top
+    // Start with a base weight of -1000 to ensure these fields are at the top of the form.
     $base_weight = -1000;
     foreach ($common_fields as $index => $field) {
       if (isset($form[$field])) {
-        // Set incremental weights starting from -1000 to ensure they stay at the top
+        // Set weights for common fields.
         $form[$field]['#weight'] = $base_weight + $index;
-        // add them all part of the same group to ensure they are processed together
+        // Add a group for common fields.
         $form[$field]['#group'] = 'raleigh_common_fields';
       }
     }
-    
   }
-  
   return $form;
 }
 

@@ -18,7 +18,7 @@ $secret = '!cowulu@h{40S6f_C5h4@]md2Q\5hz6|\ML;8$5wpBZ4y&./&_';
 $timestamp = time();
 
 // Indicate the endpoint this OTP is for
-$endpoint = 'corecon.raleighnc.gov';
+$endpoint = 'raleighnc.gov';
 
 // Create the string to sign
 $stringToSign = $endpoint . '|' . $timestamp;

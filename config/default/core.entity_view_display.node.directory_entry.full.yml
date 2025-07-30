@@ -47,14 +47,6 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
-  field_boards_commissions_or_comm:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 9
-    region: content
   field_department:
     type: entity_reference_label
     label: hidden
@@ -93,7 +85,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 10
+    weight: 9
     region: content
   field_division_or_service_unit:
     type: entity_reference_label
@@ -109,6 +101,10 @@ content:
     weight: 1
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_boards_commissions_or_comm: true
   field_core_service: true
   field_current_term: true
   field_directory_first_name: true

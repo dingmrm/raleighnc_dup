@@ -42,14 +42,14 @@
           {% if content.field_terms_serving|render %}
             {{ 'Serving Terms'|t }}: {{ content.field_terms_serving[0]['#markup'] }}
           {% endif %}
-          
+
         </div>
         {% if content.field_directory_headshot is not empty %}
           <div class="o-layout-h-offset-image">
             {{ content.field_directory_headshot }}
           </div>
         {% endif %}
-        
+
       </header>
 
       <div class="c-directory-full-body">
@@ -68,13 +68,6 @@
           </div>
         {% endif %}
 
-        {% if content.field_boards_commissions_or_comm|field_value is not empty %}
-          <div class="c-directory-full__board-commissions">
-            <div class="label">{{ 'Board & Commissions'|t }}</div>
-            {{ content.	field_boards_commissions_or_comm }}
-          </div>
-        {% endif %}
-
         {% if content.body|field_value is not empty %}
           <div class="c-directory-full__about">
             <div class="label">{{'About'|t}} {{ content.field_directory_first_name|field_value }}</div>
@@ -83,6 +76,6 @@
         {% endif %}
       </div>
 
-  
+
   </div>
 </article>

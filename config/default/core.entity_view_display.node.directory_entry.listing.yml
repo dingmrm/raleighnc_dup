@@ -6,6 +6,7 @@ dependencies:
     - core.entity_view_mode.node.listing
     - field.field.node.directory_entry.body
     - field.field.node.directory_entry.field_boards_commissions_or_comm
+    - field.field.node.directory_entry.field_content_primary
     - field.field.node.directory_entry.field_core_service
     - field.field.node.directory_entry.field_current_term
     - field.field.node.directory_entry.field_department
@@ -74,7 +75,11 @@ hidden:
   body: true
   content_moderation_control: true
   department_: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_boards_commissions_or_comm: true
+  field_content_primary: true
   field_core_service: true
   field_current_term: true
   field_department: true

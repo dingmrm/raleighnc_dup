@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.directory_entry.body
     - field.field.node.directory_entry.field_boards_commissions_or_comm
+    - field.field.node.directory_entry.field_content_primary
     - field.field.node.directory_entry.field_core_service
     - field.field.node.directory_entry.field_current_term
     - field.field.node.directory_entry.field_department
@@ -23,6 +24,7 @@ dependencies:
     - node.type.directory_entry
   module:
     - datetime_range
+    - entity_reference_revisions
     - raleigh_notranslate
     - telephone
     - text
@@ -49,6 +51,15 @@ content:
     third_party_settings: {  }
     weight: 1
     region: content
+  field_content_primary:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 5
+    region: content
   field_core_service:
     type: entity_reference_label
     label: above
@@ -63,6 +74,7 @@ content:
     settings:
       timezone_override: ''
       format_type: medium
+      from_to: both
       separator: '-'
     third_party_settings: {  }
     weight: 16
@@ -172,6 +184,9 @@ content:
     weight: 2
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_boards_commissions_or_comm: true
   field_subject_matter_expert: true
   langcode: true

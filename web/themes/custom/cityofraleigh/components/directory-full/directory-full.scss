@@ -76,14 +76,15 @@
   }
 }
 
-.c-directory-full__about {
+.c-directory-full__about,
+.c-directory-full__content-primary {
 
   @include bp(large) {
     grid-column: 1/13;
   }
 
   @include bp(x-large) {
-    grid-column: 1/7;
+    grid-column: 1/13;
   }
 }
 

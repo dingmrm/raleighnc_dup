@@ -34,8 +34,8 @@ variant_settings:
       context_mapping: {  }
       views_label: ''
       items_per_page: none
-      region: first_above
-      weight: -2
+      region: first
+      weight: -9
       uuid: 076710b1-6e1f-4dfb-9306-2779271081b5
     51bd98be-6529-4558-a487-e3d482f3fab9:
       id: 'views_block:content-block_2'
@@ -45,8 +45,8 @@ variant_settings:
       context_mapping: {  }
       views_label: ''
       items_per_page: none
-      region: first_above
-      weight: 0
+      region: first
+      weight: -7
       uuid: 51bd98be-6529-4558-a487-e3d482f3fab9
     2bf7fb4a-3788-48ce-9568-340d7df8d23e:
       id: 'system_menu_block:dashboard'
@@ -57,8 +57,8 @@ variant_settings:
       level: 1
       depth: 0
       expand_all_items: false
-      region: first_above
-      weight: -3
+      region: first
+      weight: -10
       uuid: 2bf7fb4a-3788-48ce-9568-340d7df8d23e
     1d0400df-f1b9-4991-9464-51c0e136b013:
       id: raleigh_alert_dashboard_block
@@ -66,8 +66,8 @@ variant_settings:
       label_display: visible
       provider: raleigh_alerts
       context_mapping: {  }
-      region: second_above
-      weight: -2
+      region: second
+      weight: -3
       uuid: 1d0400df-f1b9-4991-9464-51c0e136b013
     13b218f2-23ca-4562-bd5f-43f3391ee255:
       id: 'views_block:moderated_content-block_1'
@@ -77,8 +77,8 @@ variant_settings:
       context_mapping: {  }
       views_label: ''
       items_per_page: none
-      region: first_above
-      weight: 1
+      region: first
+      weight: -6
       uuid: 13b218f2-23ca-4562-bd5f-43f3391ee255
     19e637fc-a612-4d18-bdd3-ad259d99dfe7:
       id: 'views_block:homepage_settings-block_1'
@@ -88,8 +88,8 @@ variant_settings:
       context_mapping: {  }
       views_label: ''
       items_per_page: none
-      region: second_above
-      weight: -1
+      region: second
+      weight: -2
       uuid: 19e637fc-a612-4d18-bdd3-ad259d99dfe7
     85d6a8d5-2709-4775-ae17-8f8257128cb2:
       id: 'views_block:content-block_my_department'
@@ -99,16 +99,17 @@ variant_settings:
       context_mapping: {  }
       views_label: ''
       items_per_page: none
-      region: first_above
-      weight: -1
+      region: first
+      weight: -8
       uuid: 85d6a8d5-2709-4775-ae17-8f8257128cb2
   page_title: Dashboard
-  layout: layout_twocol_bricks
+  layout: layout_twocol
   layout_settings: {  }
   builder: standard
   storage_type: page_manager
   storage_id: total_control_dashboard-http_status_code-0
-  css_classes: {  }
+  css_classes:
+    - ''
   html_id: ''
   css_styles: ''
 page: total_control_dashboard

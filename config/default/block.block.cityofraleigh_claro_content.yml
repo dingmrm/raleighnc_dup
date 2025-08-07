@@ -11,7 +11,7 @@ _core:
 id: cityofraleigh_claro_content
 theme: cityofraleigh_claro
 region: content
-weight: -3
+weight: -5
 provider: null
 plugin: system_main_block
 settings:

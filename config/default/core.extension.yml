@@ -211,7 +211,6 @@ module:
   views: 10
   paragraphs: 11
 theme:
-  bootstrap: 0
   stable: 0
   cityofraleigh: 0
   claro: 0

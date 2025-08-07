@@ -1,6 +1,6 @@
 uuid: b2e51c72-4e6b-4379-b259-fcde60a1f007
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - system.menu.main

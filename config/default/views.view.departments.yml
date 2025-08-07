@@ -9,7 +9,7 @@ dependencies:
     - taxonomy.vocabulary.organizational_unit_type
   content:
     - 'taxonomy_term:organizational_unit_type:3b39e8e5-6aa3-4b3f-be66-4dd6b91cc6d5'
-    - 'taxonomy_term:organizational_unit_type:bcb70470-1017-4642-8a72-c3f99c50bdea'
+    - 'taxonomy_term:organizational_unit_type:732d4e67-2ba7-45f1-91dc-e9b2ae07a1ff'
     - 'taxonomy_term:organizational_unit_type:fbe8df86-b546-4810-8880-c83279b59a4c'
     - 'taxonomy_term:organizational_unit_type:fd72e64e-1162-4a8b-b9bd-666eac18d112'
   module:
@@ -414,11 +414,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              administrator: '0'
-              editor: '0'
-              author: '0'
-              developer: '0'
             reduce: true
           is_grouped: false
           group_info:
@@ -464,11 +459,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              administrator: '0'
-              editor: '0'
-              author: '0'
-              developer: '0'
             placeholder: ''
           is_grouped: false
           group_info:
@@ -517,6 +507,7 @@ display:
           empty_table: false
           caption: ''
           description: ''
+          class: ''
       row:
         type: fields
         options:

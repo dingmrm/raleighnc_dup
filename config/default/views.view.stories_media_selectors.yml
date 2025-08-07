@@ -293,10 +293,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              site_manager: '0'
-              platform_administrator: '0'
-              administrator: '0'
           is_grouped: false
           group_info:
             label: ''
@@ -396,10 +392,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              site_manager: '0'
-              platform_administrator: '0'
-              administrator: '0'
           is_grouped: false
           group_info:
             label: ''
@@ -520,10 +512,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              site_manager: '0'
-              platform_administrator: '0'
-              administrator: '0'
           is_grouped: false
           group_info:
             label: ''
@@ -645,10 +633,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              site_manager: '0'
-              platform_administrator: '0'
-              administrator: '0'
           is_grouped: false
           group_info:
             label: ''
@@ -769,10 +753,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              site_manager: '0'
-              platform_administrator: '0'
-              administrator: '0'
           is_grouped: false
           group_info:
             label: ''

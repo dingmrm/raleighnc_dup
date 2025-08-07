@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - entity_browser.browser.department_entity_reference
     - filter.format.basic_html
     - filter.format.full_html
     - filter.format.restricted_html
@@ -51,6 +52,7 @@ permissions:
   - 'access printer-friendly version'
   - 'access site in maintenance mode'
   - 'access user profiles'
+  - 'add any content to books'
   - 'add content to books'
   - 'add scheduled transitions node event'
   - 'add scheduled transitions node event_series'
@@ -163,6 +165,7 @@ permissions:
   - 'edit own status_alert content'
   - 'edit own support_pages content'
   - 'have total control'
+  - 'reorder book pages'
   - 'reschedule scheduled transitions node event'
   - 'reschedule scheduled transitions node event_series'
   - 'reschedule scheduled transitions node news'

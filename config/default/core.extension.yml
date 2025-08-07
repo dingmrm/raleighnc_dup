@@ -24,7 +24,6 @@ module:
   config_pages: 0
   contact: 0
   content_lock: 0
-  content_lock_timeout: 0
   content_moderation: 0
   content_moderation_notifications: 0
   contextual: 0
@@ -85,6 +84,7 @@ module:
   link: 0
   linkchecker: 0
   linkit: 0
+  mailer_transport: 0
   masquerade: 0
   maxlength: 0
   media: 0
@@ -213,10 +213,7 @@ module:
 theme:
   bootstrap: 0
   stable: 0
-  seven: 0
-  adminimal_theme: 0
   cityofraleigh: 0
-  cityofraleigh_admin: 0
   claro: 0
   stable9: 0
   cityofraleigh_claro: 0

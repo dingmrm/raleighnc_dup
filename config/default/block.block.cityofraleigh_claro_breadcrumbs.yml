@@ -1,15 +1,13 @@
-uuid: 7e8ba7b3-d4bf-4214-82dc-a3cdffa8537b
+uuid: 7b5033db-1990-461a-afd7-d91503e11919
 langcode: en
 status: true
 dependencies:
   module:
     - system
   theme:
-    - seven
-_core:
-  default_config_hash: WWu2OQswgCztl9OeXjD1stexIEMZsSgPMYIdC-JHx9c
-id: seven_breadcrumbs
-theme: seven
+    - cityofraleigh_claro
+id: cityofraleigh_claro_breadcrumbs
+theme: cityofraleigh_claro
 region: breadcrumb
 weight: 0
 provider: null
@@ -17,6 +15,6 @@ plugin: system_breadcrumb_block
 settings:
   id: system_breadcrumb_block
   label: Breadcrumbs
-  label_display: '0'
+  label_display: visible
   provider: system
 visibility: {  }

@@ -20,6 +20,8 @@ dependencies:
     - node.type.service_core
     - node.type.status_alert
     - node.type.support_pages
+  content:
+    - 'node:service_core:e35e72b8-5b81-4ea7-b850-30c7fb28012c'
   module:
     - node
     - raleigh_views
@@ -486,13 +488,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              administrator: '0'
-              developer: '0'
-              content_administrator: '0'
-              editor: '0'
-              author: '0'
-              content_reviewer: '0'
             placeholder: ''
           is_grouped: false
           group_info:
@@ -535,13 +530,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              administrator: '0'
-              developer: '0'
-              content_administrator: '0'
-              editor: '0'
-              author: '0'
-              content_reviewer: '0'
             reduce: false
           is_grouped: false
           group_info:

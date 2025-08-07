@@ -1,0 +1,25 @@
+uuid: a9af64ca-0951-4ca6-9105-4467212cb0d2
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+    - total_control
+  theme:
+    - cityofraleigh_claro
+id: cityofraleigh_claro_taketotalcontrol
+theme: cityofraleigh_claro
+region: content
+weight: -5
+provider: null
+plugin: total_control_dashboard
+settings:
+  id: total_control_dashboard
+  label: 'Take Total Control.'
+  label_display: '0'
+  provider: total_control
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/admin/dashboard\r\n/admin/dashboard/*"

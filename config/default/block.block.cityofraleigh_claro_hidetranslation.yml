@@ -11,7 +11,7 @@ dependencies:
 id: cityofraleigh_claro_hidetranslation
 theme: cityofraleigh_claro
 region: content
-weight: -2
+weight: -4
 provider: null
 plugin: 'block_content:0992d42b-d8d7-4d8b-b998-add0899e2d4d'
 settings:

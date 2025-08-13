@@ -1,6 +1,6 @@
 uuid: 498f86ef-5409-4700-a42b-c0b07476d7fb
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - system.menu.footer
@@ -12,8 +12,8 @@ _core:
   default_config_hash: h06zhb3xV9_2_3Zy9NsyylL7YBaEDlMwMEqNwAn8kMo
 id: cityofraleigh_claro_footer
 theme: cityofraleigh_claro
-region: footer
-weight: -7
+region: header
+weight: -3
 provider: null
 plugin: 'system_menu_block:footer'
 settings:

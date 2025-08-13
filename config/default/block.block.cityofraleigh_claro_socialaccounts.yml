@@ -1,6 +1,6 @@
 uuid: f5f08ffd-3317-47a7-9693-835f17475d06
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - system.menu.social-accounts
@@ -10,8 +10,8 @@ dependencies:
     - cityofraleigh_claro
 id: cityofraleigh_claro_socialaccounts
 theme: cityofraleigh_claro
-region: footer
-weight: -6
+region: header
+weight: -1
 provider: null
 plugin: 'system_menu_block:social-accounts'
 settings:

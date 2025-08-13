@@ -8,8 +8,8 @@ _core:
   default_config_hash: qHdtze2DZ2mFfaJadxjZz6epm92_SN9SAFY4yJGl8Fo
 id: cityofraleigh_claro_local_tasks
 theme: cityofraleigh_claro
-region: content
-weight: -7
+region: header
+weight: -4
 provider: null
 plugin: local_tasks_block
 settings:

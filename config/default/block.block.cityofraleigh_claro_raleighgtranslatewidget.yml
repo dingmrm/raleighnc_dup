@@ -1,6 +1,6 @@
 uuid: be20ecb6-d5b3-4688-afbb-9c352f8098fa
 langcode: en
-status: true
+status: false
 dependencies:
   module:
     - raleigh_gtranslate
@@ -8,8 +8,8 @@ dependencies:
     - cityofraleigh_claro
 id: cityofraleigh_claro_raleighgtranslatewidget
 theme: cityofraleigh_claro
-region: footer
-weight: 0
+region: header
+weight: 1
 provider: null
 plugin: raleigh_gtranslate_block
 settings:

@@ -217,7 +217,7 @@
     "league/csv": "^9.2",
     "microsoft/microsoft-graph": "^1.97",
     "oomphinc/composer-installers-extender": "^2.0",
-    "pantheon-systems/drupal-integrations": "^9",
+    "pantheon-systems/drupal-integrations": "^11",
     "topfloor/composer-cleanup-vcs-dirs": "^1.1"
   },
   "require-dev": {

@@ -180,7 +180,6 @@
     "drupal/samlauth": "^3.11",
     "drupal/scheduled_transitions": "^2.0",
     "drupal/seckit": "^2.0",
-    "drupal/seven": "2.0.x-dev@dev",
     "drupal/simple_recaptcha": "^1.0@alpha",
     "drupal/siteimprove": "^3.0",
     "drupal/social_media_links": "^2.9",

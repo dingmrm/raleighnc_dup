@@ -8,7 +8,8 @@ dependencies:
     - field.field.paragraph.stories_link_list.field_stories_link_list_links
     - paragraphs.paragraphs_type.stories_link_list
   module:
-    - link
+    - linkit
+    - maxlength
 _core:
   default_config_hash: z5NJYJe0SjXeb9so04X-tlDBRNykWi0nxPjqQkuMJEo
 id: paragraph.stories_link_list.default
@@ -31,13 +32,18 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_stories_link_list_links:
-    type: link_default
+    type: linkit
     weight: 1
     region: content
     settings:
       placeholder_url: ''
       placeholder_title: ''
-    third_party_settings: {  }
+      linkit_profile: basic
+      linkit_auto_link_text: true
+    third_party_settings:
+      maxlength:
+        maxlength_js: null
+        maxlength_js_label: 'Content limited to @limit characters, remaining: <strong>@remaining</strong>'
 hidden:
   created: true
   status: true

@@ -50,7 +50,7 @@ class RaleighCludoAdminSettingsForm extends ConfigFormBase {
 		$form[ 'general' ] = [
 			'#type' => 'details',
 			'#title' => $this->t( 'General Settings' ),
-			'#open' => $form_state->get( 'general' ),
+			'#open' => TRUE,
 			'#description' => $this->t( 'General Settings for Cludo across the site.' ),
 		];
 
@@ -65,7 +65,7 @@ class RaleighCludoAdminSettingsForm extends ConfigFormBase {
 		$form[ 'assistant' ] = [
 			'#type' => 'details',
 			'#title' => $this->t( 'Cludo Experience Settings' ),
-			'#open' => $form_state->get( 'assistant' ),
+			'#open' => TRUE,
 			'#description' => $this->t( 'Settings for the Cludo Experience / Raleigh Assistant.' ),
 		];
 

@@ -10,13 +10,10 @@ global:
     theme:
       build/libraries/global/global.css: { preprocess: true }
       build/libraries/global/print.css: { media: print }
-      //customer.cludo.com/css/templates/v2.1/essentials/cludo-search.min.css: {type: external}
       css/cludo-search-modification.css: {}
 
   js:
     build/libraries/global/global.js: { preprocess: true }
-    //customer.cludo.com/scripts/bundles/search-script.min.js : {type: external}
-    js/cludo-search.js: {}
     js/events-default-date.js: {}
     js/userway.js: {}
   dependencies:

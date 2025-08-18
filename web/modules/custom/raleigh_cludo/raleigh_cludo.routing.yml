@@ -1,0 +1,7 @@
+raleigh_cludo.settings:
+  path: '/admin/config/raleigh_cludo/settings'
+  defaults:
+    _form: '\Drupal\raleigh_cludo\Form\RaleighCludoAdminSettingsForm'
+    _title: 'Raleigh Cludo Settings'
+  requirements:
+    _permission: 'administer site configuration'

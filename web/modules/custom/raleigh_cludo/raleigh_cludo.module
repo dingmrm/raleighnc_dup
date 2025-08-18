@@ -1,0 +1,74 @@
+<?php
+
+use Drupal\Core\Render\Markup;
+
+/**
+ * Implements hook_page_attachments_alter().
+ */
+function raleigh_cludo_page_attachments_alter(array &$attachments) {
+
+    // Get the module's configuration
+    $config = \Drupal::config( 'raleigh_cludo.settings' );
+
+    // Get the right rail text from our settings
+    $rightRail = [
+        '#type' => 'processed_text',
+        '#text' => $config->get('right_rail.value'),
+        '#format' => $config->get('right_rail.format'),
+    ];
+
+    // Render the text
+    $renderedRailOutput = \Drupal::service( 'renderer' )->renderPlain( $rightRail );    
+
+    // Get is Cludo is enabled
+    $cludoEnabled = $config->get( 'enable_cludo' );
+
+    // Get is the Cludo Experience enabled
+    $cludoAssistantEnabled = $config->get( 'enable_cludo_assistant' );
+
+    // Attach our various settings to the drupalSettings JS variable
+    $attachments[ '#attached' ][ 'drupalSettings' ][ 'raleigh_cludo' ] = [
+
+        // Attach the right rail
+        'rightRailContent' => $renderedRailOutput,
+
+    ];
+
+    // Check if Cludo is enabled
+    if( $cludoEnabled ) {
+
+        // Attach the necessary libraries for Cludo
+        $attachments['#attached']['library'][] = 'raleigh_cludo/cludo';
+
+        // Check if the Cludo Experience is enabled
+        if( $cludoAssistantEnabled ) {
+
+            // Attach the necessary libraries for the Cludo Assistant
+            $attachments['#attached']['library'][] = 'raleigh_cludo/cludo_assistant';
+            $attachments['#attached']['library'][] = 'raleigh_cludo/raleigh_cludo_assistant_overrides';    
+
+            // Get any css overrides for the Cludo Assistant
+            $css = trim( $config->get( 'css' ) );
+
+            // Check if we have any CSS to add
+            if (!empty( $css ) ) {
+                $attachments['#attached']['html_head'][] = [
+                    [   
+                        '#tag' => 'style',
+                        '#value' => $css,
+                        '#attributes' => ['type' => 'text/css'],
+                    ],
+                    'raleigh_cludo_assistant_overrides',
+                ];
+            }
+        } 
+                
+    // Cludo is not enabled
+    } else {
+
+        // Attach the library to hide the search button
+        $attachments['#attached']['library'][] = 'raleigh_cludo/hide_search';
+    }
+}
+
+

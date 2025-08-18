@@ -1,0 +1,30 @@
+cludo:
+  css:
+    theme:
+      https://customer.cludo.com/css/templates/v2.1/essentials/cludo-search.min.css: {
+        type: external
+      }
+  js:
+    https://customer.cludo.com/scripts/bundles/search-script.min.js : {
+      type: external
+    }
+    js/cludo-search.js: {}
+cludo_assistant:
+  js:
+    https://customer.cludo.com/scripts/bundles/experiences/manager.js: {
+      type: external,
+      attributes: {
+        data-cid: '10000540',
+        id: cludo-experience-manager,
+        defer: true
+      }
+    }
+raleigh_cludo_assistant_overrides:
+  js:
+    js/raleigh_cludo_assistant_overrides.js: {}
+  dependencies:
+    - core/jquery
+hide_search:
+  css:
+    theme:
+      css/hide_search.css: {}

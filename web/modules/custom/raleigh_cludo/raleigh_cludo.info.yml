@@ -1,0 +1,5 @@
+name: City of Raleigh - Cludo Integration
+type: module
+description: Adds Cludo Search and the Cludo Experience bot.
+core_version_requirement: ^10 | ^11
+package: Custom

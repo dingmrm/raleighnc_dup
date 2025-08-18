@@ -86,7 +86,8 @@
   margin-top: rem(30px);
 }
 
-.paragraph--type--stories-image[data-align="center"] {
+.paragraph--type--stories-image[data-align="center"],
+.paragraph--type--text-and-image .paragraph__image[data-align="center"] {
   img {
     width: 100%;
   }

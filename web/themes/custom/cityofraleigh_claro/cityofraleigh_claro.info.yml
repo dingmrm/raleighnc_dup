@@ -10,3 +10,22 @@ libraries:
 libraries-extend:
   mercury_editor/node_form:
     - cityofraleigh_claro/me_node_form
+
+libraries-override:
+  layout_discovery/twocol:
+    css:
+      theme:
+        layouts/twocol/twocol.css: css/twocol.css
+
+regions:
+  header: Header
+  pre_content: Pre-content
+  breadcrumb: Breadcrumb
+  highlighted: Highlighted
+  help: Help
+  content: Content
+  page_top: Page top
+  page_bottom: Page bottom
+  sidebar_first: First sidebar
+regions_hidden:
+  - sidebar_first

@@ -1,15 +1,13 @@
-uuid: ced56f8f-569c-4ce0-814e-c103777b2761
+uuid: a0bbf4af-9bce-4ad5-8034-a44b9628862c
 langcode: en
 status: true
 dependencies:
   theme:
-    - bootstrap
-_core:
-  default_config_hash: 1TQP4b3ZnlzvIH9bj6cpCz_SyUHdJjLQkZnHpikjjhw
-id: bootstrap_page_title
-theme: bootstrap
+    - cityofraleigh_claro
+id: cityofraleigh_claro_pagetitle
+theme: cityofraleigh_claro
 region: header
-weight: 0
+weight: -5
 provider: null
 plugin: page_title_block
 settings:

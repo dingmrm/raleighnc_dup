@@ -86,6 +86,7 @@ display:
         type: full
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 5
           total_pages: null
           id: 0
@@ -103,7 +104,6 @@ display:
             offset: false
             offset_label: Offset
           quantity: 8
-          pagination_heading_level: h4
       exposed_form:
         type: basic
         options:
@@ -974,7 +974,8 @@ display:
           click_sort_column: value
           type: daterange_plain
           settings:
-            timezone_override: ''
+            timezone_override: America/New_York
+            from_to: both
             separator: '-'
           group_column: value
           group_columns: {  }
@@ -1038,8 +1039,9 @@ display:
           click_sort_column: value
           type: daterange_default
           settings:
-            timezone_override: ''
+            timezone_override: America/New_York
             format_type: medium
+            from_to: both
             separator: '-'
           group_column: value
           group_columns: {  }
@@ -1242,7 +1244,7 @@ display:
           label: ''
           exclude: false
           alter:
-            alter_text: true
+            alter_text: false
             text: 'LOCATION:{{ field_location|spaceless|striptags|trim }}'
             make_link: false
             path: ''
@@ -1250,7 +1252,7 @@ display:
             external: false
             replace_spaces: false
             path_case: none
-            trim_whitespace: false
+            trim_whitespace: true
             alt: ''
             rel: ''
             link_class: ''
@@ -1264,7 +1266,7 @@ display:
             more_link: false
             more_link_text: ''
             more_link_path: ''
-            strip_tags: false
+            strip_tags: true
             trim: false
             preserve_tags: ''
             html: false
@@ -1368,12 +1370,20 @@ display:
           not: false
           target_entity_type_id: node
       style:
-        type: ical
+        type: ical_wizard
         options:
-          grouping: {  }
-          uses_fields: false
+          date_field: field_date
+          end_date_field: field_date_1
+          no_time_field: none
+          use_vtimezone: 1
+          summary_field: title
+          location_field: field_location
+          url_field: view_node
+          description_field: field_text_intro
+          uid_field: uuid
+          default_transparency: TRANSPARENT
       row:
-        type: ical_fields
+        type: ical_fields_wizard
         options:
           default_field_elements: 0
           inline: {  }
@@ -1383,7 +1393,9 @@ display:
         fields: false
         arguments: false
       display_extenders:
-        metatag_display_extender: {  }
+        metatag_display_extender:
+          metatags: {  }
+          tokenize: false
       path: events/%/%/events.ics
     cache_metadata:
       max-age: -1

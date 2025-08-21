@@ -10,6 +10,16 @@
 @import "_partials";
 
 .ck-content {
+  --color-text: #{$clr-text};
+  --color-accent: #{$clr-accent};
+  --color-neutral: #{$clr-neutral};
+  --border-color: #{$clr-border};
+  --heading-color: #{$clr-heading};
+  --heading-color-secondary: #{$clr-heading-secondary};
+  --heading-color-tertiary: #{$clr-heading-tertiary};
+  --link-color-text: #{$clr-link};
+  --link-color-text-hover: #{$clr-link};
+
   // Browser Normalize
   @import "scss/normalize";
 

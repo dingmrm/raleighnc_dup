@@ -317,7 +317,7 @@ display:
             type: none
             fail: 'not found'
           validate_options: {  }
-          break_phrase: false
+          break_phrase: true
           not: false
           target_entity_type_id: taxonomy_term
       filters:

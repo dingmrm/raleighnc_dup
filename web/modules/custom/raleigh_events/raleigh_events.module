@@ -131,13 +131,19 @@ function raleigh_events_preprocess_paragraph(array &$variables) {
       $filters = array_column($paragraph->field_topic_filters->getValue(), 'target_id');
       /** @var \Drupal\Core\Render\RendererInterface $renderer */
       $renderer = \Drupal::service('renderer');
+      // Store the filter values in the current request attributes
+      // This is a more modern approach than drupal_static()
+      $filter_values_string = (!empty($filters) ? implode('+', $filters) : 'all');
+      $request = \Drupal::request();
+      $request->attributes->set('raleigh_events_filter_values', $filter_values_string);
+      
       $list_view = views_embed_view(
         'events_embed',
         'list_embed',
         (!empty($tags) ? implode('+', $tags) : 'all'),
         (!empty($types) ? implode('+', $types) : 'all'),
         (!empty($places) ? implode('+', $places) : 'all'),
-        (!empty($filters) ? implode('+', $filters) : 'all')
+        $filter_values_string
       );
       $calendar_view = views_embed_view(
         'events_embed',
@@ -145,7 +151,7 @@ function raleigh_events_preprocess_paragraph(array &$variables) {
         (!empty($tags) ? implode('+', $tags) : 'all'),
         (!empty($types) ? implode('+', $types) : 'all'),
         (!empty($places) ? implode('+', $places) : 'all'),
-        (!empty($filters) ? implode('+', $filters) : 'all')
+        $filter_values_string
       );
       $variables['events_list'] = $renderer->render($list_view);
       $variables['events_calendar'] = $renderer->render($calendar_view);
@@ -203,6 +209,45 @@ function raleigh_events_form_views_exposed_form_alter(&$form, FormStateInterface
       '#default_value' => 'all',
     ];
   }
+
+  // Handle events_embed exposed filters.
+  $events_embed_form_ids = [
+    'views-exposed-form-events-embed-list-embed',
+    'views-exposed-form-events-embed-calendar-embed',
+  ];
+  
+  if (isset($form['#id']) && in_array($form['#id'], $events_embed_form_ids)) {
+    $view = $form_state->get('view');
+    if ($view && $view->id() == 'events_embed') {
+
+      $filter_values = null;
+      $filter_values = $view->storage->get('raleigh_events_filter_values');
+
+      if (!empty($filter_values) && $filter_values != 'all' && isset($form['topic_event_type'])) {
+        // Parse the filter values.
+        $allowed_values = explode('+', $filter_values);
+        $allowed_values = array_map('intval', $allowed_values);
+        
+        // Get the current options.
+        $current_options = $form['topic_event_type']['#options'];
+        
+        // Filter the options to only include allowed values.
+        $filtered_options = [];
+        foreach ($current_options as $key => $label) {
+          // Keep the "All" option and any options that are in the allowed values.
+          if ($key === 'All' || $key === '' || $key === 'all' || in_array((int)$key, $allowed_values)) {
+            $filtered_options[$key] = $label;
+          }
+        }
+        
+        // Only update if we have more than just the "All" option
+        if (count($filtered_options) > 1) {
+          // Update the form element options.
+          $form['topic_event_type']['#options'] = $filtered_options;
+        }
+      }
+    }
+  }
 }
 
 /**
@@ -217,28 +262,27 @@ function raleigh_events_views_pre_view(\Drupal\views\ViewExecutable $view, $disp
     'calendar_embed',
   ];
   if ($view->id() == 'events_embed' && in_array($display_id, $events_embed_displays)) {
-    if (!empty($args)) {
-      // Get the filter values from the arguments.
-      // These arguments come from the events_embed paragraph.
-      // See raleigh_events_preprocess_paragraph().
-      // The last argument is the filter values, we pop it off the array
-      // so it won't directly affect the query.
-      $filter_values = array_pop($args);
+    $filter_values = null;
+    
+    if (!empty($args) && count($args) >= 4) {
+      $filter_values = $args[3]; // Options from paragraph field_topic_filters.
+    }
+    
+    if (!empty($filter_values)) {
+      // Store the filter values in the view for later use in hook_form_alter.
+      $view->storage->set('raleigh_events_filter_values', $filter_values);
+      
       $filters = $view->getDisplay()->getOption('filters');
-      $filter = $filters['field_topic_event_type_target_id_reference'];
+      $filter = $filters['field_topic_event_type_target_id'];
+      
       if (!empty($filter)) {
-        // If the filter values are 'all', meaning none have been selected
-        // remove the exposed filter from the view.
         if ($filter_values == 'all') {
-          unset($filters['field_topic_event_type_target_id_reference']);
-        } else {
-          $values = explode('+', $filter_values);
-          $result = array_combine($values, array_map('intval', $values));
-          $filters['field_topic_event_type_target_id_reference']['value'] = $result;
+          // If the filter values are 'all', meaning none have been selected
+          // remove the exposed filter from the view.
+          unset($filters['field_topic_event_type_target_id']);
+          // Set the modified filter configuration back to the view.
+          $view->getDisplay()->overrideOption('filters', $filters);
         }
-
-        // Set the modified filter configuration back to the view.
-        $view->getDisplay()->overrideOption('filters', $filters);
       }
     }
   }

@@ -280,9 +280,10 @@ function raleigh_events_views_pre_view(\Drupal\views\ViewExecutable $view, $disp
           // If the filter values are 'all', meaning none have been selected
           // remove the exposed filter from the view.
           unset($filters['field_topic_event_type_target_id']);
-          // Set the modified filter configuration back to the view.
-          $view->getDisplay()->overrideOption('filters', $filters);
+
         }
+          // Set the modified filter configuration back to the view.
+        $view->getDisplay()->overrideOption('filters', $filters);
       }
     }
   }

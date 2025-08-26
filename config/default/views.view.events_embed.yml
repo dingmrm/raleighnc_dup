@@ -132,7 +132,7 @@ display:
               secondary_open: false
               reset_button_always_show: false
             filter:
-              field_topic_event_type_target_id_reference:
+              field_topic_event_type_target_id:
                 plugin_id: default
                 advanced:
                   sort_options: false
@@ -476,7 +476,7 @@ display:
           admin_label: 'field_location: Paragraph'
           plugin_id: standard
           required: false
-      use_ajax: false
+      use_ajax: true
       header: {  }
       footer: {  }
       display_extenders:
@@ -889,10 +889,9 @@ display:
     position: 1
     display_options:
       defaults:
-        use_ajax: false
+        use_ajax: true
         filters: true
         filter_groups: true
-      use_ajax: true
       display_description: ''
       display_extenders:
         metatag_display_extender:

@@ -476,7 +476,7 @@ display:
           admin_label: 'field_location: Paragraph'
           plugin_id: standard
           required: false
-      use_ajax: true
+      use_ajax: false
       header: {  }
       footer: {  }
       display_extenders:
@@ -889,9 +889,9 @@ display:
     position: 1
     display_options:
       defaults:
-        use_ajax: true
         filters: true
         filter_groups: true
+      use_ajax: false
       display_description: ''
       display_extenders:
         metatag_display_extender:

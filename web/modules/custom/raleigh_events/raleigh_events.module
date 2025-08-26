@@ -131,19 +131,14 @@ function raleigh_events_preprocess_paragraph(array &$variables) {
       $filters = array_column($paragraph->field_topic_filters->getValue(), 'target_id');
       /** @var \Drupal\Core\Render\RendererInterface $renderer */
       $renderer = \Drupal::service('renderer');
-      // Store the filter values in the current request attributes
-      // This is a more modern approach than drupal_static()
-      $filter_values_string = (!empty($filters) ? implode('+', $filters) : 'all');
-      $request = \Drupal::request();
-      $request->attributes->set('raleigh_events_filter_values', $filter_values_string);
-      
+      // Embed the views.
       $list_view = views_embed_view(
         'events_embed',
         'list_embed',
         (!empty($tags) ? implode('+', $tags) : 'all'),
         (!empty($types) ? implode('+', $types) : 'all'),
         (!empty($places) ? implode('+', $places) : 'all'),
-        $filter_values_string
+        (!empty($filters) ? implode('+', $filters) : 'all')
       );
       $calendar_view = views_embed_view(
         'events_embed',
@@ -151,7 +146,7 @@ function raleigh_events_preprocess_paragraph(array &$variables) {
         (!empty($tags) ? implode('+', $tags) : 'all'),
         (!empty($types) ? implode('+', $types) : 'all'),
         (!empty($places) ? implode('+', $places) : 'all'),
-        $filter_values_string
+        (!empty($filters) ? implode('+', $filters) : 'all')
       );
       $variables['events_list'] = $renderer->render($list_view);
       $variables['events_calendar'] = $renderer->render($calendar_view);
@@ -265,6 +260,11 @@ function raleigh_events_views_pre_view(\Drupal\views\ViewExecutable $view, $disp
     $filter_values = null;
     
     if (!empty($args) && count($args) >= 4) {
+      // Get the filter values from the arguments.
+      // These arguments come from the events_embed paragraph.
+      // See raleigh_events_preprocess_paragraph().
+      // The last argument is the filter values, we pop it off the array
+      // so it won't directly affect the query.
       $filter_values = $args[3]; // Options from paragraph field_topic_filters.
     }
     
@@ -276,14 +276,15 @@ function raleigh_events_views_pre_view(\Drupal\views\ViewExecutable $view, $disp
       $filter = $filters['field_topic_event_type_target_id'];
       
       if (!empty($filter)) {
-        if ($filter_values == 'all') {
-          // If the filter values are 'all', meaning none have been selected
-          // remove the exposed filter from the view.
+         // If the filter values are 'all', meaning none have been selected
+         // remove the exposed filter from the view.
+         if ($filter_values == 'all') {
           unset($filters['field_topic_event_type_target_id']);
-
+        } else {
+          $values = explode('+', $filter_values);
+          $result = array_combine($values, array_map('intval', $values));
+          $filters['field_topic_event_type_target_id']['value'] = $result;
         }
-          // Set the modified filter configuration back to the view.
-        $view->getDisplay()->overrideOption('filters', $filters);
       }
     }
   }

@@ -90,25 +90,33 @@ function raleigh_site_node_access(NodeInterface $node, $op, AccountInterface $ac
     }
 
     if ($user->hasField('field_user_organizational_unit')) {
-      $account_unit = $user->get('field_user_organizational_unit')->target_id;
-      if (!$account_unit) {
+
+      $account_unit = $user->get('field_user_organizational_unit')->getValue();
+
+      if (empty($account_unit)) {
         // If the current user has no organizational unit,
         // they can edit all nodes.
         return AccessResult::allowed();
       }
 
-      $node_owner_unit = $node_owner->get('field_user_organizational_unit')->target_id;
-      if (!$node_owner_unit) {
+      $node_owner_unit = $node_owner->get('field_user_organizational_unit')->getValue();
+      if (empty($node_owner_unit)) {
         // If the node owner has no organizational unit,
         // any user can edit this node.
         return AccessResult::allowed();
       }
 
-      if ($account_unit == $node_owner_unit) {
-        // The current user can this node if their organizational
+      // Extract target_ids from both arrays
+      $account_unit_ids = array_column($account_unit, 'target_id');
+      $node_owner_unit_ids = array_column($node_owner_unit, 'target_id');
+
+      // Check if author organizational unit matches the node owner's organizational unit.
+      if (array_intersect($account_unit_ids, $node_owner_unit_ids)) {
+        // The current user can edit this node if their organizational
         // unit matches the owner's unit.
         return AccessResult::allowed();
       }
+
     }
   }
 

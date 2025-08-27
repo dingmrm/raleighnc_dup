@@ -1457,10 +1457,10 @@ display:
           expose:
             operator_limit_selection: false
             operator_list: {  }
-        field_department_target_id_reference:
-          id: field_department_target_id_reference
+        field_department_target_id:
+          id: field_department_target_id
           table: node__field_department
-          field: field_department_target_id_reference
+          field: field_department_target_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -1470,11 +1470,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_department_target_id_reference_op
+            operator_id: field_department_target_id_op
             label: 'Department:'
             description: ''
             use_operator: false
-            operator: field_department_target_id_reference_op
+            operator: field_department_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: department
@@ -1490,6 +1490,7 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
+              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -1511,10 +1512,10 @@ display:
               view_name: departments
               display_name: entity_reference_1
               arguments: {  }
-        field_core_service_target_id_reference:
-          id: field_core_service_target_id_reference
+        field_core_service_target_id:
+          id: field_core_service_target_id
           table: node__field_core_service
-          field: field_core_service_target_id_reference
+          field: field_core_service_target_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -1524,11 +1525,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_core_service_target_id_reference_op
+            operator_id: field_core_service_target_id_op
             label: 'Core Service:'
             description: ''
             use_operator: false
-            operator: field_core_service_target_id_reference_op
+            operator: field_core_service_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: service
@@ -1544,6 +1545,7 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
+              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -2677,10 +2679,10 @@ display:
           expose:
             operator_limit_selection: false
             operator_list: {  }
-        field_department_target_id_reference:
-          id: field_department_target_id_reference
+        field_department_target_id:
+          id: field_department_target_id
           table: node__field_department
-          field: field_department_target_id_reference
+          field: field_department_target_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -2690,11 +2692,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_department_target_id_reference_op
+            operator_id: field_department_target_id_op
             label: 'Department:'
             description: ''
             use_operator: false
-            operator: field_department_target_id_reference_op
+            operator: field_department_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: department
@@ -2710,6 +2712,7 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
+              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -2731,10 +2734,10 @@ display:
               view_name: departments
               display_name: entity_reference_1
               arguments: {  }
-        field_core_service_target_id_reference:
-          id: field_core_service_target_id_reference
+        field_core_service_target_id:
+          id: field_core_service_target_id
           table: node__field_core_service
-          field: field_core_service_target_id_reference
+          field: field_core_service_target_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -2744,11 +2747,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_core_service_target_id_reference_op
+            operator_id: field_core_service_target_id_op
             label: 'Core Service:'
             description: ''
             use_operator: false
-            operator: field_core_service_target_id_reference_op
+            operator: field_core_service_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: service
@@ -2764,6 +2767,7 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
+              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -3059,7 +3063,6 @@ display:
         operator: OR
         groups:
           1: AND
-          2: AND
       style:
         type: html_list
         options:
@@ -3451,10 +3454,10 @@ display:
           expose:
             operator_limit_selection: false
             operator_list: {  }
-        field_department_target_id_reference:
-          id: field_department_target_id_reference
+        field_department_target_id:
+          id: field_department_target_id
           table: node__field_department
-          field: field_department_target_id_reference
+          field: field_department_target_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -3464,11 +3467,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_department_target_id_reference_op
+            operator_id: field_department_target_id_op
             label: 'Department:'
             description: ''
             use_operator: false
-            operator: field_department_target_id_reference_op
+            operator: field_department_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: department
@@ -3484,6 +3487,7 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
+              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -3505,10 +3509,10 @@ display:
               view_name: departments
               display_name: entity_reference_1
               arguments: {  }
-        field_core_service_target_id_reference:
-          id: field_core_service_target_id_reference
+        field_core_service_target_id:
+          id: field_core_service_target_id
           table: node__field_core_service
-          field: field_core_service_target_id_reference
+          field: field_core_service_target_id
           relationship: none
           group_type: group
           admin_label: ''
@@ -3518,11 +3522,11 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_core_service_target_id_reference_op
+            operator_id: field_core_service_target_id_op
             label: 'Core Service:'
             description: ''
             use_operator: false
-            operator: field_core_service_target_id_reference_op
+            operator: field_core_service_target_id_op
             operator_limit_selection: false
             operator_list: {  }
             identifier: service
@@ -3538,6 +3542,7 @@ display:
               editor: '0'
               author: '0'
               content_reviewer: '0'
+              page_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -3833,7 +3838,6 @@ display:
         operator: OR
         groups:
           1: AND
-          2: AND
       style:
         type: html_list
         options:

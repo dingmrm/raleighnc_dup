@@ -1,6 +1,6 @@
 uuid: 2d461533-54bf-4334-b85a-b36f1997adf5
 langcode: en
-status: true
+status: false
 dependencies:
   module:
     - system
@@ -11,7 +11,7 @@ _core:
 id: cityofraleigh_claro_branding
 theme: cityofraleigh_claro
 region: header
-weight: -8
+weight: -2
 provider: null
 plugin: system_branding_block
 settings:

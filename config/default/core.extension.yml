@@ -212,12 +212,8 @@ module:
   views: 10
   paragraphs: 11
 theme:
-  bootstrap: 0
   stable: 0
-  seven: 0
-  adminimal_theme: 0
   cityofraleigh: 0
-  cityofraleigh_admin: 0
   claro: 0
   stable9: 0
   cityofraleigh_claro: 0

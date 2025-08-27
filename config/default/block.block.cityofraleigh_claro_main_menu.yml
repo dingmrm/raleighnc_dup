@@ -1,6 +1,6 @@
 uuid: b2e51c72-4e6b-4379-b259-fcde60a1f007
 langcode: en
-status: true
+status: false
 dependencies:
   config:
     - system.menu.main
@@ -13,7 +13,7 @@ _core:
 id: cityofraleigh_claro_main_menu
 theme: cityofraleigh_claro
 region: header
-weight: -7
+weight: 0
 provider: null
 plugin: 'system_menu_block:main'
 settings:

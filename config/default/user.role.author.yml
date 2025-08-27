@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - entity_browser.browser.department_entity_reference
     - filter.format.basic_html
     - filter.format.full_html
     - filter.format.restricted_html

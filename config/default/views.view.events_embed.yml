@@ -132,7 +132,7 @@ display:
               secondary_open: false
               reset_button_always_show: false
             filter:
-              field_topic_event_type_target_id_reference:
+              field_topic_event_type_target_id:
                 plugin_id: default
                 advanced:
                   sort_options: false
@@ -317,7 +317,7 @@ display:
             type: none
             fail: 'not found'
           validate_options: {  }
-          break_phrase: false
+          break_phrase: true
           not: false
           target_entity_type_id: taxonomy_term
       filters:
@@ -889,10 +889,9 @@ display:
     position: 1
     display_options:
       defaults:
-        use_ajax: false
         filters: true
         filter_groups: true
-      use_ajax: true
+      use_ajax: false
       display_description: ''
       display_extenders:
         metatag_display_extender:

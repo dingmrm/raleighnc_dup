@@ -12,9 +12,10 @@ matchers:
     id: 'entity:node'
     uuid: df0cda7c-5331-4646-b02c-ead24df7baac
     settings:
-      metadata: ''
+      metadata: '[node:field_date:start_date:short]'
       bundles:
         alert: alert
+        book: book
         directory_entry: directory_entry
         event: event
         event_series: event_series

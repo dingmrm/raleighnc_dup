@@ -4,9 +4,34 @@ description: 'Claro overrides for City of Raleigh'
 core_version_requirement: ^8 || ^9 || ^10
 base theme: claro
 
+ckeditor5-stylesheets:
+  - ../cityofraleigh/build/libraries/global/cke5-styles.css
+  - ../cityofraleigh/fonts/typold/fonts.css
+  - //fonts.googleapis.com/css?family=Merriweather:400,400i,700,700i&display=swap
+  - //fast.fonts.net/t/1.css?apiType=css&projectid=09a27af5-492a-4d81-8d5f-487f867ffe85
+
 libraries:
   - cityofraleigh_claro/ckeditor5
 
 libraries-extend:
   mercury_editor/node_form:
     - cityofraleigh_claro/me_node_form
+
+libraries-override:
+  layout_discovery/twocol:
+    css:
+      theme:
+        layouts/twocol/twocol.css: css/twocol.css
+
+regions:
+  header: Header
+  pre_content: Pre-content
+  breadcrumb: Breadcrumb
+  highlighted: Highlighted
+  help: Help
+  content: Content
+  page_top: Page top
+  page_bottom: Page bottom
+  sidebar_first: First sidebar
+regions_hidden:
+  - sidebar_first

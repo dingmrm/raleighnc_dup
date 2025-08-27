@@ -495,20 +495,6 @@ function raleigh_site_page_attachments(array &$page) {
 }
 
 /**
- * Impletements hook_swiftmailer_alter
- */
-/*
-function raleigh_site_swiftmailer_alter( Swift_Mailer &$swiftMailer, Swift_Message &$swiftMessage, $message ) {
-  $transport = $swiftMailer->getTransport();
-  $transport->setStreamOptions([
-    'ssl' => ['allow_self_signed' => true, 'verify_peer' => false],
-  ]);
-
-  $swiftMailer = (new Swift_Mailer($transport));
-}
-*/
-
-/**
  * Implements hook_form_alter()
  *
  * Since the date field has data in it, we can't change it to require the end date. This will require an
@@ -561,6 +547,43 @@ function raleigh_site_form_alter( &$form, \Drupal\Core\Form\FormStateInterface $
 
   }
 
+  // Only apply common field weighting to node edit forms.
+  if (strpos($form_id, 'node_') === 0 && (strpos($form_id, '_form') !== false || strpos($form_id, '_edit_form') !== false)) {
+    
+    // Common form fields in all content types.
+    $common_fields = [
+      'revision_log',
+      'moderation_state',
+      'meta',
+      'author',
+      'options'
+    ];
+
+    // Add a process callback to set the field weights for common fields to be on top of the form.
+    $form['#process'][] = '_raleigh_site_set_field_weights';
+    $form['#raleigh_common_fields'] = $common_fields;
+  }
+
+}
+
+/**
+ * Process callback to set field weights for common fields.
+ */
+function _raleigh_site_set_field_weights($form, FormStateInterface $form_state) {
+  if (isset($form['#raleigh_common_fields'])) {
+    $common_fields = $form['#raleigh_common_fields'];
+    // Start with a base weight of -1000 to ensure these fields are at the top of the form.
+    $base_weight = -1000;
+    foreach ($common_fields as $index => $field) {
+      if (isset($form[$field])) {
+        // Set weights for common fields.
+        $form[$field]['#weight'] = $base_weight + $index;
+        // Add a group for common fields.
+        $form[$field]['#group'] = 'raleigh_common_fields';
+      }
+    }
+  }
+  return $form;
 }
 
 /**

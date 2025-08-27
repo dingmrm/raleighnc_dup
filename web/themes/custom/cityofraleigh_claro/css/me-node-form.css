@@ -1,3 +1,7 @@
+.me-node-form .entity-meta__header {
+  margin-block: var(--space-l, 1.5rem);
+}
+
 .me-node-form .field--widget-moderation-state-default {
   border-top: 0;
 }

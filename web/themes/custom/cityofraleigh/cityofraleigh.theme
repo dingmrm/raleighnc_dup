@@ -422,7 +422,7 @@ function cityofraleigh_preprocess_node(array &$variables) {
   }
 
   // Only run the subscription lookup for the full view mode
-  if( isset( $variables[ 'view_mode' ] ) && $variables[ 'view_mode' ] == 'full' ) {
+  if (isset( $variables['view_mode']) && $variables['view_mode'] == 'full') {
 
     // Set $code for scope
     $code = false;
@@ -430,28 +430,30 @@ function cityofraleigh_preprocess_node(array &$variables) {
     // Set $name for scope
     $name = '';
 
-    // Check if there is a value set for the mailing list id field
-    if( isset( $node->field_mailing_list_id ) ) {
+    $mailing_list_fields = [
+      'field_mailing_list_id',
+      'field_core_svc_mailing_list_id',
+      'field_event_mailing_list_id',
+      'field_event_ser_mailing_list_id',
+      'field_news_mailing_list_id',
+      'field_ou_mailing_list_id',
+      'field_places_mailing_list_id',
+      'field_project_mailing_list_id',
+      'field_support_mailing_list_id'
+    ];
 
-      // Set code to the value of the mailing list ID field
-      $code = $node->field_mailing_list_id->value;
-
-    // Check if there is a value set for the "ou" mailing list ID field
-    } else if( isset( $node->field_ou_mailing_list_id ) ) {
-
-      // Set code to the value of the "ou" mailing list ID field
-      $code = $node->field_ou_mailing_list_id->value;
-
-    // Check if there is a value set for the event service mailing list ID field
-    } else if( isset( $node->field_event_ser_mailing_list_id ) ) {
-
-      // Set code to the value of the event service mailing list ID field
-      $code = $node->field_event_ser_mailing_list_id->value;
+    foreach ($mailing_list_fields as $field) {
+      if ($node->hasField($field) && !$node->get($field)->isEmpty()) {
+        // Users might enter a lowercase ID but we need it in uppercase in order
+        // to fetch the mailing list name.
+        $code = strtoupper($node->get($field)->value);
+        break;
+      }
     }
 
-    if( !empty($code) ) {
+    if (!empty($code)) {
       // Check if our code already contains the raleigh prefix
-      if( strpos( $code, 'NCRALEIGH_' ) === false ) {
+      if (strpos($code, 'NCRALEIGH_') === false) {
 
         // Prefix needs to be added
         $code = 'NCRALEIGH_' . $code;

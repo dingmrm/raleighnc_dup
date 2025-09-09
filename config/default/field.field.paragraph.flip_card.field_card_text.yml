@@ -1,0 +1,24 @@
+uuid: d511f18a-c682-49da-b125-55493825ccbf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_card_text
+    - filter.format.basic_html
+    - paragraphs.paragraphs_type.flip_card
+  module:
+    - text
+id: paragraph.flip_card.field_card_text
+field_name: field_card_text
+entity_type: paragraph
+bundle: flip_card
+label: 'Card Text'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text_long

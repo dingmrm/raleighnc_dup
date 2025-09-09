@@ -1,0 +1,108 @@
+@import "_partials";
+
+.c-flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+  width: 100%;
+  height: 100%;
+  min-height: rem(295px);
+  margin: 1rem auto;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.c-flip-card[aria-pressed="true"] .c-flip-card__inner {
+  transform: rotateY(180deg);
+}
+
+.c-flip-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.c-flip-card__front,
+.c-flip-card__back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  min-height: rem(295px);
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  padding: rem(28px);
+}
+
+.c-flip-card__front {
+  background: white;
+  border: 1px solid #e5e7eb;
+}
+
+.c-flip-card__header {
+  color: $blue-deep;
+  @include fs(featured);
+  font-weight: $fw-bold;
+  margin: 0 0 rem(8px);
+}
+
+.c-flip-card__wrapper {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+.c-flip-card__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.c-flip-card__content p:not([class]):not(:first-child) {
+  margin-top: 0;
+}
+
+.c-flip-card__wrapper img{
+  width: 90px;
+}
+
+.c-flip-card__date {
+  font-family: $ff-sans;
+  @include fs(h2);
+  text-transform: uppercase;
+  font-weight: $fw-bold;
+  color: $blue-deep;
+  line-height: 1;
+}
+
+.c-flip-card__location {
+  font-family: $ff-sans;
+  @include fs(intro);
+  text-transform: uppercase;
+}
+
+.c-flip-card__back {
+  background: #0e426b;
+  color: #ffffff;
+  transform: rotateY(180deg);
+  text-align: center;
+}
+
+.c-flip-card__back a {
+  background: $blue-sky;
+  color: $blue-deep;
+  text-decoration: none;
+  font-family: $ff-sans;
+  font-weight: $fw-bold;
+  border-radius: 0.5rem;
+  @include fs(intro);
+  padding: rem(12px) rem(24px);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

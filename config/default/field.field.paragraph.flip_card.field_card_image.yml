@@ -1,0 +1,31 @@
+uuid: 78dc9efd-a24b-4b0d-a651-2451358f2b9d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_card_image
+    - media.type.icon
+    - media.type.image
+    - paragraphs.paragraphs_type.flip_card
+id: paragraph.flip_card.field_card_image
+field_name: field_card_image
+entity_type: paragraph
+bundle: flip_card
+label: 'Card image'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      icon: icon
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: icon
+field_type: entity_reference

@@ -1,0 +1,116 @@
+uuid: 4b8ff2f3-9f2f-46fd-a4b0-fadc88264757
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.flip_card.field_card_date
+    - field.field.paragraph.flip_card.field_card_header
+    - field.field.paragraph.flip_card.field_card_image
+    - field.field.paragraph.flip_card.field_card_link
+    - field.field.paragraph.flip_card.field_card_text
+    - field.field.paragraph.flip_card.field_location
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.flip_card
+  module:
+    - addtocalendar
+    - datetime_range
+    - link
+    - media
+    - text
+id: paragraph.flip_card.default
+targetEntityType: paragraph
+bundle: flip_card
+mode: default
+content:
+  field_card_date:
+    type: daterange_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: short_month_and_day
+      from_to: both
+      separator: '-'
+    third_party_settings:
+      addtocalendar:
+        addtocalendar_show: 0
+        addtocalendar_settings:
+          style: '0'
+          display_text: 'Add to Calendar'
+          atc_title:
+            field: token
+            tokenized: Title
+          atc_description:
+            field: token
+            tokenized: Description
+          atc_location:
+            field: token
+            tokenized: Location
+          atc_organizer:
+            field: token
+            tokenized: Raleighnc.gov
+          atc_organizer_email:
+            field: token
+            tokenized: noreply@raleighnc.gov
+          atc_date_end:
+            field: token
+            tokenized: ''
+          atc_privacy: public
+          data_secure: auto
+          data_calendars:
+            'Google Calendar': '0'
+            'Outlook Online': '0'
+            iCalendar: '0'
+            Outlook: '0'
+            'Yahoo! Calendar': '0'
+    weight: 2
+    region: content
+  field_card_header:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_card_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: thumbnail
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_card_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_card_text:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_location:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true

@@ -5,14 +5,17 @@
 {% set flip_card_attributes = {
   'role': 'button',
   'aria-pressed': 'false',
-  'tabindex': '0',
-  'aria-describedby': 'flip-desc'
+  'tabindex': '1',
+  'aria-describedby': 'flip-desc',
+  'aria-label': 'Interactive flip card. Press Enter or Space to reveal more information.'
 } %}
 
 <article {{ component.attributes('c-flip-card', modifiers, attributes.addAttributes(flip_card_attributes)) }}>
+  <div id="flip-desc" class="sr-only">This is an interactive flip card. Press Enter or Space to flip and reveal additional content.</div>
+  
   <div class="c-flip-card__inner">
-    <div class="c-flip-card__front" id="front" aria-hidden="false">
-      <div aria-describedby="flip-desc">
+    <div class="c-flip-card__front" aria-hidden="false">
+      <div>
         {% if header %}
           <h2 class="c-flip-card__header">{{ header }}</h2>
         {% endif %}
@@ -34,10 +37,16 @@
         </div>
       </div>
     </div>
-    <div class="c-flip-card__back" aria-hidden="true" id="back">
+    
+    <div class="c-flip-card__back" aria-hidden="true">
       {% if link %}
-        {{ link }}
+        <div class="c-flip-card__back-content">
+          {{ link }}
+        </div>
       {% endif %}
     </div>
   </div>
+  
+  <!-- Live region for screen reader announcements -->
+  <div aria-live="polite" aria-atomic="true" class="sr-only" id="flip-status"></div>
 </article>

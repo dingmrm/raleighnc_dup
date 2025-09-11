@@ -5298,6 +5298,7 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
+<<<<<<< HEAD
         field_department_target_id_reference:
           id: field_department_target_id_reference
           table: node__field_department
@@ -5392,6 +5393,8 @@ display:
               view_name: core_services
               display_name: entity_reference_1
               arguments: {  }
+=======
+>>>>>>> release
         field_department_target_id:
           id: field_department_target_id
           table: node__field_department

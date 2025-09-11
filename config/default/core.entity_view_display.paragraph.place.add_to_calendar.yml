@@ -1,0 +1,46 @@
+uuid: 9dd8bced-607c-4472-8ee1-a462a22a434c
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.add_to_calendar
+    - field.field.paragraph.place.field_place
+    - field.field.paragraph.place.field_place_address
+    - field.field.paragraph.place.field_place_address_override
+    - field.field.paragraph.place.field_place_special_instructions
+    - paragraphs.paragraphs_type.place
+  module:
+    - address
+    - text
+id: paragraph.place.add_to_calendar
+targetEntityType: paragraph
+bundle: place
+mode: add_to_calendar
+content:
+  field_place:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_place_address:
+    type: address_plain
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_place_special_instructions:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_place_address_override: true

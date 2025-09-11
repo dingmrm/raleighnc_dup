@@ -68,12 +68,18 @@
           </div>
         {% endif %}
 
+<<<<<<< HEAD
         {% if content.field_boards_commissions_or_comm|field_value is not empty %}
           <div class="c-directory-full__board-commissions">
             <div class="label">{{ 'Board & Commissions'|t }}</div>
             {{ content.	field_boards_commissions_or_comm }}
           </div>
         {% endif %}
+=======
+        <div class="c-directory-full__content-primary">
+          {{ content.field_content_primary }}
+        </div>
+>>>>>>> release
 
         {% if content.body|field_value is not empty %}
           <div class="c-directory-full__about">

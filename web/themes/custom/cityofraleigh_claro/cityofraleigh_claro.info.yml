@@ -4,6 +4,12 @@ description: 'Claro overrides for City of Raleigh'
 core_version_requirement: ^8 || ^9 || ^10 || ^11
 base theme: claro
 
+ckeditor5-stylesheets:
+  - ../cityofraleigh/build/libraries/global/cke5-styles.css
+  - ../cityofraleigh/fonts/typold/fonts.css
+  - //fonts.googleapis.com/css?family=Merriweather:400,400i,700,700i&display=swap
+  - //fast.fonts.net/t/1.css?apiType=css&projectid=09a27af5-492a-4d81-8d5f-487f867ffe85
+
 libraries:
   - cityofraleigh_claro/ckeditor5
 

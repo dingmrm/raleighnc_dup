@@ -94,6 +94,19 @@ class DirectoryResource extends ResourceBase {
 		// Load the config for the module
 		$config = \Drupal::config( 'raleigh_directory.settings' );
 
+		// Set up an empty array to hold the departments
+		$deparments = [];
+
+		// Decode the department options from the configuration
+		$departmentsConfig = json_decode( $config->get( 'departmentOptions' ) );
+
+		// Loop through all of the departments
+		foreach( $departmentsConfig as $item ) {
+
+			// Add the department to our array
+			$departments[ $item->id ] = $item->name;
+		}
+
 		// Ensure there's a response
 		if( is_array( $users ) ) {
 
@@ -139,10 +152,13 @@ class DirectoryResource extends ResourceBase {
 								$phoneNumber = substr( $phoneNumber, 0, 3 ) . '-' . substr( $phoneNumber, 3, 3 ) . '-' . substr( $phoneNumber, 6) ;
 							}
 
+							// Override our department if we need it
+							$userDepartment = $departments[ $user->getDepartment() ];
+
 							// Set up our people array for this person
 							$people[] = [
 								'displayName' => $user->getDisplayName(),
-								'department' => $user->getDepartment(),
+								'department' => $userDepartment,
 								'mail' => $user->getMail(),
 								'phone' => $phoneNumber,
 							];
@@ -306,8 +322,35 @@ class DirectoryResource extends ResourceBase {
 		// Check if there is a department parameter
 		if( isset( $_GET[ 'department' ] ) ) {
 
-			// Add the search parameter onto our search stack
-			array_push( $filterStringArray, 'department eq \'' . $_GET[ 'department' ] .'\'' );
+			// Load the config for the module
+			$config = \Drupal::config( 'raleigh_directory.settings' );
+
+			// Load the department options from the configuration
+			$departmentConfig = json_decode( $config->get( 'departmentOptions' ) );
+
+			// Set up a variable to hold the department active directory value
+			$departmentID = null;
+
+			// Go through all of the departments
+			foreach( $departmentConfig as $department ) {
+
+				// Check if the department name matches the one being searched for
+				if( $department->name == $_GET[ 'department' ] ) {
+
+					// Set the department ID to the one from the config
+					$departmentID = $department->id;
+
+					// End the foreach
+					break;
+				}
+			}
+
+			// Ensure we have a department ID to search for
+			if( $departmentID !== null ) {
+
+				// Add the search parameter onto our search stack
+				array_push( $filterStringArray, 'department eq \'' . $departmentID .'\'' );
+			}
 		}
 
 		// Turn our filter array into one big giant string seperated by ands

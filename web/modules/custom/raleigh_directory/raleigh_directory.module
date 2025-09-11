@@ -6,6 +6,31 @@ function raleigh_directory_theme($existing, $type, $theme, $path){
         'label' => NULL,
         'results' => NULL,
       ]
-    ]
+      ],
+      'directory_template' => [
+        'variables' => [
+          'departmentSelect' => [],
+        ],
+        'template' => 'directory-template',
+      ],
   ];
+}
+
+
+/*
+ * Implements hook_preprocess_HOOK() for directory_template.html.twig.
+ *
+ * This function prepares the variables for the directory template,
+ * specifically populating the department select options from the configuration.
+ */
+function raleigh_directory_preprocess_directory_template( &$variables ) {
+
+  // Load the configuration for the Raleigh Directory module
+  $config = \Drupal::config( 'raleigh_directory.settings' );
+
+  // Decode the JSON string from the configuration to get the department select options
+  $departmentConfig = json_decode( $config->get( 'departmentOptions' ) );
+
+  // Add the department select options to the template variables
+  $variables['departmentSelect'] = $departmentConfig;
 }

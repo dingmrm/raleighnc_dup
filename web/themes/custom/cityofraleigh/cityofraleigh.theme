@@ -815,18 +815,7 @@ function cityofraleigh_preprocess_paragraph__text_and_image(array &$variables) {
 
     // Update the cache key.
     $cache_keys = &$variables['content']['field_stories_image']['0']['#cache']['keys'];
-<<<<<<< HEAD
     $view_mode_cache_key = array_search($current_view_mode, $cache_keys);
-=======
-
-    // Ensure $cache_keys is an array
-    if( !is_array($cache_keys)) {
-      $cache_keys = [];
-    }
-
-    $view_mode_cache_key = array_search($current_view_mode, $cache_keys);
-
->>>>>>> release
     if ($view_mode_cache_key !== FALSE) {
       $cache_keys[$view_mode_cache_key] = $new_view_mode;
     }

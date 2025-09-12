@@ -9,6 +9,7 @@ dependencies:
     - field.field.paragraph.flip_card.field_card_link
     - field.field.paragraph.flip_card.field_card_text
     - field.field.paragraph.flip_card.field_location
+    - field.field.paragraph.flip_card.field_subheading
     - image.style.thumbnail
     - paragraphs.paragraphs_type.flip_card
   module:
@@ -109,6 +110,14 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 3
+    region: content
+  field_subheading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
     region: content
 hidden:
   entity_print_view_epub: true

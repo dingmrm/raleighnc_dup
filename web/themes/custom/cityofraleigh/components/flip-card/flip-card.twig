@@ -2,39 +2,49 @@
 
 {{ attach_library('cityofraleigh/flip-card') }}
 
+{% set description_id = 'flip-desc-' ~ uuid %} 
+
 {% set flip_card_attributes = {
   'role': 'button',
   'aria-pressed': 'false',
   'tabindex': '1',
-  'aria-describedby': 'flip-desc',
-  'aria-label': 'Interactive flip card. Press Enter or Space to reveal more information.'
+  'aria-describedby': 'description_id',
+  'aria-label': 'Interactive flip card. Press Enter or Space to reveal more information.'|t
 } %}
 
 <article {{ component.attributes('c-flip-card', modifiers, attributes.addAttributes(flip_card_attributes)) }}>
-  <div id="flip-desc" class="sr-only">This is an interactive flip card. Press Enter or Space to flip and reveal additional content.</div>
+  <div id="description_id" class="visually-hidden">{{ 'This is an interactive flip card. Press Enter or Space to flip and reveal additional content.'|t }}</div>
   
   <div class="c-flip-card__inner">
     <div class="c-flip-card__front" aria-hidden="false">
-      <div>
-        {% if header %}
-          <h2 class="c-flip-card__header">{{ header }}</h2>
-        {% endif %}
-        <div class="c-flip-card__wrapper">
-          {% if image %}
-            {{ image }}
+      {% if header %}
+        <h2 class="c-flip-card__header">
+          {{ header }}
+
+          {% if subheading %}
+            <small>{{ subheading}}</small>
           {% endif %}
-          <div class="c-flip-card__content">
-            {% if date %}
-              <p class="c-flip-card__date">{{ date }}</p>
-            {% endif %}
-            {% if location %}
-              <p class="c-flip-card__location">{{ location }}</p>
-            {% endif %}
-            {% if body %}
-              {{ body }}
-            {% endif %}
-          </div>
+        </h2>
+      {% endif %}
+
+      <div class="c-flip-card__wrapper">
+        {% if image %}
+          {{ image }}
+        {% endif %}
+
+        <div class="c-flip-card__content">
+          {% if date %}
+            <div class="c-flip-card__date">{{ date }}</div>
+          {% endif %}
+
+          {% if location %}
+            <p class="c-flip-card__location">{{ location }}</p>
+          {% endif %}
         </div>
+
+        {% if body %}
+          {{ body }}
+        {% endif %}
       </div>
     </div>
     
@@ -46,7 +56,4 @@
       {% endif %}
     </div>
   </div>
-  
-  <!-- Live region for screen reader announcements -->
-  <div aria-live="polite" aria-atomic="true" class="sr-only" id="flip-status"></div>
 </article>

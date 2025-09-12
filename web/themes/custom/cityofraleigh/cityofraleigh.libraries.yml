@@ -702,4 +702,5 @@ flip-card:
   js:
     build/components/flip-card/flip-card.js: {}
   dependencies:
-    - core/jquery
+    - core/drupal
+    - core/drupal.announce

@@ -15,14 +15,40 @@ Drupal.behaviors.cityOfRaleighFlipCard = {
       // Get the live region for announcements
       const liveRegion = card.querySelector('#flip-status');
       
-      // Hover events (for mouse users)
-      card.addEventListener('mouseenter', (event) => {
-        handleFlipCard(event, card, true, liveRegion);
+      // Click events - only flip to back, don't flip back
+      card.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const currentState = card.getAttribute('aria-pressed') === 'true';
+        
+        // Only flip to back if currently showing front
+        if (!currentState) {
+          handleFlipCard(event, card, true, liveRegion);
+        }
       });
 
+      // Mouse leave event - flip back to front with delay to allow clicking back content
       card.addEventListener('mouseleave', (event) => {
-        handleFlipCard(event, card, false, liveRegion);
+        // Add a small delay to allow users to click links on the back
+        setTimeout(() => {
+          // Only flip back if mouse is still outside the card
+          if (!card.matches(':hover')) {
+            handleFlipCard(event, card, false, liveRegion);
+          }
+        }, 100);
       });
+
+      // Prevent flipping when interacting with back content
+      const backContent = card.querySelector('.c-flip-card__back');
+      if (backContent) {
+        backContent.addEventListener('mouseenter', (event) => {
+          event.stopPropagation();
+        });
+        
+        backContent.addEventListener('click', (event) => {
+          event.stopPropagation();
+        });
+      }
 
       // Keyboard events
       card.addEventListener('keydown', (event) => {
@@ -37,15 +63,12 @@ Drupal.behaviors.cityOfRaleighFlipCard = {
       card.addEventListener('focus', (event) => {
         // Announce that the card is focused
         if (liveRegion) {
-          liveRegion.textContent = 'Flip card focused. Press Enter or Space to reveal more information.';
+          liveRegion.textContent = 'Flip card focused. Press Enter or Space to interact.';
         }
-        handleFlipCard(event, card, true, liveRegion);
       });
 
       card.addEventListener('blur', (event) => {
-        if (!card.contains(event.relatedTarget)) {
-          handleFlipCard(event, card, false, liveRegion);
-        }
+        // Don't auto-flip on blur for click-only behavior
       });
     });
 

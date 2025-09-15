@@ -58,18 +58,6 @@ Drupal.behaviors.cityOfRaleighFlipCard = {
           handleFlipCard(event, card, null, liveRegion, true);
         }
       });
-
-      // Focus events (for keyboard navigation)
-      card.addEventListener('focus', (event) => {
-        // Announce that the card is focused
-        if (liveRegion) {
-          liveRegion.textContent = 'Flip card focused. Press Enter or Space to interact.';
-        }
-      });
-
-      card.addEventListener('blur', (event) => {
-        // Don't auto-flip on blur for click-only behavior
-      });
     });
 
     const handleFlipCard = (event, card, isFlipped = null, liveRegion, isToggle = false) => {

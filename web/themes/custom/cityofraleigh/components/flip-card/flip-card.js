@@ -1,8 +1,4 @@
-/**
- * @file
- * Components - Flip Card
- */
-
+(function (Drupal) {
 Drupal.behaviors.cityOfRaleighFlipCard = {
   attach(context) {
     const flipCards = once('c-flip-card', context.querySelectorAll('.c-flip-card'));
@@ -12,9 +8,6 @@ Drupal.behaviors.cityOfRaleighFlipCard = {
       card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'button');
       
-      // Get the live region for announcements
-      const liveRegion = card.querySelector('#flip-status');
-      
       // Click events - only flip to back, don't flip back
       card.addEventListener('click', (event) => {
         event.preventDefault();
@@ -23,17 +16,17 @@ Drupal.behaviors.cityOfRaleighFlipCard = {
         
         // Only flip to back if currently showing front
         if (!currentState) {
-          handleFlipCard(event, card, true, liveRegion);
+          handleFlipCard(event, card, true);
         }
       });
 
       // Mouse leave event - flip back to front with delay to allow clicking back content
-      card.addEventListener('mouseleave', (event) => {
+      card.addEventListener('pointerleave', (event) => {
         // Add a small delay to allow users to click links on the back
         setTimeout(() => {
           // Only flip back if mouse is still outside the card
           if (!card.matches(':hover')) {
-            handleFlipCard(event, card, false, liveRegion);
+            handleFlipCard(event, card, false);
           }
         }, 100);
       });
@@ -55,33 +48,32 @@ Drupal.behaviors.cityOfRaleighFlipCard = {
         if ((event.code === 'Enter' || event.code === 'Space') && !event.repeat) {
           event.preventDefault();
           event.stopPropagation();
-          handleFlipCard(event, card, null, liveRegion, true);
+          handleFlipCard(event, card, null, true);
         }
       });
     });
 
-    const handleFlipCard = (event, card, isFlipped = null, liveRegion, isToggle = false) => {
+    const handleFlipCard = (event, card, isFlipped = null, isToggle = false) => {
       if (isToggle) {
         // For keyboard activation, toggle the state
         const currentState = card.getAttribute('aria-pressed') === 'true';
-        setFlipState(card, !currentState, liveRegion);
+        setFlipState(card, !currentState);
       } else if (isFlipped !== null) {
         // For hover/focus events, set the state directly
-        setFlipState(card, isFlipped, liveRegion);
+        setFlipState(card, isFlipped);
       }
       
       toggleSrHidden(card);
     };
 
-    const setFlipState = (card, isFlipped, liveRegion) => {
+    const setFlipState = (card, isFlipped) => {
       card.setAttribute('aria-pressed', String(isFlipped));
-      
       // Announce state change to screen readers
-      if (liveRegion) {
+      if (typeof Drupal.announce === 'function') {
         if (isFlipped) {
-          liveRegion.textContent = 'Card flipped. Additional content revealed.';
+          Drupal.announce(Drupal.t('Card flipped. Additional content revealed.'));
         } else {
-          liveRegion.textContent = 'Card returned to front view.';
+          Drupal.announce(Drupal.t('Card returned to front view.'));
         }
       }
     };
@@ -111,3 +103,5 @@ Drupal.behaviors.cityOfRaleighFlipCard = {
     };
   },
 };
+
+})(Drupal);

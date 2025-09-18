@@ -1,107 +1,107 @@
 (function (Drupal) {
-Drupal.behaviors.cityOfRaleighFlipCard = {
-  attach(context) {
-    const flipCards = once('c-flip-card', context.querySelectorAll('.c-flip-card'));
+  Drupal.behaviors.cityOfRaleighFlipCard = {
+    attach(context) {
+      const flipCards = once('c-flip-card', context.querySelectorAll('.c-flip-card'));
 
-    flipCards.forEach((card, index) => {
-      // Ensure proper attributes
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('role', 'button');
-      
-      // Click events - only flip to back, don't flip back
-      card.addEventListener('click', (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        const currentState = card.getAttribute('aria-pressed') === 'true';
+      flipCards.forEach((card, index) => {
+        // Ensure proper attributes
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
         
-        // Only flip to back if currently showing front
-        if (!currentState) {
-          handleFlipCard(event, card, true);
-        }
-      });
-
-      // Mouse leave event - flip back to front with delay to allow clicking back content
-      card.addEventListener('pointerleave', (event) => {
-        // Add a small delay to allow users to click links on the back
-        setTimeout(() => {
-          // Only flip back if mouse is still outside the card
-          if (!card.matches(':hover')) {
-            handleFlipCard(event, card, false);
-          }
-        }, 100);
-      });
-
-      // Prevent flipping when interacting with back content
-      const backContent = card.querySelector('.c-flip-card__back');
-      if (backContent) {
-        backContent.addEventListener('mouseenter', (event) => {
-          event.stopPropagation();
-        });
-        
-        backContent.addEventListener('click', (event) => {
-          event.stopPropagation();
-        });
-      }
-
-      // Keyboard events
-      card.addEventListener('keydown', (event) => {
-        if ((event.code === 'Enter' || event.code === 'Space') && !event.repeat) {
+        // Click events - only flip to back, don't flip back
+        card.addEventListener('click', (event) => {
           event.preventDefault();
           event.stopPropagation();
-          handleFlipCard(event, card, null, true);
+          const currentState = card.getAttribute('aria-pressed') === 'true';
+          
+          // Only flip to back if currently showing front
+          if (!currentState) {
+            handleFlipCard(event, card, true);
+          }
+        });
+
+        // Mouse leave event - flip back to front with delay to allow clicking back content
+        card.addEventListener('pointerleave', (event) => {
+          // Add a small delay to allow users to click links on the back
+          setTimeout(() => {
+            // Only flip back if mouse is still outside the card
+            if (!card.matches(':hover')) {
+              handleFlipCard(event, card, false);
+            }
+          }, 100);
+        });
+
+        // Prevent flipping when interacting with back content
+        const backContent = card.querySelector('.c-flip-card__back');
+        if (backContent) {
+          backContent.addEventListener('mouseenter', (event) => {
+            event.stopPropagation();
+          });
+          
+          backContent.addEventListener('click', (event) => {
+            event.stopPropagation();
+          });
         }
+
+        // Keyboard events
+        card.addEventListener('keydown', (event) => {
+          if ((event.code === 'Enter' || event.code === 'Space') && !event.repeat) {
+            event.preventDefault();
+            event.stopPropagation();
+            handleFlipCard(event, card, null, true);
+          }
+        });
       });
-    });
 
-    const handleFlipCard = (event, card, isFlipped = null, isToggle = false) => {
-      if (isToggle) {
-        // For keyboard activation, toggle the state
-        const currentState = card.getAttribute('aria-pressed') === 'true';
-        setFlipState(card, !currentState);
-      } else if (isFlipped !== null) {
-        // For hover/focus events, set the state directly
-        setFlipState(card, isFlipped);
-      }
-      
-      toggleSrHidden(card);
-    };
-
-    const setFlipState = (card, isFlipped) => {
-      card.setAttribute('aria-pressed', String(isFlipped));
-      // Announce state change to screen readers
-      if (typeof Drupal.announce === 'function') {
-        if (isFlipped) {
-          Drupal.announce(Drupal.t('Card flipped. Additional content revealed.'));
-        } else {
-          Drupal.announce(Drupal.t('Card returned to front view.'));
+      const handleFlipCard = (event, card, isFlipped = null, isToggle = false) => {
+        if (isToggle) {
+          // For keyboard activation, toggle the state
+          const currentState = card.getAttribute('aria-pressed') === 'true';
+          setFlipState(card, !currentState);
+        } else if (isFlipped !== null) {
+          // For hover/focus events, set the state directly
+          setFlipState(card, isFlipped);
         }
-      }
-    };
+        
+        toggleSrHidden(card);
+      };
 
-    const toggleSrHidden = (card) => {
-      const front = card.querySelector('.c-flip-card__front');
-      const back = card.querySelector('.c-flip-card__back');
-      const backLink = back ? back.querySelector('a') : null;
-      
-      const isFlipped = card.getAttribute('aria-pressed') === 'true';
-      
-      if (front) {
-        front.setAttribute('aria-hidden', String(isFlipped));
-      }
-      if (back) {
-        back.setAttribute('aria-hidden', String(!isFlipped));
-      }
-      
-      // Manage focus for back content
-      if (backLink) {
-        if (isFlipped) {
-          backLink.setAttribute('tabindex', '0');
-        } else {
-          backLink.setAttribute('tabindex', '-1');
+      const setFlipState = (card, isFlipped) => {
+        card.setAttribute('aria-pressed', String(isFlipped));
+        // Announce state change to screen readers
+        if (typeof Drupal.announce === 'function') {
+          if (isFlipped) {
+            Drupal.announce(Drupal.t('Card flipped. Additional content revealed.'));
+          } else {
+            Drupal.announce(Drupal.t('Card returned to front view.'));
+          }
         }
-      }
-    };
-  },
-};
+      };
+
+      const toggleSrHidden = (card) => {
+        const front = card.querySelector('.c-flip-card__front');
+        const back = card.querySelector('.c-flip-card__back');
+        const backLink = back ? back.querySelector('a') : null;
+        
+        const isFlipped = card.getAttribute('aria-pressed') === 'true';
+        
+        if (front) {
+          front.setAttribute('aria-hidden', String(isFlipped));
+        }
+        if (back) {
+          back.setAttribute('aria-hidden', String(!isFlipped));
+        }
+        
+        // Manage focus for back content
+        if (backLink) {
+          if (isFlipped) {
+            backLink.setAttribute('tabindex', '0');
+          } else {
+            backLink.setAttribute('tabindex', '-1');
+          }
+        }
+      };
+    },
+  };
 
 })(Drupal);

@@ -85,6 +85,8 @@
 .c-flip-card__content {
   display: flex;
   flex-direction: column;
+  flex: 1 1 0;
+  gap: rem(4px);
 }
 
 .c-flip-card__content p:not([class]):not(:first-child) {
@@ -108,7 +110,7 @@
   @include fs(intro);
   font-family: $ff-sans;
   text-transform: uppercase;
-  list-style: 1.2;
+  line-height: 1.25;
 }
 
 .c-flip-card__back {

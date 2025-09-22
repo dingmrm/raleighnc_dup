@@ -22,6 +22,7 @@ dependencies:
     - field.field.node.place.field_subtitle
     - field.field.node.place.field_text_intro
     - node.type.place
+    - workflows.workflow.author_workflow
   module:
     - content_moderation
     - field_group
@@ -87,7 +88,9 @@ content:
     weight: 11
     region: content
     settings:
+      view_mode: default
       preview_view_mode: default
+      form_display_mode: default
       nesting_depth: 0
       require_layouts: 0
       empty_message: ''
@@ -133,7 +136,7 @@ content:
       label_plural: ''
       collapsible: false
       collapsed: false
-      revision: false
+      revision: true
     third_party_settings: {  }
   field_metatags:
     type: metatag_firehose

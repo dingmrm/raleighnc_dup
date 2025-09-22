@@ -26,6 +26,7 @@ dependencies:
     - field.field.node.service_core.field_subtitle
     - field.field.node.service_core.field_text_intro
     - node.type.service_core
+    - workflows.workflow.editor_workflow
   module:
     - color_field
     - content_moderation
@@ -189,7 +190,7 @@ content:
       label_plural: ''
       collapsible: false
       collapsed: false
-      revision: false
+      revision: true
     third_party_settings: {  }
   field_metatags:
     type: metatag_firehose

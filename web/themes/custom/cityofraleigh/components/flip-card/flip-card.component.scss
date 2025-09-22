@@ -57,6 +57,7 @@
   border: 1px solid #e5e7eb;
   display: flex;
   flex-direction: column;
+  gap: rem(20px);
 }
 
 .c-flip-card__back {
@@ -65,11 +66,13 @@
 
 .c-flip-card__header {
   @include fs(title);
+  line-height: 1.1;
   color: $blue-deep;
   font-weight: $fw-bold;
-  margin: 0 0 rem(8px);
+  margin: 0;
 
   small {
+    @include fs(h2);
     display: block;
   }
 }
@@ -89,7 +92,15 @@
   gap: rem(4px);
 }
 
-.c-flip-card__content p:not([class]):not(:first-child) {
+.c-flip-card__description {
+  width: 100%;
+}
+
+.c-flip-card__description p {
+  line-height: 1.5;
+}
+
+.c-flip-card__description p:not([class]):not(:first-child) {
   margin-top: 0;
 }
 

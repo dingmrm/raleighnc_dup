@@ -14,7 +14,7 @@
 
 <article {{ component.attributes('c-flip-card', modifiers, attributes.addAttributes(flip_card_attributes)) }}>
   <div id="{{ description_id }}" class="visually-hidden">{{ 'This is an interactive flip card. Press Enter or Space to flip and reveal additional content.'|t }}</div>
-  
+
   <div class="c-flip-card__inner">
     <div class="c-flip-card__front" aria-hidden="false">
       {% if header %}
@@ -43,11 +43,13 @@
         </div>
 
         {% if body %}
-          {{ body }}
+          <div class="c-flip-card__description">
+            {{ body }}
+          </div>
         {% endif %}
       </div>
     </div>
-    
+
     <div class="c-flip-card__back" aria-hidden="true">
       {% if link %}
         <div class="c-flip-card__back-content">

@@ -1,0 +1,148 @@
+@import "_partials";
+
+.c-flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+  width: 100%;
+  height: 100%;
+  min-height: rem(295px);
+  margin: 1rem auto;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.c-flip-card:focus {
+  outline: 2px solid #007cba;
+  outline-offset: 2px;
+}
+
+.c-flip-card:focus-visible {
+  outline: 2px solid #007cba;
+  outline-offset: 2px;
+}
+
+.c-flip-card[aria-pressed="true"] .c-flip-card__inner {
+  transform: rotateY(180deg);
+}
+
+.c-flip-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  display: grid;
+  grid-template-columns: auto;
+  grid-template-rows: auto;
+}
+
+.c-flip-card__front,
+.c-flip-card__back {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: rem(295px);
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  border-radius: 0.5rem;
+  padding: rem(28px);
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+
+.c-flip-card__front {
+  background: white;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: rem(20px);
+}
+
+.c-flip-card__back {
+  align-items: center;
+}
+
+.c-flip-card__header {
+  @include fs(title);
+  line-height: 1.1;
+  color: $blue-deep;
+  font-weight: $fw-bold;
+  margin: 0;
+
+  small {
+    @include fs(h2);
+    display: block;
+  }
+}
+
+.c-flip-card__wrapper {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.c-flip-card__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  gap: rem(4px);
+}
+
+.c-flip-card__description {
+  width: 100%;
+}
+
+.c-flip-card__description p {
+  line-height: 1.5;
+}
+
+.c-flip-card__description p:not([class]):not(:first-child) {
+  margin-top: 0;
+}
+
+.c-flip-card__wrapper img{
+  width: 90px;
+}
+
+.c-flip-card__date {
+  @include fs(h2);
+  font-family: $ff-sans;
+  text-transform: uppercase;
+  font-weight: $fw-bold;
+  color: $blue-deep;
+  line-height: 1;
+}
+
+.c-flip-card__location {
+  @include fs(intro);
+  font-family: $ff-sans;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.c-flip-card__back {
+  background: #0e426b;
+  color: #ffffff;
+  transform: rotateY(180deg);
+  text-align: center;
+}
+
+.c-flip-card__back a:not([class]) {
+  @include fs(intro);
+  background: $green-mediumdark;
+  color: $white;
+  text-decoration: none;
+  font-family: $ff-sans;
+  font-weight: $fw-bold;
+  border-radius: 0.5rem;
+  padding: rem(12px) rem(24px);
+
+  &:hover {
+    color: $white;
+    text-decoration: underline;
+  }
+}

@@ -693,3 +693,14 @@ book-node:
   css:
     theme:
       build/components/book-node/book-node.css: {}
+
+# Flip card
+flip-card:
+  css:
+    component:
+      build/components/flip-card/flip-card.component.css: {}
+  js:
+    build/components/flip-card/flip-card.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce

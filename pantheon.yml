@@ -4,6 +4,8 @@ php_version: 8.3
 drush_version: 10
 build_step: false
 enforce_https: transitional
+database:
+  version: 10.6
 protected_web_paths:
 - /autodiscover/autodiscover.xml
 - /AutoDiscover/autodiscover.xml

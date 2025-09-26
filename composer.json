@@ -80,18 +80,15 @@
     "desandro/imagesloaded": "^3.2",
     "desandro/masonry": "^3.3",
     "dinbror/blazy": "^1.8",
+    "drupal/action": "^0.2.2",
     "drupal/address": "^2.0",
     "drupal/addtocalendar": "^3.3",
     "drupal/admin_toolbar": "^3.3",
-    "drupal/adminimal_theme": "^1.7",
-    "drupal/advagg": "^6.0@alpha",
     "drupal/better_exposed_filters": "^7.0",
     "drupal/blazy": "^3.0",
     "drupal/block_field": "^1.0@RC",
-    "drupal/book": "^1.0",
+    "drupal/book": "^2.0",
     "drupal/bootstrap": "^3.1",
-    "drupal/bulk_author_update": "^2.0",
-    "drupal/bulk_update_fields": "^2.0",
     "drupal/calendar_view": "^2.1",
     "drupal/captcha": "^2.0",
     "drupal/color_field": "^3.0",
@@ -102,9 +99,9 @@
     "drupal/config_pages": "^2.2",
     "drupal/content_lock": "^3.0@alpha",
     "drupal/content_moderation_notifications": "^3.7",
-    "drupal/core-composer-scaffold": "~10.4.0",
-    "drupal/core-project-message": "~10.4.0",
-    "drupal/core-recommended": "~10.4.0",
+    "drupal/core-composer-scaffold": "^11",
+    "drupal/core-project-message": "^11",
+    "drupal/core-recommended": "^11",
     "drupal/critical_css": "^2.0",
     "drupal/crop": "^2.4",
     "drupal/csv_serialization": "^4.0",
@@ -127,14 +124,12 @@
     "drupal/externalauth": "^2.0",
     "drupal/extlink": "^2.0",
     "drupal/field_group": "^4.0",
-    "drupal/file_browser": "^1.2",
     "drupal/file_delete": "^3.0",
     "drupal/filehash": "^3.0",
     "drupal/focal_point": "^2.1",
     "drupal/fullcalendar_view": "^5.2",
     "drupal/google_analytics": "^4.0",
-    "drupal/google_tag": "^1.4",
-    "drupal/honeypot": "2.1.4",
+    "drupal/honeypot": "^2.2",
     "drupal/image_radios": "^1.0@dev",
     "drupal/inline_entity_form": "^1 || ^3",
     "drupal/jquery_ui": "^1.7",
@@ -149,7 +144,6 @@
     "drupal/layout_paragraphs_restrictions": "^2.0@alpha",
     "drupal/linkchecker": "^2.1@alpha",
     "drupal/linkit": "^7.0",
-    "drupal/maintenance200": "^2.1",
     "drupal/masquerade": "^2.0",
     "drupal/maxlength": "^3.1",
     "drupal/media_entity_file_replace": "^1.3",
@@ -173,7 +167,6 @@
     "drupal/paragraphs": "^1.7",
     "drupal/pathauto": "^1.13",
     "drupal/protected_pages": "^1.7",
-    "drupal/prototype": "^4.0",
     "drupal/purge": "^3.6",
     "drupal/recaptcha": "^3.4",
     "drupal/recaptcha_v3": "^2.0",
@@ -217,18 +210,18 @@
     "drupal/webform": "^6.3@beta",
     "drupal/webform_views": "^5.5",
     "drupal/xmlsitemap": "^2.0@beta",
-    "drush/drush": "^12.5",
+    "drush/drush": "^13",
     "enyo/dropzone": "^5.7",
     "firebase/php-jwt": "^6.11",
     "kint-php/kint": "^4.2",
     "league/csv": "^9.2",
     "microsoft/microsoft-graph": "^1.97",
     "oomphinc/composer-installers-extender": "^2.0",
-    "pantheon-systems/drupal-integrations": "^9",
+    "pantheon-systems/drupal-integrations": "^11",
     "topfloor/composer-cleanup-vcs-dirs": "^1.1"
   },
   "require-dev": {
-    "drupal/core-dev": "~10.4.0",
+    "drupal/core-dev": "^11",
     "phpro/grumphp-shim": "^2.7",
     "phpstan/phpstan": "^1.12",
     "squizlabs/php_codesniffer": "^3.10"
@@ -280,20 +273,13 @@
       "enable-patching": true,
       "patches": {
         "drupal/core": {
-          "Issue #2720109: maintenance-page--offline.html.twig is not picked up when system is offline": "https://www.drupal.org/files/issues/2024-01-18/2720109-145.maintenance-page.patch",
-          "Issue #2769407: Views UI should offer a null/not null option on boolean field filtering": "https://www.drupal.org/files/issues/2019-11-20/2769407-27.patch",
+          "Issue #2720109: maintenance-page--offline.html.twig is not picked up when system is offline": "https://www.drupal.org/files/issues/2025-07-24/2720109-155.maintenance-page.patch",
           "Issue #2836539: Deletion of field_deleted_data_xxxxxx tables not working": "https://www.drupal.org/files/issues/2020-01-10/2836539-34.patch",
-          "Issue #2918537: Cannot save unpublished versions of published content for users without manage book privileges": "https://www.drupal.org/files/issues/2022-12-14/2918537-92.patch",
-          "Issue #2940605: Can only intentionally re-render an entity with references 20 times": "https://www.drupal.org/files/issues/2019-12-04/drupal-entity_re-rendering_limited-2940605-19.patch",
-          "Issue #2950869: Entity queries querying the latest revision very slow with lots of revisions:": "https://git.drupalcode.org/project/drupal/-/merge_requests/3289/diffs.patch",
           "Issue #2977362: Revision user incorrectly appears as anonymous user when node author is cancelled": "https://www.drupal.org/files/issues/2023-05-25/2977362.patch",
           "https://www.drupal.org/project/drupal/issues/3277737 - user clicks Add new media and removes existing media items": "https://www.drupal.org/files/issues/2023-08-10/3277737-9.4.x-32.patch"
         },
         "drupal/layout_paragraphs": {
           "Issue #3363994: Replicated paragraphs are mapped to the source node's current revision instead of its latest revision.": "https://git.drupalcode.org/project/layout_paragraphs/-/merge_requests/129.patch"
-        },
-        "drupal/mercury_editor": {
-          "Issue #3508661: Ajax error when adding some paragraph types": "https://git.drupalcode.org/project/mercury_editor/-/merge_requests/112/diffs.patch"
         },
         "drupal/linkit": {
           "Issue #2877535: Link shown after the autocomplete selection is the bare node/xxx link, not the alias": "https://www.drupal.org/files/issues/2023-10-05/linkit-2877535-64.patch"
@@ -306,9 +292,6 @@
         },
         "drupal/simplesamlphp_auth": {
           "Issue #2124117: Unable to masquerade when logging in via SAML": "https://www.drupal.org/files/issues/2022-06-16/2124117-21.patch"
-        },
-        "drupal/views_url_path_arguments": {
-          "Issue #3476202:  Undefined array key , update 1.2 to 1.3": "https://www.drupal.org/files/issues/2025-05-21/3476202-hook-update.patch"
         }
       },
       "composer-exit-on-patch-failure": true,

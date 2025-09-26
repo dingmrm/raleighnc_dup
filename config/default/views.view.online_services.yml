@@ -5,6 +5,8 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - node.type.service
+  content:
+    - 'node:service_core:e9ba7821-1a7c-40db-abd0-27679cdb7570'
   module:
     - better_exposed_filters
     - node
@@ -261,11 +263,6 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
-              anonymous: '0'
-              administrator: '0'
-              editor: '0'
-              author: '0'
-              developer: '0'
             placeholder: ''
           is_grouped: false
           group_info:

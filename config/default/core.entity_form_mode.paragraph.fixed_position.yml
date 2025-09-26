@@ -6,6 +6,6 @@ dependencies:
     - paragraphs
 id: paragraph.fixed_position
 label: 'Fixed position'
-description: ''
+description: null
 targetEntityType: paragraph
 cache: true

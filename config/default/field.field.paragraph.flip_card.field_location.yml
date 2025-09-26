@@ -1,0 +1,19 @@
+uuid: 4b6b6db9-ad50-4e70-b463-e298788bdfca
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_location
+    - paragraphs.paragraphs_type.flip_card
+id: paragraph.flip_card.field_location
+field_name: field_location
+entity_type: paragraph
+bundle: flip_card
+label: Location
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

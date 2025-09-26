@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - core.base_field_override.media.file.name
     - field.field.media.icon.field_media_image
     - field.field.media.image.field_media_caption
     - field.field.media.image.field_media_credit
@@ -407,6 +406,7 @@ display:
           empty_table: false
           caption: ''
           description: ''
+          class: ''
       row:
         type: fields
       query:

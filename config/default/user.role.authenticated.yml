@@ -119,6 +119,7 @@ permissions:
   - 'view paragraph content events_embed'
   - 'view paragraph content file'
   - 'view paragraph content findmyservice'
+  - 'view paragraph content flip_card'
   - 'view paragraph content grid_boxes'
   - 'view paragraph content highlight_box'
   - 'view paragraph content highlight_stack'

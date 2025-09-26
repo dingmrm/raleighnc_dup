@@ -1,0 +1,21 @@
+uuid: 78f3d02f-c44d-4b0f-81a3-5ec72ecc1b0a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_card_date
+    - paragraphs.paragraphs_type.flip_card
+  module:
+    - datetime_range
+id: paragraph.flip_card.field_card_date
+field_name: field_card_date
+entity_type: paragraph
+bundle: flip_card
+label: 'Card Date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: daterange

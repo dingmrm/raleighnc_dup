@@ -1,0 +1,10 @@
+uuid: e192793d-b4ff-4366-932a-0d97b39678e3
+langcode: en
+status: true
+dependencies: {  }
+id: flip_card
+label: 'Flip Card'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

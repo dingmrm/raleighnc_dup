@@ -108,7 +108,7 @@ slick:
     component:
       vendor/slick/slick.css: {}
   js:
-    vendor/slick/slick.min.js: { minified: true }
+    vendor/slick/slick.js: {}
   dependencies:
       - core/jquery
 

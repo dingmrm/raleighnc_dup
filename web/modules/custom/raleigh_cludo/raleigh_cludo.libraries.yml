@@ -7,7 +7,9 @@ cludo:
   js:
     https://customer.cludo.com/scripts/bundles/search-script.min.js : {
       type: external,
-      defer: true
+        attributes: {
+          defer: true
+        }
     }
     js/cludo-search.js: {}
 cludo_assistant:

@@ -7,7 +7,6 @@ cludo:
   js:
     https://customer.cludo.com/scripts/bundles/search-script.min.js : {
       type: external,
-      defer: true
     }
     js/cludo-search.js: {}
 cludo_assistant:
@@ -17,9 +16,6 @@ cludo_assistant:
       attributes: {
         data-cid: '10000540',
         id: cludo-experience-manager,
-        attributes: {
-          defer: true
-        }
       }
     }
 raleigh_cludo_assistant_overrides:

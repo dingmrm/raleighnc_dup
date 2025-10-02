@@ -131,7 +131,7 @@
   text-align: center;
 }
 
-.c-flip-card__back a:not([class]) {
+.c-flip-card__back a {
   @include fs(intro);
   background: $green-mediumdark;
   color: $white;

@@ -17,7 +17,9 @@ cludo_assistant:
       attributes: {
         data-cid: '10000540',
         id: cludo-experience-manager,
-        defer: true
+        attributes: {
+          defer: true
+        }
       }
     }
 raleigh_cludo_assistant_overrides:

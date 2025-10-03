@@ -2,25 +2,40 @@ cludo:
   css:
     theme:
       https://customer.cludo.com/css/templates/v2.1/essentials/cludo-search.min.css: {
-        type: external
+        type: external,
+        attributes: {
+          defer: true
+        }
       }
   js:
     https://customer.cludo.com/scripts/bundles/search-script.min.js : {
-      type: external
+      type: external,
+      attributes: {
+        defer: true
+      }
     }
-    js/cludo-search.js: {}
+    js/cludo-search.js: {
+      attributes: {
+        defer: true
+      }
+    }
 cludo_assistant:
   js:
     https://customer.cludo.com/scripts/bundles/experiences/manager.js: {
       type: external,
       attributes: {
         data-cid: '10000540',
-        id: cludo-experience-manager
+        id: cludo-experience-manager,
+        defer: true
       }
     }
 raleigh_cludo_assistant_overrides:
   js:
-    js/raleigh_cludo_assistant_overrides.js: {}
+    js/raleigh_cludo_assistant_overrides.js: {
+      attributes: {
+        defer: true
+      }
+    }
   dependencies:
     - core/jquery
 hide_search:

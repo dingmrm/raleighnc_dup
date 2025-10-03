@@ -15,7 +15,11 @@ global:
   js:
     build/libraries/global/global.js: { preprocess: true }
     js/events-default-date.js: {}
-    js/userway.js: {}
+    js/userway.js: {
+      attributes: {
+        defer: true
+      }
+    }
   dependencies:
     - core/jquery
     - cityofraleigh/colors

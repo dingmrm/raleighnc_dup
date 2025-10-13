@@ -1,0 +1,177 @@
+@import "_partials";
+
+.atabs__list {
+  align-items: stretch;
+  border-bottom: 1px solid $black-midnight-20;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: rem(60px);
+  position: relative;
+
+  &:after {
+    content: "";
+    background-color: $clr-border;
+    height: 1px;
+    left: 50%;
+    margin-left: -50vw;
+    position: absolute;
+    top: 100%;
+    width: 100vw;
+    z-index: -2;
+  }
+}
+
+.atabs__list__tab {
+  align-items: center;
+  background-color: $black-midnight-05;
+  border: 1px solid $black-midnight-20;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  @include fs(meta);
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  margin-bottom: -1px;
+  padding: rem(9px) rem(12px);
+  position: relative;
+  flex-grow: 1;
+  white-space: nowrap;
+
+  &[aria-selected="true"] {
+    background-color: $white;
+    border-bottom-color: transparent;
+  }
+
+  &:first-child {
+    .c-project-tabs__item-progress {
+      &:after {
+        left: 50%;
+        width: 50%;
+      }
+    }
+  }
+
+  &:last-child {
+    .c-project-tabs__item-progress {
+      &:after {
+        width: 50%;
+      }
+    }
+  }
+
+  &:last-child:first-child {
+    .c-project-tabs__item-progress {
+      &:after {
+        width: 0%;
+      }
+    }
+  }
+}
+
+.c-project-tabs__item-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.c-project-tabs__item-progress {
+  height: rem(30px);
+  position: relative;
+
+  &:before {
+    content: "";
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    display: block;
+    height: 30px;
+    width: 30px;
+  }
+}
+
+.c-project-tabs__item-progress--in-progress:before {
+  background-image: inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><path fill="#417925" d="M9,18 C4.02943725,18 0,13.9705627 0,9 C0,4.02943725 4.02943725,0 9,0 C13.9705627,0 18,4.02943725 18,9 C18,13.9705627 13.9705627,18 9,18 Z"/></svg>');
+}
+
+.c-project-tabs__item-progress--complete:before {
+  background-image: inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><path fill="#417925" d="M16.2928932,3.29289322 C16.6834175,2.90236893 17.3165825,2.90236893 17.7071068,3.29289322 C18.0976311,3.68341751 18.0976311,4.31658249 17.7071068,4.70710678 L9.70710678,12.7071068 C9.31658249,13.0976311 8.68341751,13.0976311 8.29289322,12.7071068 L4.29289322,8.70710678 C3.90236893,8.31658249 3.90236893,7.68341751 4.29289322,7.29289322 C4.68341751,6.90236893 5.31658249,6.90236893 5.70710678,7.29289322 L9,10.5857864 L16.2928932,3.29289322 Z"/></svg>');
+}
+
+.c-project-tabs__item-progress--incomplete:before {
+  background-image: inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><path fill="#979797" d="M9,18 C4.02943725,18 0,13.9705627 0,9 C0,4.02943725 4.02943725,0 9,0 C13.9705627,0 18,4.02943725 18,9 C18,13.9705627 13.9705627,18 9,18 Z M9,16 C12.8659932,16 16,12.8659932 16,9 C16,5.13400675 12.8659932,2 9,2 C5.13400675,2 2,5.13400675 2,9 C2,12.8659932 5.13400675,16 9,16 Z"/></svg>');
+}
+
+.c-projects-tabs__line {
+  border: none;
+  height: 1px;
+  overflow: visible;
+  position: relative;
+  &:after {
+    content: "";
+    background-color: $clr-border;
+    height: 1px;
+    left: 50%;
+    margin-left: -50vw;
+    position: absolute;
+    top: 100%;
+    width: 100vw;
+    z-index: -2;
+  }
+}
+
+@include bp(large) {
+  .atabs__list {
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .c-project-tabs__item-progress {
+    height: rem(60px);
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 100%;
+
+    &:before {
+      background-color: $white;
+      left: 50%;
+      margin-left: -30px;
+      margin-top: -15px;
+      position: absolute;
+      top: 50%;
+      width: 60px;
+      z-index: -1;
+    }
+
+    &:after {
+      content: "";
+      background-color: $clr-border;
+      height: 1px;
+      position: absolute;
+      left: -1px;
+      right: -1px;
+      top: 50%;
+      z-index: -2;
+    }
+  }
+
+  .atabs__list__tab {
+    flex-grow: 0;
+    margin-right: -1px;
+    padding: rem(9px) rem(9px);
+    text-align: center;
+  }
+}
+
+@include bp(x-large) {
+  .atabs__list__tab {
+    @include fs(tiny);
+    padding: rem(15px) rem(24px);
+  }
+}
+@include bp(xx-large) {
+  .atabs__list__tab {
+    @include fs(small);
+    padding: rem(18px) rem(30px);
+  }
+}

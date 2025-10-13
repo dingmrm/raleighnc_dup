@@ -1,0 +1,84 @@
+{{ attach_library('cityofraleigh/page-header') }}
+{{ attach_library('cityofraleigh/event-view') }}
+
+{%
+  set classes = [
+    dom_id ? 'js-view-dom-id-' ~ dom_id,
+    'views-view--events'
+  ]
+%}
+
+
+<div{{ attributes.addClass(classes).setAttribute('id', dom_id) }}>
+
+  {% block title %}
+    {% if view.display_handler.getBaseId() == 'page' and view.title %}
+      {{ attach_library('cityofraleigh/page-title') }}
+      <header class="c-page-title__wrapper">
+        <h1 class="c-page-title">{{ view.title }}</h1>
+        <div class="page-title__footer">
+          {{ tab_menu }}
+        </div>
+      </header>
+    {% endif %}
+
+    {{ title_prefix }}
+    {{ title }}
+    {{ title_suffix }}
+  {% endblock %}
+
+  {% if exposed %}
+    <div class="o-layout-subsection view-form">
+    {{ exposed }}
+    </div>
+  {% endif %}
+
+  <div class="o-layout-sidebar-after">
+    <div class="o-layout-sidebar-after__primary">
+      {% if view.pager.current_page == 0 %}
+        <div class="c-event-view__attachment--before">
+          {{ attachment_before }}
+        </div>
+      {% endif %}
+
+      {% if header %}
+        <header>
+          {{ header }}
+        </header>
+      {% endif %}
+
+      {% if rows -%}
+        {{ rows }}
+      {% elseif empty -%}
+        {{ empty }}
+      {% endif %}
+
+
+      {% if pager %}
+        <div class="o-layout-subsection view-pager">
+          {{ pager }}
+        </div>
+      {% endif %}
+      {{ attachment_after }}
+
+      {% block more %}
+      {{ more }}
+      {% endblock more %}
+
+      {% if footer %}
+        <footer>
+          {{ footer }}
+        </footer>
+      {% endif %}
+
+      {{ feed_icons }}
+
+    </div>
+
+    <div class="o-layout-sidebar-after__secondary">
+      {{ drupal_view('events', 'block_1')}}
+    </div>
+
+  </div>
+
+</div>

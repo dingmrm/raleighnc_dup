@@ -1,0 +1,14 @@
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+
+{%
+  set classes = [
+    'alert-type--' ~ term.label()|lower,
+    'alert-type--' ~ term.label()|lower ~ '--default',
+    'alert-type--default',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {% include '@cityofraleigh-components/alert-icon/alert-icon.twig' with {
+    icon: icon.inline('alert-lg'),
+  } %}
+</div>

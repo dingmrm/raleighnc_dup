@@ -1,0 +1,140 @@
+@import "_partials";
+
+.c-feedback-form {
+  border: 1px solid #ccc;
+  padding: rem(30px) rem(30px);
+  transition: none;
+
+  @include bp(large) {
+    padding: rem(45px) rem(60px);
+  }
+}
+
+.t-sky .c-feedback-form {
+  background-color: white;
+}
+
+.c-feedback-form {
+  .webform-buttons--wrapper {
+    margin: 0;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  select {
+    width: 100%;
+  }
+}
+
+.c-feedback-form legend {
+  color: #01426A;
+  @include fs(h3);
+  margin: 0 0 2rem;
+  // margin-bottom: 0;
+  // padding-top: 0.5em;
+  text-transform: none;
+}
+
+.c-feedback-form {
+  .ui-button {
+    background-color: #E0EFF4;
+    color: #01426A;
+    padding: .7em 2em;
+    border-radius: unset;
+    border: none;
+    font-size: .75em;
+    font-weight: bold;
+    cursor: pointer;
+
+    &:first-of-type {
+      margin-right: rem(30px);
+    }
+
+    &:hover {
+      background-color: #01426A;
+      color: white;
+    }
+  }
+
+  :checked + .ui-button {
+    background-color: #01426A;
+    color: white;
+  }
+}
+
+.c-feedback-form .js-webform-webform-buttons {
+  margin: -1rem;
+
+  .ui-button {
+    margin: 1rem;
+  }
+
+  @include bp(medium large) {
+    position: absolute;
+    right: 0;
+    top: rem(-72px);
+    // transform: translateY(-50%);
+  }
+  @include bp(x-large) {
+    position: absolute;
+    right: 0;
+    top: rem(-72px);
+    // transform: translateY(-50%);
+  }
+}
+
+.c-feedback-form .js-form-item {
+  &:not(:first-child) {
+    margin-top: rem(30px);
+  }
+
+  &[data-drupal-selector="edit-helpful"] {
+    margin-top: 0;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+  }
+  // padding: rem(60px);
+  // margin-left: rem(30px);
+  // margin-right: rem(30px);
+}
+
+.c-feedback-form .webform-buttons--wrapper + .js-form-item {
+  margin-top: rem(30px);
+
+  @include bp(large x-large) {
+    margin-top: rem(60px);
+  }
+}
+
+.c-feedback-form .webform-actions {
+  // padding-left: 2em;
+  // padding-top: 1em;
+  // padding-bottom: 1.5em;
+  margin-top: rem(30px);
+}
+
+.c-feedback-form h2 {
+  margin-left: 3em;
+  position: relative;
+}
+
+.c-feedback-form {
+  .webform-confirmation__message {
+    margin: 0;
+  }
+
+  .form-item-disclaimer {
+    font-size: .825rem;
+    line-height: 1.5;
+  }
+}
+
+.c-feedback-form div[data-drupal-messages],
+.c-feedback-form .messages--status {
+  display: none;
+}

@@ -1,0 +1,70 @@
+//
+// @file
+// Color variables.
+//
+
+// Grayscale
+$black:              #000;
+$black-midnight:     #000;
+$black-midnight-80:  #333;
+$black-midnight-60:  #666;
+$black-midnight-40:  #999;
+$black-midnight-20:  #ccc;
+$black-midnight-10:  #e6e6e6;
+$black-midnight-05:  #F2F2F2;
+$gray:               #707070;
+$gray-light:         #BFBFBF;
+$gray-cloud:         #F5F5F5;
+$gray-medium:        #555555;
+$white:              #fff;
+
+// Red
+$red-foundational:   #CA3604;
+
+// Green
+$green-pale:         #F9FCE8;
+$green-light:        #A9C23F;
+$green-medium:       #72A300;
+$green-mediumdark:   #4C8C2B;
+$green-dark:         #417925;
+$green-forest:       #046A38;
+$green-forest-60:    #73A382;
+
+// Blue
+$blue-twilight:      #01426A;
+$blue-sky:           #E0EFF4;
+$blue-sky-dark:      #DFEBF2;
+$blue-computer:      #008099;
+$blue-book:          #008099;
+$blue-deep:          #00416b;
+
+// See COR-1431
+$blue-accessable-bg: #DCECF0;
+$blue-accessable-text: #003A5D;
+
+// Yellow
+$yellow-warm:        #FED141;
+
+// Social
+$clr-facebook: #3B5998;
+$clr-twitter: #1DA1F2;
+
+//
+// Semantic colors
+//
+$clr-neutral:        $black-midnight-40;         // Default neutral color
+$clr-text:           $black-midnight-80;         // Default body copy color
+$clr-link:           $blue-computer;             // Default link color
+$clr-heading:        $green-forest;              // Default heading color
+$clr-heading-secondary: $green-medium;           // Default heading secondary color
+$clr-heading-tertiary: $blue-twilight;           // Default heading tertiary color
+$clr-accent:         $blue-computer;             // Default accent color
+$clr-border:         $black-midnight-20;         // Default border and required color
+$clr-field-border:   $black-midnight-40;         // Default field border color
+$clr-status:         $blue-sky;                  // Default status color
+$clr-warning:        $yellow-warm;               // Default warning color
+$clr-error:          $red-foundational;          // Default error and required color
+$clr-table-border:   $black-midnight-40;         // Default table border color
+$clr-table-header:   $green-forest;
+$clr-table-odd:      $white;                     // Default table odd row color
+$clr-table-even:     $black-midnight-05;         // Default table even row color

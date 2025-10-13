@@ -1,0 +1,23 @@
+{%
+  set color_theme = elements['#color_theme'].id|default('none')
+%}
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    color_theme != 'none' ? 'o-layout-inset--tight'
+  ]
+%}
+{% block paragraph %}
+  <div{{ attributes.addClass(classes) }}>
+    <a class="c-jump-link__target" id="{{ 'paragraph--' ~ paragraph.id() }}"></a>
+    {% block content %}
+      {% if content.field_heading|field_value is not empty %}
+      <h2>{{ content.field_heading|field_value }}</h2>
+      {% endif %}
+      {{ content.field_stories_text_formatted|field_value }}
+    {% endblock %}
+  </div>
+{% endblock paragraph %}

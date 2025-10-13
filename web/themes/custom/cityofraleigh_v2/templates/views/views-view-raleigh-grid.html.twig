@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a view template to display a list of rows.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the container.
+ * - rows: A list of rows for this list.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's contents.
+ * - title: The title of this group of rows. May be empty.
+ *
+ * @see template_preprocess_views_view_raleigh_grid()
+ *
+ * @ingroup themeable
+ */
+#}
+<div>
+  {% if title %}
+    {% if title == "Featured Services" or title == "Services" %}
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: title,
+        modifiers: ['ruled']
+      } %}
+    {% else %}
+      <h3>{{ title }}</h3>
+    {% endif %}
+  {% endif %}
+  <ol {{ attributes.addClass(('o-layout-grid o-layout-grid--' ~ options.columns)) }}>
+    {% for row in rows %}
+      <li{{ row.attributes.addClass('o-layout-grid__item') }}>
+        {{- row.content -}}
+      </li>
+    {% endfor %}
+  </ol>
+</div>

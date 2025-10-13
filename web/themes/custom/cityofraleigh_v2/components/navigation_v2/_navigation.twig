@@ -1,0 +1,135 @@
+{#
+/**
+ * @file
+ * navigation
+ *
+ * Available variables for navigation:
+ *  - navigation.variable_name [variable_type]: Description of the variable. Example below.
+ *  - navigation.invert [bool]: When set, colors will be inverted for light display on dark background.
+ */
+#}
+
+{% import '@cityofraleigh-macros/icons.twig' as icon %}
+
+<nav class="navigation flex flex-wrap bg-white">
+  {% if navigation.secondary|length > 0 %}
+    <div class="bg-midnight-05 w-full">
+      <ul class="hidden mx-auto lg:flex max-w-90 w-full gap-8 items-center list-none justify-end bg-midnight-05 py-3 px-4 m-0">  
+      {% for secondary in navigation.secondary %}
+        <li>
+          <a href="{{ secondary.url }}" title="{{ secondary.title }}" class="text-base font-typold font-bold text-blue-deep" style="color: #00416b !important;">
+            {{ secondary.name }}
+          </a>
+        </li>
+      {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <div class="flex w-full">
+    <div class="flex w-full max-w-90 mx-auto">
+      <ul class="w-4/5 flex grow gap-8 items-center list-none px-1 my-0">
+        <!-- Nav Logo -->
+        <li>
+          <a href="/" alt="Home" class="nav-link">
+            {{ icon.raleighnavlogo('raleigh-logo') }}
+          </a>
+        </li>
+        {% if navigation.primary|length > 0 %}
+          {% for prim in navigation.primary %}
+            <li class="hidden lg:block">
+              <a href="{{ prim.url }}" title="{{ prim.title }}" class="nav-link font-typold font-bold text-lg font-medium text-blue-twilight" data-submenu="{{ prim.submenu }}" style="color: #01426A !important;">
+                {{ prim.name }}
+              </a>
+
+              {% if prim.childs|length > 0 %}
+                <div class="submenus absolute bg-white">
+                  <ul class="submenus__partial list-none absolute top-0 p-5 border rounded-16 opacity-0 scale-95 invisible bg-white pointer-events-none transition-all duration-300 ease-out" style="z-index: 9999; box-shadow: 0 6px 10px 3px #ccc;" data-parent="{{ prim.submenu }}">
+                    {% for child in prim.childs %}
+                      <li class="p-5">
+                        <a href="{{ child.url }}" title="{{ child.title }}" class="w-full flex items-center justify-between font-bold text-blue-twilight" style="color: #01426A !important;">
+                          <span class="font-typold">{{ child.name }}</span>
+                          {% include '@cityofraleigh-components/icon_v2/_' ~ child.icon ~ '-icon.twig' %}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              {% endif %}
+
+              {% if prim.name == 'Alerts' %}
+                <div class="submenus absolute" style="z-index: 9999;">
+                  <div class="submenus__partial alert-popup bg-white rounded-16 opacity-0 scale-95 p-2 invisible pointer-events-none transition-all duration-300 ease-out" style="box-shadow: 0 6px 10px 3px #ccc;" data-parent="{{ prim.submenu }}">
+                    <div class="alert-popup__title font-typold font-bold text-black text-1.12 mb-0.6">
+                      Recent Flooding Impact
+                    </div>
+                    <div class="alert-popup__description font-typold font-normal text-1 pb-1 mb-1 border-b">
+                      Recent heavy rainfall has caused <br />
+                      flooding in several areas affecting <br />
+                      community events and some roads.
+                    </div>
+                    <div class="alert-popup__info">
+                      <div class="label w-full font-typold font-bold text1">
+                        Services Affected: 2
+                      </div>
+                      <div class="updated w-full font-typold font-normal text-1">Last Updated:</div>
+                      <div class="date w-full font-typold font-normal text-1">July 17, 2025 at 11:45 AM</div>
+                      <a href="" title="View Full Alert Details" class="block mt-0.6 w-full bg-green-forest text-white text-center font-medium rounded-90 border-2 p-0.6 border-green-forest hover:bg-white hover:text-green-forest">
+                        View Full Alert Details
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            </li>
+          {% endfor %}
+        {% endif %}
+        
+        <!-- for alerts later -->
+        <!-- span class="alert-count text-13 font-typold font-bold bg-yellow-alertcount text-blue-twilight">6</span -->
+      </ul>
+
+      <ul class="flex w-1/5 gap-8 list-none justify-end py-1 my-0">
+        <li class="block lg:hidden">
+          <a href="" class="relative">
+            {{ icon.hamburgermenu('hamburger-menu') }}
+            <span class="alert-count alert-count--hm text-13 font-typold font-bold bg-yellow-alertcount text-blue-twilight absolute right-0" style="color: #01426A !important;">2</span>
+          </a>
+        </li>
+        <li class="hidden lg:block">
+          <a href="">{{ icon.navsearch() }}</a>
+        </li>
+        <li class="hidden lg:block">
+          <a href="">{{ icon.translate() }}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  {% if navigation.primary|length > 0 %}
+    {% for primary in navigation.primary %}
+      {% if primary.child_groups|length > 0 %}
+        <div class="flex flex-wrap w-full submenus bg-white relative">
+          <ul class="submenus__full list-none absolute top-0 full w-full flex gap-8 p-5 border rounded-16 scale-95 opacity-0 invisible bg-white pointer-events-none transition-all duration-300 ease-out" style="z-index: 9999; box-shadow: 0 6px 10px 3px #ccc;" data-parent="{{ primary.submenu }}">
+          {% for child_group in primary.child_groups %}
+            <li>
+              <span>{{ child_group.group_name }}</span>
+              {% if child_group.childs|length > 0 %}
+                <ul class="list-none pl-0">
+                {% for child in child_group.childs %}
+                  <li>
+                    <a href="{{ child.url }}" title="{{ child.title }}" class="flex py-5 gap-3 font-typold font-bold text-16 text-blue-deep" style="color: #00416b !important;">
+                      {% include '@cityofraleigh-components/icon_v2/_' ~ child.icon ~ '-icon.twig' %} {{ child.name }}
+                    </a>
+                  </li>
+                {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+</nav>

@@ -1,0 +1,17 @@
+{% extends 'page.html.twig' %}
+  {% block header %}
+    {% 
+      include '@cityofraleigh-components/header/header.twig' with {
+        header: page.header
+      }
+    %}
+    <div class="print-only">
+
+      <p class="print-timestamp"><img src="/themes/custom/cityofraleigh/logo.svg" alt="Raleighnc.gov logo" class="logo__image"><br>
+        Thank you for printing this page from the City of Raleigh's Official Website (www.raleighnc.gov)<br />
+      {% set site_url = url("<current>") %}
+       {{ site_url|render|render }}<br>
+        {{ node.getChangedTime()|date('m/d/Y g:i a') }}
+      </p>
+    </div>
+  {% endblock %}

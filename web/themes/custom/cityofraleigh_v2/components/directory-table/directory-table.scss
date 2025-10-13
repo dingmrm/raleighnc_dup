@@ -1,0 +1,23 @@
+@import "_partials";
+
+.c-directory-table {
+  border: none;
+
+  tr {
+    border-top: 1px #999 solid;
+  }
+
+  tr:nth-of-type(even) {
+    background-color: #fff;
+  }
+
+  th:not(:last-child), td:not(:last-child) {
+    border-right: none;
+  }
+}
+
+.c-directory-table__cell-name {
+  font-family: $ff-sans;
+  font-size: 1rem;
+  font-weight: 500;
+}

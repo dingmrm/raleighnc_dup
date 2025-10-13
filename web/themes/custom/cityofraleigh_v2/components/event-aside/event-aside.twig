@@ -1,0 +1,23 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/event-aside') }}
+
+<article {{ component.attributes('c-event-aside', modifiers, attr) }}>
+  <div class="c-event-aside__content clearfix">
+    <h3 class="c-event-aside__title">
+      {% if title_url %}
+        <a href="{{ title_url }}" class="c-event-aside__title-link">{{ title }}</a>
+      {% else %}
+      {{ title }}
+      {% endif %}
+    </h3>
+    {% if dateline %}
+      <div class="c-event-aside__dateline">
+        {%
+          include '@cityofraleigh-components/dateline/dateline.twig' with {
+            text: dateline,
+          } only
+        %}
+      </div>
+    {% endif %}
+  </div>
+</article>

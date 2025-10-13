@@ -1,0 +1,721 @@
+components_v2:
+  css:
+    theme:
+      build/libraries/components_v2/app.styles.css: { minified: true }
+  js:
+    build/libraries/components_v2/app.js: { preprocess: false }
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupalSettings
+
+colors:
+  version: 1.0.x
+  css:
+    theme:
+      build/libraries/colors/colors.css: { }
+
+global:
+  version: 1.0.x
+  css:
+    theme:
+      build/libraries/global/global.css: { preprocess: true }
+      build/libraries/global/print.css: { media: print }
+      css/cludo-search-modification.css: {}
+
+  js:
+    build/libraries/global/global.js: { preprocess: true }
+    js/events-default-date.js: {}
+    js/userway.js: {
+      attributes: {
+        defer: true
+      }
+    }
+  dependencies:
+    - core/jquery
+    - cityofraleigh/colors
+
+a11yDialog:
+  version: 7.0.x
+  js:
+    //cdn.jsdelivr.net/npm/a11y-dialog@7/dist/a11y-dialog.min.js : {type: external}
+
+youtube-title-injector:
+  js:
+    js/youtube_title_injector.js: {}
+
+googlePhoneWrap:
+  js:
+    js/googlePhoneWrap.js: { preprocess: true }
+  dependencies:
+    - core/drupal
+    - core/jquery
+
+datepickerFix:
+  js:
+    build/libraries/datepickerFix/datepickerFix.js: { preprocess: true }
+  dependencies:
+    - core/drupal
+    - core/jquery
+
+fonts:
+  version: 1.0.x
+  css:
+    theme:
+      fonts/typold/fonts.css: { preprocess: true }
+      //fonts.googleapis.com/css?family=Merriweather:400,400i,700,700i&display=swap : {type : external}
+      //fast.fonts.net/t/1.css?apiType=css&projectid=09a27af5-492a-4d81-8d5f-487f867ffe85 : {type : external}
+
+parksevents:
+  js:
+    libraries/parksevents/runtime.1720a40670866f12654e.js: {}
+    libraries/parksevents/polyfills.cdb86bae5c3ba8026295.js: {}
+    libraries/parksevents/polyfills-es5.54f1ac7b4ab17040cd85.js: {}
+    libraries/parksevents/main.c8249f6d680c21a4a5e7.js: {}
+
+tablesearch:
+  css:
+    component:
+      libraries/tablesearch/tablesearch.css: {}
+  js:
+    libraries/tablesearch/tablesearch.js: {}
+
+views.ajax:
+  js:
+    libraries/views/ajax_view.js: {}
+  dependencies:
+    - views/views.ajax
+
+#
+# Vendor Libraries
+#
+modal:
+  css:
+    component:
+      build/components/modal/modal.component.css: {}
+  js:
+    //unpkg.com/micromodal/dist/micromodal.min.js: { type: external, minified: true }
+    build/components/modal/modal.js: {}
+
+# a11y tab widget
+atabs:
+  version: 2.1.2
+  js:
+    vendor/atabs/atabs.js: {}
+
+#ArcGIS JS
+# arcgis:
+#   version: 1.x
+#   js:
+    # https://js.arcgis.com/4.10/ : {type : external, attributes: { defer: true}}
+    #js/require.js : {}
+    # Turned off in favor of the stencial wemap @line 40 RESJ 20190827
+    # vendor/arcGIS/web-map.js : {attributes : {defer : true}}
+  # css:
+  #   theme:
+      # build/libraries/maps/mapCSS.css : {}
+      # https://js.arcgis.com/4.10/esri/css/main.css : {type : external}
+
+# Slick JS
+slick:
+  version: 1.6.0
+  css:
+    component:
+      vendor/slick/slick.css: {}
+  js:
+    vendor/slick/slick.js: {}
+  dependencies:
+      - core/jquery
+
+# Tablesaw
+tablesaw:
+  version: 3.1.2
+  css:
+    component:
+      vendor/tablesaw/dist/tablesaw.css: {}
+  js:
+    vendor/tablesaw/dist/tablesaw.jquery.js: {}
+    vendor/tablesaw/dist/tablesaw-init.js: {}
+  dependencies:
+    - core/jquery
+
+#
+# Component Library
+#
+
+# 404-error
+404-error:
+  css:
+    component:
+      build/components/404-error/404-error.component.css: {}
+
+# Action Link
+action-link:
+  css:
+    component:
+      build/components/action-link/action-link.component.css: {}
+
+# Addtocalendar
+addtocalendar:
+  css:
+    component:
+      build/components/addtocalendar/addtocalendar.component.css: {}
+
+# Alert Icon
+alert-icon:
+  css:
+    component:
+      build/components/alert-icon/alert-icon.component.css: {}
+
+# Block Link
+block-link:
+  css:
+    component:
+      build/components/block-link/block-link.component.css: {}
+  js:
+    build/components/block-link/block-link.js: {}
+  dependencies:
+    - core/jquery
+
+# Block List
+block-list:
+  css:
+    component:
+      build/components/block-list/block-list.component.css: {}
+
+book-links:
+  css:
+    component:
+      build/components/book-links/book-links.component.css: {}
+
+book-menu-nav:
+  css:
+    component:
+      build/components/book-menu-nav/book-menu-nav.component.css: {}
+
+# Breadcrumbs
+breadcrumbs:
+  css:
+    component:
+      build/components/breadcrumbs/breadcrumbs.component.css: {}
+
+# Calendar
+calendar:
+  css:
+    component:
+      build/components/calendar/calendar.component.css: {}
+  js:
+    build/components/calendar/calendar.js: {}
+
+# Card
+card:
+  css:
+    component:
+      build/components/card/card.component.css: {}
+
+ # Climate Plan
+climate-plan:
+  css:
+    component:
+      build/components/climate-plan/climate-plan.component.css: {}
+
+# Code Legend
+code-legend:
+  css:
+    component:
+      build/components/code-legend/code-legend.component.css: {}
+
+# Content status
+content-status:
+  css:
+    theme:
+      build/components/content-status/content-status.component.css: {}
+
+# Council Home Teaser
+council-home-teaser:
+  css:
+    component:
+      build/components/council-home-teaser/council-home-teaser.component.css: {}
+
+# Council Home Menu
+council-home-menu:
+  css:
+    component:
+      build/components/council-home-menu/council-home-menu.component.css: {}
+
+# Dateline
+dateline:
+  css:
+    component:
+      build/components/dateline/dateline.component.css: {}
+
+# Date-header
+date-header:
+  css:
+    component:
+      build/components/date-header/date-header.component.css: {}
+
+# Details
+details:
+  css:
+    component:
+      build/components/details/details.component.css: {}
+
+# Directory Page
+directory:
+  css:
+    component:
+      build/components/directory/directory.css: {}
+  js:
+    js/directory.js: {}
+  dependencies:
+    - cityofraleigh/directory-table
+
+# Directory Table
+directory-table:
+  css:
+    component:
+      build/components/directory-table/directory-table.css: {}
+  dependencies:
+    - cityofraleigh/info
+
+# Directory Entry
+directory-entry:
+  css:
+    component:
+      build/components/directory-entry/directory-entry.css: {}
+  dependencies:
+    - cityofraleigh/info
+
+# Directory List
+directory-list:
+  css:
+    component:
+      build/components/directory-list/directory-list.css: {}
+  dependencies:
+    - cityofraleigh/info
+
+# Directory Full
+directory-full:
+  css:
+    component:
+      build/components/directory-full/directory-full.css: {}
+  dependencies:
+    - cityofraleigh/info
+
+# Event Aside
+event-aside:
+  css:
+    component:
+      build/components/event-aside/event-aside.component.css: {}
+
+# Event Listing
+event-listing:
+  css:
+    component:
+      build/components/event-listing/event-listing.component.css: {}
+
+# Event Teaser
+event-teaser:
+  css:
+    component:
+      build/components/event-teaser/event-teaser.component.css: {}
+
+# Event View
+event-view:
+  css:
+    component:
+      build/components/event-view/event-view.component.css: {}
+
+# Featured
+featured:
+  css:
+    component:
+      build/components/featured/featured.component.css: {}
+
+# Feedback Form
+feedback-form:
+  css:
+    component:
+      build/components/feedback-form/feedback-form.component.css: {}
+
+# File Link
+file-link:
+  css:
+    component:
+      build/components/file-link/file-link.component.css: {}
+
+# Find My Service
+find-my-service:
+ css:
+   theme:
+     build/components/find-my-service/find-my-service.css: {}
+ js:
+  //cdn.jsdelivr.net/npm/raleigh-map-components@latest/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
+#  //cdn.jsdelivr.net/npm/raleigh-map-components-dev/dist/raleigh-map-components/raleigh-map-components.esm.js: { type: external, attributes: { type: "module" } }
+  build/components/find-my-service/find-my-service.js: { defer: true }
+
+#Frequently Called Numbers
+frequently-called-numbers:
+  css:
+    component:
+      build/components/frequently-called-numbers/frequently-called-numbers.component.css: {}
+
+# List Link
+list-link:
+  css:
+    component:
+      build/components/list-link/list-link.component.css: {}
+
+# Footer
+footer:
+  css:
+    component:
+      build/components/footer/footer.component.css: {}
+  js:
+    build/components/footer/footer.js: {}
+
+# Fullcalendar
+fullcalendar:
+  css:
+    component:
+      build/components/fullcalendar/fullcalendar.component.css: {}
+  js:
+    build/components/fullcalendar/fullcalendar.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/once
+
+# Grid boxes
+grid-boxes:
+  css:
+    component:
+      build/components/grid-boxes/grid-boxes.component.css: {}
+
+# Header
+header:
+  css:
+    component:
+      build/components/header/header.component.css: {}
+  js:
+    build/components/header/header.js: {}
+    build/components/header/header-search.js: {}
+
+# Hero
+hero:
+  css:
+    component:
+      build/components/hero/hero.component.css: {}
+
+# Highlight box
+highlight-box:
+  css:
+    component:
+      build/components/highlight-box/highlight-box.component.css: {}
+
+# Homepage
+homepage:
+  css:
+    component:
+      build/components/homepage/homepage.component.css: {}
+
+# Icon Link
+icon-link:
+  css:
+    component:
+      build/components/icon-link/icon-link.component.css: {}
+
+# Icon Links
+icon-links:
+  css:
+    component:
+      build/components/icon-links/icon-links.component.css: {}
+
+# Info
+info:
+  css:
+    component:
+      build/components/info/info.css: {}
+
+# Intro
+intro:
+  css:
+    component:
+      build/components/intro/intro.component.css: {}
+
+# Menu
+menu:
+  css:
+    component:
+      build/components/menu/menu.component.css: {}
+
+# Menu Card
+menu-card:
+  css:
+    component:
+      build/components/menu-card/menu-card.component.css: {}
+
+# Messages
+messages:
+  css:
+    component:
+      build/components/messages/messages.component.css: {}
+    theme:
+      build/components/messages/messages.theme.css: {}
+
+# More Link
+more-link:
+  css:
+    component:
+      build/components/more-link/more-link.component.css: {}
+
+# Ongoing events
+ongoing-events:
+  css:
+    component:
+      build/components/ongoing-events/ongoing-events.component.css: {}
+
+# Jump Link
+jump-link:
+  css:
+    component:
+      build/components/jump-link/jump-link.component.css: {}
+
+key-links:
+  css:
+    component:
+      build/components/key-links/key-links.component.css: {}
+
+# Core Service page overrides.
+page-core-service:
+  css:
+    component:
+      build/components/page-core-service/page-core-service.component.css: {}
+
+# Page Header
+page-header:
+  css:
+    component:
+      build/components/page-header/page-header.component.css: {}
+
+# Page Title
+page-title:
+  css:
+    component:
+      build/components/page-title/page-title.component.css: {}
+
+# Page Info
+page-info:
+  css:
+    component:
+      build/components/page-info/page-info.component.css: {}
+
+# Pager
+pager:
+  css:
+    component:
+      build/components/pager/pager.component.css: {}
+
+# Page status bar (draft, archive)
+page-status-bar:
+  css:
+    component:
+      build/components/page-status-bar/page-status-bar.css: {}
+
+# Parks Glossary
+parks-glossary:
+  css:
+    component:
+      build/components/parks-glossary/parks-glossary.component.css: {}
+
+# Places Teaser
+place-teaser:
+  css:
+    component:
+      build/components/place-teaser/place-teaser.component.css: {}
+
+# Progress Bar
+progress:
+  css:
+    component:
+      build/components/progress/progress.component.css: {}
+
+# Project Masthead
+project-masthead:
+  css:
+    component:
+      build/components/project-masthead/project-masthead.component.css: {}
+
+# Project Progress
+project-progress:
+  css:
+    component:
+      build/components/project-progress/project-progress.component.css: {}
+
+# Project Tabs
+project-tabs:
+  css:
+    component:
+      build/components/project-tabs/project-tabs.component.css: {}
+  js:
+    build/components/project-tabs/project-tabs.js: {}
+  dependencies:
+    - cityofraleigh/atabs
+
+# Project Teaser
+project-teaser:
+  css:
+    component:
+      build/components/project-teaser/project-teaser.component.css: {}
+
+# Service Core Listing
+service-core-listing:
+  css:
+    component:
+      build/components/service-core-listing/service-core-listing.component.css: {}
+
+# Service Icon
+service-icon:
+  css:
+    component:
+      build/components/service-icon/service-icon.component.css: {}
+
+# Service Teaser
+service-teaser:
+  css:
+    component:
+      build/components/service-teaser/service-teaser.component.css: {}
+
+# Service View
+services-view:
+  css:
+    component:
+      build/components/services-view/services-view.component.css: {}
+
+# Social Share
+social-share:
+  css:
+    component:
+      build/components/social-share/social-share.component.css: {}
+
+# Social Media Links
+social-media-links:
+  css:
+    component:
+      build/components/social-media-links/social-media-links.component.css: {}
+
+# Section Header
+section-header:
+  css:
+    component:
+      build/components/section-header/section-header.component.css: {}
+
+# Search Page
+search-page:
+  css:
+    component:
+      build/components/search-page/search-page.css: {}
+  js:
+    build/components/search-page/search-page.js: {}
+
+#Site alert
+site-alert:
+  css:
+    component:
+      build/components/site-alert/site-alert.component.css: {}
+
+# Slideshow
+slideshow:
+  version: VERSION
+  css:
+    component:
+      build/components/slideshow/slideshow.css: {}
+  js:
+    build/components/slideshow/slideshow.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+    - cityofraleigh/slick
+
+#Status Alert
+status-alert:
+  css:
+    component:
+      build/components/status-alerts/status-alerts.component.css: {}
+
+# Subscription Form
+subscription-form:
+  css:
+    component:
+      build/components/subscription-form/subscription-form.component.css: {}
+
+# Supporting service callout
+supporting-service-callout:
+  css:
+    component:
+      build/components/supporting-service-callout/supporting-service-callout.component.css: {}
+
+support:
+  css:
+    component:
+      build/components/support/support.component.css: {}
+
+# Tabs
+tabs:
+  css:
+    component:
+      build/components/tabs/tabs.component.css: {}
+
+# Tag
+tag:
+  css:
+    component:
+      build/components/tag/tag.component.css: {}
+
+# Teaser
+teaser:
+  css:
+    component:
+      build/components/teaser/teaser.component.css: {}
+
+# Translation
+translation:
+  version: VERSION
+  css:
+    component:
+      build/components/translation/translation.css: {}
+  js:
+    build/components/translation/translation.js: {}
+  dependencies:
+    - core/jquery
+#    - cityofraleigh/a11yDialog
+
+#internal comms
+internal-comms:
+  css:
+    theme:
+      libraries/internal-comms/internal-comms.css: {}
+
+#Book navigation block
+book-navigation:
+  css:
+    theme:
+      build/components/book-navigation/book-navigation.css: {}
+
+#Book node
+book-node:
+  css:
+    theme:
+      build/components/book-node/book-node.css: {}
+
+# Flip card
+flip-card:
+  css:
+    component:
+      build/components/flip-card/flip-card.component.css: {}
+  js:
+    build/components/flip-card/flip-card.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce

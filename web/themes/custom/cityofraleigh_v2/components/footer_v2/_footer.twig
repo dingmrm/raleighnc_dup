@@ -1,0 +1,79 @@
+{#
+/**
+ * @file Footer!
+ *
+ * Available variables:
+ * - footer.slogan: [string]: A handy slogan to display.
+ */
+#}
+{% import '@cityofraleigh-macros/icons.twig' as icon %}
+
+<footer class="footer bg-gray-50 py-1.5 lg:py-7.52 px-1.25 lg:px-7.44" role="contentinfo">
+  {% block footer %}
+    <div class="inner flex flex-wrap lg:flex-nowrap justify-between w-full">
+      <div class="w-full lg:w-auto g:gap-5.4 mb-1.5 lg:mb-0">
+        {% if footer.city_updates|length > 0 %}
+          <span class="name font-typold font-bold text-18 block mb-0.25">City Updates</span>
+          <ul class="list-none p-0">
+          {% for cu in footer.city_updates %}
+              <li>
+                <a href="{{ cu.url }}" class="font-typold font-normal text-black text-16">
+                  {{ cu.title }}
+                </a>
+              </li>
+          {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div class="w-full lg:w-auto gap-5.4 mb-1.5 lg:mb-0">
+        {% if footer.about|length > 0 %}
+          <span class="name font-typold font-bold text-18 block mb-0.25">About</span>
+          <ul class="list-none p-0">
+            {% for a in footer.about %}
+            <li>
+              <a href="{{ a.url }}" title="{{ a.title }}" class="font-typold font-normal text-black text-16">
+                {{ a.title }}
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div class="w-full lg:w-auto gap-5.4 mb-1.5 lg:mb-0">
+        {% if footer.access|length > 0 %}
+          <span class="name font-typold font-bold text-18 block mb-0.25">Access</span>
+          <ul class="list-none p-0">
+            {% for ac in footer.access %}
+            <li>
+              <a href="{{ ac.url }}" title="{{ ac.title }}" class="font-typold font-normal text-black text-16">
+                {{ ac.title }}
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div class="w-full lg:w-auto order-first lg:order-none mb-3.5 lg:mb-0">
+        <a href="/" alt="Home" class="nav-link">
+          {{ icon.raleighlogo() }}
+        </a>
+      </div>
+    </div>
+
+    <div class="social flex w-full mt-3.5 pb-3.5 gap-0.8 items-center justify-start lg:justify-end border-b border-black-o-50">
+      {% if footer.sm_links|length > 0 %}
+        <div class="font-typold text-black-o-80">Follow us:</div>
+        {% for sm in footer.sm_links %}
+          <a href="{{ sm.url }}" title="{{ sm.title }}">{% include '@cityofraleigh-components/icon_v2/_' ~ sm.title|lower ~ '-icon.twig' %}</a>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <div class="copyright flex w-full mt-3.5">
+      <p class="font-typold text-black-o-80">{{ footer.site_slogan }}</p>
+    </div>
+  {% endblock footer %}
+</footer>

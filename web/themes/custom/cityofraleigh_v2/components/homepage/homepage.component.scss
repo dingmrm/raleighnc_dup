@@ -1,0 +1,490 @@
+@import "_partials";
+
+.path-frontpage .site__content.o-layout-v-inset--top {
+  padding-top: 0;
+}
+
+.c-homepage {
+  .byline {
+      font-family:serif;
+      color:#666;
+      margin-top:-1.6em;
+      font-style:italic;
+    }
+
+  .banner {
+    position: relative;
+
+    &__image {
+      position: relative;
+      .media__image img {
+        margin-left: 0;
+        margin-right: 0;
+      }
+    }
+
+    &__image {
+      overflow: hidden;
+      max-height: 150px;
+      margin-left: calc(-1* var(--space-offset-left));
+      margin-right: calc(-1* var(--space-offset-right));
+      max-height: 180px;
+
+      @include bp(small) {
+        margin-left: -25%;
+        margin-right: -25%;
+        max-height: 300px;
+      }
+      @include bp(medium) {
+        margin-left: rem(-96px);
+        margin-right: rem(-96px);
+        max-height: 360px;
+      }
+
+      @include bp(x-large) {
+        margin-left: rem(-120px);
+        margin-right: rem(-120px);
+      }
+      @include bp(xx-large) {
+        // margin-left: calc(-100vw / 2 + #{$w-full} / 2);
+        // margin-right: calc(-100vw / 2 + #{$w-full} / 2);
+        margin-left: calc(-100vw / 2 + #{$w-max}/2);
+        margin-right: calc(-100vw / 2 + #{$w-max}/2);
+        max-height: 480px;
+      }
+
+      img {
+        width: 100%;
+      }
+    }
+
+    // @include bp(small) {
+      &__image::after {
+        background-image: linear-gradient(to bottom, rgba($blue-twilight, 0) 0%, $blue-twilight 100%);
+        bottom: 0;
+        content: '';
+        display: block;
+        top: 25%;
+        left: 0;
+        position: absolute;
+        right: 0;
+      }
+    // }
+
+    &__content {
+      position: relative;
+
+      &:after,
+      &:before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: -10px;
+        left: 0;
+        right: 0;
+        bottom: -20px;
+        background: $blue-twilight;
+        z-index: 1;
+        margin-left: calc(50% - 50vw);
+      }
+      &:before {
+        margin-right: calc(50% - 50vw);
+      }
+
+      @include bp(small) {
+        bottom: 0;
+        padding-bottom: rem(20px);
+        position: absolute;
+        left: 0;
+
+        &:after,
+        &:before {
+          display: none;
+        }
+      }
+
+      @include bp(medium) {
+        padding-bottom: rem(60px);
+      }
+    }
+
+    &__legacy-text {
+      @include fs(small);
+      @include lh(0);
+      font-family: $ff-serif;
+      font-weight: $fw-light;
+      margin-bottom: .25rem;
+      // margin-top: -1px;
+      margin-top: rem(12px);
+      & a {
+        color:#A9C23F;
+      }
+
+      & p {
+        @include fs(small);
+        @include bp(small) {
+          @include fs(tiny);
+        }
+        @include bp(medium) {
+          @include fs(label);
+        }
+        @include bp(x-large) {
+          @include fs(body);
+        }
+        @include bp(xx-large) {
+          @include fs(body);
+        }
+      }
+    }
+
+    &__legacy {
+      @include fs(label);
+      @include lh(0);
+      font-family: $ff-sans;
+      font-weight: $fw-medium;
+      margin-bottom: .25rem;
+      // margin-top: -1px;
+      margin-top: rem(12px);
+      background: $blue-sky;
+      & a {
+        color: white;
+      }
+
+      @include bp(large) {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        margin-top: 0;
+      }
+      @include bp(small medium) {
+        position: relative;
+      }
+    }
+    &__button-link {
+      @include fs(button);
+      background: inline-svg('<svg width="12" height="8" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path d="M8.586 3L7.293 1.707A1 1 0 0 1 8.707.293l3 3a1 1 0 0 1 0 1.414l-3 3a1 1 0 0 1-1.414-1.414L8.586 5H1a1 1 0 1 1 0-2h7.586z" id="button-link-svg-a"/></defs><g fill="none" fill-rule="evenodd"><mask id="button-link-svg-b" fill="#fff"><use xlink:href="#button-link-svg-a"/></mask><use fill="#FFF" fill-rule="nonzero" xlink:href="#button-link-svg-a"/><g mask="url(#button-link-svg-b)" fill="#FFF"><path d="M0-2h12v12H0z"/></g></g></svg>') no-repeat right center;
+      background-color: #01426A;
+      border: solid 1px #01426A;
+      background-position: calc(100% - 12px) 50%;
+      display: inline-block;
+      font-family: $ff-sans;
+      font-weight: $fw-light;
+      letter-spacing: (2 / 15) + em;
+      @include lh(-1);
+      margin: 1px -3px 1px 0;
+      margin: 0;
+      padding: rem(6px) rem(36px) rem(6px) rem(12px);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all .2s ease-out;
+
+      &:hover {
+        border: solid 1px #01426A;
+        text-decoration: underline;
+      }
+      &:focus, &:active {
+        border: solid 1px #01426A;
+        box-shadow: 0 0 4px #01426A;
+      }
+      & a {
+        color: white;
+      }
+    }
+
+    &__link {
+
+      color: $blue-twilight;
+
+      &:hover {
+
+        text-decoration: underline;
+      }
+      &:focus, &:active {
+        color: $blue-twilight;
+      }
+      & a {
+        color: rgba($blue-twilight, .25);
+      }
+    }
+
+
+    &__title {
+      color: $white;
+      font-family: $ff-heading;
+      font-weight: $fw-medium;
+      @include lh(-1);
+      margin-top: rem(10px);
+      margin-bottom: 0;
+      position: relative;
+      z-index: 2;
+
+      @include bp(small) {
+        margin-top: 1em;
+        text-shadow: 0 1px 3px rgba($blue-twilight, .25);
+      }
+    }
+
+    &__subtitle {
+      @include fs(h3);
+      @include lh(-2);
+      color: $blue-sky;
+      font-family: $ff-heading;
+      font-weight: $fw-medium;
+      margin-top: rem(10px);
+      position: relative;
+      z-index: 2;
+
+      @include bp(small) {
+        text-shadow: 0 1px 3px rgba($blue-twilight, .25);
+      }
+    }
+  }
+
+  &__messages-outer {
+    position: relative;
+    // Keep homepage messages from butting up against the Welcome to Raleigh! City of Oaks text on small devices.
+    margin-top: 1rem;
+    background-color: $blue-accessable-bg;
+    padding: rem(30px) 0;
+
+    &:after,
+    &:before {
+      content: "";
+      display: block;
+      position: absolute;
+      background-color: $blue-accessable-bg;
+      height: 100%;
+      width: 50%;
+      top: 0;
+      bottom: 0;
+      z-index: 0;
+    }
+
+    &:before {
+      transform: translate(-50%, 0);
+    }
+
+    &:after {
+      transform: translate(150%, 0);
+    }
+
+
+
+    @include bp(small) {
+      margin-top: 0;
+    }
+    .c-homepage__messages-inner {
+
+      .views-row {
+        margin-bottom: rem(20px);
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+      }
+
+      .views-row .views-field-field-text-teaser .field-content,
+      .views-field-field-multiple-alert-content p {
+        @include fs(small);
+        color: #003A5D;
+      }
+
+      .views-element-container {
+        position: relative;
+		z-index: 100;
+
+        a {
+          @include link--arrow-blue;
+          color: $blue-accessable-text;
+          display: block;
+          font-weight: 400;
+          margin-bottom: rem(6px);
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+
+  &__services {
+
+  }
+
+  &__news {
+
+    .c-featured__description {
+      -webkit-line-clamp: 2;
+    }
+
+    .o-layout-v-inset--bottom {
+      padding-bottom: rem(20px);
+    }
+  }
+
+  &__events {
+
+  }
+
+  &__news {
+
+    .o-layout-grid--4 {
+      margin-top: rem(30px);
+      > * {
+        @include bp(large x-large) {
+          width: 50%;
+        }
+        @include bp(x-large xx-large) {
+          width: 50%;
+        }
+      }
+    }
+  }
+  &__projects {
+
+    .byline {
+      font-family:serif;
+      color:#666;
+      margin-top:-1.55em;
+      margin-bottom:.45em;
+      font-style:italic;
+    }
+
+    .o-layout-grid--4 {
+      @include bp(large x-large) {
+        > * {
+          width: 50%;
+        }
+      }
+    }
+    // .o-layout-grid--4 {
+    //   @include bp(small) {
+    //     display: flex;
+    //     flex-wrap: wrap;
+    //     justify-content: space-between;
+    //   }
+
+    //   @include bp(medium) {
+    //     margin: 0;
+    //   }
+
+    //   @include bp(large) {
+    //     flex-wrap: nowrap;
+    //   }
+
+    //   > * {
+    //     margin-bottom: rem(20px);
+    //     flex-basis: 100%;
+    //     width: inherit;
+
+    //     .media__image img {
+    //       width: 100%;
+    //     }
+
+    //     @include bp(small) {
+    //       flex-basis: 48%;
+
+    //       &:last-of-type {
+    //         margin-right: 0;
+    //       }
+    //     }
+
+    //     @include bp(medium) {
+    //       padding: 0;
+    //     }
+
+    //     @include bp(large) {
+    //       flex-basis: 22%;
+    //     }
+
+    //     @include bp(x-large) {
+    //       max-width: rem(300px);
+    //     }
+    //   }
+    // }
+  }
+
+  // &__news {
+  //   .o-layout-grid--4 {
+  //     > * {
+  //       padding-top: rem(30px);
+  //     }
+  //   }
+  // }
+
+  &__directory {
+
+    .byline {
+      font-family:serif;
+      color:#666;
+      margin-top:-1.45em;
+      margin-bottom:1em;
+      font-style:italic;
+    }
+
+    .c-directory {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .c-section-header--primary {
+      padding: rem(120px) 0 rem(40px) 0;
+    }
+  }
+
+  &__accolade {
+
+    .accolade {
+      align-items: center;
+      background-color: $blue-twilight;
+      color: $white;
+      display: flex;
+      flex-wrap: wrap;
+      font-family: $ff-sans;
+      justify-content: space-between;
+      padding: rem(30px) rem(45px);
+
+      @include bp(large) {
+        flex-wrap: nowrap;
+        padding: rem(45px) rem(60px);
+      }
+
+      @include bp(x-large) {
+        padding: rem(60px) rem(120px);
+      }
+
+      &__content {
+        flex-basis: 100%;
+        padding-right: rem(30px);
+
+        @include bp(large) {
+          flex-basis: 70%;
+        }
+      }
+
+      &__source {
+        @include fs(h3);
+        color: $blue-sky;
+        font-weight: $fw-medium;
+      }
+
+      &__text {
+        @include fs(h2);
+        font-weight: $fw-medium;
+      }
+
+      &__cta {
+        @include link--arrow-light-green;
+        padding: rem(15px) 0;
+
+        a {
+          color: $white;
+          font-weight: $fw-medium;
+          text-decoration: none;
+        }
+      }
+    }
+  }
+}

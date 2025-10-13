@@ -1,0 +1,79 @@
+
+cityofraleigh.tiny-min:
+  label: tiny-min
+  mediaQuery: 'all and (min-width: 25em)'
+  weight: 1
+  multipliers:
+    - 1x
+cityofraleigh.tiny-max:
+  label: tiny-max
+  mediaQuery: 'all and (max-width: 31.1875em)'
+  weight: 1
+  multipliers:
+    - 1x
+cityofraleigh.default-min:
+  label: default-min
+  mediaQuery: 'all and (min-width: 31.25em)'
+  weight: 1
+  multipliers:
+    - 1x
+cityofraleigh.default-max:
+  label: default-max
+  mediaQuery: 'all and (max-width: 37.4375em)'
+  weight: 1
+  multipliers:
+    - 1x
+cityofraleigh.small-min:
+  label: small-min
+  mediaQuery: 'all and (min-width: 37.5em)'
+  weight: 1
+  multipliers:
+    - 1x
+cityofraleigh.small-max:
+  label: small-max
+  mediaQuery: 'all and (max-width: 47.9375em)'
+  weight: 1
+  multipliers:
+    - 1x
+cityofraleigh.medium-min:
+  label: medium-min
+  mediaQuery: 'all and (min-width: 48em)'
+  weight: 1
+  multipliers:
+    - 1x
+cityofraleigh.medium-max:
+  label: medium-max
+  mediaQuery: 'all and (max-width: 61.9375em)'
+  weight: 1
+  multipliers:
+    - 1x
+cityofraleigh.large-min:
+  label: large-min
+  mediaQuery: 'all and (min-width: 62em)'
+  weight: 1
+  multipliers:
+    - 1x
+cityofraleigh.large-max:
+  label: large-max
+  mediaQuery: 'all and (max-width: 87.4375em)'
+  weight: 1
+  multipliers:
+    - 1x
+cityofraleigh.x-large-min:
+  label: x-large-min
+  mediaQuery: 'all and (min-width: 87.5em)'
+  weight: 1
+  multipliers:
+    - 1x
+cityofraleigh.x-large-max:
+  label: x-large-max
+  mediaQuery: 'all and (max-width: 137.4375em)'
+  weight: 1
+  multipliers:
+    - 1x
+cityofraleigh.max-min:
+  label: max-min
+  mediaQuery: 'all and (min-width: 137.5em)'
+  weight: 1
+  multipliers:
+    - 1x

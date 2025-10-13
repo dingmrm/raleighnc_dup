@@ -1,0 +1,20 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/project-progress') }}
+{% if items %}
+<div {{ component.attributes('c-project-progress', modifiers, attr) }}>
+  {% for item in items %}
+    {% set classes = [
+      item.modifier ? 'c-project-progress__item--' ~ item.modifier,
+      loop.first ? 'c-project-progress__item--first',
+      loop.last ? 'c-project-progress__item--last'
+    ] %}
+    <div class="c-project-progress__item {{ classes|join(' ') }}">
+      {% if item.active %}
+        <strong class="c-project-progress__item__label">{{ item.label }}</strong>
+      {% else %}
+        <strong class="c-project-progress__item__label">{{ item.label }}</strong>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endif %}

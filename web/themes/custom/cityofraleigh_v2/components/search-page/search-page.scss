@@ -1,0 +1,345 @@
+@import "_partials";
+
+//
+// Categories
+//
+.search-filters {
+  .facet-list-item {
+    &:not(:first-child) {
+      margin-top: 3px;
+    }
+  }
+
+  a[data-facet] {
+    display: block;
+    font-size: .75em;
+    background-color: $green-forest;
+    background-position: center right 18px;
+    background-repeat: no-repeat;
+    background-size: 1.5em;
+    color: white;
+    padding: 12px 40px 12px 24px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  a[data-facet="null"] {
+    background-image: inline-svg('<svg viewBox="0 0 25 32" xmlns="http://www.w3.org/2000/svg" fill="#72A300"><path d="M1.643 1.66l.017 28.695 20.926-.015V1.66H1.643zm0 30.34A1.645 1.645 0 0 1 0 30.355V1.645C0 .737.737 0 1.643 0h20.943c1.013.074 1.574.33 1.645 1.645v28.71c0 .908-.737 1.645-1.645 1.645H1.643zM4.651 8.66V7h8.772v1.66H4.65h.001zm-.002 3V10h15.238v1.66H4.649zm0 3V13h15.238v1.66H4.649zm.002 5V18h8.772v1.66H4.65h.001zm-.002 3V21h15.238v1.66H4.649zm0 3V24h15.238v1.66H4.649z"/></svg>');
+  }
+
+  a[data-facet="Documents"] {
+    background-image: inline-svg("<svg viewBox='0 0 25 32' xmlns='http://www.w3.org/2000/svg' fill='#72A300'><path d='M15.091 1.66H1.643l.017 28.695 20.926-.015-.014-20.748h-7.481V1.66zm1.66.772v5.5h5.499l-5.499-5.5zM22.586 32H1.643A1.645 1.645 0 0 1 0 30.355V1.645C0 .737.737 0 1.643 0h15.023l7.565 7.566v22.789c0 .908-.737 1.645-1.645 1.645zM4.651 9.591v-1.66h8.772v1.66H4.65h.001zm-.002 4.11v-1.66h15.238v1.66H4.649zm0 4.11v-1.66h15.238v1.66H4.649zm0 4.11v-1.66h15.238v1.66H4.649zm0 4.111v-1.66h15.238v1.66H4.649z'/></svg>");
+  }
+
+  a[data-facet="Open Data"] {
+    background-image: inline-svg("<svg viewBox='0 0 21.2 21.51' xmlns='http://www.w3.org/2000/svg' fill='#72A300'><path class='cls-1' d='m10.25,7.43l-1.16.58v-3.63c0-.19-.16-.35-.35-.35h-.47c-.19,0-.35.16-.35.35s.16.35.35.35h.12v3.63l-1.16.58v-.83c0-.19-.16-.35-.35-.35h-.47c-.19,0-.35.16-.35.35s.16.35.35.35h.12v.83l-3.07,1.53s-.01,0-.02.01c0,0,0,0,0,0,0,0,0,0-.01.01-.04.03-.08.07-.11.11,0,0,0,0,0,.01-.03.05-.04.1-.04.16v6.52c0,.13.07.25.19.31l6.99,3.49s.01,0,.02,0c.05.02.09.03.14.03s.1-.01.14-.03c0,0,.01,0,.02,0l6.99-3.49c.12-.06.19-.18.19-.31v-6.52c0-.06-.02-.11-.04-.16,0,0,0,0,0-.01-.03-.05-.06-.08-.11-.11,0,0,0,0-.01-.01,0,0,0,0,0,0,0,0-.01,0-.02-.01l-3.07-1.53v-3.16h.12c.19,0,.35-.16.35-.35s-.16-.35-.35-.35h-.47c-.19,0-.35.16-.35.35v3.16l-1.16-.58V1.63h.12c.19,0,.35-.16.35-.35s-.16-.35-.35-.35h-.47c-.19,0-.35.16-.35.35v6.73l-1.16-.58m6.29,10.02l-6.29,3.15v-5.74l6.29-3.15v5.74Zm-10.72-7.37v2.13l-2.13-1.07,2.13-1.07Zm-2.56,1.63l6.29,3.15v5.74l-6.29-3.15v-5.74Zm10.72.5v-2.13l2.13,1.07-2.13,1.07Zm-.7.35l-1.16.58v-3.99l1.16.58v2.83Zm-1.86.93l-1.16.58v-5.86l1.16.58v4.69Zm-1.86.58l-1.16-.58v-4.69l1.16-.58v5.86Zm-1.86-.93l-1.16-.58v-2.83l1.16-.58v3.99Z'/><path class='cls-1' d='m5.01,7.76h-.47c-.19,0-.35.16-.35.35s.16.35.35.35h.47c.19,0,.35-.16.35-.35s-.16-.35-.35-.35Z'/><path class='cls-1' d='m5.01,4.03h-.64c-.15-.54-.64-.93-1.23-.93-.71,0-1.28.57-1.28,1.28s.57,1.28,1.28,1.28c.58,0,1.07-.4,1.23-.93h.64c.19,0,.35-.16.35-.35s-.16-.35-.35-.35Zm-2.45.35c0-.32.26-.58.58-.58s.58.26.58.58-.26.58-.58.58-.58-.26-.58-.58Z'/><path class='cls-1' d='m6.41,4.03c-.19,0-.35.16-.35.35s.16.35.35.35h.47c.19,0,.35-.16.35-.35s-.16-.35-.35-.35h-.47Z'/><path class='cls-1' d='m1.28,9.39c.58,0,1.07-.4,1.23-.93h.64c.19,0,.35-.16.35-.35s-.16-.35-.35-.35h-.64c-.15-.54-.64-.93-1.23-.93-.71,0-1.28.57-1.28,1.28s.57,1.28,1.28,1.28Zm0-1.86c.32,0,.58.26.58.58s-.26.58-.58.58-.58-.26-.58-.58.26-.58.58-.58Z'/><path class='cls-1' d='m16.19,6.13h.47c.19,0,.35-.16.35-.35s-.16-.35-.35-.35h-.47c-.19,0-.35.16-.35.35s.16.35.35.35Z'/><path class='cls-1' d='m18.69,6.13c.15.54.64.93,1.23.93.71,0,1.28-.57,1.28-1.28s-.57-1.28-1.28-1.28c-.58,0-1.07.4-1.23.93h-.64c-.19,0-.35.16-.35.35s.16.35.35.35h.64Zm1.81-.35c0,.32-.26.58-.58.58s-.58-.26-.58-.58.26-.58.58-.58.58.26.58.58Z'/><path class='cls-1' d='m13.98,1.28c0,.19.16.35.35.35h.47c.19,0,.35-.16.35-.35s-.16-.35-.35-.35h-.47c-.19,0-.35.16-.35.35Z'/><path class='cls-1' d='m16.19,1.63h.64c.15.54.64.93,1.23.93.71,0,1.28-.57,1.28-1.28s-.57-1.28-1.28-1.28c-.58,0-1.07.4-1.23.93h-.64c-.19,0-.35.16-.35.35s.16.35.35.35Zm2.45-.35c0,.32-.26.58-.58.58s-.58-.26-.58-.58.26-.58.58-.58.58.26.58.58Z'/></svg>");
+  }
+}
+
+//
+// Related Search
+//
+.related-searches-container {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+
+  > .facet-list-item > a {
+    @include lh(-1);
+    @include fs(button);
+    background-color: #417925;
+    border: solid 1px $green-dark;
+    color: #fff;
+    display: inline-block;
+    font-family: $ff-sans;
+    font-weight: $fw-light;
+    letter-spacing: (2 / 15) + em;
+    margin: 1px;
+    padding: rem(6px) rem(12px);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all .2s ease-out;
+
+    &:hover {
+      border: solid 1px $green-forest;
+      text-decoration: underline;
+    }
+
+    &:focus, &:active {
+      border: solid 1px $green-forest;
+      box-shadow: 0 0 4px $green-dark;
+    }
+  }
+}
+
+.related-searches-header {
+  margin-bottom: 1em;
+
+  > h2 {
+    font-size: 1rem;
+    color: #01426a;
+    font-weight: 500;
+    letter-spacing: .11111em;
+    padding-bottom: 1rem;
+    position: relative;
+    text-transform: uppercase;
+
+    &:after {
+      background-color: #01426a;
+      bottom: 0;
+      content: "";
+      height: 2px;
+      left: 0;
+      position: absolute;
+      width: 3.33333rem;
+    }
+}
+}
+
+#search-page-form {
+  float: none !important;
+}
+
+#cludo-search-results {
+  //
+  // Mobile
+  //
+  @include bp(large) {
+    #cludo-search__sidebar {
+      padding-top: 0;
+    }
+  }
+
+  #cludo-search__sidebar > * + * {
+    border-top: 1px solid $black-midnight-20;
+    margin-top: 40px;
+    padding-top: 40px;
+  }
+
+  //
+  // Count
+  //
+  .search-result-count {
+    color: $blue-twilight;
+    font-family: $ff-sans;
+    padding-bottom: 3.333rem;
+    font-size: 1.33333rem;
+  }
+
+  //
+  // Results
+  //
+  .search-results > ul {
+    counter-set: result-count;
+
+    .search-results-item {
+      counter-increment: result-count;
+      display: flex;
+      border-top: 1px solid $black-midnight-20;
+      padding-bottom: 1.333rem;
+      padding-top: 1.333rem;
+      position: relative;
+      margin: 0;
+      list-style:decimal;
+
+      &::before {
+       content: counter(result-count)"." !important;
+       color: $blue-twilight;
+       font-family: $ff-sans;
+       margin-right: 1rem;
+       width: 1rem;
+       left: 0;
+       flex: none;
+
+       @include bp(medium) {
+         width: 3rem;
+       }
+      }
+
+      & > a {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        & > h2 {
+          margin-left: 40px;
+          @include bp(medium) {
+            margin-left: 0;
+          }
+        }
+    
+        &:before {
+          content: "";
+          display: inline-block;
+          height: 32px;
+          width: 32px;
+          position: absolute;
+          left: 30px;
+          top: 20px;
+          background: inline-svg("<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path fill='#72A300' d='M22.0763694,11.1055264 L18.6917165,14.4901793 C18.8088325,13.2136147 18.6448701,11.9721849 18.1998292,10.7776016 L19.9682811,8.97401488 C21.3268269,7.60375747 21.3268269,5.39026473 19.9682811,4.03171892 C18.6097353,2.67317311 16.3962425,2.67317311 15.0259851,4.03171892 L11.2782725,7.74429669 C9.91972673,9.13797731 9.91972673,11.3280468 11.2782725,12.7217275 C11.8989874,13.2955959 11.8989874,14.2442357 11.2782725,14.8298158 C10.7044041,15.4153959 9.7557643,15.4153959 9.17018421,14.8298158 C6.65218983,12.2766866 6.65218983,8.16591436 9.17018421,5.63620837 L12.8944736,1.9236306 C15.4476028,-0.641210199 19.558375,-0.641210199 22.0763694,1.9236306 C24.6412102,4.44162498 24.6412102,8.55239722 22.0763694,11.1055264 Z M14.8385995,18.3550079 L11.0908869,22.1027205 C8.56118092,24.6324265 4.45040869,24.6324265 1.89727949,22.1027205 C-0.632426497,19.5495913 -0.632426497,15.4388191 1.89727949,12.9091131 L5.31706722,9.50103696 C5.1999512,10.7776016 5.36391363,12.0541662 5.8089545,13.2487495 L4.04050262,15.0172014 C2.68195681,16.3874588 2.68195681,18.6009516 4.04050262,19.9594974 C5.39904843,21.3180432 7.61254117,21.3180432 8.98279858,19.9594974 L12.6953764,16.2469196 C14.089057,14.8883738 14.089057,12.6631695 12.6953764,11.3046236 C12.1097963,10.7190436 12.1097963,9.7469806 12.6953764,9.16140051 C13.2809564,8.57582042 14.2530194,8.57582042 14.8385995,9.16140051 C17.3565939,11.7145297 17.3565939,15.8253019 14.8385995,18.3550079 Z'/></svg>") no-repeat center;
+        }
+    
+        &[href^="https://data.raleighnc.gov"] {
+          & > h2 {
+            margin-left: 40px;
+            @include bp(medium) {
+              margin-left: 0;
+            }
+          }
+
+          &:before {
+            content: "";
+            display: inline-block;
+            height: 32px;
+            width: 32px;
+            position: absolute;
+            left: 30px;
+            top: 20px;
+            background: inline-svg("<svg viewBox='0 0 21.2 21.51' xmlns='http://www.w3.org/2000/svg' fill='#72A300'><path class='cls-1' d='m10.25,7.43l-1.16.58v-3.63c0-.19-.16-.35-.35-.35h-.47c-.19,0-.35.16-.35.35s.16.35.35.35h.12v3.63l-1.16.58v-.83c0-.19-.16-.35-.35-.35h-.47c-.19,0-.35.16-.35.35s.16.35.35.35h.12v.83l-3.07,1.53s-.01,0-.02.01c0,0,0,0,0,0,0,0,0,0-.01.01-.04.03-.08.07-.11.11,0,0,0,0,0,.01-.03.05-.04.1-.04.16v6.52c0,.13.07.25.19.31l6.99,3.49s.01,0,.02,0c.05.02.09.03.14.03s.1-.01.14-.03c0,0,.01,0,.02,0l6.99-3.49c.12-.06.19-.18.19-.31v-6.52c0-.06-.02-.11-.04-.16,0,0,0,0,0-.01-.03-.05-.06-.08-.11-.11,0,0,0,0-.01-.01,0,0,0,0,0,0,0,0-.01,0-.02-.01l-3.07-1.53v-3.16h.12c.19,0,.35-.16.35-.35s-.16-.35-.35-.35h-.47c-.19,0-.35.16-.35.35v3.16l-1.16-.58V1.63h.12c.19,0,.35-.16.35-.35s-.16-.35-.35-.35h-.47c-.19,0-.35.16-.35.35v6.73l-1.16-.58m6.29,10.02l-6.29,3.15v-5.74l6.29-3.15v5.74Zm-10.72-7.37v2.13l-2.13-1.07,2.13-1.07Zm-2.56,1.63l6.29,3.15v5.74l-6.29-3.15v-5.74Zm10.72.5v-2.13l2.13,1.07-2.13,1.07Zm-.7.35l-1.16.58v-3.99l1.16.58v2.83Zm-1.86.93l-1.16.58v-5.86l1.16.58v4.69Zm-1.86.58l-1.16-.58v-4.69l1.16-.58v5.86Zm-1.86-.93l-1.16-.58v-2.83l1.16-.58v3.99Z'/><path class='cls-1' d='m5.01,7.76h-.47c-.19,0-.35.16-.35.35s.16.35.35.35h.47c.19,0,.35-.16.35-.35s-.16-.35-.35-.35Z'/><path class='cls-1' d='m5.01,4.03h-.64c-.15-.54-.64-.93-1.23-.93-.71,0-1.28.57-1.28,1.28s.57,1.28,1.28,1.28c.58,0,1.07-.4,1.23-.93h.64c.19,0,.35-.16.35-.35s-.16-.35-.35-.35Zm-2.45.35c0-.32.26-.58.58-.58s.58.26.58.58-.26.58-.58.58-.58-.26-.58-.58Z'/><path class='cls-1' d='m6.41,4.03c-.19,0-.35.16-.35.35s.16.35.35.35h.47c.19,0,.35-.16.35-.35s-.16-.35-.35-.35h-.47Z'/><path class='cls-1' d='m1.28,9.39c.58,0,1.07-.4,1.23-.93h.64c.19,0,.35-.16.35-.35s-.16-.35-.35-.35h-.64c-.15-.54-.64-.93-1.23-.93-.71,0-1.28.57-1.28,1.28s.57,1.28,1.28,1.28Zm0-1.86c.32,0,.58.26.58.58s-.26.58-.58.58-.58-.26-.58-.58.26-.58.58-.58Z'/><path class='cls-1' d='m16.19,6.13h.47c.19,0,.35-.16.35-.35s-.16-.35-.35-.35h-.47c-.19,0-.35.16-.35.35s.16.35.35.35Z'/><path class='cls-1' d='m18.69,6.13c.15.54.64.93,1.23.93.71,0,1.28-.57,1.28-1.28s-.57-1.28-1.28-1.28c-.58,0-1.07.4-1.23.93h-.64c-.19,0-.35.16-.35.35s.16.35.35.35h.64Zm1.81-.35c0,.32-.26.58-.58.58s-.58-.26-.58-.58.26-.58.58-.58.58.26.58.58Z'/><path class='cls-1' d='m13.98,1.28c0,.19.16.35.35.35h.47c.19,0,.35-.16.35-.35s-.16-.35-.35-.35h-.47c-.19,0-.35.16-.35.35Z'/><path class='cls-1' d='m16.19,1.63h.64c.15.54.64.93,1.23.93.71,0,1.28-.57,1.28-1.28s-.57-1.28-1.28-1.28c-.58,0-1.07.4-1.23.93h-.64c-.19,0-.35.16-.35.35s.16.35.35.35Zm2.45-.35c0,.32-.26.58-.58.58s-.58-.26-.58-.58.26-.58.58-.58.58.26.58.58Z'/></svg>") no-repeat center;
+          }
+        }
+
+        &[href^="https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/"] {
+          & > h2 {
+            margin-left: 40px;
+            @include bp(medium) {
+            margin-left: 0;
+          }
+        }
+
+        &:before {
+          content: "";
+          display: inline-block;
+          height: 32px;
+          width: 32px;
+          position: absolute;
+          left: 30px;
+          top: 20px;
+          background: inline-svg("<svg viewBox='0 0 25 32' xmlns='http://www.w3.org/2000/svg' fill='#72A300'><path d='M15.091 1.66H1.643l.017 28.695 20.926-.015-.014-20.748h-7.481V1.66zm1.66.772v5.5h5.499l-5.499-5.5zM22.586 32H1.643A1.645 1.645 0 0 1 0 30.355V1.645C0 .737.737 0 1.643 0h15.023l7.565 7.566v22.789c0 .908-.737 1.645-1.645 1.645zM4.651 9.591v-1.66h8.772v1.66H4.65h.001zm-.002 4.11v-1.66h15.238v1.66H4.649zm0 4.11v-1.66h15.238v1.66H4.649zm0 4.11v-1.66h15.238v1.66H4.649zm0 4.111v-1.66h15.238v1.66H4.649z'/></svg>") no-repeat center;
+        }
+      }
+    }
+
+      * {
+        text-decoration: none;
+      }
+
+      h2 {
+        font-family: $ff-sans;
+        font-weight: $fw-medium;
+        color: $green-dark;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-decoration: underline;
+        font-size: 1rem;
+
+        &:hover {
+          color: $blue-twilight;
+        }
+      }
+
+      p {
+        color:$black-midnight-80;
+        font-size: 0.75rem;
+        order: 3;
+        margin-top: 12px;
+        max-width: 100%;
+        text-overflow: ellipsis;
+      }
+
+      .path {
+        font-size: .75rem;
+        color: $blue-twilight;
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        order: 2;
+        margin-top: 6px;
+
+        &:hover {
+          color: $green-dark;
+        }
+      }
+    }
+  }
+
+  //
+  // Pager
+  //
+  .cludo-page-navigation {
+    border-top: 1px solid $clr-border;
+    padding-top: rem(30px);
+
+
+    .search_page_list  {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+    }
+
+    .search_page_list > li {
+      display: block;
+      font-family: $ff-sans;
+      margin: 0;
+      padding: 0;
+      width: auto;
+    }
+
+    .search_page_list > li.active {
+      border-bottom: 2px solid $green-dark;
+      color: $clr-text;
+      text-decoration: none;
+      display: block;
+      padding: (6 / 18) + em (15 / 18) + em;
+    }
+
+    .search_page_list > li > a {
+      display: block;
+      padding: (6 / 18) + em (15 / 18) + em;
+      color: $blue-twilight;
+      text-decoration: none;
+
+      &:hover {
+        background-color: $blue-sky;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .powered-by-cludo {
+    display: none;
+  }
+}
+
+.search-popular .c-term-list {
+  margin-top: 0;
+}
+
+.c-archive-cta {
+  a {
+    font-size: .75rem;
+  }
+
+  p {
+    margin-top: 0 !important;
+  }
+
+  .cor-search-tools-header {
+    color: $black-midnight-80;
+    font-size: .825rem;
+    font-weight: 400;
+    letter-spacing: 0.11111em;
+    position: relative;
+    text-transform: uppercase;
+  }
+
+  @include bp(none large) {
+    display: none;
+  }
+}

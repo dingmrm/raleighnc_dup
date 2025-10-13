@@ -1,0 +1,8 @@
+<p>
+{% for item in items %}
+  {{ item.content }}
+  {% if not loop.last %}
+    <br />
+  {% endif %}
+{% endfor %}
+</p>

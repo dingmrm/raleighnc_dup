@@ -1,0 +1,50 @@
+@import "_partials";
+
+.c-service-icon {
+  height: 100%;
+  padding-top: 100%;
+  position: relative;
+  width: 100%;
+}
+
+.c-service-icon__inner {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.c-service-icon__link {
+  border: 1px solid $green-dark;
+  box-shadow: 0 0 0 $green-dark;
+  color: $white;
+  z-index: 1;
+
+  &:hover,
+  &:active {
+    border-color: $green-forest;
+  }
+
+  &:active {
+    box-shadow: 0 0 4px $green-dark;
+  }
+}
+
+.c-service-icon__icon {
+  display: block;
+  height: 100%;
+  margin: auto;
+  width: 100%;
+
+  svg {
+    fill: $white;
+    padding: 25%;
+    height: 100%;
+    width: 100%;
+  }
+
+}

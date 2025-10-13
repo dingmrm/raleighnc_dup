@@ -1,0 +1,82 @@
+{{ attach_library('cityofraleigh/page-header') }}
+{{ attach_library('cityofraleigh/services-view') }}
+
+{# {% import '@cityofraleigh-components/component.twig' as component %} #}
+{% set attr = attr.addClass('c-service-core-listing') %}
+
+{%
+  set classes = [
+    dom_id ? 'js-view-dom-id-' ~ dom_id,
+  ]
+%}
+
+{% if rows %}
+<div{{ attributes.addClass(classes) }}>
+{% endif %}
+  {% block title %}
+  {% if view.display_handler.getBaseId() == 'page' and view.title %}
+    <header class="c-page-header">
+      <h1 class="c-page-header__title">{{ view.title }}</h1>
+    </header>
+  {% endif %}
+  {{ title_prefix }}
+  {{ title }}
+  {{ title_suffix }}
+  {% endblock %}
+
+  {{ attachment_before }}
+  {% if header.view %}
+    {{ header.view }}
+  {% endif %}
+  <div class="o-layout-subsection view-form">
+    {% include '@cityofraleigh-components/find-my-service/find-my-service.twig' with {
+      heading: 'Find Your Services'|t,
+      description: 'Use this tool to find services for any address within Raleigh.'|t
+		} %}
+  </div>
+
+  <hr class="view-separator" />
+
+  {% if header %}
+    <header>
+      {{ header|without('view', 'result') }}
+    </header>
+  {% endif %}
+
+  {% if exposed %}
+    <div class="o-layout-subsection view-form">
+    {{ exposed }}
+    </div>
+  {% endif %}
+
+  {% if header.result %}
+    <div class="view-result-header">
+      {{ header.result }}
+    </div>
+  {% endif %}
+
+  {% if rows -%}
+    {{ rows }}
+  {% elseif empty -%}
+    {{ empty }}
+  {% endif %}
+
+  {% if pager %}
+    <div class="o-layout-subsection view-pager">
+      {{ pager }}
+    </div>
+  {% endif %}
+
+  {{ attachment_after }}
+  {{ more }}
+
+  {% if footer %}
+    <footer>
+      {{ footer }}
+    </footer>
+  {% endif %}
+
+  {{ feed_icons }}
+{% if rows %}
+</div>
+{% endif %}

@@ -1,0 +1,45 @@
+{{ attach_library('cityofraleigh/find-my-service') }}
+
+<div {{attributes.addClass(['find-service', 't-sky', 'o-layout-v-inset--tight', 'o-layout-h-inset', 'clearfix'])}}>
+  {% if heading %}
+    <h3 class="esri-search__label">{{ heading }}</h3>
+  {% endif %}
+
+  {% if description %}
+    {% set formatted = {
+      '#type': 'processed_text',
+      '#text': description,
+      '#format': 'full_html',
+    } %}
+    <div class="esri-search__description">{{ formatted }}</div>
+  {% endif %}
+
+  <find-my-service
+
+    {% if display_council %}
+      council=""
+    {% endif %}
+
+    {% if categories[ 0 ] %}
+      {% set keys = categories|keys %}
+
+      categories="{% for key in keys %}{{ categories[ key ].value }},{% endfor %}"
+    {% endif %}
+
+    {% if layers is empty %}
+    {% else %}
+      layers="{{ layers }}"
+    {% endif %}
+
+  ></find-my-service>
+
+  {% if help %}
+    {% set formatted = {
+      '#type': 'processed_text',
+      '#text': help,
+      '#format': 'full_html',
+    } %}
+
+    <h5 id="description" class="esri-search__help">{{ formatted }}</h5>
+  {% endif %}
+</div>

@@ -1,0 +1,111 @@
+{#
+/**
+ * @file
+ * navigation-mobile
+ *
+ * Available variables for navigation-mobile:
+ *  - navigation_mobile.variable_name [variable_type]: Description of the variable. Example below.
+ *  - navigation_mobile.invert [bool]: When set, colors will be inverted for light display on dark background.
+ */
+#}
+
+{% import '@cityofraleigh-macros/icons.twig' as icon %}
+
+<div class="nav-mobile-curtain fixed top-0 bottom-0 right-0 left-0 bg-black opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out" style="z-index: 9998;"></div>
+
+<div class="nav-mobile absolute top-0 bottom-0 bg-white transform -translate-x-full transition-transform duration-300 ease-in-out lg:hidden" role="presentation" aria-hidden="true" style="z-index: 9999; width: 370px;">
+  <div class="relative">
+    {{ icon.closemenu('close-menu absolute cursor-pointer hidden') }}
+
+    {% if navigation_mobile.primary|length > 0 %}
+      <ul class="list-none py-3 flex flex-wrap bg-white pt-8 px-5 pb-0 mb-0">
+        {% for prim in navigation_mobile.primary %}
+          <li class="mb-3 w-full collapse">
+            <a href="" title="{{ prim.name }}" class="nav-link flex flex-wrap w-full font-typold font-bold text-left text-lg font-medium text-blue-twilight inline-block border-b-0 hover:border-b-6 hover:border-green-light" data-submenu="1">
+              <span>{{ prim.name }}</span>
+              {{ icon.chevrondown('chevron-right transition-transform duration-300') }}
+
+              {# Show some alerts card #}
+              {% if prim.name == 'Alerts' %}
+                <div class="hidden alert rounded-8 bg-blue-alert mt-1.25 p-1.8">
+                  <div class="alert__title font-typold font-bold text-18 text-blue-alert-title">
+                    <i class="alert__i rounded-full inline-block"></i> ACTIVE ADVISORY
+                  </div>
+                  <span class="font-typold font-normal text-14 block mb-1.25">
+                    Last updated July 17, 2025 at 3:15 PM
+                  </span>
+                  <a href="" class="font-typold font-bold underline text-blue-alert-title">
+                    Subscribe to Updates
+                  </a>
+                </div>
+
+                <div class="hidden alert rounded-8 bg-blue-alert mt-1.25 p-1.8">
+                  <div class="alert__title font-typold font-bold text-18 text-blue-alert-title">
+                    <i class="alert__i rounded-full inline-block"></i> ACTIVE ADVISORY
+                  </div>
+                  <span class="font-typold font-normal text-14 block mb-1.25">
+                    Last updated July 17, 2025 at 3:15 PM
+                  </span>
+                  <a href="" class="font-typold font-bold underline text-blue-alert-title">
+                    Subscribe to Updates
+                  </a>
+                </div>
+              {% endif %}
+            </a>
+            
+            {% if prim.child_groups|length > 0 %}
+              <div class="mobile-submenu overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+                {% for child in prim.child_groups %}
+                  <ul class="list-none border-b mb-1.8 pl-0 pb-1.8">
+                    <span class="text-midnight-60 font-normal font-typold text-12">{{ child.group_name }}</span>
+                    {% if child.childs|length > 0 %}
+                      {% for ch in child.childs %}
+                        <li class="mt-4 mb-4">
+                          <a href="{{ ch.url }}" titlte="{{ ch.title }}" class="font-typold text-15 text-blue-deep">
+                            {{ ch.name }}
+                          </a>
+                        </li>
+                      {% endfor %}
+                    {% endif %}
+                  </ul>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {% if prim.childs|length > 0 %}
+              <div class="mobile-submenu overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+                <ul class="list-none pl-0">
+                {% for child in prim.childs %}
+                  <li>
+                    <a href="{{ child.url }}" title="{{ child.title }}" class="nav-link flex flex-wrap w-full font-typold font-normal text-left text-12 font-medium text-blue-twilight inline-block items-center justify-between border-b py-0.6">
+                      <span>{{ child.name }}</span>
+                      {{ icon.chevronrightsmall('chevron-right-small transition-transform duration-300') }}
+                    </a>
+                  </li>
+                {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          </li>
+
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% include '@cityofraleigh-components/navigation-secondary_v2/_navigation-secondary.twig' %}
+
+    <ul class="list-none w-full bg-white px-5 py-8 my-0">
+      <li>
+        <a href="" class="flex gap-0.8 font-typold font-bold text-18 inline-block text-blue-twilight pb-5">
+          {{ icon.navsearch() }} <span class="my-0.6">Search</span>
+        </a>
+      </li>
+      <li>
+        <a href="" class="flex gap-0.8 font-typold font-bold text-18 inline-block text-blue-twilight">
+          {{ icon.translate() }} <span class="my-0.6">Translate</span>
+        </a>
+      </li>
+    </ul>
+
+  </div>
+</div>

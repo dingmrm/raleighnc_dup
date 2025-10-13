@@ -1,0 +1,22 @@
+{{ attach_library('cityofraleigh/directory') }}
+
+<article{{ attributes.addClass(['c-directory', 'c-directory--featured']) }}>
+  <div class="c-directory__headshot">
+    {{ content.field_directory_headshot }}
+  </div>
+  {{ title_prefix }}
+  <h3 class="c-directory__title">
+    <a class="c-directory__title-link" href="{{ url }}" rel="bookmark">{{ label }}</a>
+  </h3>
+  {{ title_suffix }}
+  {% if content.field_directory_org_unit|field_value %}
+  <div class="c-directory__unit">
+    {{ content.field_directory_org_unit|field_value }}
+  </div>
+  {% endif %}
+  {% if content.field_directory_job_title|field_value %}
+  <div class="c-directory__job-title">
+    {{ content.field_directory_job_title }}
+  </div>
+  {% endif %}
+</article>

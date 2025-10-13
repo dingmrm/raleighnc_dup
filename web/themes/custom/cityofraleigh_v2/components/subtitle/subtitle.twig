@@ -1,0 +1,4 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{% if text %}
+<h2 {{ component.attributes('c-subtitle', modifiers, attr) }}>{{text}}</h2>
+{% endif %}

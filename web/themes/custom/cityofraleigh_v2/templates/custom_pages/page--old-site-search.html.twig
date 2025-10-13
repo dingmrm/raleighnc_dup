@@ -1,0 +1,171 @@
+{% extends 'page.html.twig' %}
+{% block content %}
+  {{ attach_library('cityofraleigh/search') }}
+  {{ attach_library('cityofraleigh/pager') }}
+  
+<div class="c-search-page">
+<!-- Search Box -->
+  <header class="c-page-header">
+      <h1 class="c-page-header__title">Search</h1>
+  </header>
+<div class="o-layout-subsection">
+    <form id="cor-site-search-form" onsubmit="preSubmitVarGrab()">
+    <div class="o-layout-h-inset o-layout-v-inset--tight t-sky filters  view-form">
+      <div class="filters__inner">
+            <div class="js-form-item form-item js-form-type-textfield form-item-name js-form-item-name">
+                <label for="Search Terms">Search Terms</label>
+                <input id="cor-search-input" type="text" name="query" value="" size="30" maxlength="128" placeholder="Search" class="form-text">
+                <input type="hidden" name="action" value="search">
+                <input id='cor-search-modified-input' type="hidden" name="modified" value="">
+                <input id='cor-search-filter-input' type="hidden" name="filter" value="">
+              </div>
+          <div class="form-actions js-form-wrapper form-wrapper" id="edit-actions">
+              <input type="submit" id="cor-search-submit" value="Search" class="button js-form-submit form-submit">
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <section class="o-layout-sidebar-after o-layout-section">
+        <div class="o-layout-sidebar-after__primary">
+          <div class="page-content">
+           <div class="o-layout-subsection">
+              <div id="cor-search-results">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="o-layout-sidebar-after__secondary view-form">
+            <div class="o-layout-inset--tight t-sky c-page-info">
+                <header class="c-section-header c-section-header--secondary">
+                  <h2 class="c-section-header__heading cor-search-tools-header">Search Tools</h2> <span class="c-section-header__separator c-section-header__separator--full">&nbsp;</span>
+                    </header>
+                        <div class="icon icon--information"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                          <path fill="#01426A" d="M23.5,22.1154923 L22.1154923,23.5 L15.9857433,17.370251 C14.298083,18.7513086 12.1407789,19.5798958 9.78994789,19.5798958 C4.38310897,19.5798958 2.50466314e-13,15.1967868 2.50466314e-13,9.78994789 C2.50466314e-13,4.38310897 4.38310897,1.42108547e-14 9.78994789,1.42108547e-14 C15.1967868,1.42108547e-14 19.5798958,4.38310897 19.5798958,9.78994789 C19.5798958,12.1407789 18.7513086,14.298083 17.370251,15.9857433 L23.5,22.1154923 Z M9.78994789,17.6219062 C14.115419,17.6219062 17.6219062,14.115419 17.6219062,9.78994789 C17.6219062,5.46447676 14.115419,1.95798958 9.78994789,1.95798958 C5.46447676,1.95798958 1.95798958,5.46447676 1.95798958,9.78994789 C1.95798958,14.115419 5.46447676,17.6219062 9.78994789,17.6219062 Z M9.23484038,13.6670098 L8.96037245,15.6056667 C7.20155589,15.3566599 5.65995204,14.3217519 4.75290697,12.8132555 L6.43091284,11.8042859 C7.03628074,12.8110665 8.06447673,13.501314 9.23484038,13.6670098 Z M6.46915461,7.71333373 L4.81026647,6.67323118 C5.87703152,4.97181827 7.74349996,3.91597916 9.78994789,3.91597916 C11.8363958,3.91597916 13.7028643,4.97181827 14.7696293,6.67323118 L13.1107412,7.71333373 C12.3984272,6.57724462 11.1552054,5.87396874 9.78994789,5.87396874 C8.4246904,5.87396874 7.18146857,6.57724462 6.46915461,7.71333373 Z"/>
+                        </svg>
+                </div>
+
+                <div class="cor-search-tools">
+                    <label for="search-tools-modified">Modified</label>
+                    <select name="search-tools-modified" id="search-tools-modified">
+                        <option value="0">All results</option>
+                        <option value="86400">Last Day or 24 hours</option>
+                        <option value="604800">Last Week</option>
+                        <option value="2592000">Last Month</option>
+                        <option value="31536000">Last Year</option>
+                    </select>
+                    <label for="search-tools-type">Type</label>
+                    <select name="search-tools-type" id="search-tools-type">
+                        <option value="all">All</option>
+                        <option value="documents">Documents</option>
+                    </select>
+                    <h5 class="cor-search-tools-archive">Explore Our Archive</h5>
+                    <a href="https://wayback.archive-it.org/2870/*/https://www.raleighnc.gov/">View our site by past weeks</a>
+                </div>
+            </div>
+        </div>
+        <div class="o-layout-subsection view-pager">
+            <nav role="navigation" aria-labelledby="pagination-heading" class="c-pager">
+              <h4 id="pagination-heading" class="visually-hidden">Pagination</h4>
+              <ul class="c-pager__items js-pager__items">
+                      <li id="cor-search-pager-1" class="c-pager__item">
+                                                    <a href="?type=All&amp;funding=All&amp;name=&amp;page=0" class="c-pager__link" title="Current page" aria-current="page">
+                      <span class="visually-hidden">
+                        Current page
+                      </span>1</a>
+                  </li>
+                        <li id="cor-search-pager-2" class="c-pager__item">
+                                                    <a href="?type=All&amp;funding=All&amp;name=&amp;page=1" class="c-pager__link" title="Go to page 2">
+                      <span class="visually-hidden">
+                        Page
+                      </span>2</a>
+                  </li>
+                        <li id="cor-search-pager-3" class="c-pager__item">
+                                                    <a href="?type=All&amp;funding=All&amp;name=&amp;page=2" class="c-pager__link" title="Go to page 3">
+                      <span class="visually-hidden">
+                        Page
+                      </span>3</a>
+                  </li>
+                        <li id="cor-search-pager-4" class="c-pager__item">
+                                                    <a href="?type=All&amp;funding=All&amp;name=&amp;page=3" class="c-pager__link" title="Go to page 4">
+                      <span class="visually-hidden">
+                        Page
+                      </span>4</a>
+                  </li>
+                        <li id="cor-search-pager-5" class="c-pager__item">
+                                                    <a href="?type=All&amp;funding=All&amp;name=&amp;page=4" class="c-pager__link" title="Go to page 5">
+                      <span class="visually-hidden">
+                        Page
+                      </span>5</a>
+                  </li>
+                        <li id="cor-search-pager-6" class="c-pager__item">
+                                                    <a href="?type=All&amp;funding=All&amp;name=&amp;page=5" class="c-pager__link" title="Go to page 6">
+                      <span class="visually-hidden">
+                        Page
+                      </span>6</a>
+                  </li>
+                        <li id="cor-search-pager-7" class="c-pager__item">
+                                                    <a href="?type=All&amp;funding=All&amp;name=&amp;page=6" class="c-pager__link" title="Go to page 7">
+                      <span class="visually-hidden">
+                        Page
+                      </span>7</a>
+                  </li>
+                        <li id="cor-search-pager-8" class="c-pager__item">
+                                                    <a href="?type=All&amp;funding=All&amp;name=&amp;page=7" class="c-pager__link" title="Go to page 8">
+                      <span class="visually-hidden">
+                        Page
+                      </span>8</a>
+                  </li>
+{#                  <li class="c-pager__item c-pager__item--next">#}
+{#                    <a href="#" title="Go to next page" class="c-pager__link  c-pager__link--icon" rel="next">#}
+{#                      <span class="visually-hidden">›</span>#}
+{#                      <div class="icon icon--icon-pager--next"><svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" fill="currentColor">#}
+{#                        <path d="M16.586 15l-4.293-4.293a1 1 0 1 1 1.414-1.414l5 5a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414-1.414L16.586 15z"></path>#}
+{#                       </svg>#}
+{#                      </div>#}
+{#                    </a>#}
+{#                  </li>#}
+{#                  <li class="c-pager__item c-pager__item--last">#}
+{#                    <a href="#" class="c-pager__link  c-pager__link--icon" title="Go to last page">#}
+{#                      <span class="visually-hidden">»</span>#}
+{#                      <div class="icon icon--icon-pager--last"><svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="currentColor">#}
+{#                        <defs>#}
+{#                        <path d="M14.586 15l-4.293-4.293a1 1 0 0 1 1.414-1.414l5 5a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414-1.414L14.586 15zM18 10a1 1 0 0 1 2 0v10a1 1 0 0 1-2 0V10z" id="icon-pager--last-a"></path>#}
+{#                        </defs>#}
+{#                        <use xlink:href="#icon-pager--last-a"></use>#}
+{#                        </svg>#}
+{#                      </div>#}
+{#                    </a>#}
+{#                  </li>#}
+                </ul>
+            </nav>
+          </div>
+    </section>
+  </div>
+</div>
+
+<script type="text/javascript">
+
+(function(c, l, u, d, o){
+
+  var ele = document.createElement('script');
+
+  m = document.getElementsByTagName('script')[0];
+
+  ele.async = 1;
+
+  ele.src = 'https://customer.cludo.com/scripts/bundles/analytics/beta/cludo-statistics.app.js';
+
+  ele.onload = function() {
+
+    CludoSearch.initialize(c, l);
+
+  };
+
+  m.parentNode.insertBefore(ele, m);
+
+})(10000540, 10001333);
+
+</script>
+
+{% endblock %}

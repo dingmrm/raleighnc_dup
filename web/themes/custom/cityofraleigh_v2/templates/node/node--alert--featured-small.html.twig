@@ -1,0 +1,47 @@
+{{ attach_library('cityofraleigh/site-alert') }}
+
+{% set alert_type = content.field_alert_type.0['#taxonomy_term'].label() %}
+{% set published = node.getCreatedTime()|date('n/j/Y') ~ ' at ' ~ node.getCreatedTime()|date('g a')|cor_date %}
+{% set updated = node.getChangedTime()|date('n/j/Y') ~ ' at ' ~ node.getChangedTime()|date('g a')|cor_date %}
+
+{%
+  set classes = [
+    'site-alert',
+    'site-alert-type--' ~ alert_type|lower,
+    'featured',
+    'o-layout-v-inset--tight'
+  ]
+%}
+
+<article{{ attributes.addClass(classes) }}>
+  <div class="o-layout-constrained">
+    <div class="o-layout-h-inset--asym">
+      <div class="o-layout-h-offset-content">
+        <div class="site-alert__icon">
+          {{ content.field_alert_type }} <span>Alert</span>
+        </div>
+        <header class="site-alert__content">
+          {{ title_prefix }}
+          <h2 class="site-alert__title">
+            <a href="{{ url }}" class="site-alert__title-link">{{ label }}</a>
+          </h2>
+          {{ title_suffix }}
+          {% if content.field_text_teaser %}
+          <p class="site-alert__teaser">{{ content.field_text_teaser|field_value }}</p>
+          {% endif %}
+          {% if content.field_multiple_alert_content %}
+            <div class="site-alert__multiple_alert_content">{{ content.field_multiple_alert_content|field_value }}</div>
+          {% endif %}
+          <div class="c-teaser__dateline">
+            {% 
+              include '@cityofraleigh-components/dateline/dateline.twig' with {
+                published: published,
+                updated: updated
+              } only
+            %}
+          </div>
+        </header>
+      </div>
+    </div>
+  </div>
+</article>

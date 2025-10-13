@@ -1,0 +1,8 @@
+{% 
+  include '@cityofraleigh-components/event-listing/event-listing.twig' with {
+    label: label,
+    time: content.field_date,
+    type: content.field_event_type,
+    title_url: url,
+  }
+%}

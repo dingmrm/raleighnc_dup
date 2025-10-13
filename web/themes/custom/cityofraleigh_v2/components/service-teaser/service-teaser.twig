@@ -1,0 +1,37 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/service-teaser') }}
+
+{% if (block_url) %}
+{% set attr = attr.addClass('js--block-link').setAttribute('data-href', block_url) %}
+{{ attach_library('cityofraleigh/block-link') }}
+{% endif %}
+
+{% if ('featured' in modifiers) %}
+{% set attr = attr.addClass('t-twilight') %}
+{% else %}
+{% set attr = attr.addClass('t-gray') %}
+{% endif %}
+
+<article {{ component.attributes('c-service-teaser', modifiers, attr) }}>
+
+  {% if icon %}
+    <div class="c-service-teaser__icon">
+      {{ icon }}
+    </div>
+  {% endif %}
+
+  {% if not page %}
+    {{ title_prefix }}
+    <h3 class="c-service-teaser__title">
+      <a href="{{ title_url }}" rel="bookmark">
+        {{ label }}
+      </a>
+    </h3>
+    {{ title_suffix }}
+
+    {% if core_service %}
+    <p class="c-service-teaser__core-service">{{ core_service }}</p>
+    {% endif %}
+
+  {% endif %}
+</article>

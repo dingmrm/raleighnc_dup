@@ -1,0 +1,66 @@
+{% block paragraph %}
+  <section class="o-layout-sidebar-after o-layout-section">
+    <div class="o-layout-sidebar-after__primary">
+      <header class="c-page-header c-project-phase__header">
+        <div class="o-layout-h-offset-content">
+          <h1 class="c-page-header__title">{{ content.field_phase|field_value }}</h1>
+          <div class="c-details">
+            <dl class="c-term-list c-term-list--grid">
+              {% if content.field_date_initiation|field_value or content.field_date_completion|field_value %}
+              <dt class="c-term-list__label">{{ "Date Range:"|t }}</dt>
+              <dd class="c-term-list__value">{{ content.field_date_initiation|field_value }} - {{ content.field_date_completion|field_value }}</dd>
+              {% endif %}
+            </dl>
+          </div>
+        </div>
+      </header>
+      <div class="page-content o-layout-h-offset-content">
+        {% if content.field_phase_details|field_value %}
+        <div class="o-layout-subsection">
+          {{ content.field_phase_details|field_value }}
+        </div>
+        {% endif %}
+        {% if content.field_photos|field_value %}
+        <div class="o-layout-subsection">
+          {{ content.field_photos|field_value }}
+        </div>
+        {% endif %}
+        {% if content.field_videos|field_value %}
+        <div class="o-layout-subsection">
+          {{ content.field_videos|field_value }}
+        </div>
+        {% endif %}
+        {% if content.field_next_steps|field_value %}
+        <div class="o-layout-subsection">
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Next Steps'|t,
+            modifiers: []
+          } %}
+          {{ content.field_next_steps|field_value }}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="o-layout-sidebar-after__secondary">
+      <div>
+        {% if content.field_contact|field_value %}
+        <div class="o-layout-inset--tight t-sky c-page-info">
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Phase Contacts'|t,
+            modifiers: ['secondary']
+          } %}
+          {{ icon.inline('information') }}
+          {{ content.field_contact|field_value }}
+        </div>
+        {% endif %}
+        {% if content.field_responsible_department|field_value %}
+        <dl class="c-term-list">
+          <dt class="c-term-list__label">{{ "Lead Department:"|t }}</dt>
+          <dd class="c-term-list__value">{{ content.field_responsible_department|field_value }}</dd>
+        </dl>
+        {% endif %}
+        {{ content.field_related_news }}
+      </div>
+    </div>
+  </section>
+{% endblock paragraph %}

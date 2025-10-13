@@ -1,0 +1,31 @@
+@import "_partials";
+.field--name-field-key-links > .field__item {
+  margin: 1rem;
+  padding: 1rem;
+  background-color: $blue-deep;
+  .field--name-field-description {
+    color: $white;
+  }
+  .ui-button {
+    background-color: $green-forest;
+    padding: 1rem 2rem;
+    border: none;
+    margin-top: 1rem;
+    a {
+      color: $white;
+      text-decoration: none;
+      .ext {
+        // Provide some breathing room for the external link icon.
+        margin-left: 2rem;
+        margin-right: -1rem;
+        // Magic numbers to get the external link SVG to be a more appropriate size in this context.
+        width: 25px;
+        height: 21px;
+        fill: $white;
+        path {
+          stroke: $white;
+        }
+      }
+    }
+  }
+}

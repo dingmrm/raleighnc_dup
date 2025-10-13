@@ -1,0 +1,10 @@
+{% include '@cityofraleigh-components/find-my-service/find-my-service.twig' with {
+  display_council: paragraph.field_display_council.value,
+  heading: paragraph.field_heading.value,
+  description: paragraph.field_description.value,
+  help: paragraph.field_help_text.value,
+  categories: paragraph.field_categories,
+  layers: paragraph.field_layers.value,
+  attributes: attributes
+  }
+%}

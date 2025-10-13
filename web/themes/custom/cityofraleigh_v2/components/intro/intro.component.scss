@@ -1,0 +1,14 @@
+@import "_partials";
+
+.c-intro {
+  margin-top: rem($sp-sparse);
+  p,
+  ul,
+  ol,
+  dl {
+    &:not([class]) {
+      @include fs(intro);
+      @include lh(1);
+    }
+  }
+}

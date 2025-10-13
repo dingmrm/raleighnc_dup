@@ -1,0 +1,13 @@
+{%
+  set classes = [
+    'c-tags'
+  ]
+%}
+
+<div{{ attributes.addClass(classes) }}>
+{% for item in items %}
+  {% include '@cityofraleigh-components/tag/tag.twig' with {
+    content: item.content,
+  } %}
+{% endfor %}
+</div>

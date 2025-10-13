@@ -1,0 +1,58 @@
+@import "_partials";
+
+.c-date-header {
+  font-family: $ff-sans;
+  @include fs(label);
+  font-weight: $fw-medium;
+  letter-spacing: .1em;
+  position: relative;
+  text-transform: uppercase;
+}
+
+.c-date-header__container {
+  padding: rem(30px);
+}
+
+.c-date-header__date {
+  @include fs(date);
+  @include lh(-1);
+  margin-right: rem(30px);
+}
+
+.c-date-header__day-month-year {
+  flex-grow: 10;
+}
+
+.c-date-header__time {
+  border-top: 1px solid $green-light;
+  justify-self: flex-start;
+  margin-top: rem(12px);
+  padding-top: rem(12px);
+  text-transform: none;
+}
+
+@include bp(large) {
+  .c-date-header {
+    height: 0;
+    padding: 0 0 percentage(2 / 15) 0;
+  }
+  .c-date-header__container {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    left: percentage(1 / 15);
+    padding: 0;
+    position: absolute;
+    right: percentage(1 / 15);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .c-date-header__time {
+    border-top: none;
+    justify-self: flex-end;
+    margin-top: 0;
+    padding-top: 0;
+  }
+}

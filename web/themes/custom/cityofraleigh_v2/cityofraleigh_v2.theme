@@ -1,0 +1,1023 @@
+<?php
+
+/**
+ * @file
+ * Functions to support theming in the cityofraleigh theme.
+ */
+
+use Drupal\block\Entity\Block;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\paragraphs\Entity\Paragraph;
+use Drupal\raleigh_site\Plugin\Field\FieldFormatter\ActiveReferenceFieldFormatter;
+use Drupal\node\NodeInterface;
+use Drupal\block_content\BlockContentInterface;
+use Drupal\Core\Menu\MenuTreeParameters;
+
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function cityofraleigh_v2_form_search_block_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Add search-form component classes.
+  $form['#attributes']['class'] = ['search-form'];
+  $form['keys']['#attributes']['class'][] = 'search-form__input';
+  $form['actions']['#attributes']['class'][] = 'search-form__actions';
+  $form['actions']['submit']['#attributes']['class'][] = 'search-form__button';
+  $form['#theme_wrappers']['form'] = [
+    '#attributes' => [
+      'class' => ['search-form'],
+    ],
+  ];
+}
+
+/**
+ * Add a prefix to a path for use with array_walk().
+ */
+function _cityofraleigh_get_absolute_path(&$value, $key, $prefix) {
+  $value = $prefix . $value;
+}
+
+/**
+ * Implemenets hook_theme_preprocess_html
+ */
+function cityofraleigh_v2_preprocess_page( &$variables ) {
+
+  // Get the svg + png logo paths.
+  $logos = [
+    'logo_svg' => 'logo.svg',
+    'logo_png' => 'logo.png',
+  ];
+  _cityofraleigh_add_logo($logos, $variables);
+  // Get site name and slogan.
+  _cityofraleigh_add_site_info($variables);
+
+  // Attempt to load the current node revision
+  $node = \Drupal::request()->attributes->get( 'node_revision' );
+
+  // Check if we loaded a node
+  if( $node === null ) {
+
+    // Try just loading the node itself instead of the current revision
+    $node = \Drupal::request()->attributes->get( 'node' );
+  }
+
+  // Check if we got a node loaded
+  if( $node !== null ) {
+
+    // Get the current moderation state of the current view
+    $state = $node->get('moderation_state')->getValue();
+
+    if (!empty($state)) {
+      // Switch based on the current state
+      switch( $state[ 0 ][ 'value' ] ) {
+
+        // Archived & draft pages need a variable set to display the status bar
+        case 'archived':
+        case 'draft':
+          $variables[ 'page_status' ][] = $state[ 0 ][ 'value' ];
+          break;
+      }
+    }
+  }
+
+  $variables['header'] = [
+    'navigation' => [
+      'primary' => [
+        [
+            'name'   => 'How Do I?',
+            'title'  => 'How Do I?',
+            'url'    => '',
+            'submenu'=> 1,
+            'child_groups' => [
+                [
+                    'group_name' => 'Virtual Service Center',
+                    'childs' => [
+                        [ 'name' => 'Ask Raleigh!', 'title' => 'Ask Raleigh!', 'url' => '', 'icon' => 'ask' ],
+                        [ 'name' => 'Make A Payment', 'title' => 'Make A Payment', 'url' => '', 'icon' => 'payment' ],
+                        [ 'name' => 'Manage Utilities', 'title' => 'Manage Utilities', 'url' => '', 'icon' => 'utilities' ],
+                        [ 'name' => 'Get A Permit Or License', 'title' => 'Get A Permit Or License', 'url' => '', 'icon' => 'permit' ],
+                        [ 'name' => 'Contract With The City', 'title' => 'Contract With The City', 'url' => '', 'icon' => 'contract' ],
+                        [ 'name' => 'Apply For Grants, Funds Or Relief', 'title' => 'Apply For Grants, Funds Or Relief', 'url' => '', 'icon' => 'grants' ],
+                    ],
+                ],
+                [
+                    'group_name' => 'Keep Up With The Council',
+                    'childs' => [
+                        [ 'name' => 'Meet Your Council Members', 'title' => 'Meet Your Council Members', 'url' => '', 'icon' => 'council_members' ],
+                        [ 'name' => 'View Council Agendas', 'title' => 'View Council Agendas', 'url' => '', 'icon' => 'council_agendas' ],
+                        [ 'name' => 'Engage With Council', 'title' => 'Engage With Council', 'url' => '', 'icon' => 'engage' ],
+                        [ 'name' => "Visit The Mayor's Corner", 'title' => "Visit The Mayor's Corner", 'url' => '', 'icon' => 'visit' ],
+                    ],
+                ],
+                [
+                    'group_name' => 'Official City Information',
+                    'childs' => [
+                        [ 'name' => 'Find A Department', 'title' => 'Find A Department', 'url' => '', 'icon' => 'find_department' ],
+                        [ 'name' => 'Request City Data', 'title' => 'Request City Data', 'url' => '', 'icon' => 'request' ],
+                        [ 'name' => "Read Our City's Strategy", 'title' => "Read Our City's Strategy", 'url' => '', 'icon' => 'city_strategy' ],
+                        [ 'name' => 'View City Reports', 'title' => 'View City Reports', 'url' => '', 'icon' => 'city_reports' ],
+                        [ 'name' => 'Access Public Records', 'title' => 'Access Public Records', 'url' => '', 'icon' => 'public_records' ],
+                        [ 'name' => 'City Careers Opportunities', 'title' => 'City Careers Opportunities', 'url' => '', 'icon' => 'opportunities' ],
+                    ],
+                ],
+                [
+                    'group_name' => 'Explore Activities',
+                    'childs' => [
+                        [ 'name' => 'Take A Class', 'title' => 'Take A Class', 'url' => '', 'icon' => 'take_class' ],
+                        [ 'name' => 'Visit A Park', 'title' => 'Visit A Park', 'url' => '', 'icon' => 'visit_park' ],
+                        [ 'name' => 'Find An Event', 'title' => 'Find An Event', 'url' => '', 'icon' => 'find_event' ],
+                        [ 'name' => 'Rent A Space', 'title' => 'Rent A Space', 'url' => '', 'icon' => 'rent_space' ],
+                        [ 'name' => 'Volunteer With Us', 'title' => 'Volunteer With Us', 'url' => '', 'icon' => 'volunteer' ],
+                    ],
+                ],
+            ],
+        ],
+        [
+            'name'   => 'City Services',
+            'title'  => 'City Services',
+            'url'    => '',
+            'submenu'=> 2,
+            'childs' => [
+                [ 'name' => 'Trash & Recycling', 'title' => 'Trash & Recycling', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Water', 'title' => 'Water', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Parks & Recreation', 'title' => 'Parks & Recreation', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Transportation', 'title' => 'Transportation', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Housing', 'title' => 'Housing', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Safety in Raleigh', 'title' => 'Safety in Raleigh', 'url' => '', 'icon' => 'chevronrightgrey' ],
+            ],
+        ],
+        [
+            'name'   => 'Community',
+            'title'  => 'Community',
+            'url'    => '',
+            'submenu'=> 3,
+            'childs' => [
+                [ 'name' => 'Programs', 'title' => 'Programs', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Events', 'title' => 'Events', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Get Outdoors', 'title' => 'Get Outdoors', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'City Initiatives', 'title' => 'City Initiatives', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Engage With Raleigh', 'title' => 'Engage With Raleigh', 'url' => '', 'icon' => 'chevronrightgrey' ],
+            ],
+        ],
+        [
+            'name'   => 'Business',
+            'title'  => 'Business',
+            'url'    => '',
+            'submenu'=> 4,
+            'childs' => [
+                [ 'name' => 'Small Business', 'title' => 'Small Business', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Business Resources', 'title' => 'Business Resources', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Contracting With The City', 'title' => 'Contracting With The City', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Permits', 'title' => 'Permits', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Bring Your Business To Raleigh', 'title' => 'Bring Your Business To Raleigh', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Planning & Development', 'title' => 'Planning & Development', 'url' => '', 'icon' => 'chevronrightgrey' ],
+                [ 'name' => 'Zoning', 'title' => 'Zoning', 'url' => '', 'icon' => 'chevronrightgrey' ],
+            ],
+        ],
+        [
+            'name'   => 'Alerts',
+            'title'  => 'Alerts',
+            'url'    => '',
+            'submenu'=> 5,
+        ],
+      ],
+      'secondary' => [
+        [ 'name' => 'Events', 'title' => 'Events', 'url' => '' ],
+        [ 'name' => 'Places', 'title' => 'Places', 'url' => '' ],
+        [ 'name' => 'Projects', 'title' => 'Projects', 'url' => '' ],
+        [ 'name' => 'Contact Us', 'title' => 'Contact Us', 'url' => '' ],
+      ],
+    ],
+  ];
+
+  $variables['footer'] = [
+    'city_updates' => _cityofraleigh_v2_load_menu_items('city-updates'),
+    'about' => _cityofraleigh_v2_load_menu_items('about'),
+    'access' => _cityofraleigh_v2_load_menu_items('access'),
+    'sm_links' => _cityofraleigh_v2_load_menu_items('social-accounts'),
+    'site_slogan' => $variables['site_slogan'],
+  ];
+}
+
+function _cityofraleigh_v2_load_menu_items($menu_name) {
+  $menu_tree = \Drupal::menuTree();
+  $parameters = new MenuTreeParameters();
+  $tree = $menu_tree->load($menu_name, $parameters);
+  $manipulators = [
+    ['callable' => 'menu.default_tree_manipulators:checkAccess'],
+    ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
+  ];
+  $tree = $menu_tree->transform($tree, $manipulators);
+  $menu_items = [];
+
+  foreach ($tree as $element) {
+    $link = $element->link;
+
+    if (!$link->isEnabled() || !$link->getUrlObject()->access()) {
+      continue;
+    }
+
+    $menu_items[] = [
+      'title' => $link->getTitle(),
+      'url' => $link->getUrlObject()->toString(),
+    ];
+  }
+
+  return $menu_items;
+}
+
+/**
+ * Implements hook_preprocess_pager().
+ */
+function cityofraleigh_v2_preprocess_pager__services__core_services(array &$variables) {
+  // Remove the first, previous, next, and last links on the core services view.
+  unset($variables['items']['first']);
+  unset($variables['items']['last']);
+}
+
+/**
+ * Implements hook_suggestions_hook_alter().
+ */
+function cityofraleigh_v2_theme_suggestions_pager_alter(array &$suggestions, array $variables) {
+  // Add a suggestion for the different pagers.
+  foreach (array_reverse($variables['pager']['#theme']) as $theme_hook) {
+    if (empty($suggestions[$theme_hook])) {
+      $suggestions[] = $theme_hook;
+    }
+  }
+}
+
+
+
+/**
+ * Adds the paths to the svg and png versions of the logo(s).
+ *
+ * @param array $logos
+ *   Array of logo files to be added into our theme templates. Array key will
+ *   be used as the template variable. Array value is the path to the logo file
+ *   relative to the theme.
+ * @param array $variables
+ *   Preprocess variables to attach logo data to.
+ */
+function _cityofraleigh_add_logo(array $logos, array &$variables) {
+  $path_to_theme = \Drupal::service('theme.manager')->getActiveTheme()->getPath();
+
+  foreach ($logos as $name => $file) {
+    if (file_exists($path_to_theme . "/" . $file)) {
+      $variables[$name] = '/' . $path_to_theme . '/' . $file;
+    }
+  }
+}
+
+/**
+ * Adds site information from config.
+ */
+function _cityofraleigh_add_site_info(&$variables) {
+  $config = \Drupal::config('system.site');
+  $variables['site_name'] = $config->get('name');
+  $variables['site_slogan'] = $config->get('slogan');
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter()
+ */
+function cityofraleigh_v2_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+
+  $request = \Drupal::request();
+  $request_attributes = $request->attributes;
+
+  if ($request_attributes->has('node')
+    && $request_attributes->get('_route') === 'entity.node.canonical') {
+    $node = $request_attributes->get('node');
+    $content_type = $node->bundle();
+
+    $suggestions[] = 'page__' . $content_type;
+  }
+
+
+  // Get the current route
+  $route_match = \Drupal::routeMatch();
+
+  // Get the name of the current route
+  $route_name = $route_match->getRouteName();
+
+  // Check if we are on a revision, preview, or "latest version" of a node
+  if( $route_name == 'entity.node.revision' || $route_name == 'entity.node.preview' || 'entity.node.latest_version' ) {
+
+    // Attempt to load the current node
+    if( $node = \Drupal::request()->attributes->get( 'node' ) ) {
+
+      // Add to our suggestions so our custom page--node templates are used
+      $suggestions[] = 'page__' . $node->bundle();
+    }
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function cityofraleigh_v2_theme_suggestions_block_alter(array &$suggestions, array $variables) {
+
+  $content = $variables['elements']['content'];
+
+  if (isset($content['#block_content']) && $content['#block_content'] instanceof BlockContentInterface) {
+    $suggestions[] = 'block__block_content__' . $content['#block_content']->bundle();
+  }
+
+  // Adds theme suggestions based on region.
+  if (!empty($variables['elements']['#id'])) {
+    $block = Block::load($variables['elements']['#id']);
+    if (!empty($block)) {
+      $suggestions[] = 'block__' . $block->getRegion();
+      $suggestions[] = 'block__' . $block->getRegion() . '__' . $variables['elements']['#id'];
+    }
+  }
+  /* Use this 'else if' only if you are using page_manager module and want to know which region is the block */
+  elseif (isset($variables['elements']['#configuration']['region'])) {
+    $suggestions[] = 'block__page_' . $variables['elements']['#configuration']['region'];
+    $suggestions[] = 'block__page_' . $variables['elements']['#configuration']['region'] . '__' . end(explode(':', $variables['elements']['#plugin_id']));
+  }
+  return $suggestions;
+}
+
+/**
+ * Implements theme_theme_suggestions_input_alter().
+ */
+function cityofraleigh_v2_theme_suggestions_input_alter(&$suggestions, array $variables) {
+  $element = $variables['element'];
+
+  // Add Twig template suggestion based on data attributes. To use this, in a
+  // `hook_form_alter()` add an element to the `#attributes` array for
+  // `data-twit-suggestion`. `button` elements have a template already made.
+  if (isset($element['#attributes']['data-twig-suggestion'])) {
+    $suggestions[] = "input__{$element['#type']}__{$element['#attributes']['data-twig-suggestion']}";
+  }
+}
+
+/**
+ * Implements hook_preprocess_menu().
+ */
+function cityofraleigh_v2_preprocess_menu(&$variables) {
+  $menu_name = $variables['menu_name'];
+  $attributes = &$variables['attributes'];
+
+  // Add base classes to our menu.
+  $attributes['class'][] = 'menu';
+  $attributes['class'][] = "menu--{$menu_name}";
+
+  cityofraleigh_v2_prepare_menu_items($variables['items']);
+}
+
+/**
+ * Implements hook_preprocess_book_tree().
+ * @param $variables
+ * @return void
+ */
+function cityofraleigh_v2_preprocess_book_tree(&$variables) {
+  if (!empty($variables['items'])) {
+    _cityofraleigh_set_active_states($variables['items']);
+  }
+}
+
+/**
+ * Helper function to standarize gaps in the menu markup.
+ *
+ * @param array $items
+ *   The array of menu items.
+ */
+function cityofraleigh_v2_prepare_menu_items(&$items) {
+  foreach ($items as &$item) {
+    // Set classes on our links.
+    $link_attributes = $item['url']->getOption('attributes') ?? [];
+    if (isset($link_attributes['class']) && is_string($link_attributes['class'])) {
+      $link_attributes['class'] = explode(' ', $link_attributes['class']);
+    }
+    $link_attributes['class'][] = 'menu__link';
+    $item['url']->setOption('attributes', $link_attributes);
+
+    // Set classes for the link wrapper.
+    $item_classes = ['menu__item'];
+
+    if ($item['is_expanded'] ?? FALSE) {
+      $item_classes[] = 'menu__item--expanded';
+    }
+
+    if ($item['is_collapsed'] ?? FALSE) {
+      $item_classes[] = 'menu__item--collapsed';
+    }
+
+    if ($item['is_active_trail'] ?? FALSE) {
+      $item_classes[] = 'menu__item--active-trail';
+    }
+
+    $item['attributes']->addClass($item_classes);
+
+    if (!empty($item['below'])) {
+      cityofraleigh_v2_prepare_menu_items($item['below']);
+    }
+  }
+}
+
+/**
+ * Helper function to set active states for book tree items recursively.
+ */
+function _cityofraleigh_set_active_states(&$items) {
+  $current_path = \Drupal::service('path.current')->getPath();
+  $url_object = \Drupal::service('path_alias.manager')->getAliasByPath($current_path);
+
+  foreach ($items as &$item) {
+    // Check if the current URL matches the item's URL
+    if ($item['url']->toString() === $url_object) {
+      $item['is_active'] = TRUE;
+    }
+    else {
+      $item['is_active'] = FALSE;
+    }
+
+    // Recursively process child items
+    if (!empty($item['below'])) {
+      _cityofraleigh_set_active_states($item['below']);
+    }
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for taxonomy_term.
+ */
+function cityofraleigh_v2_theme_suggestions_taxonomy_term_alter(array &$suggestions, array $variables) {
+  $view_mode = $variables['elements']['#view_mode'];
+  $suggestions[] = 'taxonomy_term__' . $view_mode;
+  /** @var \Drupal\taxonomy\TermInterface $term */
+  $term = $variables['elements']['#taxonomy_term'];
+  $sanitized_view_mode = strtr($variables['elements']['#view_mode'], '.', '_');
+  // Add view mode theme suggestions.
+  $suggestions[] = 'taxonomy_term__' . $sanitized_view_mode;
+  $suggestions[] = 'taxonomy_term__' . $term->bundle() . '__' . $sanitized_view_mode;
+  $suggestions[] = 'taxonomy_term__' . $term->id() . '__' . $sanitized_view_mode;
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ *
+ * @Todo remove after these are resolved:
+ * https://www.drupal.org/project/drupal/issues/2270883
+ * https://www.drupal.org/project/drupal/issues/2766379
+ */
+function cityofraleigh_v2_theme_suggestions_user_alter(array &$suggestions, array $variables) {
+  $view_mode = $variables['elements']['#view_mode'] ?? '';
+  if ($view_mode) {
+    $suggestions[] = 'user__' . $view_mode;
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function cityofraleigh_v2_theme_suggestions_views_view_alter(array &$suggestions, array $variables) {
+  $id = $variables['view']->id();
+  $display = $variables['view']->current_display;
+  $suggestions[] = 'views_view__' . $id;
+  $suggestions[] = 'views_view__' . $id . '__' . $display;
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function cityofraleigh_v2_theme_suggestions_views_view_unformatted_alter(array &$suggestions, array $variables) {
+  $id = $variables['view']->id();
+  $display = $variables['view']->current_display;
+  $suggestions[] = 'views_view_unformatted__' . $id;
+  $suggestions[] = 'views_view_unformatted__' . $id . '__' . $display;
+}
+
+/**
+ * Implements hook_preprocess_field().
+ */
+function cityofraleigh_v2_preprocess_field__field_project_phases(array &$variables) {
+  $variables['tabs'] = [];
+  $node = $variables['element']['#object'];
+
+  // Load the status field.
+  $status_field = $node->get('field_project_status');
+  $status = NULL;
+
+  // Load all statuses.
+  $statuses = ActiveReferenceFieldFormatter::getTaxonomyTermsSortedByWeight('project_phase_status');
+  if (isset($status_field)) {
+    // Inject the project status here so we can display it between
+    // the tabs and panels.
+    $status = (string) $status_field->target_id;
+  }
+
+  $status_state = 'Complete';
+
+  // Create a tab for each status.
+  foreach ($statuses as $delta => $item) {
+    if ($status_state === 'In Progress') {
+      $status_state = 'Incomplete';
+    }
+    elseif ((string) $delta === $status) {
+      $status_state = 'In Progress';
+    }
+
+    $variables['tabs'][$delta] = [
+      'label' => $item->name->value,
+      'default' => (string) $delta === $status,
+      'status' => $status_state,
+    ];
+  }
+
+  // Populate the statuses with the content.
+  foreach ($variables['items'] as $item) {
+    $phase = $item['content']['#paragraph']->get('field_phase')->target_id;
+    $variables['tabs'][$phase]['content'][] = $item['content'];
+  }
+}
+
+/**
+ * Builds the render array for the provided block.
+ *
+ * @param string $id
+ *   The ID of the block to render.
+ *
+ * @return null|array
+ *   A render array for the block or NULL if the block does not exist.
+ */
+function cityofraleigh_v2_view_block($id) {
+  if ($block = Block::load($id)) {
+    return \Drupal::entityTypeManager()
+      ->getViewBuilder('block')
+      ->view($block);
+  }
+  return NULL;
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function cityofraleigh_v2_preprocess_node(array &$variables) {
+
+  // Shortcut for the current node
+  $node = $variables['node'];
+
+  // The water usage calculator page needs the esri library
+  if ( $node->id() == 51981 || $node->id() == 80011 ) {
+
+    //attach the library.
+    $variables[ '#attached' ][ 'library' ][] = 'cityofraleigh/find-my-service';
+  }
+
+  // Only run the subscription lookup for the full view mode
+  if (isset( $variables['view_mode']) && $variables['view_mode'] == 'full') {
+
+    // Set $code for scope
+    $code = false;
+
+    // Set $name for scope
+    $name = '';
+
+    $mailing_list_fields = [
+      'field_mailing_list_id',
+      'field_core_svc_mailing_list_id',
+      'field_event_mailing_list_id',
+      'field_event_ser_mailing_list_id',
+      'field_news_mailing_list_id',
+      'field_ou_mailing_list_id',
+      'field_places_mailing_list_id',
+      'field_project_mailing_list_id',
+      'field_support_mailing_list_id'
+    ];
+
+    foreach ($mailing_list_fields as $field) {
+      if ($node->hasField($field) && !$node->get($field)->isEmpty()) {
+        // Users might enter a lowercase ID but we need it in uppercase in order
+        // to fetch the mailing list name.
+        $code = strtoupper($node->get($field)->value);
+        break;
+      }
+    }
+
+    if (!empty($code)) {
+      // Check if our code already contains the raleigh prefix
+      if (strpos($code, 'NCRALEIGH_') === false) {
+
+        // Prefix needs to be added
+        $code = 'NCRALEIGH_' . $code;
+      }
+
+      // Get the name associated with that code
+      $name = _cityofraleigh_govdelivery_topic_code_lookup( $code );
+    }
+
+    // If we didn't get a name, add a view all topics per COR-1048
+    if( strlen( $name ) == 0 ) {
+
+      // Set our name for no code found
+      $name = 'Enter your email to view all topics';
+    }
+
+    if (!empty($name)) {
+      // Pass the name to the template as a render array.
+      $variables['content']['mailing_list_name'] = [
+        '#markup' => $name,
+      ];
+    }
+
+  }
+
+  switch ($node->bundle()) {
+    case 'service':
+      $content = $node->field_content_primary->referencedEntities();
+      $link_list = [];
+      foreach ($content as $paragraph) {
+        if (in_array($paragraph->getType(), ['stories_text', 'text_and_image']) && $heading = $paragraph->field_heading->value) {
+          $link_list[] = [
+            'title' => $heading,
+            'id' => 'paragraph--' . $paragraph->id(),
+          ];
+        }
+      }
+      if (isset($variables['content']['field_icon']) && !isset($variables['content']['field_icon']['#object'])) {
+        if ($referenced_services = $node->field_core_service->referencedEntities()) {
+          $field_settings = [
+            'type' => 'entity_reference_entity_view',
+            'label' => 'hidden',
+            'settings' => [
+              'view_mode' => 'default',
+              'link' => 'false',
+            ],
+          ];
+          $core_service = array_shift($referenced_services);
+          $variables['content']['field_icon'] = $core_service->get('field_icon')->view($field_settings);
+        }
+      }
+      $variables['link_list'] = $link_list;
+      break;
+
+    case 'support_pages':
+      $content = $node->field_content_primary->referencedEntities();
+      $link_list = [];
+      foreach ($content as $paragraph) {
+        if (in_array($paragraph->getType(), ['stories_text', 'text_and_image']) && $heading = $paragraph->field_heading->value) {
+          $link_list[] = [
+            'title' => $heading,
+            'id' => 'paragraph--' . $paragraph->id(),
+          ];
+        }
+      }
+      $variables['link_list'] = $link_list;
+      break;
+
+    case 'news':
+      if ($variables['view_mode'] == 'teaser') {
+        $image_primary = $node->field_image_primary->target_id;
+        $field_settings = [
+          'type' => 'entity_reference_entity_view',
+          'label' => 'hidden',
+          'settings' => [
+            'view_mode' => 'teaser',
+            'link' => 'false',
+          ],
+        ];
+        if (!$image_primary) {
+          foreach ($node->field_core_service->referencedEntities() as $core_service) {
+            if ($core_service->field_image_primary->target_id) {
+              $variables['content']['field_image_primary'] = $core_service->get('field_image_primary')->view($field_settings);
+              return;
+            }
+          }
+          foreach ($node->field_department->referencedEntities() as $org_unit) {
+            if ($org_unit->field_image_primary->target_id) {
+              $variables['content']['field_image_primary'] = $org_unit->get('field_image_primary')->view($field_settings);
+              return;
+            }
+          }
+        }
+      }
+      break;
+
+    case 'directory_entry':
+      if (!empty($variables['content']['field_terms_serving'][0]['#markup'])) {
+        $variables['content']['field_terms_serving'][0]['#markup'] = _cityofraleigh_add_ordinal_number_suffix($node->field_terms_serving->value);
+      }
+      break;
+
+    case 'organizational_unit':
+      if ($variables['view_mode'] == 'full') {
+        $departments = \Drupal::service('raleigh_site.departments');
+        $department = $departments->findDepartment($node);
+
+        if ($department) {
+          $variables['department'] = $department;
+        }
+      }
+      break;
+
+    case 'place':
+      $content = $node->field_content_primary->referencedEntities();
+      $link_list = [];
+      foreach ($content as $paragraph) {
+        if (in_array($paragraph->getType(), ['stories_text', 'text_and_image']) && $heading = $paragraph->field_heading->value) {
+          $link_list[] = [
+            'title' => $heading,
+            'id' => 'paragraph--' . $paragraph->id(),
+          ];
+        }
+      }
+      $variables['link_list'] = $link_list;
+      break;
+
+      case 'project':
+        if ($variables['view_mode'] == 'full') {
+          // Set the target IDs result for view projects_by_relation, view_id by_core_service
+          $core_service_entities = [];
+          if (!empty($variables['node']->field_core_service)) {
+            foreach ($variables['node']->field_core_service as $item) {
+              if (isset($item->target_id)) {
+                $core_service_entities[] = $item->target_id;
+              }
+            }
+          }
+          $variables['core_service_entities_string'] = implode(',', $core_service_entities);
+        }
+  }
+
+  // If this is a book node.
+  if( $node = \Drupal::routeMatch()->getParameter( 'node' ) ) {
+    if ($node->book) {
+      // Send nid of top-most book node (a.k.a. 'bid') to template.
+      $variables['top_level_book'] = $node->book['bid'];
+
+      $entityManager = \Drupal::entityTypeManager()->getStorage('node');
+      $book_node = $entityManager->load($node->book['bid']);
+
+      if ($book_node) {
+        $variables['root_book_link'] = $book_node->toLink();
+      }
+
+      // Checking if book page is the first book and assigning variable.
+      if ($node->book['bid'] == $node->book['nid']) {
+        // Add a custom class to the page.
+        $variables['first_book_page'] = 'true';
+      }
+    }
+  }
+}
+
+/**
+ * Script to take a govdelivery topic code and find the name of the topic associated with it
+ *
+ * @param string $code  the code to look for in the list of topics
+ * @return string
+ */
+function  _cityofraleigh_govdelivery_topic_code_lookup( $code ) {
+
+  // Generated by Pete Weber on 2022/10/9
+  $token = 'mJYoYOaBI_hFfdw07hAvlJv1DcJepMR1eVstY3CJGasEf7d7MOYBg45TKL1GXoygHv6gb1jyC1qCaVcUiVwBEA';
+
+  // Headers for our request to gov delivery (Source: https://stackoverflow.com/questions/31117778/send-request-with-x-auth-token-in-header-php)
+  $headers = array();
+  $headers[] = "x-auth-token: $token";
+  $headers[] = 'Content-Type: application/json; charset=utf-8';
+
+  // Loop control variable
+  $found = false;
+
+  // The initial url to visit to get a list of topics (there doesn't seem to be a way to look up a topic via a code)
+  $url = 'https://api.govdelivery.com/api/v2/topics';
+
+  // Initialize scope for $name
+  $name = '';
+
+  // Loop while we haven't found the name for the code and there are pages of results to look at
+  while( !$found && strlen( $url ) >= 41 ) {
+
+    // Generate the curl request to the govdelivery api
+    $state_ch = curl_init();
+    curl_setopt( $state_ch, CURLOPT_URL, $url );
+    curl_setopt($state_ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($state_ch, CURLOPT_HTTPHEADER, $headers);
+    $state_result = curl_exec($state_ch);
+
+    // api.govdelivery.com is geofenced and will fail if you're not in the US
+    // causing the page to fail to load. This will allow it to fail gracefully.
+    if ($state_result === false) {
+      $url = '';
+      continue;
+    }
+
+    $state_result = json_decode($state_result);
+
+    // Loop through each of the results
+    foreach( $state_result->items as $topic ) {
+
+      // Check if our code matches the current topic's code
+      if( $topic->code == $code ) {
+
+        // We found the name for this code
+        $name = $topic->name;
+
+        // Abort the loop
+        $found = true;
+      };
+    }
+
+	// Check if the next property exists
+	if( property_exists( $state_result->_links, 'next' ) ) {
+
+		// Set the URL for the next page of results
+	    $url = 'https://api.govdelivery.com' . $state_result->_links->next->href;
+
+	// No next property
+	} else {
+
+		// Set the url to be nothing
+		$url = '';
+	}
+  }
+
+  // Return the name (empty string if code not found)
+  return $name;
+}
+
+/**
+ * Implements hook_preprocess_raleigh_code_legend().
+ */
+function cityofraleigh_v2_preprocess_raleigh_code_legend(array &$variables) {
+  $variables['#attached']['library'][] = 'cityofraleigh/code-legend';
+}
+
+/**
+ * Implements hook_preprocess_views_view().
+ */
+function cityofraleigh_v2_preprocess_views_view(array &$variables) {
+  $variables['#attached']['library'][] = 'cityofraleigh/views.ajax';
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function cityofraleigh_v2_form_views_exposed_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Group min/max date ranges into a single fieldset.
+  if (isset($form['date_wrapper']['date_wrapper']['date']) && isset($form['date_wrapper']['date_wrapper']['date']['min']) && isset($form['date_wrapper']['date_wrapper']['date']['max'])) {
+    $form['date'] = $form['date_wrapper']['date_wrapper']['date'];
+    unset($form['date_wrapper']);
+    $form['date']['#type'] = 'fieldset';
+    $form['date']['#attributes']['class'][] = 'form-item--date-range';
+    $form['date']['#title'] = t('Date Range:');
+    $form['date']['min']['#title'] = t('Start Date');
+    $form['date']['min']['#title_display'] = 'invisible';
+    $form['date']['min']['#weight'] = 1;
+    $form['date']['separator'] = [
+      '#type' => 'html_tag',
+      '#tag' => 'span',
+      '#value' => t('to'),
+      '#attributes' => [
+        'class' => ['form-item--date-range__separator'],
+      ],
+      '#weight' => 2,
+    ];
+    $form['date']['max']['#title'] = t('End Date');
+    $form['date']['max']['#title_display'] = 'invisible';
+    $form['date']['max']['#weight'] = 3;
+  }
+
+  // Check if it's the specific form.
+  if ($form_id == 'views_exposed_form' && $form['#id'] == 'views-exposed-form-services-page-1') {
+    // Add your markup here. Adjust the location in the form array as needed.
+    $form['my_custom_markup'] = [
+      '#type' => 'markup',
+      '#markup' => '<div class="c-service-filter__heading"><h3>Filter Services</h3><p>A city our size has many services. Filter your search by category to narrow your search.</p></div>',
+      // Place it before or after specific elements as needed.
+      '#weight' => -10, // Use weight to position your markup.
+    ];
+  }
+}
+
+/**
+ * Implements hook_preprocess_field().
+ */
+function cityofraleigh_v2_preprocess_field(array &$variables, $hook) {
+  if ($node = \Drupal::request()->attributes->get('node')) {
+    if (strpos($_SERVER['REQUEST_URI'], "revisions") == FALSE) {
+      if ($node->hasField('field_address') && $paragraphs = $node->get('field_address')->getValue()) {
+        foreach ($paragraphs as $element) {
+          $p = Paragraph::load($element['target_id']);
+          $addrArray = $p->field_address->getValue();
+          $addrString = $addrArray[0]['address_line1'] . " " . $addrArray[0]['address_line2'] . ", " . $addrArray[0]['locality'] . ", " . $addrArray[0]['administrative_area'] . " " . $addrArray[0]['postal_code'];
+        }
+        $variables['cor_addr'] = $addrString;
+      }
+    }
+  }
+  if ($variables['field_type'] == 'telephone') {
+    foreach ($variables['items'] as $key => $item) {
+      $preg_replace = '~.*(\d{3})[^\d]*(\d{3})[^\d]*(\d{4}).*~';
+      if ($item['content']['#type'] == 'link') {
+        $number = $item['content']['#title'];
+        $formatted = preg_replace($preg_replace, '$1-$2-$3', $number);
+        $variables['items'][$key]['content']['#title'] = $formatted;
+      }
+      else {
+        $number = $item['content']['#context']['value'];
+        $formatted = preg_replace($preg_replace, '$1-$2-$3', $number);
+        $variables['items'][$key]['content']['#context']['value'] = $formatted;
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_file_link().
+ */
+function cityofraleigh_v2_preprocess_file_link(array &$variables) {
+  $file = $variables['file'];
+  $filename = $file->getFilename();
+  $variables['extension'] = pathinfo($filename, PATHINFO_EXTENSION);
+}
+
+/**
+ * Implements hook_preprocess_paragraph().
+ */
+function cityofraleigh_v2_preprocess_paragraph__table_search(array &$variables) {
+  $variables['content']['#attached']['library'][] = 'cityofraleigh/tablesearch';
+}
+
+/**
+ * Implements hook_preprocess_paragraph().
+ */
+function cityofraleigh_v2_preprocess_paragraph__text_and_image(array &$variables) {
+  /** @var \Drupal\paragraphs\ParagraphInterface $paragraph */
+  $paragraph = $variables['paragraph'];
+  if ($paragraph->get('field_stories_image')->isEmpty()) {
+    return;
+  }
+
+  $current_view_mode = $variables['content']['field_stories_image']['0']['#view_mode'];
+  $new_view_mode = $current_view_mode;
+
+  switch ($paragraph->field_aspect_ratio->value) {
+    case '16_9':
+      $new_view_mode = '16_9';
+      break;
+    case '1_1':
+      $new_view_mode = '1_1';
+      break;
+    default:
+      if ($paragraph->field_stories_alignment->value === "center") {
+        $new_view_mode = 'full';
+      }
+      break;
+  }
+
+  // Change the view mode based on alignment.
+  if ($new_view_mode !== $current_view_mode) {
+    // Set the new view mode.
+    $variables['content']['field_stories_image']['0']['#view_mode'] = $new_view_mode;
+
+    // Update the cache key.
+    $cache_keys = &$variables['content']['field_stories_image']['0']['#cache']['keys'];
+
+    // Ensure $cache_keys is an array
+    if( !is_array($cache_keys)) {
+      $cache_keys = [];
+    }
+
+    $view_mode_cache_key = array_search($current_view_mode, $cache_keys);
+
+    if ($view_mode_cache_key !== FALSE) {
+      $cache_keys[$view_mode_cache_key] = $new_view_mode;
+    }
+  }
+}
+
+
+function _cityofraleigh_add_ordinal_number_suffix($num) {
+  if (!in_array(($num % 100),array(11,12,13))){
+    switch ($num % 10) {
+      // Handle 1st, 2nd, 3rd
+      case 1:  return $num.'st';
+      case 2:  return $num.'nd';
+      case 3:  return $num.'rd';
+    }
+  }
+  return $num.'th';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for node templates.
+ */
+function cityofraleigh_v2_preprocess_node__event__full(array &$variables) {
+  $node = $variables['node'];
+  $event_series_id = NULL;
+
+  if (!empty($node->field_event_series)) {
+    $referenced_entities = $node->field_event_series->referencedEntities();
+    if (!empty($referenced_entities)) {
+      $event_series_id = reset($referenced_entities)->id();
+    }
+  }
+
+  // Add the event series ID to the template variables.
+  $variables['event_series_id'] = $event_series_id;
+}

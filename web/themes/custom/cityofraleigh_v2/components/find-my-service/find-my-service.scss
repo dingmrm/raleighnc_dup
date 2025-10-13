@@ -1,0 +1,58 @@
+@import '_partials';
+
+// Reset form styles to match the rest of the site
+// All the !important declartions in this file
+// are needed for now to override
+// styles injected by the ESRI widget.
+.find-service {
+	margin-top: 3.33333rem;
+
+	input, textarea {
+		font-size: 0.88889rem !important;
+		font-family: $ff-body !important;
+		border: 1px solid #999 !important;
+		border-top-color: #333 !important;
+		max-width: 100% !important;
+		padding: 0.5rem 0.66667rem !important;
+		-webkit-transition: all .2s ease-out !important;
+		transition: all .2s ease-out !important;
+	}
+
+	input:focus, textarea:focus {
+		line-height: 22px !important;
+	}
+
+	.esri-search__label {
+		font-size: 1.15rem;
+		font-weight: bold;
+	}
+
+	@media (min-width: 37.5em) {
+		input, textarea {
+			font-size: 0.77778rem !important;
+			padding: 0.66667rem 1rem !important;
+		}
+
+		find-my-service {
+			.o-layout-h-inset {
+				padding-left: 0;
+				padding-right: 0;
+			}
+		}
+	}
+
+	input,
+	select  {
+		font-size: 0.88889rem !important;
+	}
+
+	input[type="submit"],
+	button {
+		font-family: $ff-sans !important;
+		color: #fff !important;
+		font-weight: 500 !important;
+		letter-spacing: .1em;
+		line-height: 1rem !important;
+		font-size: 0.83333rem !important;
+	}
+}

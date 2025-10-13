@@ -1,0 +1,50 @@
+name: City of Raleigh V2
+type: theme
+description: 'Theme for City of Raleigh'
+package: Aten
+core: 8.x
+core_version_requirement: ">=8"
+base theme: stable9
+dependencies:
+  - 'jquery_ui_datepicker:jquery_ui_datepicker'
+  - 'stable9:stable9'
+
+regions:
+  header: Header
+  drawer: Drawer
+  drawer_mobile: 'Drawer: Mobile'
+  above_content: 'Above Content'
+  content: Content
+  midcontent: Mid-Content
+  postcontent: Post-Content
+  footer: Footer
+
+libraries:
+  - cityofraleigh_v2/global
+  - cityofraleigh_v2/fonts
+  - cityofraleigh_v2/stencil
+  - cityofraleigh_v2/tablesaw
+  - cityofraleigh_v2/components_v2
+
+libraries-extend:
+  jquery_ui_datepicker/datepicker:
+    - cityofraleigh_v2/datepickerFix
+  toolbar/toolbar:
+    - cityofraleigh_admin/toolbar
+  social_media_links/social_media_links.theme:
+    - cityofraleigh_v2/social-media-links
+
+components:
+  namespaces:
+    cityofraleigh-components:
+      - components
+    cityofraleigh-icons:
+      - images/icons
+    cityofraleigh-macros:
+      - macros
+
+ckeditor5-stylesheets:
+  - build/libraries/global/cke5-styles.css
+  - fonts/typold/fonts.css
+  - //fonts.googleapis.com/css?family=Merriweather:400,400i,700,700i&display=swap
+  - //fast.fonts.net/t/1.css?apiType=css&projectid=09a27af5-492a-4d81-8d5f-487f867ffe85

@@ -1,0 +1,143 @@
+// Theme classes meant to change the color scheme for a specific part of the DOM.
+// This can be used to change the background and font color for a peice of UI, such
+// as a block or call-to-action
+
+[class*="t-"] {
+  color: var(--color-text);
+}
+
+.t-reset {
+  --color-text: #{$clr-text};
+  --color-accent: #{$clr-accent};
+  --color-neutral: #{$clr-neutral};
+  --border-color: #{$clr-border};
+  --heading-color: #{$clr-heading};
+  --heading-color-secondary: #{$clr-heading-secondary};
+  --heading-color-tertiary: #{$clr-heading-tertiary};
+  --link-color-text: #{$clr-link};
+  --link-color-text-hover: #{$clr-link};
+}
+
+.t-forest {
+  --color-text: #{$white};
+  --color-accent: #{$green-light};
+  --color-neutral: #{rgba($green-light, 0.6)};
+
+  --border-color: #{rgba($green-light, 0.6)};
+
+  --heading-color: #{$white};
+  --heading-color-secondary: #{$white};
+  --heading-color-tertiary: #{rgba($white, 0.6)};
+
+  --link-color-text: #{$white};
+  --link-color-text-hover: #{$white};
+
+  background-color: $green-forest;
+
+  .icon {
+    path {
+      fill: var(--color-accent);
+    }
+  }
+}
+
+.t-gray {
+  --link-color-text: #{$blue-twilight};
+  --link-color-text-hover: #{$blue-twilight};
+
+  background-color: $black-midnight-05;
+}
+
+.t-green {
+  --color-text: #{$white};
+  --color-accent: #{$green-light};
+  --color-neutral: #{rgba($green-light, 0.6)};
+
+  --border-color: #{rgba($green-light, 0.6)};
+
+  --heading-color: #{$white};
+  --heading-color-secondary: #{rgba($white, 0.8)};
+  --heading-color-tertiary: #{rgba($white, 0.6)};
+
+  --link-color-text: #{$white};
+  --link-color-text-hover: #{$white};
+
+  background-color: $green-dark;
+}
+
+.t-red {
+  --color-text: #{$white};
+  --link-color-text: #{$white};
+  --link-color-text-hover: #{$white};
+  background-color: $green-dark;
+}
+
+.t-sky {
+  --color-text: #{$clr-text};
+  --color-accent: #{$blue-computer};
+  --color-neutral: #{$clr-neutral};
+
+  --border-color: #{$clr-border};
+
+  --heading-color: #{$clr-heading};
+  --heading-color-secondary: #{$blue-twilight};
+  --heading-color-tertiary: #{$blue-twilight};
+
+  --link-color-text: #{$blue-twilight};
+  --link-color-text-hover: #{$blue-twilight};
+
+  background-color: $blue-sky;
+
+  .icon {
+    path {
+      fill: var(--color-accent);
+    }
+  }
+}
+
+.t-twilight {
+  --color-text: #{$white};
+  --link-color-text: #{$white};
+  --link-color-text-hover: #{$green-light};
+  background-color: $blue-twilight;
+}
+
+// Text Styles
+
+.t-green,
+.t-red,
+.t-twilight,
+.t-forest {
+
+  .c-dateline {
+    color: $white;
+  }
+
+  .c-section-header__heading {
+    color: $white;
+    &:after {
+      background-color: $white;
+    }
+  }
+
+  h3 {
+    color: $white;
+
+    a {
+      color: $white;
+      text-decoration: underline;
+
+      &:hover {
+        color: $blue-sky;
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+.t-twilight,
+.t-forest {
+  .c-featured__description {
+    color: $blue-sky;
+  }
+}

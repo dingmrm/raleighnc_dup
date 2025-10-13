@@ -1,0 +1,85 @@
+{{ attach_library('cityofraleigh/page-header') }}
+{{ attach_library('cityofraleigh/page-info') }}
+{{ attach_library('cityofraleigh/directory-full') }}
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+
+<article{{ attributes.addClass('c-directory-full') }}>
+  <div class="o-layout-section">
+      <header class="c-page-header t-sky c-page-info">
+        <div class="c-directory-full-content">
+          {{ title_prefix }}
+          <h1 class="c-page-header__title">{{ label }}</h1>
+          {% if content.field_directory_org_unit|field_value %}
+            <p class="c-page-header__subtitle">{{ content.field_directory_org_unit|field_value }}</p>
+          {% endif %}
+          {{ title_suffix }}
+
+          <div class="c-field_directory-full_job_title">
+            {{ content.field_directory_job_title|field_value }}
+          </div>
+
+          {% if content.field_directory_email|field_value is not empty or content.field_directory_phone_numbers|field_value is not empty %}
+            <div class="c-directory-full__contact-info">
+              <ul class="c-directory-full__phone-list">
+                {% for item in content.field_directory_phone_numbers|field_value %}
+                  <li class="c-directory-full__phone">
+                    {{ icon.inline('phone-2') }}
+                    <p>{{ item }}</p>
+                  </li>
+                {% endfor %}
+              </ul>
+              <div class="c-directory-full__email">
+                <span>{{ icon.inline('email-2') }}</span>
+                <p>{{ content.field_directory_email|field_value }}</p>
+              </div>
+            </div>
+          {% endif %}
+
+          <strong>{{ content.field_position }}</strong>
+          {% if content.field_current_term|render %}
+            {{ content.field_current_term }}
+          {% endif %}
+          {% if content.field_terms_serving|render %}
+            {{ 'Serving Terms'|t }}: {{ content.field_terms_serving[0]['#markup'] }}
+          {% endif %}
+
+        </div>
+        {% if content.field_directory_headshot is not empty %}
+          <div class="o-layout-h-offset-image">
+            {{ content.field_directory_headshot }}
+          </div>
+        {% endif %}
+
+      </header>
+
+      <div class="c-directory-full-body">
+
+        {% if content.field_department|field_value is not empty %}
+          <div class="c-directory-full_department">
+            <div class="label">{{ 'Department'|t }}</div>
+            {{ content.field_department }}
+          </div>
+        {% endif %}
+
+        {% if content.	field_division_or_service_unit|field_value is not empty %}
+          <div class="c-directory-full__division">
+            <div class="label">{{ 'Division'|t }}</div>
+            {{ content.	field_division_or_service_unit }}
+          </div>
+        {% endif %}
+
+        <div class="c-directory-full__content-primary">
+          {{ content.field_content_primary }}
+        </div>
+
+        {% if content.body|field_value is not empty %}
+          <div class="c-directory-full__about">
+            <div class="label">{{'About'|t}} {{ content.field_directory_first_name|field_value }}</div>
+            {{ content.body|field_value }}
+          </div>
+        {% endif %}
+      </div>
+
+
+  </div>
+</article>

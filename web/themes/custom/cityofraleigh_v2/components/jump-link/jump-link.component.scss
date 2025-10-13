@@ -1,0 +1,110 @@
+@import "_partials";
+
+.c-jump-link {
+  @include fs(button);
+  background: inline-svg('<svg width="12" height="8" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path d="M8.586 3L7.293 1.707A1 1 0 0 1 8.707.293l3 3a1 1 0 0 1 0 1.414l-3 3a1 1 0 0 1-1.414-1.414L8.586 5H1a1 1 0 1 1 0-2h7.586z" id="jump-link-svg-a"/></defs><g fill="none" fill-rule="evenodd"><mask id="jump-link-svg-b" fill="#fff"><use xlink:href="#jump-link-svg-a"/></mask><use fill="#FFF" fill-rule="nonzero" xlink:href="#jump-link-svg-a"/><g mask="url(#jump-link-svg-b)" fill="#FFF"><path d="M0-2h12v12H0z"/></g></g></svg>') no-repeat right center;
+  border: solid 1px $green-dark;
+  background-position: calc(100% - 12px) 50%;
+  display: block;
+  font-family: $ff-sans;
+  font-weight: $fw-light;
+  letter-spacing: (2 / 15) + em;
+  @include lh(-1);
+  margin: 1px -3px 1px 0;
+  padding: rem(6px) rem(36px) rem(6px) rem(12px);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all .2s ease-out;
+
+  &:hover {
+    border: solid 1px $green-forest;
+    text-decoration: underline;
+  }
+  &:focus, &:active {
+    border: solid 1px $green-forest;
+    box-shadow: 0 0 4px $green-dark;
+  }
+
+  @include bp(small) {
+    display: inline-block;
+  }
+}
+
+$header-h--scrolled: 78px + 30px;
+$header-h--small: 72px + 30px;
+$header-h--small--scrolled: 72px + 30px;
+$header-h--medium: 108px + 30px;
+$header-h--medium--scrolled: 72px + 30px;
+$header-h--x-large: 180px + 30px;
+$header-h--x-large--scrolled: 72px + 30px;
+
+$header-border-h--small: 2px;
+$header-border-h--medium: 3px;
+$header-border-h--x-large: 6px;
+
+$toolbar-h--horizontal: 39px;
+$toolbar-h--horizontal-open: 79px;
+$toolbar-h--vertical: 39px;
+
+.c-jump-link__target {
+  position: relative;
+  top: rem(-($header-h--small + $header-border-h--small));
+  @include bp(medium) {
+    top: rem(-($header-h--medium + $header-border-h--medium));
+  }
+  @include bp(x-large) {
+    top: rem(-($header-h--x-large + $header-border-h--x-large));
+  }
+
+  .toolbar-horizontal &,
+  .toolbar-vertical & {
+    top: rem(-($header-h--small + $header-border-h--small + $toolbar-h--horizontal));
+    @include bp(medium) {
+      top: rem(-($header-h--medium + $header-border-h--medium + $toolbar-h--horizontal));
+    }
+    @include bp(x-large) {
+      top: rem(-($header-h--x-large + $header-border-h--x-large + $toolbar-h--horizontal));
+    }
+  }
+
+  .toolbar-tray-open & {
+    top: rem(-($header-h--small + $header-border-h--small + $toolbar-h--horizontal-open));
+    @include bp(medium) {
+      top: rem(-($header-h--medium + $header-border-h--medium + $toolbar-h--horizontal-open));
+    }
+    @include bp(x-large) {
+      top: rem(-($header-h--x-large + $header-border-h--x-large + $toolbar-h--horizontal-open));
+    }
+  }
+
+  .is-scrolled & {
+    top: rem(-$header-h--scrolled);
+    @include bp(medium) {
+      top: rem(-$header-h--scrolled);
+    }
+    @include bp(x-large) {
+      top: rem(-$header-h--scrolled);
+    }
+  }
+
+  .is-scrolled.toolbar-horizontal &,
+  .is-scrolled.toolbar-vertical & {
+    top: rem(-($header-h--scrolled + $toolbar-h--horizontal));
+    @include bp(medium) {
+      top: rem(-($header-h--scrolled + $toolbar-h--horizontal));
+    }
+    @include bp(x-large) {
+      top: rem(-($header-h--scrolled + $toolbar-h--horizontal));
+    }
+  }
+
+  .is-scrolled.toolbar-tray-open & {
+    top: rem(-($header-h--scrolled + $toolbar-h--horizontal-open));
+    @include bp(medium) {
+      top: rem(-($header-h--scrolled + $toolbar-h--horizontal-open));
+    }
+    @include bp(x-large) {
+      top: rem(-($header-h--scrolled + $toolbar-h--horizontal-open));
+    }
+  }
+}

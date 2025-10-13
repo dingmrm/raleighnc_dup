@@ -1,0 +1,146 @@
+{{ attach_library('cityofraleigh/page-header') }}
+{{ attach_library('cityofraleigh/page-info') }}
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+{% set related_content = content.field_related_content|field_value is not empty %}
+
+{% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
+
+{# Get the created date of the content entity #}
+{% set created_date = node.getCreatedTime() %}
+
+{# Get the current timestamp #}
+{% set current_date = "now"|date("U") %}
+
+{# Calculate the time difference in seconds #}
+{% set time_difference = current_date - created_date %}
+
+<article{{ attributes }}>
+  <div class="o-layout-sidebar-after o-layout-section">
+    <div class="o-layout-sidebar-after__primary">
+      <header class="c-page-header {{ header_image }}">
+        {% if content.field_image_primary|field_value %}
+        <div class="c-page-header__image o-layout-subsection">
+          {{ content.field_image_primary|field_value }}
+        </div>
+        {% endif %}
+        <div class="c-page-header__icon">
+          {{ content.field_core_service|field_value|first }}
+        </div>
+        <div class="o-layout-h-offset-content">
+          {{ title_prefix }}
+          <h1 class="c-page-header__title">{{ label }}</h1>
+          {% if content.field_subtitle|field_value %}
+          <p class="c-page-header__subtitle">{{ content.field_subtitle|field_value }}</p>
+          {% endif %}
+          <div class="c-page-header__dateline c-page-header__dateline-alert">
+            {%
+              include '@cityofraleigh-components/dateline/dateline.twig' with {
+                label: 'News'|t,
+                published: node.getCreatedTime()|date('n/j/Y'),
+                updated: node.getChangedTime()|date('n/j/Y'),
+                modifiers: ['ruled'],
+              } only
+            %}
+          </div>
+
+          {# Check if the time difference is more than 6 months old (15768000 seconds) #}
+          {% if time_difference > 15768000 %}
+            {# Content is more than one year old #}
+            {%
+              include '@cityofraleigh-components/content-status/content-status.twig' with {
+                text: 'This news article is more than 6 months old.'|t
+              }
+            %}
+          {% endif %}
+          
+          {{ title_suffix }}
+        </div>
+      </header>
+
+      <div class="page-content o-layout-h-offset-content">
+        {{ content.field_text_intro }}
+        {{ content.field_content_primary }}
+        {{ drupal_region('midcontent') }}
+      </div>
+    </div>
+
+    <div class="o-layout-sidebar-after__secondary">
+      {% if content.field_associated_events|field_value is not empty %}
+        <div class="o-layout-inset--tight t-forest c-page-info c-page-info--event">
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Associated Event'|t,
+            modifiers: ['secondary']
+          } %}
+          {{ icon.inline('calendar-lg') }}
+          {{ content.field_associated_events }}
+        </div>
+      {% endif %}
+      {% if content.field_contact|field_value is not empty or content.field_place|field_value is not empty %}
+        <div class="o-layout-inset--tight t-sky c-page-info">
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Contact'|t,
+            modifiers: ['secondary']
+          } %}
+          {{ icon.inline('information') }}
+          {{ content.field_contact|field_value }}
+          {{ content.field_place }}
+        </div>
+      {% endif %}
+
+      {% if content.field_supported_services|field_value %}
+        <div class="o-layout-inset--tight t-twilight c-page-info">
+          {{ content.field_supported_services }}
+        </div>
+      {% endif %}
+
+      {% if content.field_department|field_value %}
+      <dl class="c-term-list">
+        <dt class="c-term-list__label">{{ "Lead Department:"|t }}</dt>
+        <dd class="c-term-list__value">{{ content.field_department|field_value }}</dd>
+      </dl>
+      {% endif %}
+      {% if content.field_division_or_service_unit|field_value %}
+      <dl class="c-term-list">
+        <dt class="c-term-list__label">{{ "Service Categories:"|t }}</dt>
+        <dd class="c-term-list__value">{{ content.field_division_or_service_unit|field_value }}</dd>
+      </dl>
+      {% endif %}
+      {% if content.field_news_mailing_list_id|field_value %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicid: content.field_news_mailing_list_id|field_value,
+            topicname: content.mailing_list_name,
+          }
+          %}
+        </div>
+      {% else %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicname: content.mailing_list_name,
+          }
+          %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  {% if related_content %}
+    <div class="page-footer o-layout-section o-layout-single-column">
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: 'Related News & Alerts'|t,
+        modifiers: ['ruled']
+      } %}
+      {{ content.field_related_content }}
+    </div>
+  {% endif %}
+  <div class="o-layout-sidebar-after o-layout-section">
+    <div class="o-layout-sidebar-after__primary">
+    {% if related_content %}
+      <div>
+    {% else %}
+      <div class="o-layout-h-offset-content">
+    {% endif %}
+        {{ drupal_region('postcontent') }}
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,171 @@
+{{ attach_library('cityofraleigh/homepage') }}
+{# {% import '@cityofraleigh-components/icons/icon.twig' as icon %} #}
+
+{%
+set classes = [
+  'config_pages',
+  'config_pages--type--' ~ config_pages.bundle|clean_class,
+  view_mode ? 'config_pages--view-mode--' ~ view_mode|clean_class,
+  view_mode ? 'config_pages--' ~ config_pages.bundle|clean_class ~ '--' ~ view_mode|clean_class,
+  'c-homepage'
+]
+%}
+
+<div{{ attributes.addClass(classes) }}>
+  <div class="c-homepage__banner banner">
+    <div class="banner__image">
+      {% if content.field_header_special_image %}
+        {{ content.field_header_special_image }}
+      {% elseif content.field_header_day_image %}
+        {{ content.field_header_day_image }}
+      {% elseif content.field_header_night_image %}
+        {{ content.field_header_night_image }}
+      {% endif %}
+    </div>
+    <div class="banner__content">
+      <h1 class="banner__title">
+        {{ content.field_title }}
+      </h1>
+      <div class="banner__subtitle">
+        {{ content.field_subtitle }}
+      </div>
+    </div>
+  </div>
+  <div class="c-homepage__messages-outer">
+    <div class="c-homepage__messages-inner">
+    {{ drupal_view('homepage_messages', 'block') }}
+    </div>
+  </div>
+  {% if not config_pages.field_online_services.isEmpty()  %}
+  <div class="o-layout--section c-homepage__services">
+    {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+      text: 'Online Services'|t,
+      link: {
+        text: 'All online services'|t,
+        url: '/services?service=191&populate=',
+      },
+      modifiers: ['primary']
+    } %}
+
+	{{ content.field_online_services }}
+
+	{% include '@cityofraleigh-components/find-my-service/find-my-service.twig' with {
+		display_council: true,
+		heading: 'Find Your Services'|t,
+		description: 'Use this tool to find your Council member, district, services, and schedules for any address within Raleigh.'|t
+		}
+	%}
+    <ol class="o-layout-grid o-layout-grid--6">
+    {% for service in content.field_online_services['#items']['list'] %}
+    <li class="o-layout-grid__item">
+      {{ content.field_online_services[loop.index0] }}
+    </li>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if drupal_view_result('services', 'homepage') %}
+  <div class="o-layout--section c-homepage__services">
+    {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+      text: 'Services'|t,
+      link: {
+        text: 'All services'|t,
+        url: '/services',
+      },
+      modifiers: ['primary']
+    } %}
+    <h4 class="byline">From paying a bill to finding a job, SELECT A POPULAR SERVICE below or choose "All Services" to browse the full list.</h4>
+    <a href="#find-my-service" class="visually-hidden focusable skip-link">Skip popular services</a>
+	{{ drupal_view('services', 'homepage') }}
+  </div>
+  {% endif %}
+  {% if drupal_view_result('news', 'featured_primary') %}
+  <div class="o-layout--section c-homepage__news">
+    {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+      text: 'News'|t,
+      link: {
+        text: 'All news'|t,
+        url: '/news',
+      },
+      modifiers: ['primary']
+    } %}
+    <h4 class="byline">Articles are constantly updated to make sure you don’t miss a thing.</h4>
+    <a href="#skip-news" class="visually-hidden focusable skip-link">Skip news</a>
+    {% if drupal_view_result('news', 'featured_tertiary') %}
+    <div class="o-layout-sidebar-after o-layout-sidebar-after--tight">
+      <div class="o-layout-sidebar-after__primary">
+    {% endif %}
+        {{ drupal_view('news', 'featured_primary') }}
+        {% if drupal_view_result('news', 'featured_secondary') %}
+          {{ drupal_view('news', 'featured_secondary') }}
+        {% endif %}
+    {% if drupal_view_result('news', 'featured_tertiary') %}
+      </div>
+      <div class="o-layout-sidebar-after__secondary">
+        {{ drupal_view('news', 'featured_tertiary') }}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <div id="skip-news" />
+  {% endif %}
+  {% if drupal_view_result('events', 'by_term') %}
+  <div class="o-layout--section c-homepage__events">
+    {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+      text: 'Upcoming Events'|t,
+      link: {
+        text: 'All events'|t,
+        url: '/events',
+      },
+      modifiers: ['primary']
+    } %}
+    <h4 class="byline">From Parks festivals to City Council meetings, all city happenings are here.</h4>
+    <a href="#skip-events" class="visually-hidden focusable skip-link">Skip upcoming events</a>
+    {{ drupal_view('events', 'by_term') }}
+  </div>
+  <div id="skip-events" />
+  {% endif %}
+  {% if content.field_projects|field_value is not empty %}
+  <div class="o-layout--section c-homepage__projects">
+    {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+      text: 'Projects Around the City'|t,
+      link: {
+        text: 'All projects'|t,
+        url: '/projects',
+      },
+      modifiers: ['primary']
+    } %}
+    <h4 class="byline">Learn more about all of the work happening around the city.</h4>
+    <a href="#skip-projects" class="visually-hidden focusable skip-link">Skip projects around the city</a>
+    {{ content.field_projects }}
+  </div>
+  <div id="skip-projects" />
+  {% endif %}
+  {% if drupal_view_result('directory', 'homepage') %}
+  <div class="o-layout--section">
+    {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+      text: 'City Council'|t,
+      subtitle: content.field_city_council_subtitle['#items'] is not empty ? content.field_city_council_subtitle|field_value : false,
+      modifiers: ['primary', 'wrap']
+    } %}
+
+    <h4 class="byline">Find out more about City Council, and make your voice heard.</h4>
+    {{ drupal_menu('city-council') }}
+
+    {% if content.field_city_council_highlight_box|field_value is not empty %}
+    <div class="o-layout--section">
+      {{ content.field_city_council_highlight_box }}
+    </div>
+    {% endif %}
+
+    <a href="#skip-directory" class="visually-hidden focusable skip-link">Skip City Council</a>
+    {{ drupal_view('directory', 'homepage') }}
+
+  </div>
+  <div id="skip-directory" />
+  {% endif %}
+  {% if drupal_view_result('accolades', 'block_1') %}
+    <div class="o-layout--section o-layout-v-inset--loose--top c-homepage__accolade">
+      {{ drupal_view('accolades', 'block_1') }}
+    </div>
+  {% endif %}
+</div>

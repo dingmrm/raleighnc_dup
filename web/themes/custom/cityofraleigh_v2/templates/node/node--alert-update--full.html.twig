@@ -1,0 +1,39 @@
+<article{{ attributes }}>
+  <div class="o-layout-sidebar-after o-layout-section">
+    <div class="o-layout-sidebar-after__primary">
+      <div class="page-content o-layout-h-offset-content">
+        <div class="c-page-header__dateline">
+          {%
+            include '@cityofraleigh-components/dateline/dateline.twig' with {
+            text: node.getCreatedTime()|date('M j, Y • g:iA'),
+            modifiers: ['alert'],
+          } only
+          %}
+        </div>
+        {{ title_prefix }}
+        <h3 class="c-page-header__subtitle">{{ label }}</h3>
+        {{ title_suffix }}
+        <div class="page-content o-layout-v-inset--bottom">
+          {{ content.field_content_primary }}
+        </div>
+      </div>
+    </div>
+    <div class="o-layout-sidebar-after__secondary">
+      {% if content.field_mailing_list_id|field_value %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicid: content.field_mailing_list_id|field_value,
+            topicname: content.mailing_list_name,
+          }
+          %}
+        </div>
+      {% else %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicname: content.mailing_list_name,
+          } %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</article>

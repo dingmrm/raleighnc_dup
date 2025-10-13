@@ -1,0 +1,191 @@
+{{ attach_library('cityofraleigh/page-header') }}
+{{ attach_library('cityofraleigh/page-info') }}
+{{ attach_library('cityofraleigh/project-masthead') }}
+{{ attach_library('cityofraleigh/status-alert') }}
+{{ attach_library('cityofraleigh/details') }}
+{{ attach_library('cityofraleigh/climate-plan') }}
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+
+{% set header_image = content.field_image_primary|field_value ? 'has-image' : 'no-image' %}
+{% set nid = node.id() %}
+{% set status_alerts_by_relation = nid ? drupal_view_result('status_alerts_by_relation', 'by_projects', nid) : null %}
+
+<article{{ attributes.addClass('page-node-type-project') }}>
+  {% if content.field_image_primary|field_value %}
+  <div class="c-project-masthead">
+    <div class="c-project-masthead__image">
+      {{ content.field_image_primary|field_value }}
+    </div>
+  </div>
+  {% endif %}
+  <div class="o-layout-sidebar-after o-layout-section">
+    <div class="o-layout-sidebar-after__primary">
+      <header class="c-page-header {{ header_image }}">
+        {% if content.field_core_service['#items'] is not empty %}
+        <div class="c-page-header__icon">
+          {{ content.field_core_service|field_value|first }}
+        </div>
+        {% endif %}
+        <div class="o-layout-h-offset-content">
+          {{ title_prefix }}
+          <h1 class="c-page-header__title">{{ label }}</h1>
+          {% if content.field_subtitle|field_value %}
+          <p class="c-page-header__subtitle">{{ content.field_subtitle|field_value }}</p>
+          {% endif %}
+          <div class="c-page-header__dateline">
+            {%
+              include '@cityofraleigh-components/dateline/dateline.twig' with {
+                text: 'Updated: '|t ~ node.getChangedTime()|date('M j, Y'),
+                modifiers: ['ruled'],
+            } only
+            %}
+          </div>
+          {{ title_suffix }}
+        </div>
+        {% if status_alerts_by_relation %}
+          {{ drupal_view('status_alerts_by_relation', 'by_projects', nid) }}
+        {% endif %}
+      </header>
+      <div class="page-content o-layout-h-offset-content">
+        {{ content.field_text_intro }}
+        {% if node.field_is_master_project.value and not node.field_related_projects.is_empty %}
+        <section class="c-details">
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Related Projects'|t,
+            modifiers: ['secondary']
+          } %}
+          <div class="o-layout-h-content-spill">
+            {{ content.field_related_projects }}
+          </div>
+        </section>
+        {% endif %}
+        <div class="c-details">
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Project Details'|t,
+            modifiers: ['secondary']
+          } %}
+          <dl class="c-term-list c-term-list--grid">
+            <dt class="c-term-list__label">{{ "Type:"|t }}</dt>
+            <dd class="c-term-list__value">{{ content.field_project_type }}</dd>
+            {% if content.field_date_initiation|field_value or content.field_date_completion|field_value %}
+            <dt class="c-term-list__label">{{ "Date Range:"|t }}</dt>
+              {% if(content.field_date_initiation == content.field_date_completion) %}
+              <dd class="c-term-list__value">{{ content.field_date_initiation|field_value }}</dd>
+              {% else %}
+              <dd class="c-term-list__value">{{ content.field_date_initiation|field_value }} - {{ content.field_date_completion|field_value }}</dd>
+              {% endif %}
+            {% endif %}
+            {% if content.field_project_budget|field_value %}
+            <dt class="c-term-list__label">{{ "Budget:"|t }}</dt>
+            <dd class="c-term-list__value">{{ content.field_project_budget }}</dd>
+            {% endif %}
+            {% if content.field_project_manager|field_value %}
+            <dt class="c-term-list__label">{{ "Project Lead:"|t }}</dt>
+            <dd class="c-term-list__value">{{ content.field_project_manager }}</dd>
+            {% endif %}
+            {% if content.field_project_contractors|field_value %}
+            <dt class="c-term-list__label">{{ "Contractors:"|t }}</dt>
+            <dd class="c-term-list__value">{{ content.field_project_contractors }}</dd>
+            {% endif %}
+          </dl>
+        </div>
+        {% if drupal_view_result('events_by_relation', 'by_project', node.id()) %}
+        <div class="o-layout--section">
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Upcoming Events'|t,
+            modifiers: ['secondary']
+          } %}
+          {{ drupal_view('events_by_relation', 'by_project', node.id()) }}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="o-layout-sidebar-after__secondary">
+      {% if content.field_gis_map|field_value %}
+      <div style="height:300px;">
+        <web-map style="display:block;height:100%;width:100%" navigate="false" map-id="2e42cd610a4e43af9c732ac89a400a63" popup="false" querylayer="Capital_Improvement_Projects_Public" filter querywhere="PROJ_NAME = '{{ content.field_gis_map|field_value }}'"> </web-map>
+      </div>
+      {% endif %}
+      <div class="o-layout-inset--tight t-sky c-page-info">
+        {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+          text: 'Contact'|t,
+          modifiers: ['secondary']
+        } %}
+        {{ icon.inline('information') }}
+        {{ content.field_contact|field_value }}
+      </div>
+
+      {% if content.field_supporting_service_callout|field_value %}
+        {{ content.field_supporting_service_callout }}
+      {% endif %}
+
+      {% if content.field_department|field_value %}
+      <dl class="c-term-list">
+        <dt class="c-term-list__label">{{ "Lead Department:"|t }}</dt>
+        <dd class="c-term-list__value">{{ content.field_department|field_value }}</dd>
+      </dl>
+      {% endif %}
+      {% if content.field_participating_departments|field_value %}
+      <dl class="c-term-list">
+        <dt class="c-term-list__label">{{ "Participating Department:"|t }}</dt>
+        <dd class="c-term-list__value">{{ content.field_participating_departments|field_value }}</dd>
+      </dl>
+      {% endif %}
+      {% if content.field_division_or_service_unit|field_value %}
+      <dl class="c-term-list">
+        <dt class="c-term-list__label">{{ "Service Unit:"|t }}</dt>
+        <dd class="c-term-list__value">{{ content.field_division_or_service_unit|field_value }}</dd>
+      </dl>
+      {% endif %}
+      {% if content.field_project_mailing_list_id|field_value %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicid: content.field_project_mailing_list_id|field_value,
+            topicname: content.field_project_mailing_list_name|field_value,
+          }
+          %}
+        </div>
+      {% else %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicname: content.field_project_mailing_list_name,
+          }
+          %}
+        </div>
+      {% endif %}
+      {% if content.field_climate_action_plan|field_value %}
+        <div class="c-climate-plan">
+          <h4 class="climate-plan-h4">This project supports</h4>
+          <img src="/sites/default/files/2023-03/ccap-web.png" />
+          {{ content.field_climate_action_plan|field_value }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {{ content.field_project_phases }}
+  <div class="o-layout-sidebar-after o-layout-section">
+    <div class="o-layout-sidebar-after__primary">
+      <div class="page-content o-layout-h-offset-content">
+        {{ content.field_content_primary }}
+        {{ drupal_region('midcontent') }}
+      </div>
+    </div>
+  </div>
+{% if core_service_entities_string and drupal_view_result('projects_by_relation', 'by_core_service', core_service_entities_string) %}
+    <div class="o-layout--section">
+    {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+      text: 'Related Projects'|t,
+      link: {
+        text: 'All projects'|t,
+        url: '/projects',
+      },
+      modifiers: ['ruled']
+    } %}
+    {{ drupal_view('projects_by_relation', 'by_core_service', core_service_entities_string) }}
+  </div>
+{% endif %}
+  <div class="o-layout-sidebar-after o-layout-v-inset--top">
+
+  </div>
+</article>

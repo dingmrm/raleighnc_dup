@@ -1,0 +1,958 @@
+/* print stylesheet */
+/* for users who are looking to print any content pages */
+
+@import '_partials';
+
+
+
+@media print and (color) {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    color: inherit !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: .5in;
+  }
+
+  :root {
+    --content-width: 80ch;
+    --print-color: #000;
+    --print-background-color: #fff;
+  }
+
+  //DEFAULT STYLING
+  html,
+  body,
+  body.is-scrolled {
+    padding-top: 0 !important;
+    top: 0 !important;
+    margin-top: 0 !important;
+    height: auto;
+  }
+
+  html {
+    font-size: 9pt;
+  }
+
+  body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 9pt;
+    background-color:transparent !important;
+    border-color: #000;
+  }
+
+  a {
+    color: revert !important;
+  }
+
+  //prevent images from bleeding over the edge of the printed page:
+  figure,
+  img,
+  iframe,
+  svg,
+  :after,
+  :before {
+    /* IE4-8 and 9 (deprecated). */
+    filter: Gray();
+    /* SVG version for IE10, Chrome 17, FF3.5,
+      Safari 5.2 and Opera 11.6 */
+    filter: url('#grayscale');
+    /* CSS3 filter, at the moment Webkit only. Prefix it for
+      future implementations */
+    -webkit-filter: grayscale(100%);
+    filter: grayscale(100%); /* future-proof */
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  .print-timestamp {
+    font-family: $ff-sans;
+    margin-bottom: 2rem;
+    text-align: right;
+    font-size: .75rem;
+    line-height: 1.2;
+
+    img {
+      float: left;
+      margin: 0 1rem 1rem 0;
+      width: 6rem;
+    }
+
+    br:first-of-type {
+      display: none;
+    }
+  }
+
+  .site__content {
+    clear: both;
+  }
+
+  .page-content {
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto;
+
+    .c-intro img,
+    .paragraph--type--stories-image:not(:last-child) {
+      width: 50%;
+      float: right;
+      margin: 3.33333rem -4ch 2rem 4ch;
+
+      .media {
+        width: 100% !important;
+        max-width: none !important;
+      }
+    }
+  }
+
+  .o-layout--section {
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* hide sitewide elements that are not necessary for printing */
+  .nav-trigger,
+  label[for="nav-trigger"],
+  header .c-header__site-navigation,
+  .site-alert,
+  .contextual-region .trigger,
+  #block-cityofraleigh-local-tasks,
+  .site__drawer,
+  div[data-drupal-messages],
+  div[id="block-socialshareblock"],
+  div[id="block-cityofraleigh-webform"],
+  .page-footer,
+  .page-footer + .o-layout-section,
+  footer,
+  video,
+  audio,
+  object,
+  embed,
+  .c-slideshow-video .slick-slider,
+  .c-video .media,
+  .c-slideshow__nav,
+  .c-page-header__icon,
+  .c-subscription-form-container,
+  #scroll-to-top,
+  .c-section-header--secondary .c-section-header__heading:after,
+  ul:not([class]) li::before,
+  ol:not([class]) li::before,
+  .site_footer,
+  .region--postcontent,
+  .region--midcontent,
+  .bef-exposed-form,
+  .c-pager,
+  .page-title__footer,
+  .view-form,
+  .view-pager,
+  .view-separator,
+  hr,
+  .c-header__logo,
+  .rc-anchor-pt,
+  .si-toggle-container,
+  .tablesaw-bar,
+  .addtocalendar
+  { display: none !important;}
+
+  .site__header {
+    display: none;
+    margin: 0 !important;
+    border: 0;
+    box-shadow: none;
+    min-height: auto;
+    position: static;
+    height: .75in !important;
+
+    &:before {
+        display: none;
+    }
+  }
+
+
+  ol.linked > li a {
+    background:none;
+  }
+
+  //prevent headings from being printed at the bottom of the page
+  h1, h2, h3, h4, h5, h6, p {
+      // page-break-after: avoid;
+      // break-after: avoid;
+      page-break-inside: avoid;
+      break-inside: avoid;
+  }
+
+  .page-content .paragraph--type--stories-image .media,
+  .page-content .paragraph > .c-video,
+  .page-content .paragraph > .c-slideshow-video,
+  .page-content .paragraph > .c-slideshow {
+      margin: 0;
+  }
+
+  html, body, h1, h2, h3, ol, ul, div, article{
+      border: 0;
+      padding: 0;
+      width: auto;
+      height: auto;
+      float: none;
+      position: static;
+      overflow: visible;
+  }
+
+  h1, h2, h3 {
+    font-weight: bold;
+  }
+
+  .c-page-header__image {
+    margin-bottom: .5in !important;
+  }
+
+  ul:not([class]),
+  ol:not([class]) {
+      margin-left: .5in;
+  }
+
+  ul:not([class]) {
+      list-style-type: disc;
+  }
+  ol:not([class]) {
+      list-style-type: decimal;
+  }
+
+  .media__image img {
+      margin: 0;
+  }
+
+  .media__caption {
+      background-color: transparent;
+      font-style: italic;
+      padding-left: 0;
+  }
+
+  //Remove flexbox
+  .site,
+  .o-layout-sidebar-after {
+    display: block !important;
+  }
+
+  .o-layout-section {
+    margin-bottom: 0 !important;
+  }
+
+  .o-layout-sidebar-after {
+      .o-layout-sidebar-after__primary,
+      .o-layout-sidebar-after__secondary {
+          width: 100% !important;
+          margin: 0 auto !important;
+          padding: 0 !important;
+          max-width: var(--content-width);
+      }
+
+      .o-layout-sidebar-after__secondary {
+        margin-top: .5in !important;
+      }
+  }
+
+  .o-layout-h-offset-content {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  // Stack grids
+  .o-layout-grid {
+    display: block !important;
+
+    > * {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    > * + * {
+      margin-top: 2rem !important;
+    }
+  }
+
+  //include the url after link elements
+  a:not(.c-jump-link__target):after {
+    content: " (" attr(href) ")";
+    font-family: $ff-sans;
+    font-size: 8pt;
+    font-style: italic;
+    display: block;
+    word-break: break-all;
+    max-width: none !important;
+    background: none;
+    text-transform: none;
+    width: auto;
+    height: auto;
+    list-style: inherit;
+    position: static;
+  }
+
+  h1, h2, h3, h4, p {
+    a:after {
+      display: inline-block;
+      margin-left: .125em;
+      margin-right: .125em;
+    }
+  }
+
+  .c-slideshow-video:after,
+  .c-video:after {
+    content: "[ Video has been removed for printing ]";
+    font-size: 8pt;
+    font-style: italic;
+  }
+
+  p {
+    font-size: inherit;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .c-intro p:not([class]) {
+    font-size: inherit;
+  }
+
+  ul:not([class]),
+  ol:not([class]),
+  dl:not([class]) {
+    font-size: inherit;
+  }
+
+  //prevent images from bleeding over the edge of the printed page:
+ .c-page-header {
+    /* IE4-8 and 9 (deprecated). */
+    filter: Gray();
+    /* SVG version for IE10, Chrome 17, FF3.5,
+      Safari 5.2 and Opera 11.6 */
+    filter: url('#grayscale');
+    /* CSS3 filter, at the moment Webkit only. Prefix it for
+      future implementations */
+    -webkit-filter: grayscale(100%);
+    filter: grayscale(100%); /* future-proof */
+  }
+  div[data-align="start"] figure,
+  div[data-align="end"] figure,
+  figure img {
+    max-width: 100% !important;
+  }
+
+  .page-content .paragraph {
+    &.paragraph[data-align="end"],
+    &.paragraph[data-align="start"],
+    [data-align="end"],
+    [data-align="start"] {
+      float: none;
+      margin-bottom: 0;
+      margin-left: 0;
+      margin-right: 0;
+      max-width: 50%;
+      width: 100%;
+    }
+  }
+
+  //prevent large elements from being split across multiple pages.
+  img, video, table, figure, .media__image, .table, .c-page-info, blockquote {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+  //exclude these urls from appearing after their link elements
+  .media__image a,
+  a.logo,
+  a[id="main-content"],
+  a.c-service-icon__link {
+      &:after {
+          display: none;
+      }
+  }
+
+  .page-content .paragraph > .c-video,
+  .page-content .paragraph > .c-slideshow-video,
+  .c-section-header--secondary {
+      margin: 0;
+  }
+
+  p a {
+      word-wrap: break-word;
+  }
+
+  thead {
+    border-color: #000;
+    th {
+      background-color: #ccc;
+      border-color: #000;
+    }
+  }
+
+  .page-content .paragraph.paragraph[data-align="end"].paragraph--type--stories-web-video, .page-content .paragraph.paragraph[data-align="start"].paragraph--type--stories-web-video, .page-content .paragraph [data-align="end"].paragraph--type--stories-web-video,
+  .page-content .paragraph [data-align="start"].paragraph--type--stories-web-video {
+    float: none;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  table,
+  table tr td,
+  table tr th {
+      page-break-inside: avoid;
+  }
+
+  .t-forest,
+  .t-green,
+  .t-red,
+  .t-gray,
+  .t-twilight,
+  .t-sky,
+  .c-homepage__accolade .accolade {
+    background-color: transparent;
+  }
+
+  blockquote,
+  .o-layout-h-offset-content blockquote {
+    background-color: transparent;
+    border: 2px solid #ccc;
+    font-size: inherit;
+    padding: .25in;
+
+    &:before {
+      color: $clr-text;
+      display: inline;
+      float: left;
+      font-size: inherit;
+      left: auto;
+      line-height: 2em;
+      position: static;
+      height: auto;
+      width: auto;
+    }
+
+    p {
+      line-height: 2em;
+    }
+
+    cite {
+      padding-left: 0;
+      text-align: left;
+
+      &:before {
+        content: none;
+      }
+    }
+  }
+
+  .logo__image {
+    width: 100px;
+    height: auto;
+  }
+
+  //  Home Page Banner
+  .c-homepage__banner {
+    .banner__image {
+      overflow: hidden;
+      max-height: 3in;
+
+      img {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      &:after {
+        content: none;
+      }
+    }
+    .banner__content {
+      padding-bottom: 0;
+      position: static;
+
+      .banner__title {
+        margin-top: .25in;
+      }
+      .banner__title,
+      .banner__subtitle {
+        text-shadow: none;
+      }
+    }
+  }
+
+  //
+  // Section Header
+  //
+  .c-section-header {
+    max-width: var(--content-width);
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+
+  .c-section-header--primary {
+    padding-bottom: .25in;
+    padding-top: .5in;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    display: flex !important;
+    align-items: flex-end;
+  }
+
+  .c-section-header__heading {
+    line-height: 1.1;
+    margin-right: 2ch;
+    margin-bottom: 0;
+  }
+
+  .c-section-header__separator {
+    display: none !important;
+  }
+
+  .c-section-header__link {
+    display: block;
+    text-align: right;
+    width: auto;
+    margin-left: auto;
+  }
+
+  //
+  // Teasers
+  //
+
+  .c-teaser {
+    background: transparent !important;
+    min-height: auto;
+    padding: 0;
+    border: 0 !important;
+    display: flex;
+    justify-content: space-between;
+
+    .c-teaser__content {
+      padding: 0;
+      flex: 1;
+    }
+
+    .c-teaser__image {
+      align-self: flex-start;
+      flex: none;
+      margin-right: 2ch;
+      width: percentage(1/3);
+    }
+  }
+
+  .c-teaser__info * {
+    font-size: .825em !important;
+  }
+
+  .home-council-menu ~ .views-element-container {
+    margin-top: 4rem;
+  }
+
+  .c-directory--featured {
+    width: 100%;
+
+    &::after {
+      content: "";
+      clear: both;
+    }
+
+    .c-directory__headshot {
+      float: left;
+      margin-right: 24px;
+      width: 80px;
+    }
+
+    .c-directory__title,
+    .c-directory__job-title {
+      margin-left: 104px;
+      margin-top: 0;
+    }
+  }
+
+  .c-service-teaser {
+    background: transparent !important;
+    min-height: auto;
+    padding: 0;
+    border: 0;
+
+    svg {
+      fill: #000;
+    }
+  }
+
+  .c-project-teaser {
+    background: transparent !important;
+    min-height: auto;
+    padding: 0;
+    border: 0 !important;
+    display: flex;
+    justify-content: space-between;
+
+    &:after {
+      content: none;
+    }
+
+    .c-project-teaser__title {
+      padding: 0;
+      flex: 1;
+    }
+
+    .c-project-teaser__thumbnail {
+      align-self: flex-start;
+      flex: none;
+      margin-right: 2ch;
+      width: percentage(1/3);
+    }
+
+    .c-project-teaser__service-icon {
+      display: none;
+    }
+  }
+
+  //
+  // Jump Links
+  //
+  .c-jump-link {
+    display: block;
+    border: 0 !important;
+    padding: 0;
+    text-transform: none;
+    font-family: inherit;
+    text-decoration: underline;
+    letter-spacing: normal;
+    font-size: inherit;
+
+    &:after {
+      content: none !important;
+    }
+
+    & + .c-jump-link {
+      margin-top: .5em;
+    }
+  }
+
+  .c-directory,
+  .c-teaser--news,
+  .c-project-teaser {
+    page-break-after: avoid;
+    break-after: avoid;
+    page-break-inside: avoid;
+    break-inside: avoid;
+
+    .media {
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+  }
+
+  .c-featured--has-image {
+    display: flex;
+
+    .c-featured__image,
+    .c-featured__content {
+      padding: 0;
+    }
+
+    .c-featured__image {
+      margin-right: 2ch;
+      width: 50%;
+    }
+
+    .c-featured__dateline {
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  .c-featured__title {
+    line-height: 1.2 !important;
+  }
+
+  .c-homepage__directory {
+    .o-layout-grid--4 {
+      > li {
+        page-break-after: avoid;
+        break-after: avoid;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        width: 25%;
+      }
+    }
+  }
+
+  .accolade__cta:after {
+    content: none !important;
+
+  }
+
+  .o-layout-grid--4 {
+    > li {
+      page-break-after: avoid;
+      break-after: avoid;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      width: 25%;
+
+      .media {
+        max-width: 100% !important;
+        width: 100%;
+      }
+    }
+  }
+
+  .c-directory {
+    page-break-after: avoid;
+    break-after: avoid;
+    page-break-inside: avoid;
+    break-inside: avoid;
+
+    .c-directory__title {
+      margin-top: .1in;
+    }
+
+    img {
+      page-break-after: avoid;
+      break-after: avoid;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+  }
+
+  //  Find My Service
+  #find-my-service {
+    display: none !important;
+  }
+
+  .c-page-info {
+    > * {
+      max-width: none;
+    }
+  }
+
+  .site__content.o-layout-v-inset--top,
+  .o-layout-h-inset--asym {
+      padding: 0 !important;
+      margin: 0;
+  }
+
+  .c-header__logo {
+    margin-left: 0 !important;
+    width: 1.5in !important;
+  }
+
+  .slick-track {
+    display: block !important;
+    margin-bottom: 0;
+    width: 100% !important;
+  }
+
+  .slick-slide {
+    display: inline-block !important;
+    float: none !important;
+    left: auto !important;
+    opacity: 1 !important;
+    max-width: 45% !important;
+    width: 45% !important;
+
+    &:nth-child(2n+1) {
+      margin-right: 9%;
+    }
+
+    &:nth-child(n + 2) {
+      margin-top: .25in;
+    }
+
+    .media__image {
+      background: transparent;
+      height: auto;
+      padding-bottom: 0;
+
+      a {
+        display: block;
+        position: static;
+      }
+
+      img  {
+        object-fit: unset;
+        height: auto !important;
+        width: 100% !important;
+      }
+    }
+
+    figure {
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+  }
+
+  // REMOVE ME
+  #block-prototype-d8-branding {
+    width: 200px;
+  }
+
+  .paragraph--type--map {
+    height: 500px;
+  }
+
+  .c-page-header {
+    padding-top: 0 !important;
+    margin-top: 0;
+  }
+
+  .c-page-header__title {
+    font-size: 2rem;
+    font-weight: bold;
+  }
+
+  .c-project-masthead {
+    margin-bottom: 2rem;
+  }
+
+  // Make primary image full width
+  .c-page-header__image,
+  .c-project-masthead {
+    .media__image {
+      background: transparent;
+      height: auto;
+      padding-bottom: 0;
+
+      a {
+        display: block;
+        position: static;
+      }
+
+      img  {
+        object-fit: unset;
+        height: auto !important;
+        width: 100% !important;
+      }
+    }
+
+    figure {
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+  }
+
+  .c-term-list--grid {
+    grid-row-gap: .5rem;
+    grid-template-columns: min-content auto;
+  }
+
+  .o-layout-inset--tight {
+    padding: 0;
+  }
+
+  .c-page-info {
+    .icon {
+      display: none;
+    }
+
+    p:not([class]) {
+      margin-top: .25em;
+    }
+  }
+
+  //
+  // Homepage message
+  //
+  .c-homepage__messages-outer {
+    max-width: var(--content-width);
+    margin: 2rem auto 0;
+  }
+
+  .c-homepage__messages-inner {
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: transparent !important;
+
+    > * {
+      position: static !important;
+    }
+  }
+
+  .c-homepage .byline {
+    margin-top: 0;
+  }
+
+  //
+  // Project Tabs
+  //
+  .atabs__list {
+    display: none;
+  }
+
+  .c-project-tabs__panel {
+    display: block !important;
+  }
+
+  * + .c-project-tabs__panel {
+    margin-top: 6rem;
+  }
+
+  // Overriding specific inline styles. See https://raleighnc.gov/bus-rapid-transit
+  ol.o-layout-grid {
+    margin-left: 0;
+    margin-right: 0;
+
+    > * {
+      width: auto;
+    }
+  }
+
+  ol.o-layout-grid.o-layout-grid--3.linked {
+    display: block;
+
+    > li {
+      display: block;
+      margin: 0;
+      min-width: 0;
+      min-height: 0;
+      padding: 0;
+    }
+
+    a {
+      background-color: transparent;
+      border: 0;
+      padding: 0;
+      font-size: inherit;
+    }
+  }
+
+  .c-council-home-menu.c-council-home-menu {
+    display: block;
+
+    > li {
+      border: 0;
+      display: block;
+      margin: 0;
+      min-width: 0;
+      min-height: 0;
+      padding: 0;
+      background: none !important;
+      width: 100% !important;
+      min-height: none !important;
+
+      & + li {
+        margin-top: .5em;
+      }
+
+      &:after {
+        content: none !important;
+      }
+    }
+
+    a {
+      background-color: transparent;
+      border: 0;
+      padding: 0;
+      font-size: inherit;
+    }
+  }
+}

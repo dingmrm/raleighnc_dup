@@ -1,0 +1,25 @@
+@import '_partials';
+
+.c-block-list {
+  
+        li {
+          border: 2px white solid;
+          background-color: $blue-twilight;
+          font-family: $ff-sans;
+          font-weight: $fw-medium;
+          padding: 1rem;
+        }
+        li a {
+          color: white;
+        }
+        .o-layout-grid--4 > *:not(:first-child) {
+          margin-top: 0rem; }
+
+      }
+      
+      .c-block-title {
+          
+          h2 {
+            padding-bottom: 1rem;
+          }
+      }

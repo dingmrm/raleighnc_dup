@@ -1,0 +1,57 @@
+{{ attach_library('cityofraleigh/slideshow') }}
+
+{%
+  set classes = [
+    'field',
+    'field--name-' ~ field_name|clean_class,
+    'field--type-' ~ field_type|clean_class,
+    'field--label-' ~ label_display
+  ]
+%}
+{%
+  set title_classes = [
+    'field__label',
+    label_display == 'visually_hidden' ? 'visually-hidden',
+  ]
+%}
+
+{% if label_hidden %}
+  {% if multiple %}
+  <div class="c-slideshow-video">
+    <div class="c-slideshow__for">
+      {% for item in items %}
+        <div{{ item.attributes.addClass('field__item') }}>{{ item.content }}</div>
+      {% endfor %}
+    </div>
+    <div class="c-slideshow__nav">
+      {% for item in items %}
+        <div{{ item.attributes.addClass('field__item') }}>{{ drupal_entity('media', item.content['#media'].id(), 'slideshow') }}</div>
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+    {% for item in items %}
+      <div{{ attributes.addClass(classes, 'field__item') }}>{{ item.content }}</div>
+    {% endfor %}
+  {% endif %}
+{% else %}
+  <div{{ attributes.addClass(classes) }}>
+    <div{{ title_attributes.addClass(title_classes) }}>{{ label }}</div>
+    {% if multiple %}
+    <div class="c-slideshow-video">
+      <div class="c-slideshow__for">
+    {% endif %}
+    {% for item in items %}
+      <div{{ item.attributes.addClass('field__item') }}>{{ item.content }}</div>
+    {% endfor %}
+    {% if multiple %}
+      </div>
+      <div class="c-slideshow__nav">
+      {% for item in items %}
+        <div{{ item.attributes.addClass('field__item') }}>{{ drupal_entity('media', item.content['#media'].id(), 'slideshow') }}</div>
+      {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+{% endif %}

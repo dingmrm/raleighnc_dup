@@ -1,0 +1,54 @@
+@import "_partials";
+
+.c-more-link {
+  @include fs(small);
+  display: inline-block;
+  font-weight: $fw-bold;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all .2s ease-out;
+  white-space: normal;
+
+  &:hover,
+  &:focus {
+    .c-more-link__arrow {
+      transform: translateX(.5em);
+    }
+  }
+
+  &:not(:last-child) {
+    margin-bottom: rem($sp-loose);
+  }
+}
+
+.c-more-link__arrow {
+  display: inline-block;
+  transition: transform .2s ease-out;
+  white-space: nowrap;
+}
+
+.c-more-link__wrapper {
+  display: flex;
+  justify-content: space-between;
+
+  > .c-more-link {
+    margin-bottom: rem($sp-tight);
+  }
+
+  > .c-more-link:first-child {
+    margin-right: rem($sp-tight);
+  }
+}
+
+//
+// Modifiers
+//
+.c-more-link--back {
+  &:hover,
+  &:focus {
+    .c-more-link__arrow {
+      transform: translateX(-.5em);
+    }
+  }
+}

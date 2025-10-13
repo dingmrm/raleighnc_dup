@@ -1,0 +1,47 @@
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    'clearfix'
+  ]
+%}
+{% block paragraph %}
+  <div {{ attributes.addClass(classes).removeAttribute('data-align') }}>
+    {% block content %}
+    {% if events_list %}
+    {{ attach_library('cityofraleigh/atabs') }}
+    {{ attach_library('cityofraleigh/fullcalendar') }}
+    <div class="fullcalendar" id="events-embed">
+      <div class="fullcalendar__heading">
+        {% if content.field_heading|field_value is not empty %}
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: content.field_heading|field_value,
+            modifiers: ['spaced']
+          } %}
+        {% endif %}
+        <div data-atabs class="fullcalendar__tabs">
+          <section data-atabs-panel="default" class="fullcalendar__panel" data-fullcalendar-tab="list">
+            <h3 data-atabs-heading><button class="fullcalendar__tab-link fullcalendar__tab-link--icon fullcalendar__tab-link--icon-list-view js-fullcalendar-tab-button" aria-label="Events list" data-fullcalendar-tab="list">List view</button></h3>
+            {{ events_list }}
+          </section>
+          <section data-atabs-panel class="fullcalendar__panel" data-fullcalendar-tab="calendar">
+            <h3 data-atabs-heading><button class="fullcalendar__tab-link fullcalendar__tab-link--icon fullcalendar__tab-link--icon-calendar-view js-fullcalendar-tab-button" aria-label="Events calendar" data-fullcalendar-tab="calendar">Calendar view</button></h3>
+            {{ events_calendar }}
+          </section>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    {% if content.field_heading|field_value is not empty %}
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: content.field_heading|field_value,
+        modifiers: ['spaced']
+      } %}
+    {% endif %}
+    <div class="events-list--empty">There are no upcoming events.</div>
+    {% endif %}
+    {% endblock %}
+  </div>
+{% endblock paragraph %}

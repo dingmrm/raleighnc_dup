@@ -1,0 +1,38 @@
+{{ attach_library('cityofraleigh/status-alert') }}
+{% set places = content.field_place_affected|render %}
+{% set services = content.field_service_affected|render %}
+{% set events = content.field_event_affected|render %}
+{% set projects = content.field_project_affected|render %}
+
+{% if places %}
+  <div class="status-alert__places">
+    {% include '@cityofraleigh-components/status-alerts/status-alerts-affected-header.twig' with {
+      text: 'Places'|t,
+    } %}
+    {{ content.field_place_affected }}
+  </div>
+{% endif %}
+{% if services %}
+  <div class="status-alert__places">
+    {% include '@cityofraleigh-components/status-alerts/status-alerts-affected-header.twig' with {
+      text: 'Services'|t,
+    } %}
+    {{ content.field_service_affected }}
+  </div>
+{% endif %}
+{% if events %}
+  <div class="status-alert__places">
+    {% include '@cityofraleigh-components/status-alerts/status-alerts-affected-header.twig' with {
+      text: 'Events'|t,
+    } %}
+    {{ content.field_event_affected }}
+  </div>
+{% endif %}
+{% if projects %}
+  <div class="status-alert__places">
+    {% include '@cityofraleigh-components/status-alerts/status-alerts-affected-header.twig' with {
+      text: 'Projects'|t,
+    } %}
+    {{ content.field_project_affected }}
+  </div>
+{% endif %}

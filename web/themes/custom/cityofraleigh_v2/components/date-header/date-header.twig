@@ -1,0 +1,54 @@
+{{ attach_library('cityofraleigh/date-header') }}
+
+<div class="c-date-header t-forest">
+  <div class="c-date-header__container">
+  {% if state == "single" %}
+    {# Date - Single #}
+    <div class="c-date-header__date">{{ starttime|date('j') }}</div>
+    <div class="c-date-header__day-month-year">
+      <div class="c-date-header__day">{{ starttime|date('l') }}</div>
+      <div class="c-date-header__month-year">{{ starttime|date('F Y') }}</div>
+    </div>
+  {% elseif state == "date-only" %}
+    {# Date - Date and Month only #}
+    <div class="c-date-header__day-month-year">
+      <div class="c-date-header__month-year">{{ starttime|date('M') }}</div>
+    </div>
+    <div class="c-date-header__date">{{ starttime|date('j') }}</div>
+  {% elseif state == "multiple-same-month" %}
+    {# Date - Multiple, Same Month #}
+    <div class="c-date-header__date">{{ starttime|date('j') }}&ndash;{{ endtime|date('j') }}</div>
+    <div class="c-date-header__day-month-year">
+      <div class="c-date-header__day">{{ starttime|date('l') }} &ndash; {{ endtime|date('l') }}</div>
+      <div class="c-date-header__month-year">{{ starttime|date('F Y') }}</div>
+    </div>
+  {% elseif state == "multiple-different-month" %}
+    {# Date - Multiple, Different Months #}
+    <div class="c-date-header__day-month-year">
+      <div class="c-date-header__month-year">{{ starttime|date('F j') }} &ndash; {{ endtime|date('F j, Y') }}</div>
+    </div>
+  {% else %}
+    {# Date - Multiple, Different Years #}
+    <div class="c-date-header__day-month-year">
+      <div class="c-date-header__month-year">{{ starttime|date('F j, Y') }} &ndash; {{ endtime|date('F j, Y') }}</div>
+    </div>
+  {% endif %}
+  {# Time #}
+  {% if allday == false and state != 'date-only' %}
+    <div class="c-date-header__time">
+    {# Same start and end time on the same day #}
+    {% if starttime|date('j F Y') == endtime|date('j F Y') and starttime|date('g:iA') == endtime|date('g:iA') %}
+      {{ starttime|date('g:i a')|cor_date }}
+    {% else %}
+    {# Different start and end times #}
+   {% apply spaceless %}
+      {{ starttime|date('g:i')|cor_date -}}
+      {% if endtime -%}
+        – {{- endtime|date('g:i a')|cor_date }}
+      {% endif %}
+    {% endapply %}
+    {% endif %}
+    </div>
+  {% endif %}
+  </div>
+</div>

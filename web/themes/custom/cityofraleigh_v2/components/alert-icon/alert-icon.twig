@@ -1,0 +1,15 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/alert-icon') }}
+
+<div {{ component.attributes('c-alert-icon', modifiers, attr) }}>
+  <div class="c-alert-icon__inner">
+    <div class="c-alert-icon__icon" aria-hidden="true">
+      {{ icon }}
+    </div>
+    {% if title %}
+      <div class="c-alert-icon__title">
+        {{ title }}
+      </div>
+    {% endif %}
+  </div>
+</div>

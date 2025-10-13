@@ -1,0 +1,126 @@
+//
+//  @file
+//  Components - Book Navigation
+//
+
+//
+//  Imports
+//
+@import '_partials';
+
+//
+//  General
+//
+.c-book-navigation {
+  h2 {
+    border-top: solid 2px $green-light;
+    color: #000;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    padding-top: 20px;
+    text-transform: uppercase;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    align-content: center;
+    border-left: 4px solid transparent;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    text-decoration: underline transparent;
+    transition: text-decoration 0.2s ease-in-out;
+  }
+
+  a:hover,
+  a:focus {
+    text-decoration: underline currentColor;
+  }
+
+  .menu__link--active-trail {
+    background-color: #F5FBFF;
+  }
+
+  .menu-item--active > a {
+    background-color: $blue-sky-dark;
+    border-left: 4px solid #72A300;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .menu-item--active > a:after {
+    border-left: 5px solid #72A300;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    bottom: 0;
+    content: '';
+    display: block;
+    height: 0;
+    left: 0;
+    margin: auto;
+    position: absolute;
+    top: 0;
+    width: 0;
+  }
+}
+
+//
+// Menu Level One
+//
+.c-book-navigation .menu--level-1 {
+  > li > a {
+    border-bottom: 1px solid #B2CAD9;
+    color: $green-forest;
+    font-size: 1.125rem;
+    font-weight: 700;
+    padding: 13px 20px 15px;
+  }
+}
+
+//
+//  Menu Level Two
+//
+.c-book-navigation .menu--level-2 {
+  background-color: #F5FBFF;
+  border-left: solid 1px #B2CAD9;
+
+  > li > a {
+    color: #005180;
+    font-size: 1rem;
+    padding: 6px 20px 8px 28px;
+  }
+
+  > .menu-item--active > a.is-active {
+    background-color: #DCECF5;
+  }
+}
+
+//
+// Menu Level Three
+//
+.c-book-navigation .menu--level-3 {
+  > li > a {
+    color: #005180;
+    font-size: 1rem;
+    padding: 4px 20px 7px 52px;
+    position: relative;
+  }
+
+  > li > a:before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 17px;
+    left: 38px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: #005180;
+  }
+}

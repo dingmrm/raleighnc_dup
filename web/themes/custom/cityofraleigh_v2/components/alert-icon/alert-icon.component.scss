@@ -1,0 +1,129 @@
+@import "_partials";
+
+.c-alert-icon {
+  position: relative;
+
+  &--teaser .c-alert-icon__inner {
+    background-color: $white;
+    float: right;
+    margin-top: rem(-30px);
+    padding: rem(5px) 0 rem(1px) rem(5px);
+  }
+
+  &--float {
+    background-color: $white;
+    border-radius: rem(40px);
+    padding: rem(5px);
+    position: absolute;
+    left: rem(60px);
+    top: rem(-40px);
+    z-index: 1;
+
+    @include bp(large) {
+      left: auto;
+      right: rem(-30px);
+      top: rem(-30px);
+    }
+
+    .c-alert-icon__icon {
+      border-radius: rem(30px);
+
+      .icon {
+        padding: rem(17px);
+      }
+
+      svg {
+        height: rem(24px);
+        padding: 0;
+        width: rem(24px);
+      }
+    }
+
+    .alert-type--default {
+      padding-right: 0;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+}
+
+.c-alert-icon__inner {
+  align-items: flex-start;
+  display: flex;
+}
+
+.c-alert-icon__title {
+  @include fs(small);
+  @include lh(0);
+  color: $clr-text;
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  letter-spacing: (2 / 15) + em;
+  margin: rem(2px) rem(6px);
+  position: relative;
+  text-transform: uppercase;
+}
+
+.c-alert-icon__icon {
+  background-color: $yellow-warm;
+  border-radius: rem(15px);
+  // background-color: $black;
+
+  .icon {
+    padding-left: rem(6px);
+    padding-top: rem(4px);
+  }
+}
+
+.alert-type--default {
+  display: flex;
+  // padding-right: rem(15px);
+
+  @include bp(large) {
+    padding-right: 0;
+
+    &::after {
+      content: '';
+      background-color: $white;
+      height: rem(2px);
+      margin: 10px 20px;
+      width: rem(42px);
+    }
+  }
+}
+
+.alert-type--announcement {
+  &::after {
+    background-color: $black;
+  }
+
+  .c-alert-icon svg {
+    fill: $black;
+  }
+}
+
+.alert-type--teaser,
+.alert-type--teaser-small {
+  .c-alert-icon__icon {
+    height: rem(24px);
+    width: rem(24px);
+  }
+}
+
+.alert-type--emergency .c-alert-icon__icon {
+  background-color: $red-foundational;
+}
+
+.alert-type--emergency .c-alert-icon path {
+  fill: $white;
+}
+
+.alert-type--status .c-alert-icon__icon {
+  background-color: transparent;
+
+  path {
+    fill: $white;
+  }
+}

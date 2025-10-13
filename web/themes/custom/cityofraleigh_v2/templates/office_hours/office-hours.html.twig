@@ -1,0 +1,19 @@
+<dl class="office-hours c-term-list c-term-list--grid">
+  {% for item in items %}
+    {# <li class="office-hours__item"> #}
+      <dt class="office-hours__item-label c-term-list__label">{{ item.label }}</span>
+      {# <span class="office-hours__item-label c-term-list__label" style="width: {{ label_length * 0.60 }}em;">{{ item.label }}</span> #}
+      <dd class="c-term-list__value">
+        <div class="office-hours__item-slots c-term-list__value"> {{ item.slots|cor_date }}</div>
+        <div class="office-hours__item-comments c-term-list__value">{{ item.comments }}</div>
+      </dd>
+    {# </li> #}
+  {% endfor %}
+  {% if schema %}
+    {% for meta in schema %}
+      <dt>
+        <meta property="openingHours" content="{{ meta.label }}{{ meta.slots }}">
+      </dt>
+    {% endfor %}
+  {% endif %}
+</ul>

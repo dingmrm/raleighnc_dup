@@ -1,0 +1,111 @@
+@import '_partials';
+
+.c-footer__translation {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.c-footer__translation[aria-hidden='true'] {
+  display: none;
+}
+
+.c-dialog__overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background-color: rgba(43, 46, 56, 0.9);
+  animation: fade-in 200ms both;
+}
+
+.c-dialog__translation-content {
+  background-color: $blue-twilight;
+  margin: auto;
+  z-index: 2;
+  -webkit-animation: fade-in 400ms 200ms both, slide-up 400ms 200ms both;
+  animation: fade-in 400ms 200ms both, slide-up 400ms 200ms both;
+  padding: 2rem;
+  border-radius: 2px;
+  overflow-y: scroll;
+  overflow-x: scroll;
+  top: 20vh;
+  bottom: 20vh;
+  position: fixed;
+  left: 25vw;
+  right: 25vw;
+  h2:not([class]):not(:first-child) {
+    margin-top: 0;
+    color: #fff;
+    font-size: 18px;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+  @media (max-width: 37.5em) {
+    top: 10vh;
+    bottom: 10vh;
+    left: 10vw;
+    right: 10vw;
+  }
+}
+
+.c-dialog__translation-list {
+  @media (min-width: 87.5em) {
+    columns: 2;
+  }
+  list-style: none;
+  padding-left: 0;
+  text-transform: uppercase;
+  text-decoration: none;
+  min-width: 700px;
+  li {
+    padding-bottom: 1rem;
+    a {
+      text-decoration: none;
+      font-family: "Typold W05", sans-serif;
+      color: #fff;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 700px) {
+  .c-footer__translation {
+    padding: 2em;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(10%);
+  }
+}
+
+.c-dialog__close {
+  position: absolute;
+  top: 0.5em;
+  right: 0.5em;
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  font-weight: bold;
+  font-size: 1.25em;
+  width: 1.2em;
+  height: 1.2em;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.15s;
+}

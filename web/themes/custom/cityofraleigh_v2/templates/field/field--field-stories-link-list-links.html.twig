@@ -1,0 +1,5 @@
+{% for item in items %}
+{% include '@cityofraleigh-components/list-link/list-link.twig' with {
+  link: item.content,
+} %}
+{% endfor %}

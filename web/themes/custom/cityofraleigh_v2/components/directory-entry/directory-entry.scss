@@ -1,0 +1,36 @@
+@import "_partials";
+
+.c-directory-entry__inner {
+  margin: rem(-20px);
+
+  > * {
+    margin: rem(20px);
+  }
+
+  @include bp(medium) {
+    display: flex;
+    flex-wrap: wrap;
+
+    > * {
+      flex: none;
+      width: calc(100% - rem(40px));
+    }
+
+  }
+}
+
+.c-directory-entry__primary {
+  min-width: 350px;
+//  to-do set with rem
+}
+
+.c-directory-entry__name {
+  font-family: "Typold W05", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  width: 100%;
+}
+
+.c-directory-entry__job-title {
+  font-size: 0.77778rem;
+}

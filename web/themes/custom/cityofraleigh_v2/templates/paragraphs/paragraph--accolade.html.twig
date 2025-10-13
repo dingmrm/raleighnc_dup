@@ -1,0 +1,23 @@
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished',
+    'accolade'
+  ]
+%}
+{% if content is not empty %}
+{% block paragraph %}
+  <div{{ attributes.addClass(classes) }}>
+    {% block content %}
+    <div class="accolade__content">
+      <span class="accolade__source">{{ content.field_accolade_source }}</span> <span class="accolade__text">{{ content.field_accolade_accolade }} </span>
+    </div>
+    {% endblock %}
+    <div class="accolade__cta">
+      <a href="/accolades">See our accolades</a>
+    </div>
+  </div>
+{% endblock paragraph %}
+{% endif %}

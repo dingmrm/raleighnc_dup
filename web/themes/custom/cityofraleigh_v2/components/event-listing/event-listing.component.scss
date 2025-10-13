@@ -1,0 +1,18 @@
+@import "_partials";
+
+.c-event-listing__title {
+  color: $black;
+  font-size: rem(20px);
+  margin: 0;
+}
+
+.c-event-listing__time time {
+  color: $black-midnight-60;
+  font-family: $ff-sans;
+  @include fs(button);
+  font-weight: $fw-medium;
+}
+
+.c-event-listing__type {
+  @include fs(small);
+}

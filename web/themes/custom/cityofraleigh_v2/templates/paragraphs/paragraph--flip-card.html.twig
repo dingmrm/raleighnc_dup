@@ -1,0 +1,27 @@
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished'
+  ]
+%}
+
+{% block paragraph %}
+  <div{{ attributes.addClass(classes) }}>
+    {{ title_prefix }}
+    
+    {% include '@cityofraleigh-components/flip-card/flip-card.twig' with {
+      body: content.field_card_text,
+      header: content.field_card_header|field_value,
+      subheading: content.field_subheading|field_value,
+      image: content.field_card_image,
+      link: content.field_card_link|field_value,
+      location: content.field_location|field_value,
+      date: content.field_card_date|field_value,
+      uuid: paragraph.uuid.value,
+    } only %}
+    
+    {{ title_suffix }}
+  </div>
+{% endblock paragraph %}

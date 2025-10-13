@@ -1,0 +1,31 @@
+{% import _self as council %}
+
+{{ attach_library('cityofraleigh/council-home-menu') }}
+
+{{ council.council_links(items, attributes, 0, 'city-council') }}
+{% macro council_links(items, attributes, menu_depth, modifier) %}
+  {% import _self as council %}
+  {% if items %}
+  <div class="home-council-menu">
+    <ul class="o-layout-grid--6 c-council-home-menu">
+    {% for item in items %}
+      {%
+        set classes = [
+          'o-layout-grid__item c-council-home-menu__item ',
+          item.in_active_trail ? 'is-active',
+        ]
+      %}
+      <li{{ item.attributes.addClass(classes) }}>
+        {{link(item.title, item.url, {
+          'class': [
+            'c-council-home-menu__link',
+            'c-council-home-menu__link--icon',
+            'c-council-home-menu__link--icon-' ~ item.title|clean_class
+          ]
+        })}}
+      </li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+  </div>
+{% endmacro %}

@@ -1,0 +1,239 @@
+//
+// @file
+// Form Styles
+//
+// Classes to support form elements
+//
+.description {
+  @include fs('meta');
+}
+
+// Form Item Wrapper
+.form-item {
+  margin: 1em 0;
+}
+
+.form-item--date-range {
+  border: 0;
+  padding: 0;
+
+  > legend {
+    display: block;
+    margin: 0 0 1em;
+  }
+
+  > .fieldset-wrapper {
+    @include bp(small) {
+      align-items: center;
+      display: flex;
+      flex-wrap: nowrap;
+    }
+  }
+
+  .form-item {
+    margin: 0;
+  }
+}
+
+.form-item--date-range__separator {
+  @include fs('meta');
+  align-items: flex-end;
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  letter-spacing: (2 / 12) + em;
+  margin-left: 1em;
+  margin-right: 1em;
+  text-transform: uppercase;
+}
+
+.filters__inner {
+  margin: rem(-9px);
+
+  > * {
+    margin: rem(9px);
+  }
+
+  @include bp(small) {
+    display: flex;
+    flex-wrap: wrap;
+
+    > * {
+      align-self: flex-end;
+      flex-grow: 1;
+    }
+  }
+
+  @include bp(medium) {
+    margin: rem(-15px);
+
+    > * {
+      display: flex;
+      flex-basis: 19%;
+      flex-direction: column;
+      justify-content: flex-end;
+      margin: rem(15px);
+    }
+  }
+
+  @include bp(large) {
+    flex-wrap: nowrap;
+
+    .path-news & {
+      > * {
+        flex-grow: 0;
+      }
+    }
+
+    .form-item--date-range {
+      flex-grow: 1;
+    }
+  }
+
+  label {
+    margin-top: 0;
+  }
+
+  input,
+  select {
+    width: 100%;
+  }
+
+  .form-actions {
+    flex-grow: 0;
+  }
+}
+
+.ui-widget {
+  font-family: $ff-sans;
+}
+
+
+.ui-datepicker {
+  border-radius: 0;
+  box-shadow: 0 2px 4px 2px rgba($black-midnight-60, .5);
+  font-family: $ff-sans;
+  padding: rem(12px);
+
+  &.ui-widget-content {
+      border: none;
+  }
+
+  // Datepicker Header
+  .ui-datepicker-header {
+    background: $white;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    padding-bottom: rem(12px);
+  }
+
+  // Datepicker Header - Arrows
+  .ui-datepicker-prev {
+    left: 0;
+    span {
+      background-image: inline-svg('<svg viewBox="0 0 12 12" height="12" width="12" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="rotate(180 6 6)" fill="#000" fill-rule="evenodd"><path d="M4.586 6L.293 1.707A1 1 0 1 1 1.707.293l5 5a1 1 0 0 1 0 1.414l-5 5a1 1 0 1 1-1.414-1.414L4.586 6z"/></g></svg>');
+      background-position: -20% 50%;
+      background-repeat: no-repeat;
+      background-size: rem(12px);
+    }
+  }
+
+  .ui-datepicker-next {
+    right: 0;
+    span {
+      background-image: inline-svg('<svg viewBox="0 0 12 12" height="12" width="12" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="rotate(0 6 6)" fill="#000" fill-rule="evenodd"><path d="M4.586 6L.293 1.707A1 1 0 1 1 1.707.293l5 5a1 1 0 0 1 0 1.414l-5 5a1 1 0 1 1-1.414-1.414L4.586 6z"/></g></svg>');
+      background-position: 120% 50%;
+      background-repeat: no-repeat;
+      background-size: rem(12px);
+    }
+  }
+
+  .ui-datepicker-prev,
+  .ui-datepicker-next {
+    border: 1px solid rgba($blue-computer, 0);
+    border-radius: 50%;
+    cursor: pointer;
+    top: 0;
+
+    &.ui-state-hover {
+      background: $blue-sky;
+      border-color: $blue-computer;
+    }
+  }
+}
+
+table.ui-datepicker-calendar {
+  margin: 0;
+
+  thead {
+    th {
+      font-weight: $fw-medium;
+      @include lh(0);
+      padding: rem(6px) rem(6px);
+      vertical-align: middle;
+    }
+  }
+
+  td {
+    padding: 0;
+    width: percentage(1/7);
+    a {
+      padding: rem(9px) rem(6px) rem(3px);
+    }
+  }
+
+  .ui-state-default {
+    background: none;
+    border: 1px solid rgba($blue-twilight, 0);
+  }
+
+  .ui-state-hover {
+    background-color: $blue-computer;
+    color: $white;
+    text-decoration: underline;
+  }
+
+  .ui-state-highlight {
+    border-color: $blue-computer;
+    color: $black-midnight;
+    font-weight: $fw-bold;
+  }
+
+  .ui-state-active {
+    background-color: $blue-computer;
+    color: $white;
+  }
+}
+
+.form-required:after {
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	background-size: 7px 7px;
+	margin: 0 0.3em;
+	content: "";
+	vertical-align: super;
+	/* Use a background image to prevent screen readers from announcing the text. */
+	background-image: url(../../../../../../core/misc/icons/ee0000/required.svg);
+	background-repeat: no-repeat;
+}
+
+.form-item-meetingdateselect {
+	max-width: 616px;
+}
+
+/* Modifiers */
+form[data-drupal-selector="views-exposed-form-projects-page-1"] .filters__inner{
+  @include bp(medium) {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+form[data-drupal-selector="views-exposed-form-projects-page-1"] .filters__inner .form-actions {
+  display: block;
+
+  input {
+    width: auto;
+  }
+}

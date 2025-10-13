@@ -1,0 +1,44 @@
+@import "_partials";
+
+.c-page-header h1 {
+  margin-bottom: rem(60px);
+}
+
+.c-service-view__section-heading {
+  color: $black;
+  margin-bottom: rem(60px);
+}
+
+[data-drupal-selector="views-exposed-form-services-page-1"] .filters__inner {
+  flex-wrap: wrap !important;
+}
+
+[data-drupal-selector="views-exposed-form-services-page-1"] .filters__inner .c-service-filter__heading,
+.find-service {
+  width: 100%;
+  flex: 1 0 auto;
+
+  h3,
+  h3.esri-search__label {
+    color: $blue-twilight;
+    margin: 0 0 rem(10px);
+    @include fs(h3);
+    font-weight: $fw-medium;
+    font-family: $ff-sans;
+  }
+  p {
+    @include fs(body);
+    margin-top: 0;
+  }
+}
+
+.view-result-header {
+  @include fs(small);
+  font-style: italic;
+  margin-bottom: rem(20px);
+}
+
+.c-pager {
+  display: flex;
+  justify-content: center;
+}

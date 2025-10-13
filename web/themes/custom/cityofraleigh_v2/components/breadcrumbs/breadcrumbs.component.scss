@@ -1,0 +1,28 @@
+//
+// @file
+// Cart Component Styles
+//
+
+@import "_partials";
+
+// .c-breadcrumb {
+// }
+
+.c-breadcrumb__list {
+  @include list--reset;
+  @include list--inline;
+}
+
+// .c-breadcrumb__item {
+// }
+
+// .c-breadcrumb__text {
+// }
+
+.c-breadcrumb__link {
+  @include link--underline-on-hover;
+}
+
+.c-breadcrumb__separator {
+  color: $clr-border;
+}

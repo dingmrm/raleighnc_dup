@@ -1,0 +1,58 @@
+{{ attach_library('cityofraleigh/find-my-service') }}
+
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished'
+  ]
+%}
+{% block paragraph %}
+
+  <div style="height:500px" {{ attributes.addClass(classes) }}>
+    {% block content %}
+    <web-map
+
+      title="{{content.field_title_text.0 }}"
+      map-id="{{ content.field_map_id.0 }}"
+      height="500px"
+
+    {% if 'true' in content.field_map_element_search.0  %}
+      search
+
+      {% if content.field_map_element_address %}
+        address="{{ content.field_map_element_address.0 }}"
+      {% endif %}
+
+      {% if content.field_map_element_popup %}
+        popup="{{ content.field_map_element_popup.0 }}"
+      {% endif %}
+
+    {% endif %}
+
+    {% if 'true' in content.field_legend.0 %}
+      legend
+    {% endif %}
+
+    {% if 'true' in content.field_layerlist.0 %}
+      layerlist
+    {% endif %}
+
+    {% if 'true' in content.field_navigate.0 %}
+      navigate
+    {% endif %}
+
+
+    {% if content.field_zoomlevel.0 %}
+      {% if content.field_zoomlevel.0 >= 0 %}
+      zoom="{{ content.field_zoomlevel.0 }}"
+      {% endif %}
+    {% endif %}
+
+    ></web-map>
+    {% endblock %}
+  </div>
+
+
+{% endblock paragraph %}

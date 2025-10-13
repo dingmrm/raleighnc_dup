@@ -1,0 +1,31 @@
+@import "_partials";
+
+.c-tag {
+  @include fs(label);
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  margin-right: 12px;
+  margin-top: rem(12px);
+  text-transform: uppercase;
+  padding-bottom: rem(14px);
+  
+  a {
+    color: $green-dark;
+    @include lh(-1);
+    outline: 1px solid $green-forest-60;
+
+    padding: rem(6px) rem(12px);
+    position: relative;
+    top: 7px;
+    text-decoration: none;
+
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    
+    &:hover {
+      color: $green-forest;
+      outline: 1px solid $green-forest;
+      text-decoration: underline;
+    }
+  }
+}

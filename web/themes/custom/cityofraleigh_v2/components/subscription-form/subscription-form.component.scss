@@ -1,0 +1,46 @@
+@import '_partials';
+
+.c-subscription-form__heading {
+  @include lh(0);
+  flex: none;
+  font-family: $ff-sans;
+  margin: 0;
+
+  @include bp(none small) {
+    margin-bottom: rem(15px);
+  }
+
+}
+.c-subscription-form {
+    .ally {
+      font-family: $ff-serif;
+      text-transform: none;
+      font-style: italic;
+    }
+}
+
+.c-subscription-form__input {
+  width: 100%;
+}
+.c-subscription-form__button {
+  margin-top: rem(12px);
+  width: 100%;
+}
+
+.c-subscription-form--inline {
+  .c-subscription-form__form {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .c-subscription-form__input {
+    flex: auto;
+  }
+
+  .c-subscription-form__button {
+    flex: none;
+    margin: 0;
+    width: auto;
+  }
+
+}

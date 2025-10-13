@@ -1,0 +1,9 @@
+div.cor-internal-comm-page-container{
+  height:100%;
+  background:#ececec;
+  padding:0 10px;
+}
+#block-cityofraleigh-page-title{
+  display: none;
+  /*hiding because there are apparently two titles?!?*/
+}

@@ -1,0 +1,78 @@
+@import "_partials";
+
+.c-project-teaser {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  
+  &:after {
+    border: 1px solid $clr-border;
+    box-sizing: border-box;
+    content: "";
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: -1;
+  }
+}
+
+.c-project-teaser__title {
+  @include fs(body);
+  @include lh(0);
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  margin-bottom: 0;
+  margin-top: 0;
+  padding: 30px;
+
+  &:not(:last-child) {
+    margin-bottom: .5em;
+  }
+}
+
+.c-project-teaser__title-link {
+  @include link--title;
+}
+
+.c-project-teaser__thumbnail {
+  justify-content: flex-end;
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  width: 100%;
+}
+
+.c-project-teaser__service-icon {
+  max-width: 90px;
+  width: 40%;
+}
+
+
+.c-project-teaser__image {
+  width: 100%;
+  img {
+    width: 100%;
+  }
+
+  + .c-project-teaser__service-icon {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+  }
+}
+
+.c-project-teaser__updated-date {
+  margin-block-start: auto;
+}
+
+.c-project-teaser__updated-date p {
+  font-family: $ff-sans;
+  padding: 0 30px 20px;
+  color: $gray-medium;
+  @include fs(label);
+}
+

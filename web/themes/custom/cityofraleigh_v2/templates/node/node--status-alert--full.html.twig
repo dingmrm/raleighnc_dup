@@ -1,0 +1,168 @@
+{{ attach_library('cityofraleigh/page-header') }}
+{{ attach_library('cityofraleigh/page-info') }}
+{{ attach_library('cityofraleigh/status-alert') }}
+{% import '@cityofraleigh-components/icons/icon.twig' as icon %}
+{% set news_by_relation = drupal_view_result('news_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) %}
+{% set events_by_relation = drupal_view_result('events_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) %}
+{% set projects_by_relation = drupal_view_result('projects_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) %}
+
+{%
+  set classes = [
+  'status-alert-full'
+]
+%}
+{%
+  set alert_type = [
+  'status-alert-type--' ~ content.field_alert_type.0['#title']|lower,
+]
+%}
+
+<article{{ attributes.addClass(classes) }}>
+  <div class="o-layout-sidebar-after o-layout-section">
+    <div class="o-layout-sidebar-after__primary">
+      <header class="c-page-header">
+
+        <div class="o-layout-h-offset-content">
+          <h1 class="c-page-header__title">{{ label }}</h1>
+            <h3 class="status-alert__subtitle">
+              {{ content.field_subtitle }}
+            </h3>
+            <br>
+            <div{{ attributes.addClass(alert_type) }}>
+              {{ content.field_alert_type.0['#title'] }}
+            </div>
+            {{ title_prefix }}
+            {% if not page %}
+              <p class="status-alert__title">
+                <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+              </p>
+            {% endif %}
+            {{ title_suffix }}
+          <div class="c-page-header__dateline">
+            {%
+              include '@cityofraleigh-components/dateline/dateline.twig' with {
+                text: 'Updated: '|t ~ node.getChangedTime()|date('M j, Y - h:i a'),
+                modifiers: ['ruled'],
+            } only
+            %}
+          </div>
+          {{ title_suffix }}
+        </div>
+      </header>
+      <div class="o-layout-h-offset-content" {{ content_attributes }}>
+    {% if content.field_affected_date|render %}
+    <div class="status-alert__dates">
+      <p class="status-alert__date">Initiation: {{ content.field_affected_date.0['start_date'] }}</p>
+      <p class="status-alert__date">Completion: {{ content.field_affected_date.0['end_date'] }}</p>
+    </div>
+    {% endif %}
+    {% if content.field_text_intro %}
+    <div class="status-alert__text">
+      {{ content.field_text_intro }}
+    </div>
+    {% endif %}
+    {% include '@cityofraleigh-components/status-alerts/status-alert-places.twig' %}
+    {% set back_btn = content.field_alert_category[0]["#title"] %}
+    {% if back_btn == "Parks" %}
+        <a class="button go-back-link" href="/services/parks/parks-alerts">Back to Parks Alerts</a>
+    {% endif %}
+    {% if back_btn == "Road Closure" %}
+        <a class="button go-back-link" href="/closures-and-detours">Back to Road Closure Alerts</a>
+    {% endif %}
+    {% if back_btn == "Greenways" %}
+        <a class="button go-back-link" href="/home/content/PRecDesignDevelop/Articles/GreenwayRepairs.html">Back to Greenways Alerts</a>
+    {% endif %}
+
+  </div>
+  </div>
+    <div class="o-layout-sidebar-after__secondary">
+      {% if content.field_contact|field_value is not empty or content.field_place|field_value is not empty %}
+        <div class="o-layout-inset--tight t-sky c-page-info">
+          {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+            text: 'Contact'|t,
+            modifiers: ['secondary']
+          } %}
+          {{ icon.inline('information') }}
+          {{ content.field_contact|field_value }}
+          {{ content.field_place }}
+        </div>
+      {% endif %}
+        {% if content.field_department|field_value %}
+          <dl class="c-term-list">
+            <dt class="c-term-list__label">{{ "Department:"|t }}</dt>
+            <dd class="c-term-list__value">{{ content.field_department|field_value }}</dd>
+          </dl>
+        {% endif %}
+      {% if content.field_mailing_list_id|field_value %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicid: content.field_mailing_list_id|field_value,
+            topicname: content.mailing_list_name,
+          }
+          %}
+        </div>
+      {% else %}
+        <div class="o-layout-inset--tight t-gray c-page-info c-subscription-form-container">
+          {% include '@cityofraleigh-components/subscription-form/subscription-form.twig' with {
+            topicname: content.mailing_list_name,
+          } %}
+        </div>
+      {% endif %}
+      </div>
+  </div>
+
+  {% if news_by_relation %}
+    <div class="o-layout--section o-layout-v-inset--bottom">
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: 'Related News'|t,
+        link: {
+          text: 'All news'|t,
+          url: '/news',
+        },
+        modifiers: ['ruled']
+      } %}
+      {{ drupal_view('news_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) }}
+    </div>
+  {% endif %}
+
+  {% if events_by_relation %}
+    <div class="o-layout--section o-layout-v-inset--bottom">
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: 'Related Events'|t,
+        link: {
+          text: 'All events'|t,
+          url: '/events',
+        },
+        modifiers: ['ruled']
+      } %}
+      {{ drupal_view('events_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) }}
+    </div>
+  {% endif %}
+
+  {% if projects_by_relation %}
+    <div class="o-layout--section">
+      {% include '@cityofraleigh-components/section-header/section-header.twig' with {
+        text: 'Related Projects'|t,
+        link: {
+          text: 'All projects'|t,
+          url: '/projects',
+        },
+        modifiers: ['ruled']
+      } %}
+      {{ drupal_view('projects_by_relation', 'by_core_service', content.field_core_service|field_target_entity|first.id()) }}
+    </div>
+  {% endif %}
+
+  <div class="o-layout-sidebar-after">
+    <div class="o-layout-sidebar-after__primary">
+    {% if news_by_relation or events_by_relation or projects_by_relation %}
+      <div class="o-layout-v-inset--top">
+    {% else %}
+      <div class="o-layout-h-offset-content">
+    {% endif %}
+        {{ drupal_region('postcontent') }}
+      </div>
+    </div>
+  </div>
+
+</article>

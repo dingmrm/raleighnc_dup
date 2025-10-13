@@ -1,0 +1,28 @@
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished'
+  ]
+%}
+{% block paragraph %}
+  <div{{ attributes.addClass(classes) }}>
+    {% block content %}
+      <blockquote>
+        {{ content.field_stories_quote_text|field_value }}
+        {% if content.field_stories_quote_citation|field_value %}
+        <cite>
+          {% if content.field_stories_quote_citation_url|field_value %}
+          <a href="{{ content.field_stories_quote_citation_url['#object'].field_stories_quote_citation_url[0].uri }}">
+          {% endif %}
+            {{ content.field_stories_quote_citation|field_value }}
+          {% if content.field_stories_quote_citation_url|field_value %}
+          </a>
+          {% endif %}
+        </cite>
+        {% endif %}
+      </blockquote>
+    {% endblock %}
+  </div>
+{% endblock paragraph %}

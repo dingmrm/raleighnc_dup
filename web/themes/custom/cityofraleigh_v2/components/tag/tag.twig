@@ -1,0 +1,6 @@
+{% import '@cityofraleigh-components/component.twig' as component %}
+{{ attach_library('cityofraleigh/tag') }}
+
+<div {{ component.attributes('c-tag', modifiers, attr) }}>
+  {{content}}
+</div>

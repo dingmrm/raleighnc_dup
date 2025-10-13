@@ -1,0 +1,5 @@
+{{ attach_library('cityofraleigh/find-my-service') }}
+
+{% if 'On' in items.0.content %}
+  <web-map style="height:300px;display:inline-block;width:100%" map-id="a3c4e63505cf4cc5a3913b615cd2f542" popup="false" navigate="false" address="{{ cor_addr }}"  legend="false" zoom="14" ></web-map>
+{% endif %}

@@ -1,0 +1,16 @@
+{% extends 'page--node.html.twig' %}
+
+{% block content %}
+  {{ attach_library('cityofraleigh/page-title') }}
+  <div class="c-page-title__wrapper">
+    <h1 class="c-page-title">{{ node.title.value }}</h1>
+    <div class="page-title__footer">
+      {{ drupal_menu('projects-tabs') }}
+    </div>
+    {{ title_suffix }}
+  </div>
+  <div class="o-layout-subsection">
+  <web-map style="display: block;height: 600px;width: 100%;"
+           zoom="12" map-id="2e42cd610a4e43af9c732ac89a400a63"></web-map>
+  </div>
+{% endblock %}

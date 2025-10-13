@@ -1,0 +1,162 @@
+@import "_partials";
+
+.c-event-teaser {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+
+  .c-date-header {
+    height: rem(90px);
+    margin-right: rem(30px);
+    width: rem(90px);
+
+    &__container {
+      align-items: flex-start;
+      flex-direction: column;
+      left: 0;
+      padding: rem(13px) rem(17px);
+      position: relative;
+      right: 0;
+      top: 0;
+      transform: none;
+    }
+
+    &__date {
+      @include fs(featured);
+      @include lh(-3);
+    }
+  }
+
+  @include bp(large) {
+    flex-wrap: nowrap;
+  }
+
+  &--small {
+    .c-event-teaser__time {
+      @include lh(0);
+    }
+  }
+}
+
+.c-event-teaser__row {
+  border-bottom: 1px solid #ccc;
+  padding-bottom: rem(60px);
+  margin-bottom: rem(60px);
+
+  &:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  > h3 {
+    background: $green-forest;
+    color: $white;
+    max-height: rem(109px);
+    padding: rem(10px) rem(15px) rem(15px);
+    &:not([class]) {
+      margin-bottom: rem(30px);
+    }
+    span {
+      display: block;
+    }
+    .date {
+      font-size: rem(44px);
+      line-height: 1;
+      margin-bottom: rem(6px);
+    }
+    .day,
+    .month-year {
+      @include fs(cta);
+      line-height: 1;
+      margin-bottom: rem(3px);
+      text-transform: uppercase;
+    }
+    .month-year {
+      margin-bottom: 0;
+    }
+  }
+
+  @include bp(large) {
+    display: flex;
+
+    h3:not([class]) {
+      flex-basis: rem(180px);
+      margin-right: rem(60px);
+    }
+  }
+}
+
+.c-event-teaser__rows {
+  @include bp(large) {
+    flex-basis: 72%;
+  }
+}
+
+.c-event-teaser__time {
+  @include fs(label);
+  @include lh(1);
+  color: $black-midnight-60 !important;
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  text-transform: none;
+}
+
+.c-event-teaser__title {
+  @include fs(h4);
+  @include lh(0);
+  font-family: $ff-sans;
+  font-weight: $fw-medium;
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.c-event-teaser__subtitle {
+  @include fs(label);
+  @include lh(0);
+  margin-top: rem(4px);
+  margin-bottom: rem(4px);
+}
+
+a.c-event-teaser__title {
+  @include link--title;
+}
+
+.c-event-teaser__title-link {
+  @include link--title;
+}
+
+.c-event-teaser__content {
+  flex-grow: 1;
+
+  @include bp(x-large) {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.c-event-teaser__content-details {
+  flex: auto;
+}
+
+.c-event-teaser__cta {
+  justify-self: flex-end;
+  margin-left: auto;
+
+  .cta-link {
+    @include link--arrow-white;
+    background: $green-mediumdark;
+    @include fs(button);
+    display: inline-block;
+    padding: rem(6px) rem(12px);
+    white-space: nowrap;
+
+    &:after {
+      margin-left: 0;
+    }
+
+    &:hover {
+      background: $green-forest;
+      color: $white;
+    }
+  }
+}

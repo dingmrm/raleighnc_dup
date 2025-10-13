@@ -1,0 +1,19 @@
+{{ attach_library('cityofraleigh/highlight-box') }}
+
+<div{{ attributes.addClass(classes|default([])).addClass(['c-highlight-box--condensed']) }}>
+  <div class="c-highlight-box__content t-sky">
+    {% if image %}
+      <div class="c-highlight-box__image t-green">{{ image }}</div>
+    {% endif %}
+    {% if links %}
+    <div class="c-highlight-box__links">
+      <h3 class="c-highlight-box__heading">{{ links }}</h3>
+    </div>
+    {% endif %}
+    {% if body %}
+    <div class="c-highlight-box__body">
+      {{ body }}
+    </div>
+    {% endif %}
+  </div>
+</div>

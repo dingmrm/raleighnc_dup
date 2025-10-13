@@ -1,0 +1,13 @@
+
+.link--button {
+  @include link--arrow-white;
+  @include fs(body);
+  background: $blue-twilight;
+  color: $white;
+  padding: rem(12px) rem(24px);
+  text-transform: inherit;
+  &:hover {
+    background: lighten($blue-twilight, 10%);
+    text-decoration: none;
+  }
+}

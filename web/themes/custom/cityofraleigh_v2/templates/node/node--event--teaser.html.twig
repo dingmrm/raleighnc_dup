@@ -1,0 +1,12 @@
+{% 
+  include '@cityofraleigh-components/event-teaser/event-teaser.twig' with {
+    label: label,
+    starttime: node.field_date.start_date,
+    endtime: node.field_date.end_date,
+    state: 'date-only',
+    allday: event_all_day,
+    cta: content.field_add_to_calendar,
+    title_url: url,
+    subtitle: content.field_location
+  }
+%}

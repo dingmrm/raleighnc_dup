@@ -1,0 +1,70 @@
+@import "_partials";
+
+body {
+  --page-status-offset: calc(var(--size-header-height) + var(--size-toolbar-height));
+}
+
+.page-status {
+  font-size: 1rem;
+  padding: .5rem 1.75rem;
+  position: fixed;
+  top: var(--page-status-offset, 79px);
+  transition: all $duration * 1.5 ease-in-out;
+  width: 100%;
+  z-index: 12;
+
+  &.page-status-draft {
+    background: #A6C141;
+    color: black;
+  }
+
+  &.page-status-archived {
+    background: #006A3A;
+    color: white;
+  }
+
+  &.page-status-past-event {
+    background: $blue-twilight;
+    color: white;
+  }
+
+  & + .site__content {
+    margin-top: 3rem;
+  }
+}
+
+.page-status-visible {
+  margin-top: 55px;
+}
+
+.nav-trigger.nav-opened {
+  ~ .page-status {
+    transform: translateX(360px);
+  }
+}
+
+.page-status + .page-status {
+  top: calc(var(--page-status-offset) + 2rem);
+}
+
+@include bp(medium) {
+  .page-status {
+    padding-left: 5.25rem;
+
+    & + .page-status {
+      top: calc(var(--page-status-offset) + 3rem);
+    }
+  }
+}
+
+
+@include bp(x-large) {
+  .page-status {
+    font-size: 2rem;
+    padding: .5rem 6.66667rem;
+  }
+}
+
+.page-status + .page-status {
+  top: calc(var(--page-status-offset) + 3rem);
+}

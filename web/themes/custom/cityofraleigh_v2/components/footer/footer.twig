@@ -1,0 +1,21 @@
+{{ attach_library('cityofraleigh/footer') }}
+<footer role="contentinfo" class="site__footer c-footer t-green o-layout-h-inset--asym">
+  <div class="c-footer__logo">
+    <img src="/themes/custom/cityofraleigh/logo-footer.svg" alt="" />
+  </div>
+  <div class="c-footer__content">
+    <div class="c-footer__menu">
+      {{ drupal_menu('footer') }}
+    </div>
+  </div>
+  <div class="c-footer__frequently-called-numbers">
+    {% include '@cityofraleigh-components/frequently-called-numbers/frequently-called-numbers.twig' %}
+  </div>
+  <div class="c-footer__social">
+    <h2 class="visually-hidden">{{ 'City of Raleigh\/s social media accounts'|t }}</h2>
+    {{ drupal_menu('social-accounts') }}
+  </div>
+  <div class="c-footer__translation" id="c-footer__translation" aria-hidden="true" aria-labelledby="c-dialog__heading">
+    {{ drupal_block('raleigh_gtranslate_block') }}
+  </div>
+</footer>

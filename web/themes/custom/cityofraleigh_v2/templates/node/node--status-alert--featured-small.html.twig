@@ -1,0 +1,43 @@
+{{ attach_library('cityofraleigh/status-alert') }}
+{%
+  set classes = [
+  'status-alert-small'
+]
+%}
+
+{%
+  set alert_type = [
+  'status-alert-type--' ~ content.field_alert_type.0['#title']|lower,
+]
+%}
+
+{#{{ dump(content.field_place_affected) }}#}
+<article{{ attributes.addClass(classes) }}>
+  <div{{ attributes.addClass(alert_type) }}>
+    {{ content.field_alert_type.0['#title'] }}
+  </div>
+    {{ title_prefix }}
+    {% if not page %}
+      <p class="status-alert__title">
+        <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+      </p>
+    {% endif %}
+    {{ title_suffix }}
+    <h4 class="status-alert_subtitle">
+    {{ content.field_subtitle }}
+    </h4>
+
+    <div{{ content_attributes }}>
+      {% if content.field_affected_date|render %}
+      <div class="status-alert__dates">
+        {{ content.field_affected_date }}
+      </div>
+      {% endif %}
+      <div class="status-alert__text">
+        {{ content.field_text_intro }}
+      </div>
+      {% include '@cityofraleigh-components/status-alerts/status-alert-places.twig' %}
+    </div>
+
+</article>
+<div style="border-bottom: 3px solid #d7d7d7;margin:20px 0;"></div>
